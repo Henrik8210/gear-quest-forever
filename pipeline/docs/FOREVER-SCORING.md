@@ -220,11 +220,48 @@ Lawbringer, and Might, plus the matching level-30 weapons and accessories
 (Spinal Reaper, Bonereaver's Edge, Perdition's Blade, Band of Accuria, and
 the rest of that id run).
 
-**Tester items stay out of the catalog.** Invisible Dagger (280304) is
-spell 1308095, a hidden dummy aura. QATest +1000 Spell Dmg Ring (24358)
-and the two 2200 Test swords (19503 and 19504) are test items. A rescrape
-must not index them. An item whose name is UNUSED, (DNT), or Placeholder
-is the same kind of record and stays out of the addon.
+**These records are never hunts.** A rescore, an ingest, a tooltip refresh,
+and a new-item scan must not put one back. `eligible()` returns false, and
+`scripts/ci/check_gear.py` fails if a catalog contains one. Hiding them
+behind the Unsourced filter is not enough. They are not on the list at all.
+
+- Invisible Dagger (280304) is spell 1308095, a hidden dummy aura.
+- QATest +1000 Spell Dmg Ring (24358) and the 2200 Test swords (19503, 19504).
+- A name that is UNUSED, (DNT), [DNT], or Placeholder, or that starts with
+  Test, QA, QATest, DNT, or Restored. That includes DNT HEAD (276719),
+  DNT CHEST (276721), DNT LEGS (276725), and the Restored cloth, leather,
+  mail, and plate sets (281685 through 281733: helms, shoulders, chests,
+  wrists, hands, belts, legs, feet, and the Restored cloak, jewelry, and
+  weapons). "Restored" in the middle of a real rank name, such as
+  Knight-Lieutenant's Restored Leather, is not this ban. Those classic rare
+  rank titles stay out under the Season 1 rare lock instead.
+- Every Rune Broker relic, for both factions. Alliance: Libram of Judgement
+  (205420), Libram of Blessings (208849), Libram of Justice (208851),
+  Libram of Banishment (211472). Horde: Dyadic Icon (206381), Tempest Icon
+  (206382), Galvanic Icon (206386), Kajaric Icon (206387), Sulfurous Icon
+  (206388), Voltaic Icon (225838). Both: Idol of Ursine Rage (206954),
+  Lunar Idol (208414), Ferocious Idol (208689), Idol of the Wild (210534),
+  Idol of the Raging Shambler (220915), Idol of the Huntress (227444).
+  Any source whose npc is Rune Broker is the same ban, including a relic
+  that is not in that id list yet. Do not faction-gate them. Do not file
+  them as vendors. Do not bring them back when Wowhead stops marking them
+  unconfirmed.
+- The level-30 beta copies above, the ids in `forever_absent.json` (closed
+  raids, world bosses, the unprefixed Season 1 epics, the classic rare rank
+  titles, the Scarlet Enclave token sets, the Ahn'Qiraj signet rings, the
+  Cenarion Circle badge rewards, Onyxia Scale Cloak, Quel'Serrar, the head
+  turn-ins, Ashbringer, and the four Atiesh staves), and every id in
+  `client_missing.json`. `apply_forever_absent.py` and
+  `apply_client_missing.py` set obtainable false. A rescore still must not
+  emit them if that flag was lost.
+
+Wowhead Forever items marked Unconfirmed stay on the scored list only as
+Unsourced, which starts hidden. `payload.py` and `emit_early.py` force that
+source type from `env_change.json` even when `sources.json` still says boss,
+quest, or vendor. Felstriker, Spellshock Leggings, and the rest of that
+unconfirmed set are that case. A rescore must not show them as boss drops.
+Rune Broker relics are the exception: they are not hunts at all, not even
+Unsourced.
 
 **Where to look up a weight change.** The community sheet is
 [GearQuest Forever - Class Stat Weights](https://docs.google.com/spreadsheets/d/1jMC89KgzHpPZHYgcjOq6ef7lENhh8OGgypG2rC2m0Ok/edit).
@@ -893,7 +930,7 @@ The minimap button center is half the minimap plus 5 (`MINIMAP_BORDER_OUTSET` in
 
 **General → Window size** (`settings.windowScalePercent`, 100 when nil) is a slider from 100 to 150. Each step is one percent. 100 is the normal log. 150 is half again as tall and wide. The percent uses the same color as the **Window size** label. Dragging updates the percent and leaves the window alone until the mouse button is released, so the frame does not jump under the cursor. A click on the track, or the mouse wheel, applies that step immediately. An old `largeWindow` check still means 150 until the slider is moved. Hunt rows, icons, parchment, buttons, Play style, the filter and its flyouts, the weapon filter, and the spec picker are children of the log and grow with it. Do not set their scale again. The (i) rank list is parented to UIParent, so `ApplyWindowScale` sets that panel to the same scale. The filter click-catcher stays full screen. The tracker, the guide arrow, the toast, the map pins, and item tooltips stay at the normal size.
 
-A hunt hover asks Auctionator for its price lines only when that addon is loaded (`Auctionator.Tooltip.ShowTipWithPricing`). The Forever tip stays. Auctionator appends its own vendor, auction, and disenchant lines. The GearQuest score stays under those. If Auctionator is not enabled, nothing is added.
+A hunt hover does not ask Auctionator to add vendor or auction lines. The item tooltip is the client tip, then the GearQuest score. Auctionator's own tooltip option can still add those lines on tooltips it hooks itself.
 
 ## Ranks for your other specs
 
@@ -1473,7 +1510,7 @@ Hunt-id probe (`pipeline/scripts/probe_forever_hunt_tooltips.py`) labels 200 vs 
 - **Profession book performance.** Do not paint green BiS arrows on the trade skill or craft windows (recipe list or detail icon). Switching profession tabs or crafting used to call `RebuildCache()` on every `TRADE_SKILL_*` event and scan every recipe via `CacheTradeSkillRecipes()` — full-slot rescans on each tab change. Arrows stay on loot, vendors, quests, and loot rolls. `Indicator.lua` only hides profession overlays now; no cache rebuild on profession events.
 - **Owned gear and the log.** If you already have a top upgrade in bags or equipped, it is hidden on the **Active** list (less clutter). Auto-complete still records it on **Completed** when you enter that level band or on login scan. Real **`PLAYER_LEVEL_UP`** invalidates bands and runs `CheckAutoCompletion`. Preview / simulator level changes do the same via `Preview:SetLevel` (they do not fire `PLAYER_LEVEL_UP`). Simulator: typing a level only updates the hint until you click **Simulate** (or Enter in the level box); that applies preview and refreshes hunts.
 - **Snake Eye Kaleidoscope (273088).** In generated data for all classes/specs from character level 17 while it stays in the top three neck picks for that band; it is not shown below 17. If you are already wearing it, Active hides it; Completed should list it after auto-complete. Re-score is not required for the item itself; `items.json` kind is `Misc`.
-- **Horde faction leaks (runtime).** Generated `itemFacts` are keyed by item id only, so Alliance Rune Broker libram copy could appear on Horde rows until the next re-emit. `Data.lua` `EntryMatchesPlayerFaction` hides Alliance-only broker relic ids on Horde (and the mirror on Alliance), denies one-faction **zones** on entries (e.g. Stormwind City on Horde), and tightens backfill / source-filter pools with `EntryMatchesPlayer`. `score.py` `RUNE_BROKER_ALLIANCE` / `RUNE_BROKER_HORDE` gates the next paladin (etc.) re-score so bad rows leave `_generated/`.
+- **Horde faction leaks (runtime).** `Data.lua` `EntryMatchesPlayerFaction` denies one-faction zones on entries (Stormwind City on Horde, and the mirror), and tightens backfill and source-filter pools with `EntryMatchesPlayer`. Rune Broker relics are not a faction leak to repair. They are not hunts. `eligible()` rejects the alliance, horde, and both id sets, and any npc named Rune Broker. Do not put those rows back on one faction's list.
 
 **27 Sep 2026 (v0.2.16-beta).**
 

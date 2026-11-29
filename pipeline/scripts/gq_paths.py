@@ -43,6 +43,25 @@ def forever_beta_copy_ids():
         return set()
     return set(json.load(open(path, encoding="utf-8")).get("ids") or [])
 
+def unconfirmed_item_ids():
+    """Ids Wowhead Forever still marks unconfirmed.
+
+    Those hunts stay on the scored list, and the log files them as
+    Unsourced until the flag is gone. A rescore must not put the old
+    boss, quest, or vendor type back while this list still has the id.
+    """
+    import json
+    path = os.path.join(DATA, "forever_wowhead", "env_change.json")
+    if not os.path.exists(path):
+        return set()
+    env = json.load(open(path, encoding="utf-8")).get("items") or {}
+    return {
+        int(k)
+        for k, row in env.items()
+        if (row.get("envChange") or {}).get("status") == "unconfirmed"
+    }
+
+
 def tbc_only_ids():
     """Item ids that exist only in TBC/Outland. Never a Forever hunt target."""
     import json

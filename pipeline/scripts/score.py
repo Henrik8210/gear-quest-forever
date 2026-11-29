@@ -371,9 +371,23 @@ def quest_side_ok(it, faction):
     return side is None or side == faction
 
 def rep_ok(it, faction):
-    for r in (it.get("reqRep") or []):
-        side=REP_FACTION.get(r[0] if isinstance(r,(list,tuple)) else r)
-        if side and side!=faction: return False
+    reps = it.get("reqRep") or []
+    sides = []
+    for r in reps:
+        name = r[0] if isinstance(r, (list, tuple)) else r
+        side = REP_FACTION.get(name)
+        if side:
+            sides.append(side)
+    # Don Julio's Band requires Stormpike Guard and Frostwolf Clan because
+    # each faction buys it from its own quartermaster. The character needs
+    # their side's standing, not both.
+    if sides and faction in sides and any(side != faction for side in sides):
+        return True
+    for r in reps:
+        name = r[0] if isinstance(r, (list, tuple)) else r
+        side = REP_FACTION.get(name)
+        if side and side != faction:
+            return False
     return True
 
 def zone_ok(zone, faction):
@@ -533,15 +547,20 @@ def pvp_side(name, source_type=None):
         if name.startswith(p): return PVP_PREFIX[p]
     return None
 
-# Rune Broker stock is split by faction (see ingest_forever_wowhead.py).
+# Rune Broker librams, idols, and totems are not hunts. Wowhead Forever
+# still marks them unconfirmed. A rescore must not put them back.
 RUNE_BROKER_ALLIANCE = {205420, 208849, 208851, 211472}
 RUNE_BROKER_HORDE = {206381, 206382, 206386, 206387, 206388, 225838}
+RUNE_BROKER_BOTH = {206954, 208414, 208689, 210534, 220915, 227444}
+RUNE_BROKER_RELICS = RUNE_BROKER_ALLIANCE | RUNE_BROKER_HORDE | RUNE_BROKER_BOTH
 
 def eligible(it, cls, spec, level, faction, prof, wsubs):
     # Level-30 copies of Molten Core gear. The level-60 ids stay eligible.
-    if it["id"] in BETA_COPIES:
+    if it["id"] in BETA_COPIES or it["id"] in RUNE_BROKER_RELICS:
         return False
     src=srcs[str(it["id"])]
+    if src.get("npc") == "Rune Broker":
+        return False
     if not src["obtainable"]: return False
     # Season 1 epic PvP is the Premier line. The unprefixed rank epics stay
     # in the client for a later season, so a vendor refresh must not score them.
@@ -604,9 +623,6 @@ def eligible(it, cls, spec, level, faction, prof, wsubs):
         return False
     if not quest_side_ok(it, faction): return False
     if not drop_side_ok(it, faction): return False
-    iid = it["id"]
-    if iid in RUNE_BROKER_ALLIANCE and faction != "Alliance": return False
-    if iid in RUNE_BROKER_HORDE and faction != "Horde": return False
     side=pvp_side(it["name"], src.get("sourceType"))
     if side and side!=faction: return False
     if not rep_ok(it, faction): return False
@@ -713,6 +729,13 @@ UNIFIED_STAT={"spellHit":"hit","hitRanged":"hit",
               "spellCrit":"crit","critRanged":"crit",
               "spellHaste":"haste"}
 DEAD_STATS=("armorPen", "resilience")
+
+def _stat_penalty(line):
+    """An Equip line that takes a chance away. It is scored as a negative stat,
+    not as a proc that adds points, and the parchment does not call it a benefit."""
+    low = (line or "").strip().lower()
+    return low.startswith("equip:") and "decreases your chance" in low
+
 
 def forever_stats(st):
     out=dict(st or {})
@@ -865,7 +888,9 @@ def hidden_spell_item(it):
         return True
     low = name.lower()
     # "Test Dagger", "QA Test Ring", "QATest +1000 Spell Dmg Ring".
-    if low.startswith("test ") or low.startswith("qa ") or low.startswith("qatest"):
+    # "DNT HEAD" has no parentheses. "Restored Cloth Helm" is the same
+    # unsourced placeholder set.
+    if low.startswith(("test ", "qa ", "qatest", "dnt ", "restored ")):
         return True
     return False
 
@@ -1277,7 +1302,7 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
                 # For anyone but a hunter the ranged slot is a stat stick, so an
                 # on-attack proc there scores zero. A Use: effect still counts:
                 # it fires from the item, not from a shot.
-                pr=list(it.get("procs") or [])
+                pr=[line for line in (it.get("procs") or []) if not _stat_penalty(line)]
                 seen=set(pr)
                 for line in it.get("effects") or []:
                     # Some Forever lines say "17% chance when struck" and never

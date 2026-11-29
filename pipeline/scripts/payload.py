@@ -1,7 +1,8 @@
 """Interned review payload + interned Data.lua (item facts stored once, not per band)."""
 import json, re, collections, unicodedata, os
-from gq_paths import G, OUT, forever_missing_ids
+from gq_paths import G, OUT, forever_missing_ids, unconfirmed_item_ids
 FOREVER_MISSING = forever_missing_ids()
+UNCONFIRMED = unconfirmed_item_ids()
 CLS=os.environ.get("GQ_CLASS","PALADIN"); LC=CLS.lower()
 # The paladin file shipped before the facts table was renamed, and Henrik's merged
 # DataAdapter reads GQ.Data.itemFacts for it. Keep that name so a corrected paladin
@@ -266,7 +267,7 @@ def build_facts(used):
     out=[]
     for iid in sorted(used):
         s=srcs[str(iid)]; it=items[str(iid)]
-        st = s["sourceType"]
+        st = "unsourced" if int(iid) in UNCONFIRMED else s["sourceType"]
         instructions = set_piece_instructions(iid, s)
         kv=[f'sourceType={lua(st)}',f'instructions={lua(instructions)}']
         if is_labeled_set_piece(iid):

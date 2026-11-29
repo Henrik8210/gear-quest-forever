@@ -68,7 +68,29 @@ SOURCE_TYPES = {
 }
 TEST_ITEMS = {280304: "Invisible Dagger", 24358: "QATest +1000 Spell Dmg Ring",
               19503: "2200 Test sword", 19504: "2200 Test sword"}
-RECORD_NAME = re.compile(r"UNUSED|\(DNT\)|Placeholder", re.I)
+# Rune Broker relics stay out of every hunt list.
+RUNE_BROKER = {
+    205420, 208849, 208851, 211472,
+    206381, 206382, 206386, 206387, 206388, 225838,
+    206954, 208414, 208689, 210534, 220915, 227444,
+}
+def _unconfirmed_ids() -> set[int]:
+    path = DATA / "forever_wowhead" / "env_change.json"
+    if not path.exists():
+        return set()
+    env = json.loads(path.read_text(encoding="utf-8")).get("items") or {}
+    return {
+        int(k)
+        for k, row in env.items()
+        if (row.get("envChange") or {}).get("status") == "unconfirmed"
+    }
+
+
+UNCONFIRMED = _unconfirmed_ids()
+RECORD_NAME = re.compile(
+    r"UNUSED|\(DNT\)|\[DNT\]|Placeholder|^Restored |^DNT |^Test |^QA |^QATest",
+    re.I,
+)
 # Tooltips glue the slot onto the type ("Main HandAxe", "Binds when
 # equippedRangedBow"), or put the type on the next line.
 TIP_SLOT = re.compile(r"(Two-Hand|One-Hand|Main Hand|Off Hand|Held In Off-hand|Ranged|Thrown|Relic)"
@@ -194,8 +216,14 @@ def check_banned(cat: Catalog, fail) -> None:
                 fail(f"{cls}: {item} {name} is a level-30 beta copy and must not be a hunt")
             if item in TEST_ITEMS:
                 fail(f"{cls}: {item} {TEST_ITEMS[item]} is a test item and must not be a hunt")
+            if item in RUNE_BROKER:
+                fail(f"{cls}: {item} {name} is a Rune Broker relic and must not be a hunt")
             if RECORD_NAME.search(name):
                 fail(f"{cls}: {item} {name} is a placeholder record and must not be a hunt")
+            if item in UNCONFIRMED:
+                source = (facts.get(item) or (None, None))[1]
+                if source != "unsourced":
+                    fail(f"{cls}: {item} {name} is Unconfirmed and must stay on the Unsourced filter")
     for path in GENERATED.glob("Data.*.generated.lua"):
         if re.match(r"Data\.(Paladin|Warrior)\.Horde\.1to9", path.name):
             fail(f"{path.name} must not exist: paladin and warrior 1-9 is the Early file")

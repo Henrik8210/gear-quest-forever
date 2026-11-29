@@ -2,143 +2,113 @@
 
 Forked from [GearQuest](https://github.com/Henrik8210/gear-quest) `v0.1.1-beta.3-bcc` for **World of Warcraft: Forever**.
 
-## v1.4.3
+## v1.4.4
 
-The log header reads **GearQuest Forever v1.4.3**. `/reload` after the update.
+The log header reads **GearQuest Forever v1.4.4**. `/reload` after the update.
 
-Play style sits beside Filter. A custom spec can take its weights from Pawn. Ranged attack power counts for hunters and for nobody else. The compare tooltip repeats the rank of the piece you are wearing. Several hunts were corrected, and the Silithus badge rewards are off the lists.
+Test gear and Rune Broker relics are off the hunts, and a later update cannot put them back. Unconfirmed pieces such as Felstriker are hidden under Unsourced again. The hunt tooltip no longer stacks Auctionator prices. Dungeon upgrade sets name the right quest and the right armor, and the level 60 guide pages were refreshed.
 
-### Play style sits beside Filter
+### Test gear stays off the hunts
 
-**Who:** Everyone who uses the log.
+**Who:** Every class, especially levels 1–9, where the placeholder pieces were ranking.
 
-**What you see:** **Play style** is the button to the right of **Filter**, on the hunt list. **Tooltips** keeps the footer spot Play style used to occupy. The button still reads **Play style*** while a card is on. The knight's guide says the button beside Filter.
+**What you see:** **Restored Cloth**, **Restored Leather**, **Restored Mail**, and **Restored Plate**, and **DNT HEAD**, **DNT CHEST**, and **DNT LEGS**, are gone. So are Invisible Dagger, the QATest ring, and the test swords. A name that is UNUSED, (DNT), or Placeholder, or that starts with Test, QA, DNT, or Restored, is the same kind of record and stays out. The next real piece takes that rank. There is no hole.
 
-### Import stat weights from Pawn
+### Rune Broker relics stay off the hunts
 
-**Who:** Anyone building a custom spec, on every class, when the Pawn addon is installed and loaded.
+**Who:** Paladin, shaman, and druid, Alliance and Horde. The reports were the librams, idols, and totems showing up again as hunts.
 
-**What you see:** Open the custom spec editor and choose the spec the weights should follow. **Import stat weights from Pawn** appears under that choice. It stays hidden when Pawn is not installed, and it stays hidden until a spec is selected. Clicking it fills the boxes from Pawn's scale for that same spec. You still save the custom spec yourself. The ranged attack power row is on the editor.
+**What you see:** **Libram of Judgement**, **Libram of Blessings**, **Libram of Justice**, **Libram of Banishment**, **Dyadic Icon**, **Tempest Icon**, **Galvanic Icon**, **Kajaric Icon**, **Sulfurous Icon**, **Voltaic Icon**, **Idol of Ursine Rage**, **Lunar Idol**, **Ferocious Idol**, **Idol of the Wild**, **Idol of the Raging Shambler**, and **Idol of the Huntress** are not hunts. They do not come back when the Unsourced filter is on. Anything sold by a Rune Broker is the same.
 
-### Ranged attack power
+### Unconfirmed pieces are hidden again
 
-**Who:** Hunters price it. Enhancement, warriors, and every other class do not.
+**Who:** Anyone who was hunting a piece Wowhead Forever still marks unconfirmed, including **Felstriker** and **Spellshock Leggings**.
 
-**What you see:** A ranged attack power line is its own stat. Hunters price it the same as attack power: 0.45 while leveling from 1 to 9, 0.4 Beast Mastery, 0.38 Marksmanship, and 0.34 Survival. Every other class prices it at 0, so a piece does not climb the list because that line was treated as ordinary attack power. **Swift Flight Bracers** keep their 41 ranged attack power for a hunter. Enhancement scores the stamina and armor on those bracers, and the ranged attack power adds nothing.
+**What you see:** Those pieces are Unsourced again. Unsourced starts hidden. They are not boss drops and they are not quest rewards on the default list. Turning Unsourced on shows them. Rune Broker relics are not in that list.
 
-### The worn rank on a comparison
+### The hunt tooltip
 
-**Who:** Everyone who compares a reward to the piece they have equipped. The report was Goadah, a protection warrior comparing Noosegrip Gauntlets to Burnished Gloves.
+**Who:** Everyone who hovers a hunt reward while Auctionator is installed.
 
-**What you see:** The comparison tooltip repeats the rank of the piece you are wearing, the same rank the item tooltip already shows, and then **Currently equipped**. The rest of that popup is unchanged.
+**What you see:** The item tooltip is the client tooltip, then the GearQuest score. GearQuest does not add a second Vendor line and a second Auction line. Auctionator's own tooltip option can still add one set of prices on tooltips it hooks itself.
 
-### Monstrous War Axe
+### Auction house price on the parchment
 
-**Who:** The classes that can equip a two-hand axe. The report was cowboybenalman, a Beast Mastery hunter at 39, holding **Monstrous War Axe of Agility**.
+**Who:** Anyone hunting a piece that binds when equipped, after Auctionator has finished a full scan.
 
-**What you see:** The axe ranks on the suffix it rolled. **Of Agility** is +16–17 Agility, about a 5.7% roll, and Beast Mastery lists that roll from level 37. The other client rolls are on the lists too: of Stamina, of Strength, of Intellect, of Spirit, of Power, of the Bear, of the Boar, of the Eagle, of the Whale, of the Wolf, of the Monkey, of the Tiger, of the Falcon, of the Gorilla, of the Owl, and of Holy Wrath. A roll that has no client property row is not listed.
+**What you see:** The parchment says **Cost of the item at the auction house** and the price. The line stays off until that scan exists and the item has a price. The old sentence that only said the piece is also on the Auction House is gone. Hovering the price says when the scan ran.
 
-### Premier honor armor
+### A drawback is not a benefit
 
-**Who:** The classes that can wear the six Premier families, Alliance and Horde. The report was _wolfpet.
+**Who:** Anyone comparing a piece that lowers a chance, such as **Fletcher's Gloves**, which decrease parry.
 
-**What you see:** **Premier Plate**, **Premier Beasthide**, **Premier Chainmail**, **Premier Dreadweave**, **Premier Lunarhide**, and **Premier Dreamhide** are bought from **Sergeant Major Clate** in the Champions' Hall in Stormwind, or **First Sergeant Hola'mahi** in the Hall of Legends in Orgrimmar. They cost Honor and Marks of Honor. Both factions see them. The map pins are Clate at 75.8, 67.0 in Stormwind, and Hola'mahi at 38.0, 64.4 in Orgrimmar, with two more spots a step away.
+**What you see:** The parchment says **Drawback** and the line. It does not say the penalty is why the piece is good. The score counts the lost parry, dodge, hit, crit, or block as a minus.
 
-### Classic rare PvP sets
+### Tooltip settings keep their checks
 
-**Who:** Anyone who was hunting a Lieutenant Commander's, Knight-Captain's, Knight-Lieutenant's, Knight-Champion's, Blood Guard's, Legionnaire's, Centurion's, or Champion's rare.
+**Who:** Everyone who opens Tooltips, changes a box, closes the menu, and opens it again. The report was Goadah.
 
-**What you see:** Those classic rare rank sets are off the hunts. Season 1 sells the Premier pieces. Warsong Gulch leggings, Alterac insignias, tabards, and the other honor pieces that are not those titles stay.
+**What you see:** The boxes stay as you left them. Closing the menu does not check them all again.
 
-### Silithus badge rewards
+### Tracked hunts stay tracked
 
-**Who:** Every class that was hunting a Cenarion Circle badge reward.
+**Who:** Anyone who tracks a hunt and then passes its level.
 
-**What you see:** These thirteen stay off the lists until Vargus offers the quests. **Champion's Battlegear:** Earthstrike, Wrath of Cenarius, Fist of Cenarius. **Stalwart's Battlegear:** Rockfury Bracers, Deeprock Bracers, Earthcalm Orb, Might of Cenarius. **Veteran's Battlegear:** Earthpower Vest, Grace of Earth, Band of Earthen Might. **Volunteer's Battlegear:** Gloves of Earthen Power, Earthweave Cloak, Band of Earthen Wrath.
+**What you see:** The Tracked tab still lists that hunt. It leaves when you obtain it, remove it, or change class, faction, or spec. It does not disappear only because you dinged past the band.
 
-### Marbled Buckler
+### Dungeon upgrade sets
 
-**Who:** Shield specs, Alliance and Horde. The report was kasku12.
+**Who:** Every class at 60 who is hunting the dungeon-set upgrade quests. Wrists, hands, waist, feet, legs, shoulders, head, and chest.
 
-**What you see:** **Marbled Buckler** is on both lists. Alliance starts **The Crone of the Kraul** with Falfindel Waywarder in Feralas. Horde starts **A Vengeful Fate** with Auld Stonespire in Thunder Bluff.
+**What you see:** The parchment names that class's own tier 0 pieces. Alliance turns the quest in to **Deliana** in Ironforge. Horde turns it in to **Mokvar** in Orgrimmar. Wrists are **An Earnest Proposition**. Hands and waist are **Just Compensation**. Feet, legs, and shoulders are **Anthion's Parting Words**. Head and chest are **Saving the Best for Last**. The chain lists the steps from An Earnest Proposition through that turn-in. Druid, paladin, priest, shaman, and warrior are told that choosing one version closes the others. The required level stays 60. There is no gold vendor for the rest of the set.
 
-### Clobrok's Block Rock
+### Level 60 guide pages
 
-**Who:** Horde shield specs. The report was marcosajc, an Alliance protection warrior who was being sent on a Horde quest.
+**Who:** Specs that have a Wowhead Forever best-in-slot page. Feral, bear, Battle Mage, Shockadin, Enhancement Tank, and Assassination do not.
 
-**What you see:** **Clobrok's Block Rock** and **Jom-jom's Gabbar** are Horde only. They come from **Jom-jom's Escape**. Alliance no longer sees them as an upgrade.
+**What you see:** The pages were read again. A piece on the page is labeled **(Guide)** on the hunt and **(Guide #N)** on the rank list. The hunt stays the scored list. **Only Guide Gear**, which starts off, shows just that page, in page order. Holy priest, Survival hunter, and Protection paladin gained the most page pieces. Assassination's page has no gear table, so Assassination stays on the scored list.
 
-### Skyfury Gauntlets
+### Dawn Armor
 
-**Who:** Shamans, Alliance and Horde. The report was terrainer.
+**Who:** Leatherworkers, both factions. Hunter and the other classes that can wear the chest.
 
-**What you see:** **Skyfury Gauntlets** are the shaman quest reward. They require level 58. Other classes do not list them. The pin is the trainer.
+**What you see:** **Dawn Armor** is Leatherworking 300. The pattern drops from **Gordok Ogre-Mage** in Dire Maul. The pins are the Dire Maul doors in Feralas. The parchment says the pattern drops from that mage.
 
-### Timbermaw Tunic and Swift Flight Bracers
+### Don Julio's Band
 
-**Who:** Leatherworking hunts, both factions. The reports were terrainer and spaceddoutt.
+**Who:** Both factions.
 
-**What you see:** **Timbermaw Tunic** is Leatherworking. The pattern drops from **Blackmaw Druid**. The pin is the Blackmaw Hold entrance in Azshara at 42.4, 20.2. **Swift Flight Bracers** are crafted from the pattern in **Knot Thimblejack's Cache** in Dire Maul. The pin is the Dire Maul entrance in Feralas. Not every leatherworking hunt was unsourced. These two were.
+**What you see:** Alliance buys it from the Stormpike quartermaster. Horde buys it from the Frostwolf quartermaster. The standing on the parchment is your own faction's reputation.
 
-### A Better Ingredient
+### Gnomeregan rewards
 
-**Who:** Druids who finished the Sunken Temple class quest. The report was crazyants_de.
+**Who:** Both factions. The report was jhawkbeermaker.
 
-**What you see:** **Forest's Embrace**, **Grizzled Pelt**, and **Moonshadow Stave** all count as obtained when **A Better Ingredient** is finished. The quest gives all three. The other classes' Sunken Temple quests still show a choice until each one is checked.
+**What you see:** **Dual Reinforced Leggings**, **Civinad Robes**, and **Triprunner Dungarees** are the choice from **The Grand Betrayal** or **Rig Wars**. Alliance starts with **High Tinker Mekkatorque** in Ironforge. Horde starts with **Nogg** in Orgrimmar.
+
+### Fallen Guard's Pendant
+
+**Who:** Alliance. The report was overlover.
+
+**What you see:** **Fallen Guard's Pendant** and **Arcane Infused Rod** are the choice from **Starving Arcane**. That quest is Alliance. Horde does not see them. The pin is Image of Archmage Modera.
+
+### Shift on a secret tooltip
+
+**Who:** Anyone holding Shift over a unit tooltip inside a dungeon, or over a Questie pin.
+
+**What you see:** GearQuest no longer throws an error about a secret color. A normal tooltip still redraws when Shift is pressed, and the upgrade lines still appear.
 
 ### Donations
 
-**Garrett** is on the donators list, under Tony.
+**Bugri** is on the donators list, under Gabriyel.
+
+### v1.4.3
+
+Play style sits beside Filter. A custom spec can import its weights from Pawn. Ranged attack power counts for hunters and for nobody else. The compare tooltip repeats the rank of the piece you are wearing. Monstrous War Axe ranks each client suffix, including of Agility. Premier Plate, Beasthide, Chainmail, Dreadweave, Lunarhide, and Dreamhide are bought from Sergeant Major Clate or First Sergeant Hola'mahi. The classic rare rank sets and the thirteen Silithus badge rewards stay off the lists. Marbled Buckler is both factions. Clobrok's Block Rock and Jom-jom's Gabbar are Horde. Skyfury Gauntlets are shaman only. Timbermaw Tunic and Swift Flight Bracers name the mob that drops the pattern. A Better Ingredient marks Forest's Embrace, Grizzled Pelt, and Moonshadow Stave obtained together. Garrett is a top donator.
 
 ### v1.4.2
 
-The log header reads **GearQuest Forever v1.4.2**. `/reload` after the update.
-
-Black Dragonscale Helm is a hunt. Cat and bear price Increased Feral Combat. The score bar stays on the gear you are wearing. Crafted hunts name the seller, and the Alterac Valley weapons are on the lists.
-
-### Black Dragonscale Helm
-
-**Who:** Hunter and Enhancement, Alliance and Horde. Enhancement Tank keeps it just behind rank 1. Retribution, Arms, and Fury keep it further down the head list.
-
-**What you see:** **Black Dragonscale Helm** was unsourced, so the default filter hid it. It is Leatherworking 300. The pattern drops from **Blackhand Assassin** in Blackrock Spire. The map pins are the Spire doors in Searing Gorge and Burning Steppes. It requires level 56.
-
-Beast Mastery, Marksmanship, and Survival list it as head rank 1 from 56 through 59. Marksmanship keeps rank 1 at 60. Beast Mastery and Survival are rank 4 at 60. Enhancement is rank 1 from 56 through 60. Enhancement Tank is rank 2 from 56 through 59.
-
-### Living Crown
-
-**Who:** Restoration druid, restoration shaman, and holy paladin. Balance is just behind rank 1. Elemental is rank 3.
-
-**What you see:** **Living Crown** is Leatherworking 300. The pattern drops from **Warpwood Treant** in Dire Maul. The pins are the Dire Maul doors in Feralas. It requires level 56. Restoration druid, restoration shaman, and holy list it as head rank 1 from 56 through 60, both factions. Balance is rank 2 from 56 through 59.
-
-### Increased Feral Combat
-
-**Who:** Feral cat and bear. Balance, restoration, and levels 1–9 do not price this stat.
-
-**What you see:** Each point of Increased Feral Combat is worth 1 on cat and 0.6 on bear. A piece with that line moves up on those two lists. The other druid specs stay as they were.
-
-### The score bar stays on what you are wearing
-
-**Who:** Everyone, when the GearQuest Index Score bar is on.
-
-**What you see:** Only Guide Gear, a play style, the source filter, the weapon filter, and armor types change the hunt rows. They do not move the bar. The number stays the average of the gear you have equipped.
-
-### Opening the world map
-
-**Who:** Everyone who opens the world map. The report was the gamepad pin error from Thrayne.
-
-**What you see:** Opening the map no longer reports GearQuest calling a protected map function. Show on map still sets the Blizzard waypoint. Shift-click share on a pin stays Blizzard's own click.
-
-### Alterac Valley weapons
-
-**Who:** The classes that can use the three weapons from Hero of the Stormpike and Hero of the Frostwolf. The report was Feral, from Strazarachne and Dwarni.
-
-**What you see:** **Ice Barbed Spear**, **Bloodseeker**, and **Wand of Biting Cold** are the choice after The Battle of Alterac or The Battle for Alterac. They require level 58. Both factions list them. On cat the spear is weapon rank 5 at 58 and 59. On bear it is rank 4 at those levels. **Cold Forged Hammer** stays level 51.
-
-### Recipe sellers
-
-**Who:** Every class that hunts a crafted piece whose pattern is sold.
-
-**What you see:** The hunt names the seller, and a reputation requirement prints on the parchment. The commerce-camp recipes name both stalls: Pawani and Daniel Stitchsong, Jim'bek and Mivin Shadowweave, Gor'mak and Stondry Darkhammer, Beneris and Alynsia, Fizzlefuse and Fritz Fizzle. Lokhtos Darkbargainer names the Thorium Brotherhood standing, and the pin is the Blackrock Depths entrance. Vayn Moongaze on Zephras Isle names Nightclaw Druids. The Argent Dawn quartermasters, Meilosh for Timbermaw Hold, Sutara for the Earthen Ring, and Archmage Alvareaux for the Kirin Tor do the same for the recipes they sell.
+Black Dragonscale Helm drops as a pattern from Blackhand Assassin in Blackrock Spire. Living Crown drops as a pattern from Warpwood Treant in Dire Maul. Cat and bear price Increased Feral Combat. The score bar stays on the gear you are wearing. Opening the world map no longer errors. Ice Barbed Spear, Bloodseeker, and Wand of Biting Cold are the Alterac weapon choice at 58. A crafted hunt names the seller of the recipe.
 
 ### v1.4.1
 

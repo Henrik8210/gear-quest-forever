@@ -173,8 +173,9 @@ function GQ.Tracker:GetTrackedEntries()
     for id, record in pairs(progress.hunts or {}) do
         if NormalizeHuntStatus(record.status) == "tracked" then
             local entry = GQ.Data:GetEntryById(id)
+            -- A tracked hunt stays on this tab after the character leaves
+            -- its level band. Class, faction, and spec still have to match.
             if entry
-                and GQ.Data:EntryMatchesPlayer(entry)
                 and GQ.Log:EntryMatchesTrackedHunt(entry)
                 and not GQ.Log:IsEntryObtained(id) then
                 results[#results + 1] = {

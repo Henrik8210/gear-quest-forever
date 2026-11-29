@@ -3,8 +3,9 @@
 Alliance,Horde writes Data.<Class>.Early.1to9.generated.lua. Nothing at level 10 or above.
 """
 import json, os
-from gq_paths import G, OUT, forever_missing_ids
+from gq_paths import G, OUT, forever_missing_ids, unconfirmed_item_ids
 FOREVER_MISSING = forever_missing_ids()
+UNCONFIRMED = unconfirmed_item_ids()
 CLS=os.environ.get("GQ_CLASS","PALADIN"); LC=CLS.lower()
 gen=json.load(open(os.path.join(OUT, os.environ.get("GQ_OUT","paladin.json")), encoding="utf-8")); items=json.load(open(G+"items.json", encoding="utf-8"))
 srcs=json.load(open(G+"sources.json", encoding="utf-8"))
@@ -72,7 +73,7 @@ assert bands and all(b["hi"]<=9 for _, b in bands), "band range guard"
 facts=[]
 for iid in sorted(used):
     s=srcs[str(iid)]; it=items[str(iid)]
-    st = s["sourceType"]
+    st = "unsourced" if int(iid) in UNCONFIRMED else s["sourceType"]
     kv=[f'sourceType={lua(st)}',f'instructions={lua(s["instructions"])}']
     for k,val in (("zone",s.get("zone")),("npc",s.get("npc")),
                   ("questName",s.get("questName")),("profession",s.get("profession"))):

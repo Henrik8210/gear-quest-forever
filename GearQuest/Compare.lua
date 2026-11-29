@@ -103,6 +103,9 @@ local STAT_NAME_TO_KEY = {
     ["Arcane Spell Power"] = "spArcane",
     ["Holy Spell Power"] = "spHoly",
     Armor = "armor",
+    Parry = "parry",
+    Dodge = "dodge",
+    Block = "blockRating",
 }
 
 local DEFAULT_STAT_WEIGHT = {
@@ -610,13 +613,31 @@ local function ScoreItemStatsFromTooltip(itemId, itemLink, leveled)
 
     local byName = {}
     local dps
+    local penalty = 0
     local scannerName = scanner:GetName()
     local weightOf = leveled and LeveledStatWeight or SuffixStatWeight
+    local chancePenalty = {
+        { "^equip: decreases your chance to parry an attack by ([%d%.]+)%%", "Parry" },
+        { "^equip: decreases your chance to dodge an attack by ([%d%.]+)%%", "Dodge" },
+        { "^equip: decreases your chance to hit with ranged weapons by ([%d%.]+)%%", "Hit Rating" },
+        { "^equip: decreases your chance to hit by ([%d%.]+)%%", "Hit Rating" },
+        { "^equip: decreases your chance to get a critical strike by ([%d%.]+)%%", "Critical Strike" },
+        { "^equip: decreases your chance to block attacks with a shield by ([%d%.]+)%%", "Block" },
+    }
     for i = 1, scanner:NumLines() do
         local line = _G[scannerName .. "TextLeft" .. i]
         local text = line and GQ.PublicText(line:GetText())
         if text then
             ParseTooltipStatLine(text, byName)
+            local lower = text:lower()
+            for _, pattern in ipairs(chancePenalty) do
+                local amount = lower:match(pattern[1])
+                if amount then
+                    -- A minus chance retracts that stat. It is not a benefit.
+                    penalty = penalty - tonumber(amount) * weightOf(pattern[2])
+                    break
+                end
+            end
             if not dps then
                 local found = text:match("%(([%d%.]+) damage per second%)")
                     or text:match("([%d%.]+) damage per second")
@@ -630,7 +651,7 @@ local function ScoreItemStatsFromTooltip(itemId, itemLink, leveled)
         total = total + amount * weightOf(statName)
     end
 
-    return total, dps
+    return total, dps, penalty
 end
 
 local function WeaponDpsWeight(slotName)
@@ -690,15 +711,18 @@ function GQ.Compare:ScoreItemLinkStats(itemLink, slotName)
     local statTable = CollectItemStats(link, itemId)
     local apiScore = next(statTable) and ScoreNormalizedStats(statTable, true) or 0
     local dpsWeight = WeaponDpsWeight(slotName)
-    local tooltipScore, dps
+    local tooltipScore, dps, penalty
     -- A healer's weapon weight is 0. Item stats are enough once healing or
     -- spell power was actually read. Otherwise the tooltip still has the line.
     if apiScore <= 0 or dpsWeight > 0 or not StatTableHasSpell(statTable) then
-        tooltipScore, dps = ScoreItemStatsFromTooltip(itemId, link, true)
+        tooltipScore, dps, penalty = ScoreItemStatsFromTooltip(itemId, link, true)
     end
     local statScore = apiScore or 0
     if tooltipScore and tooltipScore > statScore then
         statScore = tooltipScore
+    end
+    if penalty then
+        statScore = statScore + penalty
     end
     if dps and dps > 0 and dpsWeight > 0 then
         statScore = statScore + dps * dpsWeight
@@ -734,8 +758,11 @@ function GQ.Compare:ScoreItemStats(entry)
         return apiScore * GetArmorClassMultiplier(entry.itemId)
     end
 
-    local tooltipScore = ScoreItemStatsFromTooltip(entry.itemId, itemLink)
+    local tooltipScore, _, penalty = ScoreItemStatsFromTooltip(entry.itemId, itemLink)
     local statScore = math.max(apiScore, tooltipScore)
+    if penalty then
+        statScore = statScore + penalty
+    end
 
     if statScore <= 0 then
         return 0

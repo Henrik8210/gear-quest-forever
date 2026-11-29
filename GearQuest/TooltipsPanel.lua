@@ -1578,10 +1578,12 @@ function GQ.Log:RefreshTooltipsPanelContent(frame, panel)
         return
     end
     self:LayoutTooltipsPanelChrome(panel)
+    self:MountTooltipsPanelSettings(frame, panel)
+    -- Mount builds the boxes checked. Read the saved settings after that,
+    -- or closing and opening the menu paints every box checked again.
     if self.RefreshSettings then
         self:RefreshSettings()
     end
-    self:MountTooltipsPanelSettings(frame, panel)
     self:LayoutTooltipsPanelScroll(panel)
     self:StyleTooltipsPanelSettings(frame, panel)
     self:RefreshTooltipsPanelPreview()

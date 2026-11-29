@@ -13198,7 +13198,7 @@ function GQ.Log:CreateLanguageDropdown(frame, detail)
 end
 
 function GQ.Log.CreateSettingsCheck(parent, label, frameName)
-    local ok, btn = pcall(CreateFrame, "CheckButton", frameName or "GearQuestHideMinimapCheck", parent, "UICheckButtonTemplate")
+    local ok, btn = pcall(CreateFrame, "CheckButton", frameName, parent, "UICheckButtonTemplate")
     if not ok or not btn then
         btn = CreateFrame("CheckButton", nil, parent)
         btn:SetSize(24, 24)
@@ -15210,7 +15210,7 @@ function GQ.Log:EnsureSettingsPage(frame)
     donationNames:SetPoint("RIGHT", donationChild, "RIGHT", -8, 0)
     donationNames:SetJustifyH("LEFT")
     donationNames:SetWordWrap(true)
-    donationNames:SetText("Rodeaschmi\nHugefan\nFucnred\nKamujin\nGuiggiani\nTony\nGarrett\nKestyn\nBonnie\nHendrik\nKrazedKlow\nGabriyel")
+    donationNames:SetText("Rodeaschmi\nHugefan\nFucnred\nKamujin\nGuiggiani\nTony\nGarrett\nKestyn\nBonnie\nHendrik\nKrazedKlow\nGabriyel\nBugri")
     donationNames:SetTextColor(DETAIL_TEXT_COLOR[1], DETAIL_TEXT_COLOR[2], DETAIL_TEXT_COLOR[3])
     donationNames:Hide()
     frame.settingsDonationNames = donationNames
@@ -18119,7 +18119,12 @@ function GQ.Log:BuildDetailLines(entry)
     end
 
     if entry.proc then
-        table.insert(lines, L["\nWhy it's good: "] .. GQ.TL(entry.proc))
+        local proc = entry.proc
+        if string.find(string.lower(proc), "decreases your chance", 1, true) then
+            table.insert(lines, L["\nDrawback: "] .. GQ.TL(proc))
+        else
+            table.insert(lines, L["\nWhy it's good: "] .. GQ.TL(proc))
+        end
     end
 
     if entry.origin == "guide" then
@@ -18132,16 +18137,11 @@ function GQ.Log:BuildDetailLines(entry)
         return needle and needle ~= "" and how:find(string.lower(needle), 1, true)
     end
 
-    if entry.sourceType == "world_drop" or entry.sourceType == "rare_npc" or entry.sourceType == "profession" then
-        local mentionsAh = how:find("auction", 1, true)
-        if not mentionsAh then
-            local isBoE = GQ.Equip and GQ.Equip.IsBindOnEquip and GQ.Equip:IsBindOnEquip(entry.itemId)
-            if isBoE then
-                local ah = entry.sourceType == "profession"
-                    and L["\nAlso available on the Auction House (crafted by others; binds when equipped)."]
-                    or L["\nAlso available on the Auction House (binds when equipped)."]
-                table.insert(lines, ah)
-            end
+    if GQ.Equip and GQ.Equip.IsBindOnEquip and GQ.Equip:IsBindOnEquip(entry.itemId)
+        and GQ.Orders and GQ.Orders.ShownItemPrice then
+        local price = GQ.Orders:ShownItemPrice(entry.itemId)
+        if price then
+            lines.auctionCopper = price
         end
     end
 
@@ -19967,6 +19967,77 @@ function GQ.Log:LayoutDetailRecipe(recipe, tailBody)
     end
 end
 
+function GQ.Log:LayoutDetailAuction(copper, restBody)
+    local frame = self.frame
+    if not frame or not frame.detailBody then
+        return
+    end
+    if GQ.Orders and GQ.Orders.WatchAuctionator then
+        GQ.Orders:WatchAuctionator()
+    end
+    local button = frame.detailAuction
+    if copper and not button then
+        button = CreateFrame("Button", nil, frame.detailChild)
+        button.text = CreateFontStringWithFallback(button, QUEST_DETAIL_BODY_FONTS)
+        button.text:SetPoint("TOPLEFT", button, "TOPLEFT", 0, 0)
+        button.text:SetPoint("RIGHT", button, "RIGHT", 0, 0)
+        button.text:SetJustifyH("LEFT")
+        button.text:SetWordWrap(true)
+        button.text:SetTextColor(LORE_TEXT_COLOR[1], LORE_TEXT_COLOR[2], LORE_TEXT_COLOR[3])
+        button:SetScript("OnEnter", function()
+            GameTooltip:SetOwner(button, "ANCHOR_RIGHT")
+            GameTooltip:SetText("Auctionator", 1, 0.82, 0)
+            GameTooltip:AddLine(L["Scan the auction house with Auctionator before a price can be shown."], 1, 1, 1, true)
+            if GQ.Orders and GQ.Orders.AddScanLine then
+                GQ.Orders:AddScanLine()
+            end
+            GameTooltip:Show()
+        end)
+        button:SetScript("OnLeave", function()
+            GameTooltip:Hide()
+        end)
+        frame.detailAuction = button
+    end
+    local restFs = frame.detailAuctionTail
+    if copper and not restFs then
+        restFs = CreateFontStringWithFallback(frame.detailChild, QUEST_DETAIL_BODY_FONTS)
+        restFs:SetJustifyH("LEFT")
+        restFs:SetWordWrap(true)
+        restFs:SetTextColor(LORE_TEXT_COLOR[1], LORE_TEXT_COLOR[2], LORE_TEXT_COLOR[3])
+        frame.detailAuctionTail = restFs
+    end
+    if not copper then
+        if button then
+            button:Hide()
+        end
+        if restFs then
+            restFs:SetText("")
+            restFs:Hide()
+        end
+        return
+    end
+    local anchor = frame.detailBodyEnd or frame.detailBody
+    local coins = GQ.Orders and GQ.Orders.CoinText and GQ.Orders:CoinText(copper) or ""
+    button:ClearAllPoints()
+    button:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 0, -6)
+    button:SetPoint("RIGHT", frame.detailChild, "RIGHT", -8, 0)
+    button.text:SetText(string.format(L["Cost of the item at the auction house: %s"], coins))
+    button:SetHeight(math.max(18, button.text:GetStringHeight() or 18))
+    button:Show()
+    frame.detailBodyEnd = button
+    if restBody and restBody ~= "" and restFs then
+        restFs:ClearAllPoints()
+        restFs:SetPoint("TOPLEFT", button, "BOTTOMLEFT", 0, -8)
+        restFs:SetPoint("RIGHT", frame.detailChild, "RIGHT", -8, 0)
+        restFs:SetText(restBody)
+        restFs:Show()
+        frame.detailBodyEnd = restFs
+    elseif restFs then
+        restFs:SetText("")
+        restFs:Hide()
+    end
+end
+
 function GQ.Log:LayoutDetailMats(cost, restBody)
     local frame = self.frame
     if not frame or not frame.detailBody then
@@ -20337,7 +20408,13 @@ function GQ.Log:ApplyEntryDetail(entry)
     end
     self.frame.detailBody:SetText(joinLines(lines, 1, bodyEnd))
     self:LayoutDetailRecipe(recipeAt and entry.itemId and GQ.CraftRecipes[entry.itemId], mid)
-    self:LayoutDetailMats(lines.matsCost, rest)
+    if lines.auctionCopper then
+        self:LayoutDetailMats(lines.matsCost, nil)
+        self:LayoutDetailAuction(lines.auctionCopper, rest)
+    else
+        self:LayoutDetailAuction(nil)
+        self:LayoutDetailMats(lines.matsCost, rest)
+    end
 
     self:UpdateDetailReward(entry)
     self:LayoutDetailCoords(entry, completedLine)
