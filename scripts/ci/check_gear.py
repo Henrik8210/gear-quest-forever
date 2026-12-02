@@ -44,7 +44,11 @@ Level 60 guides
   A faction with none of the page's pieces, a slot the page leaves empty,
   and a spec with no page, stay on the scorer with no guide mark.
 
-Usage: python scripts/ci/check_gear.py
+Usage: python scripts/ci/check_gear.py [--banned-only]
+
+--banned-only loads the class catalogs and runs the banned-item check alone.
+The release workflow does that before it zips, so a tag cannot upload while a
+banned item is still a hunt.
 """
 from __future__ import annotations
 
@@ -112,7 +116,7 @@ function(t)
     local out = {}
     for id, f in pairs(t) do
         out[id] = { f.name or false, f.sourceType or false, f.setPiece and true or false,
-                    f.reqLevel or false, f.quality or false }
+                    f.reqLevel or false, f.quality or false, f.npc or false }
     end
     return out
 end
@@ -216,7 +220,9 @@ def check_banned(cat: Catalog, fail) -> None:
                 fail(f"{cls}: {item} {name} is a level-30 beta copy and must not be a hunt")
             if item in TEST_ITEMS:
                 fail(f"{cls}: {item} {TEST_ITEMS[item]} is a test item and must not be a hunt")
-            if item in RUNE_BROKER:
+            npc = (facts.get(item) or (None,) * 6)
+            npc_name = npc[5] if len(npc) > 5 else None
+            if item in RUNE_BROKER or npc_name == "Rune Broker":
                 fail(f"{cls}: {item} {name} is a Rune Broker relic and must not be a hunt")
             if RECORD_NAME.search(name):
                 fail(f"{cls}: {item} {name} is a placeholder record and must not be a hunt")
@@ -387,18 +393,29 @@ def report(exp: dict, problems: list[str], fail, warn) -> None:
 
 
 def main() -> int:
+    import argparse
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--banned-only",
+        action="store_true",
+        help="Fail if a banned item is still a hunt. The release workflow runs this before upload.",
+    )
+    args = parser.parse_args()
     failures: list[str] = []
     warnings: list[str] = []
     cat = Catalog()
-    cat.load_tips()
+    if not args.banned_only:
+        cat.load_tips()
     for cls in CLASSES:
         cat.load(cls)
-    check_structure(cat, failures.append)
     check_banned(cat, failures.append)
-    check_forever_guides(cat, failures.append)
-    check_tooltips(cat, failures.append, warnings.append)
-    check_factions(cat, failures.append)
-    check_expectations(cat, failures.append, warnings.append)
+    if not args.banned_only:
+        check_structure(cat, failures.append)
+        check_forever_guides(cat, failures.append)
+        check_tooltips(cat, failures.append, warnings.append)
+        check_factions(cat, failures.append)
+        check_expectations(cat, failures.append, warnings.append)
     for line in failures[:200]:
         print(f"FAIL {line}")
     if len(failures) > 200:
@@ -406,7 +423,8 @@ def main() -> int:
     for line in warnings:
         print(f"WARN {line}")
     total = sum(len(r) for r in cat.rows.values())
-    print(f"Checked {total} hunt rows in {len(CLASSES)} classes, {len(failures)} failures")
+    label = "Banned-item check" if args.banned_only else "Gear lists"
+    print(f"{label}: {total} hunt rows in {len(CLASSES)} classes, {len(failures)} failures")
     return 1 if failures else 0
 
 

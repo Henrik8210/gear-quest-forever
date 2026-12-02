@@ -484,6 +484,8 @@ GQ.Data.vendorCost[227818] = { copper = 161029 }
 GQ.Data.vendorCost[227859] = { copper = 213346 }
 GQ.Data.vendorCost[227862] = { copper = 122259 }
 GQ.Data.vendorCost[227888] = { copper = 128481 }
+GQ.Data.vendorCost[228175] = { tokens = { {15, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[228176] = { tokens = { {15, "inv_misc_coin_16", 3469} } }
 GQ.Data.vendorCost[228190] = { copper = 86382 }
 GQ.Data.vendorCost[231530] = { copper = 130894 }
 GQ.Data.vendorCost[231531] = { copper = 86054 }
@@ -657,15 +659,41 @@ GQ.Data.vendorCost[272100] = { copper = 45358 }
 GQ.Data.vendorCost[272102] = { copper = 55924 }
 GQ.Data.vendorCost[272105] = { copper = 119219 }
 GQ.Data.vendorCost[272106] = { copper = 143833 }
-GQ.Data.vendorCost[272395] = { copper = 250000 }
-GQ.Data.vendorCost[272427] = { copper = 65339 }
-GQ.Data.vendorCost[272428] = { copper = 65339 }
-GQ.Data.vendorCost[272429] = { copper = 65339 }
-GQ.Data.vendorCost[272431] = { copper = 65339 }
-GQ.Data.vendorCost[272432] = { copper = 65339 }
-GQ.Data.vendorCost[272434] = { copper = 65339 }
-GQ.Data.vendorCost[272435] = { copper = 65339 }
-GQ.Data.vendorCost[272436] = { copper = 65339 }
+GQ.Data.vendorCost[272393] = { tokens = { {100, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272394] = { tokens = { {100, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272395] = { tokens = { {100, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272396] = { tokens = { {100, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272397] = { tokens = { {100, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272398] = { tokens = { {100, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272399] = { tokens = { {100, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272401] = { tokens = { {100, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272402] = { tokens = { {100, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272403] = { tokens = { {100, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272404] = { tokens = { {100, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272405] = { tokens = { {100, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272406] = { tokens = { {75, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272407] = { tokens = { {75, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272408] = { tokens = { {75, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272409] = { tokens = { {75, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272410] = { tokens = { {100, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272411] = { tokens = { {75, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272413] = { tokens = { {75, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272414] = { tokens = { {75, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272415] = { tokens = { {75, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272427] = { tokens = { {50, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272428] = { tokens = { {50, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272429] = { tokens = { {50, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272430] = { tokens = { {50, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272431] = { tokens = { {50, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272432] = { tokens = { {50, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272433] = { tokens = { {50, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272434] = { tokens = { {50, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272435] = { tokens = { {50, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272436] = { tokens = { {50, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272437] = { tokens = { {125, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272438] = { tokens = { {125, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272439] = { tokens = { {125, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272440] = { tokens = { {125, "inv_misc_coin_16", 3469} } }
 GQ.Data.vendorCost[274742] = { copper = 3442 }
 GQ.Data.vendorCost[274744] = { copper = 16516 }
 GQ.Data.vendorCost[274747] = { copper = 10322 }
@@ -2542,3 +2570,6 @@ GQ.Data.questChain[287062] = 1
 GQ.Data.questChain[287064] = 1
 GQ.Data.questChain[287067] = { {473, "Report to Captain Stoutfist"}, {464, "War Banners"}, {465, "Nek'rosh's Gambit"}, {474, "Defeat Nek'rosh"} }
 GQ.Data.questChain[287073] = 1
+GQ.Data.questChain[275043] = { {94668, "Bloodmaster's Ring"}, {94669, "Pay to Play"}, {94670, "Bloodmaster's Ring"}, {94739, "Bloodmaster's Ring"}, {94962, "Bloodmaster's Ring"}, {94964, "Bloodmaster's Ring"}, {94733, "Our Ogre Friend"}, {94734, "A Boar's Delight"}, {94737, "A Treat for a Friend"}, {94965, "Bloodmaster's Ring"}, {95063, "Bloodmaster's Ring"} }
+GQ.Data.questChain[275044] = { {94668, "Bloodmaster's Ring"}, {94669, "Pay to Play"}, {94670, "Bloodmaster's Ring"}, {94739, "Bloodmaster's Ring"}, {94962, "Bloodmaster's Ring"}, {94964, "Bloodmaster's Ring"}, {94733, "Our Ogre Friend"}, {94734, "A Boar's Delight"}, {94737, "A Treat for a Friend"}, {94965, "Bloodmaster's Ring"}, {95063, "Bloodmaster's Ring"} }
+GQ.Data.questChain[275045] = { {94668, "Bloodmaster's Ring"}, {94669, "Pay to Play"}, {94670, "Bloodmaster's Ring"}, {94739, "Bloodmaster's Ring"}, {94962, "Bloodmaster's Ring"}, {94964, "Bloodmaster's Ring"}, {94733, "Our Ogre Friend"}, {94734, "A Boar's Delight"}, {94737, "A Treat for a Friend"}, {94965, "Bloodmaster's Ring"}, {95063, "Bloodmaster's Ring"} }

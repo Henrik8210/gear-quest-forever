@@ -2,105 +2,61 @@
 
 Forked from [GearQuest](https://github.com/Henrik8210/gear-quest) `v0.1.1-beta.3-bcc` for **World of Warcraft: Forever**.
 
-## v1.4.4
+## v1.4.5
 
-The log header reads **GearQuest Forever v1.4.4**. `/reload` after the update.
+The log header reads **GearQuest Forever v1.4.5**. `/reload` after the update.
 
-Test gear and Rune Broker relics are off the hunts, and a later update cannot put them back. Unconfirmed pieces such as Felstriker are hidden under Unsourced again. The hunt tooltip no longer stacks Auctionator prices. Dungeon upgrade sets name the right quest and the right armor, and the level 60 guide pages were refreshed.
+Pix Xizzix in Booty Bay prices his gear in Tarnished Undermine Real, and hovering the coin shows that currency. The lookup (i) tooltip is one heading per spec and faction. Bloodmaster's Ring is Horde. A few pins and the Crimson Silk pieces match the game.
 
-### Test gear stays off the hunts
+### Tarnished Undermine Real
 
-**Who:** Every class, especially levels 1–9, where the placeholder pieces were ranking.
+**Who:** Both factions, anyone hunting gear Pix Xizzix sells in Booty Bay. Ranger's Belt is the piece players asked about.
 
-**What you see:** **Restored Cloth**, **Restored Leather**, **Restored Mail**, and **Restored Plate**, and **DNT HEAD**, **DNT CHEST**, and **DNT LEGS**, are gone. So are Invisible Dagger, the QATest ring, and the test swords. A name that is UNUSED, (DNT), or Placeholder, or that starts with Test, QA, DNT, or Restored, is the same kind of record and stays out. The next real piece takes that rank. There is no hole.
+**What you see:** The parchment says **Costs** and the amount, with the tarnished coin. Hovering the coin shows the Tarnished Undermine Real tooltip. Belts are 100, including **Ranger's Belt**. Rings and cloaks are 75. Relics are 50. **Adaptive Combat Assistant**, **Weakness Analyzer**, **Serenity Field**, and **Defender's Grip Stabilizer** are 125. **Libram of Holy Alacrity** and **Totem of Thunder** are 15, and those two name Pix Xizzix. The pin is Pix Xizzix in Stranglethorn Vale.
 
-### Rune Broker relics stay off the hunts
+### Lookup ranks
 
-**Who:** Paladin, shaman, and druid, Alliance and Horde. The reports were the librams, idols, and totems showing up again as hunts.
+**Who:** Anyone who opens Lookup and hovers the (i) on a result, especially a class with many specs.
 
-**What you see:** **Libram of Judgement**, **Libram of Blessings**, **Libram of Justice**, **Libram of Banishment**, **Dyadic Icon**, **Tempest Icon**, **Galvanic Icon**, **Kajaric Icon**, **Sulfurous Icon**, **Voltaic Icon**, **Idol of Ursine Rage**, **Lunar Idol**, **Ferocious Idol**, **Idol of the Wild**, **Idol of the Raging Shambler**, and **Idol of the Huntress** are not hunts. They do not come back when the Unsourced filter is on. Anything sold by a Rune Broker is the same.
+**What you see:** One heading per spec and faction, such as **Beast Mastery - Alliance**, and the ranks on the lines under that heading: rank 4 at 30, rank 7 at 32. The tooltip is wider. It is no longer one line for every level band.
 
-### Unconfirmed pieces are hidden again
+### Bloodmaster's Ring
 
-**Who:** Anyone who was hunting a piece Wowhead Forever still marks unconfirmed, including **Felstriker** and **Spellshock Leggings**.
+**Who:** Horde, every class that can wear the rings. The report was latray.
 
-**What you see:** Those pieces are Unsourced again. Unsourced starts hidden. They are not boss drops and they are not quest rewards on the default list. Turning Unsourced on shows them. Rune Broker relics are not in that list.
+**What you see:** **Bloodmaster's Ring**, **Bloodsport Band**, and **Ogre Horn Ring** are Horde only. The required level stays 40. The pin is **Clugfist** in Riverglades, where the chain starts. The parchment lists the eleven steps from that first Bloodmaster's Ring through Pay to Play and Our Ogre Friend to the turn-in. Alliance does not see them, and the ranks close up.
 
-### The hunt tooltip
+### Black Mageweave Shoulders
 
-**Who:** Everyone who hovers a hunt reward while Auctionator is installed.
+**Who:** Tailors, both factions. The report was 0xlevi.
 
-**What you see:** The item tooltip is the client tooltip, then the GearQuest score. GearQuest does not add a second Vendor line and a second Auction line. Auctionator's own tooltip option can still add one set of prices on tooltips it hooks itself.
+**What you see:** The pins are **Daryl Stack** in Hillsbrad Foothills, **Meilosh** in Felwood, and **Timothy Worthington** in Dustwallow Marsh. The hunt no longer points at the Stormwind and Orgrimmar trainers.
 
-### Auction house price on the parchment
+### Maw of Min'loth
 
-**Who:** Anyone hunting a piece that binds when equipped, after Auctionator has finished a full scan.
+**Who:** Both factions. The report was thraynemolko.
 
-**What you see:** The parchment says **Cost of the item at the auction house** and the price. The line stays off until that scan exists and the item has a price. The old sentence that only said the piece is also on the Auction House is gone. Hovering the price says when the scan ran.
+**What you see:** The zone is **The Drowned City**. No personal spawn is published, so the pin is the dungeon entrance in Stranglethorn Vale, the same door as the other hunts there.
 
-### A drawback is not a benefit
+### Rune of Perfection
 
-**Who:** Anyone comparing a piece that lowers a chance, such as **Fletcher's Gloves**, which decrease parry.
+**Who:** Both factions, from level 20. The report was overlover.
 
-**What you see:** The parchment says **Drawback** and the line. It does not say the penalty is why the piece is good. The score counts the lost parry, dodge, hit, crit, or block as a minus.
+**What you see:** The parchment asks for Friendly with your own battleground faction. Alliance sees Silverwing Sentinels. Horde sees Warsong Outriders. Get it now uses that same standing. Both factions still have the hunt.
 
-### Tooltip settings keep their checks
+### Crimson Silk
 
-**Who:** Everyone who opens Tooltips, changes a box, closes the menu, and opens it again. The report was Goadah.
+**Who:** Mage, priest, and warlock, both factions.
 
-**What you see:** The boxes stay as you left them. Closing the menu does not check them all again.
-
-### Tracked hunts stay tracked
-
-**Who:** Anyone who tracks a hunt and then passes its level.
-
-**What you see:** The Tracked tab still lists that hunt. It leaves when you obtain it, remove it, or change class, faction, or spec. It does not disappear only because you dinged past the band.
-
-### Dungeon upgrade sets
-
-**Who:** Every class at 60 who is hunting the dungeon-set upgrade quests. Wrists, hands, waist, feet, legs, shoulders, head, and chest.
-
-**What you see:** The parchment names that class's own tier 0 pieces. Alliance turns the quest in to **Deliana** in Ironforge. Horde turns it in to **Mokvar** in Orgrimmar. Wrists are **An Earnest Proposition**. Hands and waist are **Just Compensation**. Feet, legs, and shoulders are **Anthion's Parting Words**. Head and chest are **Saving the Best for Last**. The chain lists the steps from An Earnest Proposition through that turn-in. Druid, paladin, priest, shaman, and warrior are told that choosing one version closes the others. The required level stays 60. There is no gold vendor for the rest of the set.
-
-### Level 60 guide pages
-
-**Who:** Specs that have a Wowhead Forever best-in-slot page. Feral, bear, Battle Mage, Shockadin, Enhancement Tank, and Assassination do not.
-
-**What you see:** The pages were read again. A piece on the page is labeled **(Guide)** on the hunt and **(Guide #N)** on the rank list. The hunt stays the scored list. **Only Guide Gear**, which starts off, shows just that page, in page order. Holy priest, Survival hunter, and Protection paladin gained the most page pieces. Assassination's page has no gear table, so Assassination stays on the scored list.
-
-### Dawn Armor
-
-**Who:** Leatherworkers, both factions. Hunter and the other classes that can wear the chest.
-
-**What you see:** **Dawn Armor** is Leatherworking 300. The pattern drops from **Gordok Ogre-Mage** in Dire Maul. The pins are the Dire Maul doors in Feralas. The parchment says the pattern drops from that mage.
-
-### Don Julio's Band
-
-**Who:** Both factions.
-
-**What you see:** Alliance buys it from the Stormpike quartermaster. Horde buys it from the Frostwolf quartermaster. The standing on the parchment is your own faction's reputation.
-
-### Gnomeregan rewards
-
-**Who:** Both factions. The report was jhawkbeermaker.
-
-**What you see:** **Dual Reinforced Leggings**, **Civinad Robes**, and **Triprunner Dungarees** are the choice from **The Grand Betrayal** or **Rig Wars**. Alliance starts with **High Tinker Mekkatorque** in Ironforge. Horde starts with **Nogg** in Orgrimmar.
-
-### Fallen Guard's Pendant
-
-**Who:** Alliance. The report was overlover.
-
-**What you see:** **Fallen Guard's Pendant** and **Arcane Infused Rod** are the choice from **Starving Arcane**. That quest is Alliance. Horde does not see them. The pin is Image of Archmage Modera.
-
-### Shift on a secret tooltip
-
-**Who:** Anyone holding Shift over a unit tooltip inside a dungeon, or over a Questie pin.
-
-**What you see:** GearQuest no longer throws an error about a secret color. A normal tooltip still redraws when Shift is pressed, and the upgrade lines still appear.
+**What you see:** **Crimson Silk Vest** and **Crimson Silk Pantaloons** use the green Forever stats. The vest is 49 armor, 10 intellect, and 12 damage and healing. The pantaloons are 45 armor, 13 intellect, and 8 damage and healing. Those classes were scored again from those stats.
 
 ### Donations
 
-**Bugri** is on the donators list, under Gabriyel.
+**Jerome** is on the donators list, under Bugri.
+
+### v1.4.4
+
+Test gear and Rune Broker relics stay off the hunts. Unconfirmed pieces such as Felstriker are Unsourced again. The hunt tooltip no longer stacks Auctionator prices. A bind-on-equip hunt shows the auction price after a full scan. A drawback is labeled Drawback. Tooltip settings keep their checks. Tracked hunts stay tracked. Dungeon upgrade sets name the right quest and the right armor, and stay level 60. The level 60 guide pages were refreshed. Dawn Armor drops from Gordok Ogre-Mage. Don Julio's Band uses your faction's quartermaster. The Gnomeregan rewards start with Mekkatorque or Nogg. Fallen Guard's Pendant is Alliance. Shift on a secret tooltip no longer errors. Bugri is a top donator.
 
 ### v1.4.3
 

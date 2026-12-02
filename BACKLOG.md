@@ -6,9 +6,13 @@ Ideas that are worth doing later. This file is the list to pull up when choosing
 
 cowboybenalman, 28 Nov 2026, #feature-ideas. On a hunt, show the next level where that piece's rank changes, and list the later changes on the hover. Bow of Searing Arrows is rank 1 at 37, rank 2 at 43, and only worth replacing at 48. Today the player simulates one level at a time. Later.
 
+## Upcoming hunts without changing the simulated level
+
+mediocredota, 29 Nov 2026, #general. See the upgrades that become worth hunting a few levels from now, without typing a new level into the simulator. Today the player changes the simulated level. Later.
+
 ## Max gold on a hunt
 
-scarfdeath, 28 Nov 2026, #feature-ideas. A filter for the most gold the player will spend, so a 50g to 300g piece stays off the list when they cannot afford a mount. Later.
+scarfdeath, 28 Nov 2026, #feature-ideas. A filter for the most gold the player will spend, so a 50g to 300g piece stays off the list when they cannot afford a mount. karsinogens asked for the same price filter on 1 Dec 2026 in #feature-ideas. Later.
 
 ## Shopping cart
 

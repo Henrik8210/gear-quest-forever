@@ -2742,6 +2742,15 @@ GQ.Log.HONOR_FACTIONS = {
     ["Warsong Outriders"] = true,
 }
 
+-- Warsong Gulch and Alterac Valley sell the same item to both factions.
+-- The tooltip lists both standings. The player only has one of them.
+GQ.Log.BATTLEGROUND_REP_SIDE = {
+    ["Silverwing Sentinels"] = "Alliance",
+    ["Warsong Outriders"] = "Horde",
+    ["Stormpike Guard"] = "Alliance",
+    ["Frostwolf Clan"] = "Horde",
+}
+
 -- Longest first, so "Sergeant Major's" is not filed as "Sergeant's".
 GQ.Log.HONOR_PREFIXES = {
     "Lieutenant Commander's",
@@ -3729,6 +3738,32 @@ function GQ.Log:FactionStandingId(standings, faction)
     return standings[key]
 end
 
+-- Both battleground factions on one item means each side buys it with its own standing.
+function GQ.Log:ReputationRowApplies(reps, faction)
+    local sides = self.BATTLEGROUND_REP_SIDE
+    if not reps or not sides or not sides[faction] then
+        return true
+    end
+    local alliance, horde = false, false
+    for i = 1, #reps do
+        local row = reps[i]
+        local which = sides[row[1] or row.faction]
+        if which == "Alliance" then
+            alliance = true
+        elseif which == "Horde" then
+            horde = true
+        end
+    end
+    if not (alliance and horde) then
+        return true
+    end
+    local mine = GQ.GetEffectiveFaction and GQ:GetEffectiveFaction()
+    if mine ~= "Alliance" and mine ~= "Horde" then
+        return true
+    end
+    return sides[faction] == mine
+end
+
 function GQ.Log:ReputationRequirementLine(faction, standing)
     local need = self:RepRank(standing)
     local factionName = GQ.TN("faction", faction)
@@ -4252,10 +4287,12 @@ function GQ.Log:EntryBlockedToday(entry)
             for i = 1, #reps do
                 local row = reps[i]
                 local faction = row[1] or row.faction
-                local need = self:RepRank(row[2] or row.standing)
-                local have = self:FactionStandingId(standings, faction)
-                if need and (not have or have < need) then
-                    return true
+                if self:ReputationRowApplies(reps, faction) then
+                    local need = self:RepRank(row[2] or row.standing)
+                    local have = self:FactionStandingId(standings, faction)
+                    if need and (not have or have < need) then
+                        return true
+                    end
                 end
             end
         end
@@ -7157,6 +7194,12 @@ function GQ.Log:MeasureDetailContentHeight()
     end
     if self.frame.detailMatsTail and self.frame.detailMatsTail:IsShown() then
         height = height + (self.frame.detailMatsTail:GetStringHeight() or 0) + 8
+    end
+    if self.frame.detailCurrency and self.frame.detailCurrency:IsShown() then
+        height = height + (self.frame.detailCurrency:GetHeight() or 16) + 4
+    end
+    if self.frame.detailCurrencyTail and self.frame.detailCurrencyTail:IsShown() then
+        height = height + (self.frame.detailCurrencyTail:GetStringHeight() or 0) + 8
     end
     if self.frame.detailCoords and self.frame.detailCoords:IsShown() then
         height = height + (self.frame.detailCoords:GetStringHeight() or 0) + 16
@@ -15210,7 +15253,7 @@ function GQ.Log:EnsureSettingsPage(frame)
     donationNames:SetPoint("RIGHT", donationChild, "RIGHT", -8, 0)
     donationNames:SetJustifyH("LEFT")
     donationNames:SetWordWrap(true)
-    donationNames:SetText("Rodeaschmi\nHugefan\nFucnred\nKamujin\nGuiggiani\nTony\nGarrett\nKestyn\nBonnie\nHendrik\nKrazedKlow\nGabriyel\nBugri")
+    donationNames:SetText("Rodeaschmi\nHugefan\nFucnred\nKamujin\nGuiggiani\nTony\nGarrett\nKestyn\nBonnie\nHendrik\nKrazedKlow\nGabriyel\nBugri\nJerome")
     donationNames:SetTextColor(DETAIL_TEXT_COLOR[1], DETAIL_TEXT_COLOR[2], DETAIL_TEXT_COLOR[3])
     donationNames:Hide()
     frame.settingsDonationNames = donationNames
@@ -17141,6 +17184,12 @@ function GQ.Log:SetDetailEmpty(empty)
         if self.frame.detailCoords then
             self.frame.detailCoords:Hide()
         end
+        if self.frame.detailCurrency then
+            self.frame.detailCurrency:Hide()
+        end
+        if self.frame.detailCurrencyTail then
+            self.frame.detailCurrencyTail:Hide()
+        end
         if self.frame.detailCoordsInfo then
             self.frame.detailCoordsInfo:Hide()
         end
@@ -17177,6 +17226,7 @@ function GQ.Log:ClearDetail()
         self.frame.detailRankClosed:Hide()
     end
     self.frame.detailBody:SetText("")
+    self:LayoutDetailCurrency(nil)
     self:LayoutDetailRecipe(nil)
     if self.frame.detailCoords then
         self.frame.detailCoords:SetText("")
@@ -18288,7 +18338,7 @@ function GQ.Log:BuildDetailLines(entry)
             local row = entry.reqRep[i]
             local faction = row[1] or row.faction
             local standing = row[2] or row.standing
-            if faction and standing then
+            if faction and standing and self:ReputationRowApplies(entry.reqRep, faction) then
                 table.insert(lines, self:ReputationRequirementLine(faction, standing))
             end
         end
@@ -18328,8 +18378,8 @@ function GQ.Log:BuildDetailLines(entry)
     end
 
     if src == "vendor" and GQ.Data and GQ.Data.VendorCostLine then
-        local costLine = GQ.Data:VendorCostLine(entry)
-        if costLine then
+        local costLine, currency = GQ.Data:VendorCostLine(entry)
+        if costLine or currency then
             if lines[1] and GQ.Data.StripGenericVendorCost then
                 local stripped = GQ.Data:StripGenericVendorCost(lines[1])
                 if stripped then
@@ -18338,7 +18388,13 @@ function GQ.Log:BuildDetailLines(entry)
                     table.remove(lines, 1)
                 end
             end
-            table.insert(lines, costLine)
+            if currency then
+                -- The coin is a button under this line, not a texture in the text.
+                lines.currencyAt = #lines + 1
+                lines.currency = currency
+            else
+                table.insert(lines, costLine)
+            end
         end
     end
 
@@ -20323,6 +20379,161 @@ function GQ.Log:EnsureCoordinateWatch()
     self._coordWatch = watch
 end
 
+function GQ.Log:ShowCurrencyTooltip(icon)
+    local id = icon and icon.currencyId
+    if not id or not GameTooltip then
+        return
+    end
+    GameTooltip:SetOwner(icon, "ANCHOR_RIGHT")
+    local shown = false
+    if C_CurrencyInfo and C_CurrencyInfo.GetCurrencyLink then
+        local ok, link = pcall(C_CurrencyInfo.GetCurrencyLink, id)
+        if ok and type(link) == "string" and link ~= "" then
+            ok = pcall(GameTooltip.SetHyperlink, GameTooltip, link)
+            shown = ok and true or false
+        end
+    end
+    if not shown and GameTooltip.SetCurrencyByID then
+        local ok, result = pcall(GameTooltip.SetCurrencyByID, GameTooltip, id)
+        shown = ok and result ~= false
+    end
+    if not shown and GameTooltip.SetCurrencyTokenByID then
+        local ok = pcall(GameTooltip.SetCurrencyTokenByID, GameTooltip, id)
+        shown = ok and true or false
+    end
+    if not shown then
+        local ok = pcall(GameTooltip.SetHyperlink, GameTooltip, "currency:" .. tostring(id))
+        shown = ok and true or false
+    end
+    if shown then
+        GameTooltip:Show()
+    else
+        GameTooltip:Hide()
+    end
+end
+
+-- The cost line's currency icon is a real button. A |T inside the body
+-- text never receives the mouse, and this scroll child often skips OnEnter.
+function GQ.Log:LayoutDetailCurrency(currency, afterText)
+    local frame = self.frame
+    if not frame or not frame.detailBody then
+        return
+    end
+    local row = frame.detailCurrency
+    if currency and not row then
+        row = CreateFrame("Frame", nil, frame.detailChild)
+        row:SetHeight(16)
+        row.label = CreateFontStringWithFallback(row, QUEST_DETAIL_BODY_FONTS)
+        row.label:SetPoint("LEFT", row, "LEFT", 0, 0)
+        row.label:SetJustifyH("LEFT")
+        row.label:SetJustifyV("MIDDLE")
+        row.label:SetWordWrap(false)
+        row.label:SetTextColor(LORE_TEXT_COLOR[1], LORE_TEXT_COLOR[2], LORE_TEXT_COLOR[3])
+        row.icon = CreateFrame("Button", nil, row)
+        row.icon:SetSize(18, 18)
+        row.icon:SetFrameLevel((frame.detailChild:GetFrameLevel() or 1) + 3)
+        row.icon:EnableMouse(true)
+        row.icon.texture = row.icon:CreateTexture(nil, "ARTWORK")
+        row.icon.texture:SetPoint("CENTER")
+        row.icon.texture:SetSize(16, 16)
+        row.dot = CreateFontStringWithFallback(row, QUEST_DETAIL_BODY_FONTS)
+        row.dot:SetJustifyH("LEFT")
+        row.dot:SetJustifyV("MIDDLE")
+        row.dot:SetText(".")
+        row.dot:SetTextColor(LORE_TEXT_COLOR[1], LORE_TEXT_COLOR[2], LORE_TEXT_COLOR[3])
+        row.icon:SetScript("OnEnter", function(self)
+            self.gqTipShown = true
+            GQ.Log:ShowCurrencyTooltip(self)
+        end)
+        row.icon:SetScript("OnLeave", function(self)
+            self.gqTipShown = false
+            local owner = GameTooltip.GetOwner and GameTooltip:GetOwner()
+            if owner == self then
+                GameTooltip:Hide()
+            end
+        end)
+        row.icon:SetScript("OnUpdate", function(self)
+            if not self:IsShown() then
+                return
+            end
+            local label = row.label
+            local width = label and label:GetStringWidth() or 0
+            if width >= 8 and self.gqTextWidth ~= width then
+                self.gqTextWidth = width
+                self:ClearAllPoints()
+                self:SetPoint("LEFT", row, "LEFT", width + 2, 0)
+            end
+            if self:IsMouseOver() then
+                if not self.gqTipShown then
+                    self.gqTipShown = true
+                    GQ.Log:ShowCurrencyTooltip(self)
+                end
+            elseif self.gqTipShown then
+                self.gqTipShown = false
+                local owner = GameTooltip.GetOwner and GameTooltip:GetOwner()
+                if owner == self then
+                    GameTooltip:Hide()
+                end
+            end
+        end)
+        frame.detailCurrency = row
+    end
+    local tail = frame.detailCurrencyTail
+    if currency and not tail then
+        tail = CreateFontStringWithFallback(frame.detailChild, QUEST_DETAIL_BODY_FONTS)
+        tail:SetJustifyH("LEFT")
+        tail:SetWordWrap(true)
+        tail:SetTextColor(LORE_TEXT_COLOR[1], LORE_TEXT_COLOR[2], LORE_TEXT_COLOR[3])
+        tail:Hide()
+        frame.detailCurrencyTail = tail
+    end
+    if not currency then
+        if row then
+            row:Hide()
+            if row.icon and row.icon.gqTipShown then
+                row.icon.gqTipShown = false
+                local owner = GameTooltip.GetOwner and GameTooltip:GetOwner()
+                if owner == row.icon then
+                    GameTooltip:Hide()
+                end
+            end
+        end
+        if tail then
+            tail:SetText("")
+            tail:Hide()
+        end
+        return
+    end
+    local anchor = frame.detailBodyEnd or frame.detailBody
+    row:ClearAllPoints()
+    row:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 0, -2)
+    row:SetSize(260, 18)
+    row.label:SetText(currency.lead or "")
+    row:Show()
+    local textWidth = row.label:GetStringWidth() or 0
+    if textWidth < 8 then
+        textWidth = 52
+    end
+    row.icon:ClearAllPoints()
+    row.icon:SetPoint("LEFT", row, "LEFT", textWidth + 2, 0)
+    row.icon.texture:SetTexture(currency.icon)
+    row.icon.currencyId = currency.id
+    row.dot:ClearAllPoints()
+    row.dot:SetPoint("LEFT", row.icon, "RIGHT", 0, 0)
+    frame.detailBodyEnd = row
+    if afterText and afterText ~= "" and tail then
+        tail:ClearAllPoints()
+        tail:SetPoint("TOPLEFT", row, "BOTTOMLEFT", 0, -12)
+        tail:SetPoint("RIGHT", frame.detailChild, "RIGHT", -8, 0)
+        tail:SetText(afterText)
+        tail:Show()
+        frame.detailBodyEnd = tail
+    elseif tail then
+        tail:SetText("")
+        tail:Hide()
+    end
+end
+
 function GQ.Log:ApplyEntryDetail(entry)
     if not self.frame or not entry then
         return
@@ -20390,12 +20601,36 @@ function GQ.Log:ApplyEntryDetail(entry)
     end
     local recipeAt = lines.recipeAt
     local matsAt = lines.matsAt
+    local currencyAt = lines.currencyAt
     local last = #lines
     local bodyEnd = last
     if recipeAt then
         bodyEnd = recipeAt - 1
     elseif matsAt then
         bodyEnd = matsAt - 1
+    end
+    local afterCurrency = ""
+    if currencyAt and currencyAt <= bodyEnd then
+        local previousEnd = bodyEnd
+        bodyEnd = currencyAt - 1
+        afterCurrency = joinLines(lines, currencyAt, previousEnd)
+    elseif currencyAt and lines.currency and lines.currency.lead then
+        -- A craft row already splits the body. Keep the price in that text.
+        local currency = lines.currency
+        local fallback = currency.lead .. " |T" .. (currency.icon or "") .. ":0:0:2:0|t."
+        if currencyAt <= last then
+            table.insert(lines, currencyAt, fallback)
+            if recipeAt and currencyAt <= recipeAt then
+                recipeAt = recipeAt + 1
+            end
+            if matsAt and currencyAt <= matsAt then
+                matsAt = matsAt + 1
+            end
+        else
+            lines[#lines + 1] = fallback
+        end
+        lines.currency = nil
+        last = #lines
     end
     local mid, rest = "", ""
     if recipeAt and matsAt then
@@ -20415,6 +20650,7 @@ function GQ.Log:ApplyEntryDetail(entry)
         self:LayoutDetailAuction(nil)
         self:LayoutDetailMats(lines.matsCost, rest)
     end
+    self:LayoutDetailCurrency(lines.currency, afterCurrency)
 
     self:UpdateDetailReward(entry)
     self:LayoutDetailCoords(entry, completedLine)
@@ -22379,119 +22615,115 @@ function GQ.Log:LookupDetailEntry(item)
     return best
 end
 
+-- One heading per spec and faction. The ranks sit on the line under it,
+-- each with the levels where that rank holds.
 function GQ.Log:LookupRankLines(item, classFile)
     local groups = {}
+    local order = {}
     local entries = item.entries or {}
     for i = 1, #entries do
         local entry = GQ.Data:ResolveCatalogReference(entries[i])
         if entry then
             local spec = self:LookupSpecLabel(entry, classFile)
+            local specId
+            if entry.specs then
+                for id in pairs(entry.specs) do
+                    specId = id
+                    break
+                end
+            end
             local faction = self:LookupFactionLabel(entry)
-            local rank = entry.curatedRank or 0
-            local key = spec .. "\0" .. faction .. "\0" .. tostring(rank)
+            local side
+            if faction == "Horde" then
+                side = "Horde"
+            elseif faction == "Alliance" then
+                side = "Alliance"
+            else
+                side = "both"
+            end
+            local key = spec .. "\0" .. side
             local group = groups[key]
             if not group then
-                group = { spec = spec, faction = faction, rank = rank, ranges = {} }
+                group = { spec = spec, specId = specId, side = side, ranges = {} }
                 groups[key] = group
+                order[#order + 1] = group
             end
             local minLevel = entry.minLevel or 0
             local maxLevel = entry.maxLevel or minLevel
-            group.ranges[#group.ranges + 1] = { minLevel, maxLevel }
+            group.ranges[#group.ranges + 1] = { minLevel, maxLevel, entry.curatedRank or 0 }
         end
     end
 
-    local merged = {}
-    for _, group in pairs(groups) do
-        table.sort(group.ranges, function(a, b)
-            return a[1] < b[1]
+    for i = 1, #order do
+        local ranges = order[i].ranges
+        table.sort(ranges, function(a, b)
+            if a[1] ~= b[1] then
+                return a[1] < b[1]
+            end
+            return a[3] < b[3]
         end)
-        local ranges = {}
-        for i = 1, #group.ranges do
-            local range = group.ranges[i]
-            local last = ranges[#ranges]
-            if last and range[1] <= last[2] + 1 then
+        local merged = {}
+        for r = 1, #ranges do
+            local range = ranges[r]
+            local last = merged[#merged]
+            if last and last[3] == range[3] and range[1] <= last[2] + 1 then
                 if range[2] > last[2] then
                     last[2] = range[2]
                 end
             else
-                ranges[#ranges + 1] = { range[1], range[2] }
+                merged[#merged + 1] = { range[1], range[2], range[3] }
             end
         end
-        merged[#merged + 1] = {
-            spec = group.spec,
-            faction = group.faction,
-            rank = group.rank,
-            ranges = ranges,
-        }
+        order[i].ranges = merged
     end
 
-    local function rangeKey(ranges)
-        local parts = {}
-        for i = 1, #ranges do
-            parts[i] = tostring(ranges[i][1]) .. "-" .. tostring(ranges[i][2])
-        end
-        return table.concat(parts, ",")
+    local active = GQ.GetEffectiveSpec and GQ:GetEffectiveSpec() or nil
+    local mine = GQ.GetEffectiveFaction and GQ:GetEffectiveFaction() or nil
+    local sideOrder = { Alliance = 1, Horde = 2, both = 0 }
+    if mine == "Horde" then
+        sideOrder = { Horde = 1, Alliance = 2, both = 0 }
     end
-
-    local combined = {}
-    local seen = {}
-    for i = 1, #merged do
-        local row = merged[i]
-        local id = row.spec .. "\0" .. tostring(row.rank) .. "\0" .. rangeKey(row.ranges)
-        local bucket = seen[id]
-        if not bucket then
-            bucket =
-                { spec = row.spec, rank = row.rank, ranges = row.ranges, alliance = false, horde = false }
-            seen[id] = bucket
-            combined[#combined + 1] = bucket
+    table.sort(order, function(a, b)
+        local aOn = active ~= nil and a.specId == active
+        local bOn = active ~= nil and b.specId == active
+        if aOn ~= bOn then
+            return aOn
         end
-        if row.faction == "Alliance" or row.faction == "both" then
-            bucket.alliance = true
-        end
-        if row.faction == "Horde" or row.faction == "both" then
-            bucket.horde = true
-        end
-    end
-
-    table.sort(combined, function(a, b)
         if a.spec ~= b.spec then
             return a.spec < b.spec
         end
-        if a.rank ~= b.rank then
-            return a.rank < b.rank
-        end
-        return (a.ranges[1] and a.ranges[1][1] or 0) < (b.ranges[1] and b.ranges[1][1] or 0)
+        return (sideOrder[a.side] or 9) < (sideOrder[b.side] or 9)
     end)
 
     local lines = {}
-    for i = 1, #combined do
-        local row = combined[i]
-        local parts = {}
-        for r = 1, #row.ranges do
-            local minLevel = row.ranges[r][1]
-            local maxLevel = row.ranges[r][2]
-            if minLevel == maxLevel then
-                parts[r] = string.format(L["level %s"], tostring(minLevel))
-            else
-                parts[r] = string.format(L["levels %s-%s"], tostring(minLevel), tostring(maxLevel))
-            end
-        end
+    for i = 1, #order do
+        local row = order[i]
         local side
-        if row.alliance and row.horde then
-            side = L["Alliance and Horde"]
-        elseif row.alliance then
-            side = L["Alliance"]
-        elseif row.horde then
+        if row.side == "Horde" then
             side = L["Horde"]
+        elseif row.side == "Alliance" then
+            side = L["Alliance"]
         else
             side = L["Alliance and Horde"]
         end
-        local rank = row.rank
-        local rankText = (type(rank) == "number" and rank > 0) and string.format(L["rank %s"], tostring(rank))
-            or L["ranked"]
-
-        lines[#lines + 1] =
-            string.format("|cffe6bf47%s|r, %s, %s. %s.", row.spec, rankText, table.concat(parts, ", "), side)
+        local bits = {}
+        for r = 1, #row.ranges do
+            local minLevel = row.ranges[r][1]
+            local maxLevel = row.ranges[r][2]
+            local rank = row.ranges[r][3]
+            local rankText = (type(rank) == "number" and rank > 0) and tostring(rank) or "?"
+            if minLevel == maxLevel then
+                bits[#bits + 1] = string.format(L["rank %s at level %s"], rankText, tostring(minLevel))
+            else
+                bits[#bits + 1] = string.format(
+                    L["rank %s at levels %s-%s"],
+                    rankText,
+                    tostring(minLevel),
+                    tostring(maxLevel)
+                )
+            end
+        end
+        lines[#lines + 1] = { header = row.spec .. " - " .. side, body = table.concat(bits, ", ") }
     end
     return lines
 end
@@ -22504,6 +22736,9 @@ function GQ.Log:ShowLookupRankTooltip(button, item)
     local lines = self:LookupRankLines(item, classFile)
     GameTooltip:SetOwner(button, "ANCHOR_RIGHT")
     GameTooltip:ClearLines()
+    if GameTooltip.SetMinimumWidth then
+        GameTooltip:SetMinimumWidth(460)
+    end
     GameTooltip:SetText(item.name or L["Item"], 1, 0.82, 0)
     local entry = item.entries and GQ.Data:ResolveCatalogReference(item.entries[1])
     if entry and entry.slot and GQ.Data and GQ.Data.SlotHeaderLabel then
@@ -22513,7 +22748,12 @@ function GQ.Log:ShowLookupRankTooltip(button, item)
         GameTooltip:AddLine(L["Not ranked in this class database."], 0.7, 0.7, 0.7, true)
     else
         for i = 1, #lines do
-            GameTooltip:AddLine(lines[i], 1, 1, 1, true)
+            local row = lines[i]
+            if i > 1 then
+                GameTooltip:AddLine(" ")
+            end
+            GameTooltip:AddLine(row.header, 0.9, 0.75, 0.28, true)
+            GameTooltip:AddLine(row.body, 1, 1, 1, true)
         end
     end
     GameTooltip:Show()

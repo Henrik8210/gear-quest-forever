@@ -49,7 +49,18 @@ At **runtime**, a generated hunt with `curatedRank` keeps that pipeline order. `
 - Level 60 guide pages were refreshed from Wowhead Forever. A page piece on the scored list is labeled (Guide). Only Guide Gear shows just that page. Feral, bear, Battle Mage, Shockadin, Enhancement Tank, and Assassination stay on the scorer. Assassination's Forever page has no gear table. Do not add a retail redirect.
 - The Tracked tab keeps a tracked hunt after the character leaves that level band. Class, faction, and spec still have to match.
 - Tooltip settings read the saved checks after the boxes are built. Closing and opening that menu must not paint every box checked.
-- Bugri is on the donators list, under Gabriyel.
+- Bugri is on the donators list, under Gabriyel. Jerome is under Bugri.
+
+**2 Dec 2026 (v1.4.5) — do not undo these.** The locks are in `pipeline/data/hunt_revisions.json`. A scrape must not put a locked field back.
+
+- Rune of Perfection (21565, 21566) keeps both Friendly standings on `reqRep`: Silverwing Sentinels and Warsong Outriders. `npc` and `zone` stay empty. The parchment and Get it now show the character's faction only.
+- Bloodmaster's Ring (275043), Bloodsport Band (275044), and Ogre Horn Ring (275045) are Horde. Quest 95063 is Side: Horde. Required level stays 40. The pin is Clugfist in Riverglades (64.4, 14.8), the first quest, not Jezap at the turn-in. The chain is the eleven steps from 94668 through 95063. Do not open them to Alliance because the item page omits a side.
+- Black Mageweave Shoulders (10027) are taught by Daryl Stack (Hillsbrad Foothills 63.4, 20.8, Horde), Meilosh (Felwood 65.2, 1.5), and Timothy Worthington (Dustwallow Marsh 66.2, 51.6, Alliance). `lock.pin` keeps that row. Do not point the hunt at the Stormwind or Orgrimmar tailors. Other mageweave pieces stay on those city trainers.
+- Maw of Min'loth (274608) is zone The Drowned City. No personal spawn is published, so the pin is the dungeon entrance in Stranglethorn Vale (21.0, 27.7). The life-steal line stays unread.
+- Pix Xizzix (npc 227853) in Stranglethorn Vale (28.4, 75.8) sells the Booty Bay gear for Tarnished Undermine Real, currency 3469, icon `inv_misc_coin_16`. Belts are 100, rings and cloaks 75, relics 50, the four trinkets 125, and Libram of Holy Alacrity (228175) and Totem of Thunder (228176) are 15. The token is `{count, icon, 3469}`. Hovering the coin shows the client currency tooltip. A copper price on those rows is stale. Do not put it back. 228175 and 228176 name Pix Xizzix, not the item.
+- Crimson Silk Vest (7058) and Crimson Silk Pantaloons (7062) are uncommon. Vest: 49 armor, 10 intellect, 12 damage and healing. Pantaloons: 45 armor, 13 intellect, 8 damage and healing. Do not score the old white armor-only rows.
+- The lookup (i) tooltip is one heading per spec and faction, then the ranks under that heading. Do not go back to one line per level band.
+- Jerome is on the donators list, under Bugri.
 
 **23 Nov 2026 — do not undo these.** The same rules are the approach for every new item. `scripts/ci/check_gear.py` and `tests/pipeline/test_score.py` fail when a rescore breaks them.
 
@@ -119,7 +130,7 @@ At **runtime**, a generated hunt with `curatedRank` keeps that pipeline order. `
 - Scout's Medallion (19534–19537, 20442) requires Honored with Warsong Outriders. Sentinel's Medallion (19538–19541, 20444) requires Honored with Silverwing Sentinels.
 - Settings has **Donations** under The GearQuest Community. The copy box is `https://buymeacoffee.com/weber8210`. The same `GQ.L` key is in every locale file.
 
-**Shared-ID PvP (do not pin one quartermaster):** Warsong Gulch **Rune of Duty** (21567/21568) and **Rune of Perfection** (21565/21566) are the **same item IDs** for both factions. Alliance buys them from Illiyana Moonblaze (Silverwing Grove); Horde from Kelm Hargunth (Mor'shan Base Camp). `sources.json` must keep `npc`/`zone` unset and put both vendors in `instructions`. Pinning Illiyana made `npc_ok` treat them as Alliance-only and left **Horde with no trinket hunts from 20–27** (first pick was Defiler's Talisman at 28). Forever tooltips have no `Classes:` line — `allowClass` is `-1`. Both runes are Unique-Equipped: Rune of Battle (1), so they are alternatives, not a pair. Details: [`pipeline/docs/FOREVER-SCORING.md`](../pipeline/docs/FOREVER-SCORING.md).
+**Shared-ID PvP (do not pin one quartermaster):** Warsong Gulch **Rune of Duty** (21567/21568) and **Rune of Perfection** (21565/21566) are the **same item IDs** for both factions. Alliance buys them from Illiyana Moonblaze (Silverwing Grove); Horde from Kelm Hargunth (Mor'shan Base Camp). `sources.json` must keep `npc`/`zone` unset and put both vendors in `instructions`. Pinning Illiyana made `npc_ok` treat them as Alliance-only and left **Horde with no trinket hunts from 20–27** (first pick was Defiler's Talisman at 28). The Forever tooltip requires Friendly with Silverwing Sentinels and Friendly with Warsong Outriders. `reqRep` keeps both. The parchment and Get it now use the character's faction only. Forever tooltips have no `Classes:` line — `allowClass` is `-1`. Both runes are Unique-Equipped: Rune of Battle (1), so they are alternatives, not a pair. Details: [`pipeline/docs/FOREVER-SCORING.md`](../pipeline/docs/FOREVER-SCORING.md).
 
 ---
 

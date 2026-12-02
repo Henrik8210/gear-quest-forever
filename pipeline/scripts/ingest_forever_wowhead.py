@@ -657,6 +657,13 @@ def apply_pinned_faction_zones(sources):
     return n
 
 
+def _locked_req_rep(row, parsed):
+    req_rep = (parsed or {}).get("reqRep") or []
+    from hunt_revisions import lock as revision_lock
+    locked_rep = revision_lock(int(row.get("id") or 0)).get("reqRep")
+    return locked_rep or req_rep
+
+
 def build_item(row, tip):
     html_tip = (tip or {}).get("tooltip") or ""
     parsed = parse_tooltip(html_tip) if html_tip else {"stats": {}, "flags": []}
@@ -704,7 +711,7 @@ def build_item(row, tip):
         "hasTip": bool(html_tip),
         "flags": parsed.get("flags") or [],
         "reqSkills": parsed.get("reqSkills") or [],
-        "reqRep": parsed.get("reqRep") or [],
+        "reqRep": _locked_req_rep(row, parsed),
         "temporary": parsed.get("temporary", False),
         "effects": parsed.get("effects") or [],
         "procs": parsed.get("procs") or [],

@@ -1,6 +1,93 @@
 {
   "about": "Revisions to an existing hunt. A Wowhead Forever scrape must not replace a lock. reportedBy is the Discord name. Henrik is the reporter when nobody else is named. Stats the client shows and Wowhead does not stay in client_item_overrides.json; check that file too.",
   "items": {
+    "21565": {
+      "name": "Rune of Perfection",
+      "reportedBy": "overlover",
+      "date": "2026-12-02",
+      "where": "Discord bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "Requires Silverwing Sentinels - Friendly and Requires Warsong Outriders - Friendly. Sold by both Warsong Gulch quartermasters.",
+      "kept": "Both standings on reqRep. npc and zone stay empty. The parchment shows the character's faction.",
+      "lock": {
+        "reqRep": [["Silverwing Sentinels", "Friendly"], ["Warsong Outriders", "Friendly"]]
+      }
+    },
+    "21566": {
+      "name": "Rune of Perfection",
+      "reportedBy": "overlover",
+      "date": "2026-12-02",
+      "where": "Discord bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "Requires Silverwing Sentinels - Friendly and Requires Warsong Outriders - Friendly. The level-20 copy of 21565.",
+      "kept": "Both standings on reqRep. npc and zone stay empty. The parchment shows the character's faction.",
+      "lock": {
+        "reqRep": [["Silverwing Sentinels", "Friendly"], ["Warsong Outriders", "Friendly"]]
+      }
+    },
+    "275043": {
+      "name": "Bloodmaster's Ring",
+      "reportedBy": "latray",
+      "date": "2026-12-02",
+      "where": "Discord bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "Reward from Bloodmaster's Ring (95063). The item page does not name a side. The quest is Side: Horde. The series starts at Bloodmaster's Ring (94668).",
+      "kept": "Horde only. Required level stays 40. The pin is Clugfist in Riverglades (64.4, 14.8), where the first quest starts, not Jezap at the turn-in. The chain is the eleven Bloodmaster's Ring steps through Pay to Play and Our Ogre Friend.",
+      "lock": {
+        "questFaction": "Horde",
+        "zone": "Riverglades"
+      }
+    },
+    "275044": {
+      "name": "Bloodsport Band",
+      "reportedBy": "latray",
+      "date": "2026-12-02",
+      "where": "Discord bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "Same quest as Bloodmaster's Ring. Side is not on the item page. Quest 95063 is Side: Horde.",
+      "kept": "Horde only. Same chain and the same Clugfist pin as Bloodmaster's Ring.",
+      "lock": {
+        "questFaction": "Horde",
+        "zone": "Riverglades"
+      }
+    },
+    "275045": {
+      "name": "Ogre Horn Ring",
+      "reportedBy": "latray",
+      "date": "2026-12-02",
+      "where": "Discord bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "Same quest as Bloodsport Band. Side is not on the item page. Quest 95063 is Side: Horde.",
+      "kept": "Horde only. Same chain and the same Clugfist pin as Bloodsport Band.",
+      "lock": {
+        "questFaction": "Horde",
+        "zone": "Riverglades"
+      }
+    },
+    "10027": {
+      "name": "Black Mageweave Shoulders",
+      "reportedBy": "0xlevi",
+      "date": "2026-12-02",
+      "where": "Discord bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "Tailoring spell 12074 is taught by Daryl Stack, Meilosh, and Timothy Worthington. The stored pin was the Stormwind and Orgrimmar trainers.",
+      "kept": "Daryl Stack in Hillsbrad Foothills (63.4, 20.8, Horde), Meilosh in Felwood (65.2, 1.5, both), and Timothy Worthington in Dustwallow Marsh (66.2, 51.6, Alliance).",
+      "lock": {
+        "pin": "Daryl Stack, Meilosh, Timothy Worthington"
+      }
+    },
+    "274608": {
+      "name": "Maw of Min'loth",
+      "reportedBy": "thraynemolko",
+      "date": "2026-12-02",
+      "where": "Discord warrior",
+      "verifiedInGame": false,
+      "wowheadSays": "Drops from Min'loth the Serpent. The tooltip map is zone 16550 with no coordinates. The creature page says The Drowned City.",
+      "kept": "Zone The Drowned City. No personal spawn is published, so the pin is the dungeon entrance in Stranglethorn Vale (21.0, 27.7), the same door as the other hunts there. The life-steal line stays unread.",
+      "lock": {
+        "zone": "The Drowned City"
+      }
+    },
     "272186": {
       "name": "Overgrown Cuffs",
       "reportedBy": "kingcurly",

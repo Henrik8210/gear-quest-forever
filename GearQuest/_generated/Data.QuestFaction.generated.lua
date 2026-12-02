@@ -1122,4 +1122,7 @@ GQ.Data.questFaction = {
     [270080] = "Alliance",
     [274955] = "Horde",
     [29200] = "Alliance",
+    [275043] = "Horde",
+    [275044] = "Horde",
+    [275045] = "Horde",
 }

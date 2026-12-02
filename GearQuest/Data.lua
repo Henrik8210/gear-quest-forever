@@ -2054,7 +2054,9 @@ function GQ.Data:StripGenericVendorCost(text)
 end
 
 -- copper is the in-game money price. honor is honor points. tokens are
--- {count, icon} pairs, icon without the Interface\\Icons\\ prefix.
+-- {count, icon} or {count, icon, currencyId}. The icon has no
+-- Interface\\Icons\\ prefix. A currency id is the third field so the
+-- parchment can show that currency's tooltip on the icon.
 function GQ.Data:VendorCostLine(entry)
     local row = self.vendorCost and entry and entry.itemId and self.vendorCost[entry.itemId]
     if type(row) ~= "table" then
@@ -2081,18 +2083,38 @@ function GQ.Data:VendorCostLine(entry)
             or "Interface\\PVPFrame\\PVP-Currency-Alliance"
         parts[#parts + 1] = self:HuntIconCount(math.floor(honor), texture)
     end
+    local currency
     if type(row.tokens) == "table" then
         for i = 1, #row.tokens do
             local token = row.tokens[i]
             local count = token and tonumber(token[1])
             local icon = token and token[2]
+            local currencyId = token and tonumber(token[3])
             if count and count > 0 and type(icon) == "string" and icon ~= "" then
-                parts[#parts + 1] = self:HuntIconCount(math.floor(count), "Interface\\Icons\\" .. icon)
+                count = math.floor(count)
+                if currencyId and currencyId > 0 then
+                    -- The icon is a button. The count stays in the sentence.
+                    if currency then
+                        parts[#parts + 1] = self:HuntIconCount(currency.count, currency.icon)
+                    end
+                    currency = {
+                        count = count,
+                        id = currencyId,
+                        icon = "Interface\\Icons\\" .. icon,
+                    }
+                    parts[#parts + 1] = tostring(count)
+                else
+                    parts[#parts + 1] = self:HuntIconCount(count, "Interface\\Icons\\" .. icon)
+                end
             end
         end
     end
     if #parts == 0 then
         return nil
+    end
+    if currency then
+        currency.lead = "Costs " .. table.concat(parts, " ")
+        return nil, currency
     end
     return "Costs " .. table.concat(parts, " ") .. "."
 end

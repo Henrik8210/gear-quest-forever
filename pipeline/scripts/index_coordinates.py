@@ -34,7 +34,7 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from commerce_camps import CAMP_NOTE, camp_pins
 from gq_paths import ADDON_GEN, DATA
-from hunt_revisions import locked_quest_factions
+from hunt_revisions import lock, locked_quest_factions
 
 UA = "wow-classic-data-research/1.0 (+contact: local script)"
 DELAY = float(os.environ.get("GQ_COORD_DELAY", "0.7"))
@@ -1602,6 +1602,11 @@ def index_item_ids(cache: dict, only: list[int]) -> None:
     missed = 0
     for n, iid in enumerate(only, 1):
         src = sources.get(str(iid)) or {}
+        if lock(int(iid)).get("pin"):
+            # A player-checked pin stays. Black Mageweave Shoulders is this case.
+            missed += 1
+            reasons[iid] = "locked pin"
+            continue
         try:
             row, reason = resolve_item(iid, src, cache, xml_cache)
         except CacheMiss as e:

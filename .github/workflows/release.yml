@@ -22,8 +22,21 @@ jobs:
         with:
           fetch-depth: 0
 
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install lupa (Lua 5.1)
+        run: pip install lupa
+
       - name: Release metadata matches the tag
         run: python3 scripts/ci/check_release.py --tag "${GITHUB_REF_NAME}"
+
+      # Same banned set as CI gear lists: beta copies, test ids, placeholder
+      # names, and every Rune Broker relic. A failure stops the job here, so
+      # nothing is zipped or uploaded. Do not remove this step.
+      - name: Banned items are not hunts
+        run: python3 scripts/ci/check_gear.py --banned-only
 
       - name: Zip GearQuestForever
         run: |

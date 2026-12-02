@@ -31,7 +31,7 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gq_paths import DATA, forever_beta_copy_ids
-from hunt_revisions import locked_rlvl
+from hunt_revisions import locked_rlvl, lock
 from ingest_forever_wowhead import ARMOR_SUB, parse_tooltip
 from probe_forever_hunt_tooltips import plain as plain_tip
 
@@ -139,6 +139,9 @@ def apply_row(item: dict, raw: dict) -> bool:
         item["randomEnchant"] = True
     if parsed.get("reqRep"):
         item["reqRep"] = parsed["reqRep"]
+    locked_rep = lock(iid).get("reqRep")
+    if locked_rep:
+        item["reqRep"] = locked_rep
     item["hasTip"] = True
     sub = item.get("sub")
     if item.get("kind") == "?" and sub in ARMOR_SUB:
