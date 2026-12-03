@@ -336,16 +336,15 @@ def classes_named_on_tip(tip: str) -> set[str] | None:
 
 
 def check_class_locks(cat: Catalog, fail) -> None:
-    path = DATA / "forever_wowhead" / "hunt_tooltips.json"
-    tips = json.loads(path.read_text(encoding="utf-8"))
-    locks: dict[int, set[str]] = {}
-    for iid, row in tips.items():
-        tip = row.get("tip") if isinstance(row, dict) else row
-        if not tip:
-            continue
-        locked = classes_named_on_tip(tip)
-        if locked:
-            locks[int(iid)] = locked
+    # hunt_tooltips.json is a local cache and is not in git. CI reads the
+    # extracted Classes: lines. A new tooltip lock is added to this file
+    # in the same change as the catalog.
+    path = DATA / "class_tooltip_locks.json"
+    if not path.is_file():
+        fail(f"missing {path.name}")
+        return
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    locks = {int(iid): set(names) for iid, names in raw.items()}
     for cls in CLASSES:
         key = cls.upper()
         seen: set[int] = set()
