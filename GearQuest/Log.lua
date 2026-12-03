@@ -20443,7 +20443,7 @@ end
 
 -- The cost line's currency icon is a real button. A |T inside the body
 -- text never receives the mouse, and this scroll child often skips OnEnter.
-local function HideCostIconTip(icon)
+function GQ.Log.HideCostIconTip(icon)
     if not icon or not icon.gqTipShown then
         return
     end
@@ -20483,7 +20483,7 @@ function GQ.Log:AcquireCostIcon(row, index)
             GQ.Log:ShowCostIconTooltip(self)
         end)
         widget:SetScript("OnLeave", function(self)
-            HideCostIconTip(self)
+            GQ.Log.HideCostIconTip(self)
         end)
         widget:SetScript("OnUpdate", function(self)
             if not self:IsShown() then
@@ -20495,7 +20495,7 @@ function GQ.Log:AcquireCostIcon(row, index)
                     GQ.Log:ShowCostIconTooltip(self)
                 end
             elseif self.gqTipShown then
-                HideCostIconTip(self)
+                GQ.Log.HideCostIconTip(self)
             end
         end)
         row.costIcons[index] = widget
@@ -20514,7 +20514,7 @@ function GQ.Log:HideCostSegments(row)
     end
     if row.costIcons then
         for i = 1, #row.costIcons do
-            HideCostIconTip(row.costIcons[i])
+            GQ.Log.HideCostIconTip(row.costIcons[i])
             row.costIcons[i]:Hide()
         end
     end
