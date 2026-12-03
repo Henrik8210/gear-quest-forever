@@ -38,6 +38,11 @@ jobs:
       - name: Banned items are not hunts
         run: python3 scripts/ci/check_gear.py --banned-only
 
+      # A Classes: line is only a hunt for those classes. A class name at the
+      # end of the line counts. Do not remove this step.
+      - name: Class-locked gear stays on its class
+        run: python3 scripts/ci/check_gear.py --class-locks-only
+
       - name: Zip GearQuestForever
         run: |
           set -euo pipefail

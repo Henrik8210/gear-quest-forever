@@ -12,6 +12,30 @@ SHORT={"levelling_1_9":"Levels 1\u20139","retribution":"Retribution","protection
        "holy":"Holy","arms":"Arms","fury":"Fury"}
 import procs as PROCS
 gen=json.load(open(os.path.join(OUT, os.environ.get("GQ_OUT","paladin.json")), encoding="utf-8")); items=json.load(open(G+"items.json", encoding="utf-8"))
+_ABSENT = json.load(open(G+"forever_absent.json", encoding="utf-8"))
+EPIC_TITLES = tuple(_ABSENT.get("season1LockedEpicTitles") or ())
+PVP_PREFIX = json.load(open(G+"pvp_prefix_faction.json", encoding="utf-8"))
+_PVP_ORDER = sorted(PVP_PREFIX, key=len, reverse=True)
+
+def season1_epic_pick(pick):
+    """Same lock as score.py. A re-emit must not put a rank epic back."""
+    if pick.get("q") != 4:
+        return False
+    name = pick.get("name") or ""
+    if name.startswith("Premier "):
+        name = name[8:]
+    return any(name.startswith(title) for title in EPIC_TITLES)
+
+def pvp_pick_side(pick):
+    if (pick.get("src") or {}).get("sourceType") == "profession":
+        return None
+    name = pick.get("name") or ""
+    if name.startswith("Premier "):
+        name = name[8:]
+    for title in _PVP_ORDER:
+        if name.startswith(title):
+            return PVP_PREFIX[title]
+    return None
 rand=json.load(open(G+"items_random.json", encoding="utf-8")); W=json.load(open(G+"weights.json", encoding="utf-8"))
 srcs=json.load(open(G+"sources.json", encoding="utf-8"))
 LORE=json.load(open(G+"lore.json", encoding="utf-8"))
@@ -316,7 +340,7 @@ for sp,blob in gen.items():
         # This file is levels 10-60. Per-spec 1-9 ships in the Early/Horde 1-9 file.
         if sp=="levelling_1_9": continue
         if b.get("hi", 60) <= 9: continue
-        pool=[p for p in b["picks"] if not p.get("alt")]
+        pool=[p for p in b["picks"] if not p.get("alt") and not season1_epic_pick(p) and pvp_pick_side(p) in (None, b.get("faction"))]
         # A Forever BiS band is the whole list, in Wowhead's order. The hunt
         # slider then shows the next ones. The scored bands still ship three
         # and keep the rest as reserves for the source filter.
@@ -325,6 +349,8 @@ for sp,blob in gen.items():
         seen_ids={p["id"] for p in band_picks}
         seen_names={p.get("name") for p in band_picks}
         for p in b["picks"]:
+            if season1_epic_pick(p) or pvp_pick_side(p) not in (None, b.get("faction")):
+                continue
             if p["id"] in FOREVER_MISSING or p["id"] in seen_ids or p.get("name") in seen_names:
                 continue
             seen_ids.add(p["id"]); seen_names.add(p.get("name"))

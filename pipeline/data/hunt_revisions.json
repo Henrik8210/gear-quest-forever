@@ -25,6 +25,30 @@
         "reqRep": [["Silverwing Sentinels", "Friendly"], ["Warsong Outriders", "Friendly"]]
       }
     },
+    "21567": {
+      "name": "Rune of Duty",
+      "reportedBy": "Cowboy",
+      "date": "2026-12-02",
+      "where": "Discord feature-ideas",
+      "verifiedInGame": false,
+      "wowheadSays": "Requires Level 40. Requires Silverwing Sentinels - Friendly and Requires Warsong Outriders - Friendly. Sold by both Warsong Gulch quartermasters.",
+      "kept": "Both standings on reqRep, the same as Rune of Perfection. npc and zone stay empty. The pins stay Illiyana Moonblaze in Ashenvale and Kelm Hargunth in the Barrens.",
+      "lock": {
+        "reqRep": [["Silverwing Sentinels", "Friendly"], ["Warsong Outriders", "Friendly"]]
+      }
+    },
+    "21568": {
+      "name": "Rune of Duty",
+      "reportedBy": "Cowboy",
+      "date": "2026-12-02",
+      "where": "Discord feature-ideas",
+      "verifiedInGame": false,
+      "wowheadSays": "Requires Level 20. Requires Silverwing Sentinels - Friendly and Requires Warsong Outriders - Friendly. The level-20 copy of 21567.",
+      "kept": "Both standings on reqRep. npc and zone stay empty. The pins stay the same two quartermasters.",
+      "lock": {
+        "reqRep": [["Silverwing Sentinels", "Friendly"], ["Warsong Outriders", "Friendly"]]
+      }
+    },
     "275043": {
       "name": "Bloodmaster's Ring",
       "reportedBy": "latray",

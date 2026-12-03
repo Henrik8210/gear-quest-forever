@@ -1,5 +1,7 @@
 # Faction fix — 7,587 cells corrected, plus the ordering question answered
 
+**Current rule, 3 Dec 2026.** Rune of Duty and Rune of Perfection are both factions. The same item ids are sold by Illiyana Moonblaze and Kelm Hargunth. The table below that says "both Alliance" is the old mistake. Do not put that back.
+
 Henrik: Batskin Belt requires **Tranquillien — Honored**, a Horde-only reputation, and it
 was appearing for an Alliance paladin. Chasing it found a whole missing gate class and
 one over-gate I introduced while fixing it.

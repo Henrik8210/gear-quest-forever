@@ -16,6 +16,12 @@ in `openRaids` are in the game. `pipeline/data/forever_absent.json` lists:
 - absentFactions: a reputation requirement on one of these does the same.
 - items: single ids with the reason (a quest Forever does not offer, a
   plan that only drops in those raids, a test item).
+- raidQuests: the quest starts outdoors, and the objective needs one of
+  those raids. The Perfect Poison is Silithus, and it needs Kurinnaxx and
+  High Priest Venoxis. A stored objective that names an absent raid, or
+  Primal Hakkari, Zandalar Tribe, or Brood of Nozdormu, is the same.
+  Blackrock Spire and Blackrock Depths are dungeons. For The Horde! and
+  A Taste of Flame stay.
 - unreleasedNames: the whole item name. Signet Ring of the Bronze
   Dragonflight is the Ahn'Qiraj quest reward. Every rank of that ring
   stays out until Ahn'Qiraj is open.
@@ -43,9 +49,33 @@ from gq_paths import DATA  # noqa: E402
 CFG = Path(DATA) / "forever_absent.json"
 SOURCES = Path(DATA) / "sources.json"
 ITEMS = Path(DATA) / "items.json"
+BRIEFS = Path(DATA) / "quest_briefs.json"
 ENTRANCES = Path(DATA) / "dungeon_entrances.json"
 
 EXCLUDE_TYPES = {"boss_drop", "raid_trash", "rare_npc", "vendor", "quest_reward", "object_drop", "unsourced"}
+
+
+def quest_needs_raid(src: dict, raids: set[str], phrases: list[str], briefs: dict) -> str | None:
+    """An outdoor pickup is still a raid quest when the objective names one.
+
+    Blackrock Spire and Blackrock Depths are not in `raids`. For The Horde!
+    and A Taste of Flame stay. Atal'Hakkar is the Sunken Temple. A bare
+    Onyxia or Hakkar name is not enough.
+    """
+    if src.get("sourceType") != "quest_reward":
+        return None
+    name = src.get("questName") or ""
+    brief = briefs.get(name)
+    if not isinstance(brief, dict) or brief.get("error"):
+        return None
+    objective = brief.get("objective") or ""
+    for raid in raids:
+        if raid and raid in objective:
+            return raid
+    for phrase in phrases:
+        if phrase and phrase in objective:
+            return phrase
+    return None
 
 
 def raid_of(src: dict, raids: set[str], boss: dict) -> str | None:
@@ -66,6 +96,9 @@ def main() -> None:
     absent = set(cfg["absentRaids"])
     factions = set(cfg["absentFactions"])
     single = cfg["items"]
+    raid_quests = cfg.get("raidQuests") or {}
+    phrases = list(cfg.get("raidQuestPhrases") or [])
+    briefs = json.loads(BRIEFS.read_text(encoding="utf-8")) if BRIEFS.exists() else {}
     outdoors = set(cfg.get("worldBosses") or []) | set(cfg.get("absentBosses") or [])
     known = cfg.get("knownBossDungeons") or {}
 
@@ -89,21 +122,46 @@ def main() -> None:
             hit = next((npc for npc in names if npc and npc in outdoors), None)
             if hit:
                 reason_key, reason = hit, f"{hit} is not in a dungeon or raid that is in the game yet."
+        if not reason_key and src.get("npc") == "Bottle of Disease":
+            # The Four Horsemen chest. The stored row says this Ashenvale object.
+            reason_key = "Naxxramas"
+            reason = (
+                "Bottle of Disease is the Four Horsemen chest in Naxxramas. "
+                "Naxxramas is not open yet."
+            )
+        if not reason_key and "Dread Creeper" in (src.get("instructions") or ""):
+            reason_key = "Naxxramas"
+            reason = "Dread Creeper is Naxxramas trash. Naxxramas is not open yet."
+        if not reason_key and "Vekniss" in (src.get("instructions") or ""):
+            reason_key = "Temple of Ahn'Qiraj"
+            reason = "Vekniss are Temple of Ahn'Qiraj trash. That raid is not open yet."
         if not reason_key:
-            # Season 1 sells the Premier epic. The unprefixed Field Marshal,
-            # Warlord, Marshal, General, Grand Marshal, and High Warlord
-            # pieces are in the client for a later season.
+            # Season 1 sells the blue Premier sets. The rank-titled epics,
+            # including Premier High Warlord and Premier Grand Marshal,
+            # are in the client for a later season.
             item = items.get(key) or {}
             name = item.get("name") or ""
-            if item.get("quality") == 4 and not name.startswith("Premier "):
+            if name.startswith("Premier "):
+                name = name[8:]
+            if item.get("quality") == 4:
                 for title in cfg.get("season1LockedEpicTitles") or []:
                     if name.startswith(title):
                         reason_key = "season1-pvp"
                         reason = (
-                            "Season 1 sells the Premier epic. "
-                            "This unprefixed rank piece is not sold yet."
+                            "Season 1 sells the blue Premier sets. "
+                            "This rank-titled epic is not sold yet."
                         )
                         break
+        if not reason_key:
+            quest_name = src.get("questName") or ""
+            if quest_name in raid_quests:
+                reason_key = "raid-quest"
+                reason = raid_quests[quest_name]
+            else:
+                needed = quest_needs_raid(src, absent, phrases, briefs)
+                if needed:
+                    reason_key = "raid-quest"
+                    reason = f"The quest objective needs {needed}. That raid is not open yet."
         if not reason_key:
             reps = (items.get(key) or {}).get("reqRep") or []
             hit = next((r[0] for r in reps if r and r[0] in factions), None)

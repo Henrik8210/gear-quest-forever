@@ -162,7 +162,7 @@ While the simulator is on, the tooltip tells you to turn it off before it will s
 
 *Screenshot 8 — the spec weight tooltip.*
 
-Hover the spec name. Those are the weights for this spec. The sheet number is the score at every level, including 60. At 60, the hunt is still that score. A piece that is also on a Wowhead Forever Best in Slot page is marked (Guide). The page does not replace the list. Only Guide Gear, which starts off, shows just that page, numbered for your faction. The other faction's page piece does not hold a rank. With the card off, (Guide #N) stays the place on the Wowhead page. A spec with no page stays on the scored list. Those are Feral, Battle Mage, Shockadin, Enhancement Tank, and Assassination. Levels 1–59 always stay on the scorer. The tooltip index is still 0 to 100 for the slot, from the score, and the header bar is the average of what you have equipped. An empty slot counts as 0. Filtering weapons does not move the bar. Season 1 epic PvP armor and the rank-14 weapons are the Premier pieces. The unprefixed Field Marshal, Grand Marshal, Warlord, High Warlord, Marshal, and General epics are not hunts until a later season sells them.
+Hover the spec name. Those are the weights for this spec. The sheet number is the score at every level, including 60. At 60, the hunt is still that score. A piece that is also on a Wowhead Forever Best in Slot page is marked (Guide). The page does not replace the list. Only Guide Gear, which starts off, shows just that page, numbered for your faction. The other faction's page piece does not hold a rank. With the card off, (Guide #N) stays the place on the Wowhead page. A spec with no page stays on the scored list. Those are Feral, Battle Mage, Shockadin, Enhancement Tank, and Assassination. Levels 1–59 always stay on the scorer. The tooltip index is still 0 to 100 for the slot, from the score, and the header bar is the average of what you have equipped. An empty slot counts as 0. Filtering weapons does not move the bar. Season 1 sells the blue Premier sets: Premier Plate, Beasthide, Chainmail, Dreadweave, Lunarhide, and Dreamhide. The epic rank sets are not hunts until a later season sells them, including Premier High Warlord and Premier Grand Marshal.
 
 A random-enchant green is ranked on its best possible roll. The tooltip says how rare that roll is. A slim chance does not hide the hunt.
 
@@ -295,7 +295,7 @@ Open it and press **Remove**. Restore brings it back.
 
 The window title is the version to quote in a comment. Include class, spec, level, faction, and the item.
 
-Questions and weight ideas also go to the [Discord](https://discord.gg/gQSVunBsR).
+Questions and weight ideas also go to the [Discord](https://discord.gg/Rx36kzD4YZ).
 
 ---
 

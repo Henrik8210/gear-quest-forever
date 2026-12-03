@@ -694,6 +694,288 @@ GQ.Data.vendorCost[272437] = { tokens = { {125, "inv_misc_coin_16", 3469} } }
 GQ.Data.vendorCost[272438] = { tokens = { {125, "inv_misc_coin_16", 3469} } }
 GQ.Data.vendorCost[272439] = { tokens = { {125, "inv_misc_coin_16", 3469} } }
 GQ.Data.vendorCost[272440] = { tokens = { {125, "inv_misc_coin_16", 3469} } }
+GQ.Data.vendorCost[272452] = { honor = 12000, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272453] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272454] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272455] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272456] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272457] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272458] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272459] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272461] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272462] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272463] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272464] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272465] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272467] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272468] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272469] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272470] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272471] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272472] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272473] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272474] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272475] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272476] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272477] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272478] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272479] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272480] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272481] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272483] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272484] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272485] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272486] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272487] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272488] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272489] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272490] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272491] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272492] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272494] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272495] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272496] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272497] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272548] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272549] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272550] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272551] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272552] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272553] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272562] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272563] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272564] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272565] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272566] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272567] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272568] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272569] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272579] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272582] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272591] = { honor = 10500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272592] = { honor = 12000, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272593] = { honor = 22500, tokens = { {20, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272594] = { honor = 12000, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272595] = { honor = 12000, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272596] = { honor = 12000, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272597] = { honor = 12000, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272598] = { honor = 12000, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272599] = { honor = 12000, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272600] = { honor = 12000, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272601] = { honor = 22500, tokens = { {20, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272602] = { honor = 22500, tokens = { {20, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272603] = { honor = 22500, tokens = { {20, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272604] = { honor = 22500, tokens = { {20, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272606] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272608] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272609] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272611] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272614] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272617] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272619] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272625] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272626] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272627] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272630] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272634] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272636] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272637] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272640] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272641] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272642] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272643] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272647] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272648] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272649] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272650] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272656] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272657] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272663] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272669] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272670] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272671] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272677] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272678] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272680] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272681] = { honor = 12000, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272682] = { honor = 22500, tokens = { {20, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272683] = { honor = 12000, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272684] = { honor = 12000, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272685] = { honor = 10500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272686] = { honor = 10500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272693] = { honor = 12000, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272698] = { honor = 4500, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272699] = { honor = 4500, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272700] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272701] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272702] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272703] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272704] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272705] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272706] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272707] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272708] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272709] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272710] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272711] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272712] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272713] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272715] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272716] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272717] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272718] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272719] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272720] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272721] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272722] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272723] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272724] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272725] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272726] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272727] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272728] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272729] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272730] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272731] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272732] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272733] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272734] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272735] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272736] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272737] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272738] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272739] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272740] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272741] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272742] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272743] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272744] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272745] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272794] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272795] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272796] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272797] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272800] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272801] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272810] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272811] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272812] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272813] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272814] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272815] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272816] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272817] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272828] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272830] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272834] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272835] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272838] = { honor = 10500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272839] = { honor = 12000, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272840] = { honor = 22500, tokens = { {20, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272841] = { honor = 12000, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272842] = { honor = 12000, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272843] = { honor = 12000, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272844] = { honor = 12000, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272845] = { honor = 12000, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272846] = { honor = 12000, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272847] = { honor = 12000, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272848] = { honor = 22500, tokens = { {20, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272849] = { honor = 22500, tokens = { {20, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272850] = { honor = 22500, tokens = { {20, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272851] = { honor = 22500, tokens = { {20, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272852] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272853] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272854] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272855] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[272856] = { honor = 12000, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272857] = { honor = 12000, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[272858] = { honor = 22500, tokens = { {20, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[272859] = { honor = 12000, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[273324] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[273325] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[273352] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[273353] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[273355] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[273356] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[273357] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[273358] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[273359] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[273360] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[273361] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[273362] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[273363] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[273364] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[273365] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[273366] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[273367] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[273368] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[273369] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[273370] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[273371] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[273372] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[273373] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[273374] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[273375] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[273377] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[273378] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[273379] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[273380] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[273381] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[273382] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[273383] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[273384] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[273385] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[273386] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[273387] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[273388] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[273443] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[273444] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[273445] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[273447] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[273448] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[273449] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[273450] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[274176] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[274177] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[274178] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[274179] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[274180] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[274181] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[274182] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[274192] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[274193] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[274194] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[274195] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[274196] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[274197] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[274214] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[274215] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[274217] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[274218] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[274219] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[274220] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[274221] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[274222] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[274223] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[274224] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[274225] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[274226] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[274227] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[274228] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[274229] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[274230] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[274231] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[274232] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[274233] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[274244] = { honor = 9350, tokens = { {15, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[274245] = { honor = 9000, tokens = { {15, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[274246] = { honor = 9000, tokens = { {15, "inv_jewelry_necklace_21", 20560} } }
+GQ.Data.vendorCost[274247] = { honor = 6350, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[274256] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[274257] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[274258] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[274259] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[274445] = { copper = 13500, honor = 5250 }
 GQ.Data.vendorCost[274742] = { copper = 3442 }
 GQ.Data.vendorCost[274744] = { copper = 16516 }
 GQ.Data.vendorCost[274747] = { copper = 10322 }
@@ -703,6 +985,16 @@ GQ.Data.vendorCost[274751] = { copper = 29423 }
 GQ.Data.vendorCost[274753] = { copper = 94614 }
 GQ.Data.vendorCost[274757] = { copper = 46779 }
 GQ.Data.vendorCost[274758] = { copper = 109560 }
+GQ.Data.vendorCost[274969] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[275229] = { honor = 2250 }
+GQ.Data.vendorCost[275238] = { honor = 2650 }
+GQ.Data.vendorCost[275239] = { honor = 2250 }
+GQ.Data.vendorCost[275240] = { honor = 1200 }
+GQ.Data.vendorCost[275241] = { honor = 2650 }
+GQ.Data.vendorCost[275242] = { honor = 2650 }
+GQ.Data.vendorCost[275243] = { honor = 1500 }
+GQ.Data.vendorCost[275244] = { honor = 1500 }
+GQ.Data.vendorCost[275437] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
 GQ.Data.vendorCost[276200] = { copper = 27439 }
 GQ.Data.vendorCost[276203] = { copper = 94614 }
 GQ.Data.vendorCost[276204] = { copper = 37989 }
@@ -732,6 +1024,10 @@ GQ.Data.vendorCost[277078] = { copper = 656 }
 GQ.Data.vendorCost[277079] = { copper = 380 }
 GQ.Data.vendorCost[277081] = { copper = 506 }
 GQ.Data.vendorCost[277091] = { copper = 659 }
+GQ.Data.vendorCost[278157] = { honor = 10500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[278158] = { honor = 10500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[278468] = { honor = 10500, tokens = { {10, "inv_misc_rune_14", 274895} } }
+GQ.Data.vendorCost[278469] = { honor = 10500, tokens = { {10, "inv_misc_rune_14", 274895} } }
 GQ.Data.vendorCost[287063] = { copper = 3612, sellers = { ["Frederick Stover"] = 3612, ["Kuna Thunderhorn"] = 3802, ["Landria"] = 3802, ["Railee Thriceforged"] = 3612, ["Rallic Finn"] = 3802 } }
 
 GQ.Data.questChain = {}
@@ -2573,3 +2869,7 @@ GQ.Data.questChain[287073] = 1
 GQ.Data.questChain[275043] = { {94668, "Bloodmaster's Ring"}, {94669, "Pay to Play"}, {94670, "Bloodmaster's Ring"}, {94739, "Bloodmaster's Ring"}, {94962, "Bloodmaster's Ring"}, {94964, "Bloodmaster's Ring"}, {94733, "Our Ogre Friend"}, {94734, "A Boar's Delight"}, {94737, "A Treat for a Friend"}, {94965, "Bloodmaster's Ring"}, {95063, "Bloodmaster's Ring"} }
 GQ.Data.questChain[275044] = { {94668, "Bloodmaster's Ring"}, {94669, "Pay to Play"}, {94670, "Bloodmaster's Ring"}, {94739, "Bloodmaster's Ring"}, {94962, "Bloodmaster's Ring"}, {94964, "Bloodmaster's Ring"}, {94733, "Our Ogre Friend"}, {94734, "A Boar's Delight"}, {94737, "A Treat for a Friend"}, {94965, "Bloodmaster's Ring"}, {95063, "Bloodmaster's Ring"} }
 GQ.Data.questChain[275045] = { {94668, "Bloodmaster's Ring"}, {94669, "Pay to Play"}, {94670, "Bloodmaster's Ring"}, {94739, "Bloodmaster's Ring"}, {94962, "Bloodmaster's Ring"}, {94964, "Bloodmaster's Ring"}, {94733, "Our Ogre Friend"}, {94734, "A Boar's Delight"}, {94737, "A Treat for a Friend"}, {94965, "Bloodmaster's Ring"}, {95063, "Bloodmaster's Ring"} }
+
+GQ.Data.vendorCost[272578] = { honor = 4500, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+
+GQ.Data.vendorCost[272589] = { honor = 4500, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }

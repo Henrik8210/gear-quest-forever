@@ -1,7 +1,8 @@
 # Checks every push to main and every pull request (forks included; the
 # workflow gets a read-only token and no secrets). The release workflow runs
-# the same release metadata check on the tag, then check_gear.py --banned-only.
-# A banned hunt fails that job before the zip is built.
+# the same release metadata check on the tag, then check_gear.py --banned-only
+# and check_gear.py --class-locks-only. A banned hunt, or a piece whose
+# tooltip names another class, fails that job before the zip is built.
 #
 # Run any step locally with the same command. lupa is the only dependency:
 #   pip install lupa
@@ -63,6 +64,8 @@ jobs:
       - name: Translations
         run: python scripts/ci/check_locales.py
 
+      # Ranks, factions, and the Classes: lock. A one-class line ends at a
+      # newline and still locks that class. Premier Dragonhide Helm is Druid.
       - name: Gear lists
         run: python scripts/ci/check_gear.py
 

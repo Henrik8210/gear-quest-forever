@@ -2054,9 +2054,13 @@ function GQ.Data:StripGenericVendorCost(text)
 end
 
 -- copper is the in-game money price. honor is honor points. tokens are
--- {count, icon} or {count, icon, currencyId}. The icon has no
--- Interface\\Icons\\ prefix. A currency id is the third field so the
--- parchment can show that currency's tooltip on the icon.
+-- {count, icon} or {count, icon, id}. The icon has no Interface\\Icons\\
+-- prefix. Honor, a mark, and Tarnished Undermine Real (3469) are buttons
+-- so the tooltip can open. Honor uses the faction honor icon. The id on
+-- a mark is the item. Honor Points are currency 1792.
+local UNDERMINE_REAL = 3469
+local HONOR_CURRENCY = 1792
+
 function GQ.Data:VendorCostLine(entry)
     local row = self.vendorCost and entry and entry.itemId and self.vendorCost[entry.itemId]
     if type(row) ~= "table" then
@@ -2070,10 +2074,28 @@ function GQ.Data:VendorCostLine(entry)
             copper = row.sellers[npc]
         end
     end
-    local parts = {}
+    local segments = {}
+    local hover = false
+    local function addText(text)
+        if not text or text == "" then
+            return
+        end
+        local last = segments[#segments]
+        if last and last.text then
+            last.text = last.text .. text
+        else
+            segments[#segments + 1] = { text = text }
+        end
+    end
+    local function addIcon(icon)
+        segments[#segments + 1] = icon
+        hover = true
+    end
+    addText("Costs ")
     local coins = self:CoinIcons(copper)
     if coins then
-        parts[#parts + 1] = coins
+        addText(coins)
+        addText(" ")
     end
     local honor = tonumber(row.honor)
     if honor and honor > 0 then
@@ -2081,9 +2103,10 @@ function GQ.Data:VendorCostLine(entry)
         local texture = faction == "Horde"
             and "Interface\\PVPFrame\\PVP-Currency-Horde"
             or "Interface\\PVPFrame\\PVP-Currency-Alliance"
-        parts[#parts + 1] = self:HuntIconCount(math.floor(honor), texture)
+        addText(tostring(math.floor(honor)))
+        addIcon({ currencyId = HONOR_CURRENCY, icon = texture })
+        addText(" ")
     end
-    local currency
     if type(row.tokens) == "table" then
         for i = 1, #row.tokens do
             local token = row.tokens[i]
@@ -2092,31 +2115,43 @@ function GQ.Data:VendorCostLine(entry)
             local currencyId = token and tonumber(token[3])
             if count and count > 0 and type(icon) == "string" and icon ~= "" then
                 count = math.floor(count)
-                if currencyId and currencyId > 0 then
-                    -- The icon is a button. The count stays in the sentence.
-                    if currency then
-                        parts[#parts + 1] = self:HuntIconCount(currency.count, currency.icon)
-                    end
-                    currency = {
-                        count = count,
-                        id = currencyId,
+                addText(tostring(count))
+                if currencyId == UNDERMINE_REAL then
+                    addIcon({
+                        currencyId = currencyId,
                         icon = "Interface\\Icons\\" .. icon,
-                    }
-                    parts[#parts + 1] = tostring(count)
+                    })
+                elseif currencyId then
+                    addIcon({
+                        itemId = currencyId,
+                        icon = "Interface\\Icons\\" .. icon,
+                    })
                 else
-                    parts[#parts + 1] = self:HuntIconCount(count, "Interface\\Icons\\" .. icon)
+                    addIcon({ icon = "Interface\\Icons\\" .. icon })
                 end
+                addText(" ")
             end
         end
     end
-    if #parts == 0 then
+    local last = segments[#segments]
+    if last and last.text then
+        last.text = last.text:gsub("%s+$", "")
+        if last.text == "" then
+            segments[#segments] = nil
+        end
+    end
+    if #segments == 0 or (not hover and not coins) then
         return nil
     end
-    if currency then
-        currency.lead = "Costs " .. table.concat(parts, " ")
-        return nil, currency
+    addText(".")
+    if not hover then
+        local text = ""
+        for i = 1, #segments do
+            text = text .. (segments[i].text or "")
+        end
+        return text
     end
-    return "Costs " .. table.concat(parts, " ") .. "."
+    return nil, { segments = segments }
 end
 
 local PVP_RANK_TITLES = {
@@ -4892,7 +4927,14 @@ function GQ.Data:PreviousLevelShownKeys()
     end
     local function addSlot(slotName)
         return withProbe(function()
-            local top = self:GetTopUpgradesForSlot(slotName)
+            -- The hunt list shows Hunts per gear slot, which can be more than
+            -- the three the score bar uses. A rank that was already on that
+            -- longer list is not new this level.
+            local limit = 3
+            if GQ.Log and GQ.Log.HuntsPerSlot then
+                limit = GQ.Log:HuntsPerSlot()
+            end
+            local top = self:GetTopUpgradesForSlot(slotName, limit)
             for j = 1, #top do
                 local key = self:EntryListKey(top[j])
                 if key then

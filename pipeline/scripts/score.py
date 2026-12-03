@@ -68,18 +68,19 @@ def unreleased_content(it):
     return any(part in name for part in UNRELEASED_NAME_PARTS)
 
 def season1_epic_unavailable(it):
-    """Unprefixed Field Marshal, Warlord, Marshal, General, and rank-14 epics.
+    """Rank-titled epics, including the Premier copies.
 
-    Season 1 sells the Premier copy. Rare sets (Champion's, Lieutenant
-    Commander's, Blood Guard's, Legionnaire's, Knight-Lieutenant's,
-    Knight-Captain's, Centurion's, Knight-Champion's), Warsong leggings,
-    and Alterac insignias are not these titles.
+    Season 1 sells the blue Premier sets. A quality-4 piece whose name
+    starts with a rank title is not sold yet. A leading Premier is
+    stripped first, so Premier Knight-Champion's is the same lock as
+    Knight-Champion's. Quality 3 rares stay on season1_rare_unavailable.
+    Warsong leggings and Alterac insignias are not these titles.
     """
     if not it or it.get("quality") != 4:
         return False
     name = it.get("name") or ""
     if name.startswith("Premier "):
-        return False
+        name = name[8:]
     return any(name.startswith(title) for title in SEASON1_LOCKED_EPIC_TITLES)
 
 def season1_rare_unavailable(it, source_type=None):
@@ -157,9 +158,12 @@ if os.path.exists(_TIPS_PATH):
                 title = key[:1] + key[1:].lower()
                 if after.startswith(title) or after.upper().startswith(key):
                     rest = after[len(title):]
-                    if rest == "" or rest[0] in ", " or rest[0].isupper():
+                    # "Classes: Druid" ends at the newline. A comma, a space,
+                    # or the end of the line is the same lock. A newline used
+                    # to fail this test, so a one-class line locked nobody.
+                    if rest == "" or rest[0] in ", \n\r\t" or rest[0].isupper():
                         names.append(key)
-                        after = rest.lstrip(" ,")
+                        after = rest.lstrip(" ,\n\r\t")
                         hit = True
                         break
             if not hit:
@@ -562,8 +566,8 @@ def eligible(it, cls, spec, level, faction, prof, wsubs):
     if src.get("npc") == "Rune Broker":
         return False
     if not src["obtainable"]: return False
-    # Season 1 epic PvP is the Premier line. The unprefixed rank epics stay
-    # in the client for a later season, so a vendor refresh must not score them.
+    # Season 1 sells the blue Premier sets. The rank-titled epics stay out,
+    # including a Premier High Warlord or Premier Grand Marshal copy.
     if season1_epic_unavailable(it): return False
     if season1_rare_unavailable(it, src.get("sourceType")): return False
     # Scarlet Enclave sets and the Ahn'Qiraj signet rings. The client has
@@ -578,9 +582,12 @@ def eligible(it, cls, spec, level, faction, prof, wsubs):
     if ac not in (-1,0) and not (ac & CLASS_BIT[cls]): return False
     # Forever remakes often have AllowableClass -1, but the tooltip says
     # "Classes: Priest". Virtuous Robe must not score for mage/warlock.
-    locked=family_class_lock(it.get("name"), it.get("ilvl") or 0)
+    # The Classes: line is the lock. The set-name fallback is only for a
+    # piece whose tooltip omits that line. Vindicator's Belt says Paladin.
+    # The name used to win first and file it as warrior.
+    locked=TIP_CLASS_LOCK.get(it["id"])
     if not locked:
-        locked=TIP_CLASS_LOCK.get(it["id"])
+        locked=family_class_lock(it.get("name"), it.get("ilvl") or 0)
     if not locked:
         locked=set()
         for n in (it.get("tipClasses") or []):
@@ -871,7 +878,8 @@ HAND_EXCLUDED={15138, 15141, 6730, 2867, 13262, 22589, 22630, 22631, 22632}
 # Forever lists these, but they are spells or QA items rather than gear you can hunt.
 # 280304 Invisible Dagger is spell 1308095, a hidden dummy aura.
 # 24358 is QATest +1000 Spell Dmg Ring. 19503 and 19504 are the 2200 Test swords.
-SPELL_NOT_GEAR={280304, 24358, 19503, 19504}
+# 254679 Stillwind String is a datamined placeholder, quality 0, no source.
+SPELL_NOT_GEAR={280304, 24358, 19503, 19504, 254679}
 
 def hidden_spell_item(it):
     """A hidden spell or an unused placeholder. Not gear a player can hunt."""
@@ -884,7 +892,7 @@ def hidden_spell_item(it):
         return True
     if "(DNT)" in name or "[DNT]" in name:
         return True
-    if name in ("Placeholder", "Invisible Dagger"):
+    if name in ("Placeholder", "Invisible Dagger", "Stillwind String"):
         return True
     low = name.lower()
     # "Test Dagger", "QA Test Ring", "QATest +1000 Spell Dmg Ring".

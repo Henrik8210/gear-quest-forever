@@ -18,8 +18,10 @@ Order
   score.
 Banned
 - The level-30 beta copies (pipeline/data/forever_beta_copies.json), the test
-  items, UNUSED / (DNT) / Placeholder records, and the pieces the rules keep
-  out are never a hunt.
+  items, UNUSED / (DNT) / Placeholder records, every id in
+  forever_absent.json `items`, and the pieces the rules keep out are never
+  a hunt. Core Marksman Rifle and The Perfect Poison rewards are on that
+  list. Upper Blackrock Spire and Blackrock Depths are not.
 - Paladin and warrior have no Horde 1-9 list: both factions are in the Early
   file.
 Tooltips (the Wowhead Forever tip in Data.ForeverAudit)
@@ -32,6 +34,9 @@ Tooltips (the Wowhead Forever tip in Data.ForeverAudit)
 Faction locks
 - An item in quest_faction.json, vendor_side.json or drop_faction.json is only
   on that faction's list.
+Class locks
+- A Wowhead Forever tooltip that says Classes: is only a hunt for those
+  classes. The line ends at a newline, the same way score.py reads it.
 Known answers
 - gear_expectations.json: ranks and facts the rules state. A deliberate
   rescore that moves one updates that file in the same change. An entry with
@@ -44,11 +49,15 @@ Level 60 guides
   A faction with none of the page's pieces, a slot the page leaves empty,
   and a spec with no page, stay on the scorer with no guide mark.
 
-Usage: python scripts/ci/check_gear.py [--banned-only]
+Usage: python scripts/ci/check_gear.py [--banned-only] [--class-locks-only]
 
 --banned-only loads the class catalogs and runs the banned-item check alone.
 The release workflow does that before it zips, so a tag cannot upload while a
 banned item is still a hunt.
+--class-locks-only loads the catalogs and runs the Classes: lock alone. CI
+runs that lock inside the full gear check. The release workflow runs this
+flag before it zips, so a tag cannot upload a piece whose tooltip names
+another class.
 """
 from __future__ import annotations
 
@@ -71,7 +80,8 @@ SOURCE_TYPES = {
     "unobtainable", "unsourced", "vendor", "world_boss", "world_drop",
 }
 TEST_ITEMS = {280304: "Invisible Dagger", 24358: "QATest +1000 Spell Dmg Ring",
-              19503: "2200 Test sword", 19504: "2200 Test sword"}
+              19503: "2200 Test sword", 19504: "2200 Test sword",
+              254679: "Stillwind String"}
 # Rune Broker relics stay out of every hunt list.
 RUNE_BROKER = {
     205420, 208849, 208851, 211472,
@@ -90,6 +100,23 @@ def _unconfirmed_ids() -> set[int]:
     }
 
 
+def _absent_cfg() -> dict:
+    path = DATA / "forever_absent.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _season1_epic_titles() -> tuple[str, ...]:
+    return tuple(_absent_cfg().get("season1LockedEpicTitles") or ())
+
+
+def _absent_item_ids() -> dict[int, str]:
+    # Single ids locked in forever_absent.json. A zone check missed Core
+    # Marksman Rifle (unsourced, no zone) and The Perfect Poison (Silithus).
+    return {int(k): v for k, v in (_absent_cfg().get("items") or {}).items()}
+
+
+SEASON1_EPIC_TITLES = _season1_epic_titles()
+ABSENT_ITEMS = _absent_item_ids()
 UNCONFIRMED = _unconfirmed_ids()
 RECORD_NAME = re.compile(
     r"UNUSED|\(DNT\)|\[DNT\]|Placeholder|^Restored |^DNT |^Test |^QA |^QATest",
@@ -218,6 +245,8 @@ def check_banned(cat: Catalog, fail) -> None:
             name = (facts.get(item) or (None,))[0] or ""
             if item in beta:
                 fail(f"{cls}: {item} {name} is a level-30 beta copy and must not be a hunt")
+            if item in ABSENT_ITEMS:
+                fail(f"{cls}: {item} {name} is locked in forever_absent.json and must not be a hunt")
             if item in TEST_ITEMS:
                 fail(f"{cls}: {item} {TEST_ITEMS[item]} is a test item and must not be a hunt")
             npc = (facts.get(item) or (None,) * 6)
@@ -226,6 +255,11 @@ def check_banned(cat: Catalog, fail) -> None:
                 fail(f"{cls}: {item} {name} is a Rune Broker relic and must not be a hunt")
             if RECORD_NAME.search(name):
                 fail(f"{cls}: {item} {name} is a placeholder record and must not be a hunt")
+            bare = name[8:] if name.startswith("Premier ") else name
+            quality = facts.get(item)
+            q = quality[4] if quality and len(quality) > 4 else None
+            if q in (4, 4.0) and any(bare.startswith(title) for title in SEASON1_EPIC_TITLES):
+                fail(f"{cls}: {item} {name} is a Season 1 rank epic and is not sold yet")
             if item in UNCONFIRMED:
                 source = (facts.get(item) or (None, None))[1]
                 if source != "unsourced":
@@ -274,6 +308,55 @@ def check_tooltips(cat: Catalog, fail, warn) -> None:
     for cls, items in sorted(leftovers.items()):
         warn(f"{cls}: {len(items)} main-hand-only weapons are stored on off-hand lists; "
              f"EntryIsMainHandOnly hides them in game (e.g. {sorted(items)[:5]})")
+
+
+def classes_named_on_tip(tip: str) -> set[str] | None:
+    """The Classes: line, matching pipeline/scripts/score.py. A class at the
+    end of the line is followed by a newline and still counts."""
+    idx = tip.find("Classes:")
+    if idx < 0:
+        return None
+    after = tip[idx + 8:].lstrip()
+    names: list[str] = []
+    keys = sorted((c.upper() for c in CLASSES), key=len, reverse=True)
+    while after:
+        hit = False
+        for key in keys:
+            title = key[:1] + key[1:].lower()
+            if after.startswith(title) or after.upper().startswith(key):
+                rest = after[len(title):]
+                if rest == "" or rest[0] in ", \n\r\t" or rest[0].isupper():
+                    names.append(key)
+                    after = rest.lstrip(" ,\n\r\t")
+                    hit = True
+                    break
+        if not hit:
+            break
+    return set(names) if names else None
+
+
+def check_class_locks(cat: Catalog, fail) -> None:
+    path = DATA / "forever_wowhead" / "hunt_tooltips.json"
+    tips = json.loads(path.read_text(encoding="utf-8"))
+    locks: dict[int, set[str]] = {}
+    for iid, row in tips.items():
+        tip = row.get("tip") if isinstance(row, dict) else row
+        if not tip:
+            continue
+        locked = classes_named_on_tip(tip)
+        if locked:
+            locks[int(iid)] = locked
+    for cls in CLASSES:
+        key = cls.upper()
+        seen: set[int] = set()
+        for item, slot, lo, hi, rank, spec, faction, score, *_ in cat.rows[cls]:
+            locked = locks.get(item)
+            if not locked or key in locked or item in seen:
+                continue
+            seen.add(item)
+            name = (cat.item[cls].get(item) or (None,))[0]
+            who = ", ".join(sorted(c[:1] + c[1:].lower() for c in locked))
+            fail(f"{cls}: {item} {name} says Classes: {who} and is on the {cls} list")
 
 
 def check_factions(cat: Catalog, fail) -> None:
@@ -401,16 +484,24 @@ def main() -> int:
         action="store_true",
         help="Fail if a banned item is still a hunt. The release workflow runs this before upload.",
     )
+    parser.add_argument(
+        "--class-locks-only",
+        action="store_true",
+        help="Fail if a Classes: line is a hunt for another class. The release workflow runs this before upload.",
+    )
     args = parser.parse_args()
     failures: list[str] = []
     warnings: list[str] = []
     cat = Catalog()
-    if not args.banned_only:
+    if not args.banned_only and not args.class_locks_only:
         cat.load_tips()
     for cls in CLASSES:
         cat.load(cls)
-    check_banned(cat, failures.append)
-    if not args.banned_only:
+    if not args.class_locks_only:
+        check_banned(cat, failures.append)
+    if args.class_locks_only or not args.banned_only:
+        check_class_locks(cat, failures.append)
+    if not args.banned_only and not args.class_locks_only:
         check_structure(cat, failures.append)
         check_forever_guides(cat, failures.append)
         check_tooltips(cat, failures.append, warnings.append)
@@ -423,7 +514,12 @@ def main() -> int:
     for line in warnings:
         print(f"WARN {line}")
     total = sum(len(r) for r in cat.rows.values())
-    label = "Banned-item check" if args.banned_only else "Gear lists"
+    if args.class_locks_only:
+        label = "Class-lock check"
+    elif args.banned_only:
+        label = "Banned-item check"
+    else:
+        label = "Gear lists"
     print(f"{label}: {total} hunt rows in {len(CLASSES)} classes, {len(failures)} failures")
     return 1 if failures else 0
 

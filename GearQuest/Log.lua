@@ -2710,6 +2710,7 @@ GQ.Log.HONOR_VENDORS = {
     ["Blood Guard Porung"] = true,
     ["Captain Dirgehammer"] = true,
     ["Captain O'Neal"] = true,
+    ["Creeg Bothunk"] = true,
     ["Doris Volanthius"] = true,
     ["First Sergeant Hola'mahi"] = true,
     ["Gaelden Hammersmith"] = true,
@@ -2740,6 +2741,7 @@ GQ.Log.HONOR_FACTIONS = {
     ["The Defilers"] = true,
     ["The League of Arathor"] = true,
     ["Warsong Outriders"] = true,
+    ["Darkspear Raiders"] = true,
 }
 
 -- Warsong Gulch and Alterac Valley sell the same item to both factions.
@@ -3033,7 +3035,8 @@ function GQ.Log:VendorFlags(entry)
     end
     -- A rank-named piece with no seller still belongs in Honor. The same
     -- prefix on a town vendor (Legionnaire's Leggings, Grunt's Harness) does not.
-    if not honor and (not npc or npc == "") then
+    -- Champion's Girdle is a green world drop. The name is not the rank set.
+    if not honor and entry.sourceType ~= "world_drop" and (not npc or npc == "") then
         local name
         if GQ.Data and GQ.Data.GetItemFact and entry.itemId then
             local fact = GQ.Data:GetItemFact(entry.itemId)
@@ -15047,7 +15050,7 @@ function GQ.Log:EnsureSettingsPage(frame)
     creditsBody:Hide()
     frame.settingsCreditsBody = creditsBody
 
-    local discordInvite = "https://discord.gg/gQSVunBsR"
+    local discordInvite = "https://discord.gg/Rx36kzD4YZ"
 
     local discordHeader = CreateFontStringWithFallback(detail, QUEST_DETAIL_TITLE_FONTS)
     discordHeader:SetPoint("TOPLEFT", creditsBody, "BOTTOMLEFT", 0, -22)
@@ -20379,6 +20382,32 @@ function GQ.Log:EnsureCoordinateWatch()
     self._coordWatch = watch
 end
 
+function GQ.Log:ShowCostIconTooltip(icon)
+    if not icon or not GameTooltip then
+        return
+    end
+    if icon.itemId then
+        GameTooltip:SetOwner(icon, "ANCHOR_RIGHT")
+        GameTooltip.gqSkipScoreHook = true
+        local shown = false
+        if GameTooltip.SetItemByID then
+            local ok = pcall(GameTooltip.SetItemByID, GameTooltip, icon.itemId)
+            shown = ok and true or false
+        end
+        GameTooltip.gqSkipScoreHook = nil
+        if shown then
+            GameTooltip:Show()
+        else
+            GameTooltip:Hide()
+        end
+        if GQ.Data and GQ.Data.RequestItemInfo then
+            GQ.Data:RequestItemInfo(icon.itemId, true)
+        end
+        return
+    end
+    self:ShowCurrencyTooltip(icon)
+end
+
 function GQ.Log:ShowCurrencyTooltip(icon)
     local id = icon and icon.currencyId
     if not id or not GameTooltip then
@@ -20414,6 +20443,116 @@ end
 
 -- The cost line's currency icon is a real button. A |T inside the body
 -- text never receives the mouse, and this scroll child often skips OnEnter.
+local function HideCostIconTip(icon)
+    if not icon or not icon.gqTipShown then
+        return
+    end
+    icon.gqTipShown = false
+    local owner = GameTooltip.GetOwner and GameTooltip:GetOwner()
+    if owner == icon then
+        GameTooltip:Hide()
+    end
+end
+
+function GQ.Log:AcquireCostText(row, index)
+    row.costTexts = row.costTexts or {}
+    local widget = row.costTexts[index]
+    if not widget then
+        widget = CreateFontStringWithFallback(row, QUEST_DETAIL_BODY_FONTS)
+        widget:SetJustifyH("LEFT")
+        widget:SetJustifyV("MIDDLE")
+        widget:SetWordWrap(false)
+        widget:SetTextColor(LORE_TEXT_COLOR[1], LORE_TEXT_COLOR[2], LORE_TEXT_COLOR[3])
+        row.costTexts[index] = widget
+    end
+    return widget
+end
+
+function GQ.Log:AcquireCostIcon(row, index)
+    row.costIcons = row.costIcons or {}
+    local widget = row.costIcons[index]
+    if not widget then
+        widget = CreateFrame("Button", nil, row)
+        widget:SetSize(16, 16)
+        widget:EnableMouse(true)
+        widget:SetFrameLevel((row:GetFrameLevel() or 1) + 5)
+        widget.texture = widget:CreateTexture(nil, "ARTWORK")
+        widget.texture:SetAllPoints()
+        widget:SetScript("OnEnter", function(self)
+            self.gqTipShown = true
+            GQ.Log:ShowCostIconTooltip(self)
+        end)
+        widget:SetScript("OnLeave", function(self)
+            HideCostIconTip(self)
+        end)
+        widget:SetScript("OnUpdate", function(self)
+            if not self:IsShown() then
+                return
+            end
+            if self:IsMouseOver() then
+                if not self.gqTipShown then
+                    self.gqTipShown = true
+                    GQ.Log:ShowCostIconTooltip(self)
+                end
+            elseif self.gqTipShown then
+                HideCostIconTip(self)
+            end
+        end)
+        row.costIcons[index] = widget
+    end
+    return widget
+end
+
+function GQ.Log:HideCostSegments(row)
+    if not row then
+        return
+    end
+    if row.costTexts then
+        for i = 1, #row.costTexts do
+            row.costTexts[i]:Hide()
+        end
+    end
+    if row.costIcons then
+        for i = 1, #row.costIcons do
+            HideCostIconTip(row.costIcons[i])
+            row.costIcons[i]:Hide()
+        end
+    end
+end
+
+function GQ.Log:ReflowCostLine(row)
+    local segments = row and row.segments
+    if not segments then
+        return
+    end
+    local x = 0
+    local textSig = 0
+    local textN, iconN = 0, 0
+    for i = 1, #segments do
+        local seg = segments[i]
+        if seg.text then
+            textN = textN + 1
+            local widget = self:AcquireCostText(row, textN)
+            widget:ClearAllPoints()
+            widget:SetPoint("LEFT", row, "LEFT", x, 0)
+            local width = widget:GetStringWidth() or 0
+            textSig = textSig + width
+            if width < 1 then
+                width = 8
+            end
+            x = x + width
+        else
+            iconN = iconN + 1
+            local widget = self:AcquireCostIcon(row, iconN)
+            widget:ClearAllPoints()
+            widget:SetPoint("LEFT", row, "LEFT", x, 0)
+            x = x + 18
+        end
+    end
+    row:SetWidth(math.max(18, x))
+    row.gqTextSig = textSig
+end
+
 function GQ.Log:LayoutDetailCurrency(currency, afterText)
     local frame = self.frame
     if not frame or not frame.detailBody then
@@ -20476,6 +20615,23 @@ function GQ.Log:LayoutDetailCurrency(currency, afterText)
                 end
             end
         end)
+        row:SetScript("OnUpdate", function(self)
+            if not self.segments or not self:IsShown() then
+                return
+            end
+            local sig = 0
+            local textN = 0
+            for i = 1, #self.segments do
+                if self.segments[i].text then
+                    textN = textN + 1
+                    local widget = self.costTexts and self.costTexts[textN]
+                    sig = sig + (widget and widget:GetStringWidth() or 0)
+                end
+            end
+            if sig > 0 and sig ~= self.gqTextSig then
+                GQ.Log:ReflowCostLine(self)
+            end
+        end)
         frame.detailCurrency = row
     end
     local tail = frame.detailCurrencyTail
@@ -20489,7 +20645,9 @@ function GQ.Log:LayoutDetailCurrency(currency, afterText)
     end
     if not currency then
         if row then
+            row.segments = nil
             row:Hide()
+            self:HideCostSegments(row)
             if row.icon and row.icon.gqTipShown then
                 row.icon.gqTipShown = false
                 local owner = GameTooltip.GetOwner and GameTooltip:GetOwner()
@@ -20508,18 +20666,50 @@ function GQ.Log:LayoutDetailCurrency(currency, afterText)
     row:ClearAllPoints()
     row:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 0, -2)
     row:SetSize(260, 18)
-    row.label:SetText(currency.lead or "")
     row:Show()
-    local textWidth = row.label:GetStringWidth() or 0
-    if textWidth < 8 then
-        textWidth = 52
+    self:HideCostSegments(row)
+    if currency.segments then
+        row.segments = currency.segments
+        row.label:SetText("")
+        row.label:Hide()
+        row.icon:Hide()
+        row.dot:Hide()
+        local textN, iconN = 0, 0
+        for i = 1, #currency.segments do
+            local seg = currency.segments[i]
+            if seg.text then
+                textN = textN + 1
+                local widget = self:AcquireCostText(row, textN)
+                widget:SetText(seg.text)
+                widget:Show()
+            else
+                iconN = iconN + 1
+                local widget = self:AcquireCostIcon(row, iconN)
+                widget.texture:SetTexture(seg.icon)
+                widget.currencyId = seg.currencyId
+                widget.itemId = seg.itemId
+                widget:Show()
+            end
+        end
+        self:ReflowCostLine(row)
+    else
+        row.segments = nil
+        row.label:Show()
+        row.icon:Show()
+        row.dot:Show()
+        row.label:SetText(currency.lead or "")
+        local textWidth = row.label:GetStringWidth() or 0
+        if textWidth < 8 then
+            textWidth = 52
+        end
+        row.icon:ClearAllPoints()
+        row.icon:SetPoint("LEFT", row, "LEFT", textWidth + 2, 0)
+        row.icon.texture:SetTexture(currency.icon)
+        row.icon.currencyId = currency.id
+        row.icon.itemId = nil
+        row.dot:ClearAllPoints()
+        row.dot:SetPoint("LEFT", row.icon, "RIGHT", 0, 0)
     end
-    row.icon:ClearAllPoints()
-    row.icon:SetPoint("LEFT", row, "LEFT", textWidth + 2, 0)
-    row.icon.texture:SetTexture(currency.icon)
-    row.icon.currencyId = currency.id
-    row.dot:ClearAllPoints()
-    row.dot:SetPoint("LEFT", row.icon, "RIGHT", 0, 0)
     frame.detailBodyEnd = row
     if afterText and afterText ~= "" and tail then
         tail:ClearAllPoints()
@@ -20614,6 +20804,8 @@ function GQ.Log:ApplyEntryDetail(entry)
         local previousEnd = bodyEnd
         bodyEnd = currencyAt - 1
         afterCurrency = joinLines(lines, currencyAt, previousEnd)
+    elseif currencyAt and lines.currency and lines.currency.segments then
+        -- Honor, marks, and Tarnished Undermine Real are buttons on the cost row.
     elseif currencyAt and lines.currency and lines.currency.lead then
         -- A craft row already splits the body. Keep the price in that text.
         local currency = lines.currency

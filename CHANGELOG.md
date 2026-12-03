@@ -2,55 +2,109 @@
 
 Forked from [GearQuest](https://github.com/Henrik8210/gear-quest) `v0.1.1-beta.3-bcc` for **World of Warcraft: Forever**.
 
-## v1.4.5
+## v1.4.6
+
+The log header reads **GearQuest Forever v1.4.6**. `/reload` after the update.
+
+Raids that are not open are off the hunt lists, including pieces that were filed as outdoor drops. Stillwind String is gone. A piece labeled (PvP) is a battleground or rank purchase. Premier Dragonhide Helm is druid only.
+
+### Raids that are not open
+
+**Who:** Every class and spec, Alliance and Horde. The pieces below were on level 60 lists. Blackrock Spire, Blackrock Depths, and the other dungeons stay.
+
+**What you see:** These leave the hunt, the rank list, and the (i) list. The next real piece takes their number.
+
+**The Perfect Poison** starts in Silithus and needs Kurinnaxx and High Priest Venoxis. These six stay out: **Fahrad's Reloading Repeater**, **Doomulus Prime**, **The Thunderwood Poker**, **Ravenholdt Slicer**, **Shivsprocket's Shiv**, and **Simone's Cultivating Hammer**.
+
+**Naxxramas** stays out. **Seal of the Damned** and **Warmth of Forgiveness** are the Four Horsemen chest. They were stored as Bottle of Disease in Ashenvale. **Ring of the Eternal Flame** drops from Dread Creeper. It was stored as an Eastern Plaguelands world drop, and it was finger rank 1 for fire mage. **Atiesh** stays out.
+
+**Temple of Ahn'Qiraj** stays out. **Ritssyn's Ring of Chaos** and **Gloves of the Immortal** drop from Vekniss Soldier. The ring was stored as a Silithus world drop, and it was finger rank 2 for frost mage. **Ritssyn's Wand of Bad Mojo** is Baron Rivendare in Stratholme and stays.
+
+**Molten Core** crafts that were still showing are out, including **Core Marksman Rifle**. The rifle had no zone stored, so it had been left on the list.
+
+World bosses stay off: **Azuregos**, **Lord Kazzak**, **Emeriss**, **Lethon**, **Taerar**, and **Ysondre**, and the Silithus lords and colossi.
+
+**What stays:** Upper and Lower Blackrock Spire, including **For The Horde!** (**Blackhand's Breadth**, **Mark of Tyranny**, **Eye of the Beast**). Blackrock Depths, including **A Taste of Flame** from Bael'Gar (**Shaleskin Cape**, **Wyrmhide Spaulders**, **Valconian Sash**). **Drakefire Amulet** from General Drakkisath. **The Brood of Onyxia** in Dustwallow Marsh. Dire Maul, Scholomance, Stratholme, Sunken Temple, and the Deadmines. Horde can still loot Edwin VanCleef. Horde still cannot pick up The Defias Brotherhood (**Tunic of Westfall**, **Staff of Westfall**, **Chausses of Westfall** stay Alliance).
+
+### Stillwind String
+
+**Who:** Hunter ranged, and warrior ranged at 60. Rogue had the bow in the item list.
+
+**What you see:** **Stillwind String** is gone. It is a datamined placeholder, quality 0, with no source. It is the same kind of record as the other test items.
+
+### Class lock and Season 1
+
+**Who:** Hunter, for the helm. Every class that was seeing a Season 1 epic rank title, including a Premier copy.
+
+**What you see:** **Premier Dragonhide Helm** says Classes: Druid. It is a druid hunt. Leather does not put it on a hunter. The blue Premier sets stay: Plate, Beasthide, Chainmail, Dreadweave, Lunarhide, and Dreamhide, from Sergeant Major Clate or First Sergeant Hola'mahi. The epic rank titles stay off, including a name that starts with Premier. Knight-Champion's is Alliance. Centurion's is Horde.
+
+### Vindicator's Belt
+
+**Who:** Paladin and warrior, both factions, level 60 waist.
+
+**What you see:** **Vindicator's Belt** says Classes: Paladin. It is a paladin hunt. It leaves the warrior list, and the warrior ranks close up. Pix Xizzix in Stranglethorn Vale sells it.
+
+### PvP labels
+
+**Who:** Beast Mastery hunter, and every class that hunts these pieces. Both factions. Cowboy reported this on a level 32 hunter.
+
+**What you see:** **Rune of Duty** is labeled (PvP). The required level 40 piece and the level 20 copy both need Friendly with your Warsong Gulch faction. Alliance and Horde both keep the hunt. The pins stay Illiyana Moonblaze and Kelm Hargunth.
+
+**Relentless Raider's Seal** and **Darkspear Voodoo Seal** are labeled (PvP). Creeg Bothunk sells them for Darkspear Raiders. That is the required level 33 pair and the required level 48 pair.
+
+**Champion's Girdle of the Falcon** is not labeled (PvP). It is a green world drop in Stranglethorn Vale, required level 41. The name is not the rank set.
+
+**New at this level** means that piece just entered the hunts shown at the level on screen, inside Hunts per gear slot. It is not the item's required level. A piece that was already inside that count says Since level N.
+
+### v1.4.5
 
 The log header reads **GearQuest Forever v1.4.5**. `/reload` after the update.
 
 Pix Xizzix in Booty Bay prices his gear in Tarnished Undermine Real, and hovering the coin shows that currency. The lookup (i) tooltip is one heading per spec and faction. Bloodmaster's Ring is Horde. A few pins and the Crimson Silk pieces match the game.
 
-### Tarnished Undermine Real
+#### Tarnished Undermine Real
 
 **Who:** Both factions, anyone hunting gear Pix Xizzix sells in Booty Bay. Ranger's Belt is the piece players asked about.
 
 **What you see:** The parchment says **Costs** and the amount, with the tarnished coin. Hovering the coin shows the Tarnished Undermine Real tooltip. Belts are 100, including **Ranger's Belt**. Rings and cloaks are 75. Relics are 50. **Adaptive Combat Assistant**, **Weakness Analyzer**, **Serenity Field**, and **Defender's Grip Stabilizer** are 125. **Libram of Holy Alacrity** and **Totem of Thunder** are 15, and those two name Pix Xizzix. The pin is Pix Xizzix in Stranglethorn Vale.
 
-### Lookup ranks
+#### Lookup ranks
 
 **Who:** Anyone who opens Lookup and hovers the (i) on a result, especially a class with many specs.
 
 **What you see:** One heading per spec and faction, such as **Beast Mastery - Alliance**, and the ranks on the lines under that heading: rank 4 at 30, rank 7 at 32. The tooltip is wider. It is no longer one line for every level band.
 
-### Bloodmaster's Ring
+#### Bloodmaster's Ring
 
 **Who:** Horde, every class that can wear the rings. The report was latray.
 
 **What you see:** **Bloodmaster's Ring**, **Bloodsport Band**, and **Ogre Horn Ring** are Horde only. The required level stays 40. The pin is **Clugfist** in Riverglades, where the chain starts. The parchment lists the eleven steps from that first Bloodmaster's Ring through Pay to Play and Our Ogre Friend to the turn-in. Alliance does not see them, and the ranks close up.
 
-### Black Mageweave Shoulders
+#### Black Mageweave Shoulders
 
 **Who:** Tailors, both factions. The report was 0xlevi.
 
 **What you see:** The pins are **Daryl Stack** in Hillsbrad Foothills, **Meilosh** in Felwood, and **Timothy Worthington** in Dustwallow Marsh. The hunt no longer points at the Stormwind and Orgrimmar trainers.
 
-### Maw of Min'loth
+#### Maw of Min'loth
 
 **Who:** Both factions. The report was thraynemolko.
 
 **What you see:** The zone is **The Drowned City**. No personal spawn is published, so the pin is the dungeon entrance in Stranglethorn Vale, the same door as the other hunts there.
 
-### Rune of Perfection
+#### Rune of Perfection
 
 **Who:** Both factions, from level 20. The report was overlover.
 
 **What you see:** The parchment asks for Friendly with your own battleground faction. Alliance sees Silverwing Sentinels. Horde sees Warsong Outriders. Get it now uses that same standing. Both factions still have the hunt.
 
-### Crimson Silk
+#### Crimson Silk
 
 **Who:** Mage, priest, and warlock, both factions.
 
 **What you see:** **Crimson Silk Vest** and **Crimson Silk Pantaloons** use the green Forever stats. The vest is 49 armor, 10 intellect, and 12 damage and healing. The pantaloons are 45 armor, 13 intellect, and 8 damage and healing. Those classes were scored again from those stats.
 
-### Donations
+#### Donations
 
 **Jerome** is on the donators list, under Bugri.
 

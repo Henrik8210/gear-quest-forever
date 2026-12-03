@@ -966,4 +966,6 @@ GQ.Data.vendorSide = {
     [277052] = "Alliance",
     [277053] = "Alliance",
     [277054] = "Alliance",
+    [272578] = "Horde",
+    [272589] = "Horde",
 }

@@ -5,6 +5,58 @@ Player-edited stat weights (not built): [CURSOR-NOTE-PLAYER-WEIGHTS.md](CURSOR-N
 This folder is the **authoring asset**. Players never see it. CurseForge zips
 ignore `pipeline/` (`.pkgmeta`). The addon ships `GearQuest/_generated/*.lua`.
 
+### 3 Dec 2026 — read this before a rescore
+
+The same rules are written again in [DATA_RULES.md](../../docs/DATA_RULES.md)
+at the top. Read that block, then the function it names, then the item.
+
+`obtainable` false is `sources.json` only. The hunt leaves the addon when
+`python score_all.py` finishes in `pipeline/scripts` and the catalogs are
+copied. Ranks close in that pass. Lock `forever_absent.json` and run
+`apply_forever_absent.py` before that command. One pass.
+
+Closed raids are only `absentRaids`. Upper Blackrock Spire and Lower
+Blackrock Spire are Blackrock Spire. For The Horde! stays. Blackrock Depths
+is a dungeon. A Taste of Flame is Bael'Gar and stays. Drakefire Amulet is
+General Drakkisath in Blackrock Spire and stays. The Brood of Onyxia in
+Dustwallow Marsh stays. Atal'Hakkar is the Sunken Temple.
+
+World bosses stay off the hunt lists: Azuregos, Lord Kazzak, Emeriss,
+Lethon, Taerar, and Ysondre. Seal of the Damned (23025) and Warmth of
+Forgiveness (23027) are the Four Horsemen chest in Naxxramas. The stored
+source says Bottle of Disease in Ashenvale. Ring of the Eternal Flame
+(23237) drops from Dread Creeper and stays out. Ritssyn's Ring of Chaos
+(21836) and Gloves of the Immortal (21888) drop from Vekniss Soldier in
+the Temple of Ahn'Qiraj and stay out. Ritssyn's Wand of Bad Mojo is
+Stratholme and stays. Stillwind String (254679) is a datamined placeholder,
+quality 0, with no source. It is a test item and stays out. Atiesh stays out until
+Naxxramas is open. The Perfect Poison starts in
+Silithus and needs Kurinnaxx and High Priest Venoxis. Fahrad's Reloading Repeater (22347) and the other five rewards stay
+out. The pickup zone is not the gate. Core Marksman Rifle (18282) was
+unsourced with an empty zone and still needs Molten Core. The id is the
+lock. `scripts/ci/check_gear.py` fails when an id in `forever_absent.json`
+`items` is a hunt.
+
+`Classes: Druid` ends at the newline. That line wins over the set-name
+fallback. Premier Dragonhide Helm (272471) is a
+druid hunt. Vindicator's Belt (272404) says `Classes: Paladin`. The name
+used to file it as warrior. The tooltip wins. It is a paladin hunt. A quality-4 name strips a leading `Premier ` before the
+rank-title test. Knight-Champion's is Alliance. Centurion's is Horde. Side
+None does not put a rank title on both factions.
+
+When a raid opens, take only that name off `absentRaids` and put it in
+`openRaids`. The script reads `absentRaids`. On 9 December 2026 that is
+Barrow Deeps, Hyjal Summit, and Onyxia's Lair. The other raids stay listed.
+Also delete the single ids that exist only for the raid that opened:
+Quel'Serrar (18348), For All To See (18403, 18404, 18406), Onyxia Scale
+Cloak (15138), and Hyjal trash (274560). Chromatic Cloak (18509) and the
+other chromatic pieces also need Blackwing Lair, so they stay. The Perfect
+Poison stays until Ahn'Qiraj and Zul'Gurub are open. Run
+`apply_forever_absent.py`, then `apply_client_missing.py --refresh` on the
+new client build, then one `score_all.py`. Gear the client build does not
+have stays out. Barrow Deeps has no gear rows stored yet. New Forever loot
+is ingested after the name is off the list.
+
 ## Philosophy: damage, then survive, then endure
 
 Leveling BiS is not a raid spreadsheet. The model answers “what should I hunt
@@ -70,34 +122,45 @@ start another.
 `forever_bis.json`. Removing a hunt only hides that row. The piece stays
 on the rank list and the 0–100 score does not move.
 
-### Season 1 PvP stays the Premier line
+### Season 1 sells the blue Premier sets
 
-Season 1 sells the **Premier** epic armor and the **Premier** rank-14
-weapons. `Premier Grand Marshal's Longsword` (272693) stays on the Alliance
-lists. The matching Premier High Warlord weapons stay on the Horde lists.
+Season 1 sells the blue Premier armor: Premier Plate, Beasthide, Chainmail,
+Dreadweave, Lunarhide, and Dreamhide. Those stay. They are quality 3, and
+Sergeant Major Clate and First Sergeant Hola'mahi sell them.
 
-The unprefixed epics are not sold yet. `forever_absent.json`
+The rank-titled epics are not sold yet. `forever_absent.json`
 `season1LockedEpicTitles` is the lock: `High Warlord's`, `Grand Marshal's`,
-`Field Marshal's`, `Warlord's`, `Marshal's`, `General's`.
-`score.py` `season1_epic_unavailable` drops a quality-4 item whose name
-starts with one of those titles. A name that starts with `Premier ` is the
-Season 1 piece and stays. Do not delete a title because the Wowhead page
-still exists. Do not put `Field Marshal's Plate Helm` (16478), `Warlord's
-Plate Headpiece` (16542), or the rest of that unprefixed epic line back
-into a catalog, a guide page, or `forever_absent.json` `items` removal
-until a later season sells them. When that season is live, remove the
-title from `season1LockedEpicTitles` and rescore. Until then a scrape, an
-ingest, and a rescore keep the skip.
+`Field Marshal's`, `Lieutenant Commander's`, `Knight-Champion's`,
+`Knight-Captain's`, `Warlord's`, `Marshal's`, `General's`, `Legionnaire's`,
+`Centurion's`, and `Champion's`. `Knight-Champion's` is checked as its own
+title, so it is not treated as the Horde title `Champion's`.
+`score.py` `season1_epic_unavailable` and `apply_forever_absent.py` drop a
+quality-4 item whose name starts with one of those titles. A leading
+`Premier ` is stripped first, so `Premier High Warlord's Blade`,
+`Premier Knight-Champion's Chainmail Boots`, and
+`Premier Centurion's Chain Sabatons` stay out with `Field Marshal's Plate Helm`
+(16478). Do not delete a title because the Wowhead page still exists. Do not
+put that epic line back into a catalog, a guide page, or a
+`forever_absent.json` `items` removal until a later season sells them. When
+that season is live, remove the title from `season1LockedEpicTitles` and
+rescore. Until then a scrape, an ingest, and a rescore keep the skip.
 
-Rare PvP sets are not those titles. They keep the classic names:
-Champion's, Lieutenant Commander's, Blood Guard's, Legionnaire's,
-Knight-Lieutenant's, Knight-Captain's, Centurion's, and Knight-Champion's.
+The same words on a quality-3 piece are the rare sets, not this lock.
+They keep the classic names: Champion's, Lieutenant Commander's, Blood
+Guard's, Legionnaire's, Knight-Lieutenant's, Knight-Captain's, Centurion's,
+and Knight-Champion's.
 They are bought with Honor. `apply_pvp_vendors.py` still knows which rank
 a title is. That map must not invent a required rank on a rare set, and it
 must not be used as a reason to bring the locked epics back. Warsong Gulch
 leggings, Alterac insignias, tabards, mounts, and trinkets keep the classic
 names and their rank when the tooltip states one. The hunt row and the
 rank list label every Honor piece (PvP), at every level.
+Champion's Girdle (7546), including of the Falcon, is a green world drop.
+The name is not the rank set, so it is not labeled (PvP). Rune of Duty
+(21567, 21568) keeps both Warsong Gulch standings and is labeled (PvP).
+Relentless Raider's Seal (272062, 272060) and Darkspear Voodoo Seal
+(272059, 272061) are Creeg Bothunk and Darkspear Raiders, and they are
+labeled (PvP). Cowboy reported those four.
 
 Plans are the start of a crafted hunt. **Plans: Lionheart Helm** drop from
 **Ferra** in Dire Maul, not from a Lower Blackrock Spire boss. The pin is
@@ -578,10 +641,20 @@ rule change, run `python pipeline/scripts/rescore_hunter_shaman.py` (all nine
 despite the name; `GQ_NO_GUIDES=1` keeps the old Classic guide files out and
 still applies `guides/forever_bis.json`). Pass a class name to do one.
 
-**Class lock uses historical set names, then the tip.** Deathmist is warlock,
-Virtuous is priest, even when Forever omits `Classes:`. Names only gate class;
-stats always come from the Forever tip. `score.py` `family_class_lock` then
-`TIP_CLASS_LOCK`.
+**Class lock is the tooltip line `Classes:`.** `allowClass` `-1` does not open
+the piece, and the armor type does not either. Premier Dragonhide Helm (272471)
+says `Classes: Druid`. It is a druid hunt. Leather does not put it on a hunter
+list, and the same line locks every other class the same way. A class name at
+the end of the line counts. The next character is a newline. `Classes: Druid`
+is Druid only. A comma or a space separates names, so `Classes: Warrior, Paladin`
+is both, and the last name still counts when the line ends. `score.py` reads
+that line into `TIP_CLASS_LOCK`. `family_class_lock` still locks a classic set
+name when Forever omits the line. Deathmist is warlock, Virtuous is priest, at
+item level 50 and above. Names only gate class. Stats always come from the
+Forever tip. `scripts/ci/check_gear.py` fails when a catalog lists a piece
+whose tooltip names another class. CI runs that inside **Gear lists** on every
+push and pull request. The release job runs `check_gear.py --class-locks-only`
+before the zip. A failure uploads nothing.
 
 ## Item facts come from Wowhead Forever hunt tips
 
@@ -1765,7 +1838,7 @@ those world drops.
 
 Run `python pipeline/scripts/apply_unconfirmed.py`. An unconfirmed item moves to the `unsourced` source, which the log labels **Unsourced** and starts hidden. The stored instructions, zone, npc, and pins stay, and the old type is kept in `unconfirmedFrom`, so a later crawl that no longer flags it puts it back. The hover says Wowhead Forever marks the item unconfirmed (`GQ.Data.unconfirmed`, `Data.Unconfirmed.generated.lua`). The same pass copies Wowhead's item set id onto an item whose stored `itemset` is 0. Every piece with an item set gets the **(Set piece)** label in `payload.py`. Only Embrace of the Viper, Defias, Scarlet, and Rotmender carry bonus text and a set score package.
 
-Run `python pipeline/scripts/apply_forever_absent.py` before the rescore. `pipeline/data/forever_absent.json` lists the raids the client has rows for that are not in the game (Molten Core, Blackwing Lair, Zul'Gurub, both Ahn'Qiraj raids, Naxxramas, Hyjal Summit, Barrow Deeps, Zul'Aman, and the Scarlet Enclave), the reputations that go with them (Brood of Nozdormu, Zandalar Tribe), and single ids with the reason. `openRaids` stays empty until 8 December 2026. Hyjal Summit and Barrow Deeps are the first raids, and they are not open yet. `unreleasedNames` is Signet Ring of the Bronze Dragonflight (The Path of the Protector, the Conqueror, and the Invoker). `unreleasedNameParts` is Inquisition, Fireleaf, and Waywatcher, the Scarlet Enclave token sets Bryon Steelblade sells. The client already has some Inquisition pieces. Those names stay out anyway. A boss drop, trash, rare, vendor, or quest reward filed in one of those raids, or dropped by a boss `bossNpcs` files there, gets `obtainable` false and `absentRaid`. A world drop keeps its row. Onyx Shredder Plate, Drake-scale Vest, and Gutrender are not Zul'Gurub mobs. They drop in Stranglethorn Vale, from Venture Co. Shredder, Mosh'Ogg Lord, and Mosh'Ogg Warmonger. The zone is locked there. Wowhead files it as Zul'Gurub. Single ids: Ice Barbed Spear, Bloodseeker, and Wand of Biting Cold (a choice from Hero of the Stormpike and Hero of the Frostwolf after the Alterac Valley battle quests; those battle quests pay gold and reputation; the weapon quests require level 58), Sageblade and Persuader (the plans drop only in those raids), Thunderfury, the Treasure of the Timeless One weapons, The Only Prescription, and the test items. Remove a raid from `absentRaids` when it opens and run the script again; its rows come back. Onyxia's Lair is not open yet. The first raids are 8 December 2026. Until then a hunt is a dungeon or Blackrock Spire. Boss drop Other stays out: the green dragons, Lord Kazzak, Azuregos, the Silithus lords and colossi, Ivus, and a boss with no instance. Named bosses of Zul'Farrak, Razorfen Downs, Stratholme, Scholomance, Dire Maul, or Blackrock Spire are filed in that dungeon when the zone was empty. The Lord of Blackrock, For All To See, and Quel'Serrar stay out. The Brood of Onyxia in Dustwallow Marsh stays.
+Run `python pipeline/scripts/apply_forever_absent.py` before the rescore. `pipeline/data/forever_absent.json` lists the raids the client has rows for that are not in the game (Molten Core, Blackwing Lair, Zul'Gurub, both Ahn'Qiraj raids, Naxxramas, Hyjal Summit, Barrow Deeps, Zul'Aman, and the Scarlet Enclave), the reputations that go with them (Brood of Nozdormu, Zandalar Tribe), and single ids with the reason. `openRaids` stays empty until 8 December 2026. Hyjal Summit and Barrow Deeps are the first raids, and they are not open yet. `unreleasedNames` is Signet Ring of the Bronze Dragonflight (The Path of the Protector, the Conqueror, and the Invoker). `unreleasedNameParts` is Inquisition, Fireleaf, and Waywatcher, the Scarlet Enclave token sets Bryon Steelblade sells. The client already has some Inquisition pieces. Those names stay out anyway. A boss drop, trash, rare, vendor, or quest reward filed in one of those raids, or dropped by a boss `bossNpcs` files there, gets `obtainable` false and `absentRaid`. A world drop keeps its row. Onyx Shredder Plate, Drake-scale Vest, and Gutrender are not Zul'Gurub mobs. They drop in Stranglethorn Vale, from Venture Co. Shredder, Mosh'Ogg Lord, and Mosh'Ogg Warmonger. The zone is locked there. Wowhead files it as Zul'Gurub. Single ids: Ice Barbed Spear, Bloodseeker, and Wand of Biting Cold (a choice from Hero of the Stormpike and Hero of the Frostwolf after the Alterac Valley battle quests; those battle quests pay gold and reputation; the weapon quests require level 58), Sageblade and Persuader (the plans drop only in those raids), Thunderfury, the Treasure of the Timeless One weapons, The Only Prescription, and the test items. Remove a raid from `absentRaids` when it opens and run the script again; its rows come back. Onyxia's Lair is not open yet. The first raids are 8 December 2026. Until then a hunt is a dungeon or Blackrock Spire. Boss drop Other stays out: the green dragons, Lord Kazzak, Azuregos, the Silithus lords and colossi, Ivus, and a boss with no instance. Named bosses of Zul'Farrak, Razorfen Downs, Stratholme, Scholomance, Dire Maul, or Blackrock Spire are filed in that dungeon when the zone was empty. The Lord of Blackrock, For All To See, and Quel'Serrar stay out. The Brood of Onyxia in Dustwallow Marsh stays. Upper Blackrock Spire is Blackrock Spire, a dungeon, and Blackrock Depths is a dungeon. For The Horde! stays. A Taste of Flame is Bael'Gar in Blackrock Depths and stays. The Perfect Poison starts in Silithus and needs Kurinnaxx in the Ruins of Ahn'Qiraj and High Priest Venoxis in Zul'Gurub. Fahrad's Reloading Repeater (22347), Doomulus Prime (22348), The Thunderwood Poker (22377), Ravenholdt Slicer (22378), Shivsprocket's Shiv (22379), and Simone's Cultivating Hammer (22380) stay out. A quest whose pickup is outdoors stays out when its objective names a raid in `absentRaids`.
 
 Then run `python pipeline/scripts/apply_client_missing.py`. Wowhead Forever lists items the game client cannot load: `GetItemInfo` fails, and the hover could only show the stored tip with the red "This game client does not have it yet" lines. Those items stay out of the addon. `pipeline/data/client_missing.json` holds the list and the client build it was taken from. An item is in the client when that build's ItemSparse table (wago.tools) has the row, or the installed client's `Cache/ADB/enUS/DBCache.bin` holds a valid ItemSparse hotfix for it. An Item row alone is not enough, and the server answers those hotfix requests as invalid. Build 1.60.1.70938 is missing 10009 catalog items, 684 of them hunts: the Season of Discovery PvP rank sets, the Inquisition, Fireleaf, and Waywatcher sets, Baron Charr's Sceptre, and Abomination Skin Leggings among them. Each row gets `clientMissing` (the build) and `obtainable` false. The rows stay in `items.json` and `sources.json`. After a client patch, run it with `--refresh` (the installed build, or `--build`), then run `apply_forever_absent.py` again before the rescore. An item the new build has leaves the missing list. The Inquisition pieces the client already loads were never on that list. A Scarlet Enclave name, the Bronze Dragonflight signet, and anything still in `absentRaids` stays out. The red lines stay for anything the list does not catch.
 
