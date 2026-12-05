@@ -115,9 +115,22 @@ def _absent_item_ids() -> dict[int, str]:
     return {int(k): v for k, v in (_absent_cfg().get("items") or {}).items()}
 
 
+def _locked_source_types() -> dict[int, str]:
+    # A hunt revision can keep the real source while Wowhead still says
+    # unconfirmed. The three chromatic quest rewards are that case.
+    path = DATA / "hunt_revisions.json"
+    rows = json.loads(path.read_text(encoding="utf-8")).get("items") or {}
+    return {
+        int(k): (row.get("lock") or {}).get("sourceType")
+        for k, row in rows.items()
+        if (row.get("lock") or {}).get("sourceType")
+    }
+
+
 SEASON1_EPIC_TITLES = _season1_epic_titles()
 ABSENT_ITEMS = _absent_item_ids()
 UNCONFIRMED = _unconfirmed_ids()
+LOCKED_SOURCE = _locked_source_types()
 RECORD_NAME = re.compile(
     r"UNUSED|\(DNT\)|\[DNT\]|Placeholder|^Restored |^DNT |^Test |^QA |^QATest",
     re.I,
@@ -260,10 +273,12 @@ def check_banned(cat: Catalog, fail) -> None:
             q = quality[4] if quality and len(quality) > 4 else None
             if q in (4, 4.0) and any(bare.startswith(title) for title in SEASON1_EPIC_TITLES):
                 fail(f"{cls}: {item} {name} is a Season 1 rank epic and is not sold yet")
-            if item in UNCONFIRMED:
-                source = (facts.get(item) or (None, None))[1]
-                if source != "unsourced":
-                    fail(f"{cls}: {item} {name} is Unconfirmed and must stay on the Unsourced filter")
+            source = (facts.get(item) or (None, None))[1]
+            locked = LOCKED_SOURCE.get(item)
+            if locked and source != locked:
+                fail(f"{cls}: {item} {name} source is {source}, and the hunt revision locks {locked}")
+            elif item in UNCONFIRMED and not locked and source != "unsourced":
+                fail(f"{cls}: {item} {name} is Unconfirmed and must stay on the Unsourced filter")
     for path in GENERATED.glob("Data.*.generated.lua"):
         if re.match(r"Data\.(Paladin|Warrior)\.Horde\.1to9", path.name):
             fail(f"{path.name} must not exist: paladin and warrior 1-9 is the Early file")
