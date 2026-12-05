@@ -2879,6 +2879,156 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Boots of Elements, Kilt of Elements and Pauldrons of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
+    "3235": {
+      "name": "Ring of Scorn",
+      "reportedBy": "Henrik",
+      "date": "2026-12-05",
+      "where": "Discord",
+      "verifiedInGame": false,
+      "wowheadSays": "The series on A Husband's Revenge starts at The Engraved Ring (440), then Raleigh and the Undercity (441).",
+      "kept": "The Decrepit Ferry (438), The Dead Fields (437), Rot Hide Clues (439), The Engraved Ring (440), Raleigh and the Undercity (441), A Husband's Revenge (530). High Executor Hadrec offers The Engraved Ring after Rot Hide Clues. The pin stays the Sepulcher at 43.4, 40.8, where The Decrepit Ferry starts.",
+      "lock": {}
+    },
+    "3454": {
+      "name": "Reconnaissance Boots",
+      "reportedBy": "Henrik",
+      "date": "2026-12-05",
+      "where": "Discord",
+      "verifiedInGame": false,
+      "wowheadSays": "The Dead Fields was stored as a quest with no prequest.",
+      "kept": "The Decrepit Ferry (438), then The Dead Fields (437). The same Sepulcher start as Ring of Scorn.",
+      "lock": {}
+    },
+    "14146": {
+      "name": "Gloves of Spell Mastery",
+      "reportedBy": "Henrik",
+      "date": "2026-12-05",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Pattern: Gloves of Spell Mastery (14511) requires Tailoring (295). The item tooltip names no dropper. The profession row's focus is a Loom.",
+      "kept": "The Tailoring pattern drops from Gordok Brute in Dire Maul, Scholomance Handler and Risen Construct in Scholomance, Blackhand Summoner and Firebrand Invoker in Blackrock Spire, Venom Belcher in Stratholme, and Legashi Slayer in Azshara. Crafted at a Loom. Pins are those dungeon entrances.",
+      "lock": {"sourceType": "world_drop"}
+    },
+    "15058": {
+      "name": "Stormshroud Shoulders",
+      "reportedBy": "Henrik",
+      "date": "2026-12-05",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Pattern: Stormshroud Shoulders (15764) requires Leatherworking (270) and Elemental Leatherworking. Dropped by Son of Arkkoroc.",
+      "kept": "The Leatherworking pattern drops from Son of Arkkoroc in Azshara. This is pattern 15764. Pattern: Stormshroud Gloves is 21548.",
+      "lock": {"sourceType": "rare_npc", "npc": "Son of Arkkoroc", "zone": "Azshara"}
+    },
+    "15063": {
+      "name": "Devilsaur Gauntlets",
+      "reportedBy": "Henrik",
+      "date": "2026-12-05",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Pattern: Devilsaur Gauntlets (15758) requires Leatherworking (265) and Tribal Leatherworking. Dropped by Devilsaur, drop chance 0.82%. The profession row has one vendor.",
+      "kept": "The pattern drops from Devilsaur in Un'Goro Crater. Nergal at Marshal's Refuge (43, 7) also sells it for 2 gold 20 silver.",
+      "lock": {"sourceType": "world_drop", "npc": "Devilsaur", "zone": "Un'Goro Crater"}
+    },
+    "21278": {
+      "name": "Stormshroud Gloves",
+      "reportedBy": "Henrik",
+      "date": "2026-12-05",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Pattern: Stormshroud Gloves (21548) requires Leatherworking (290) and Elemental Leatherworking. The tooltip names no dropper. The profession focus is a Sewing Machine.",
+      "kept": "The pattern drops from The Windreaver in Silithus and Princess Tempestria in Winterspring. Crafted at a Sewing Machine.",
+      "lock": {"sourceType": "rare_npc", "npc": "The Windreaver", "zone": "Silithus"}
+    },
+    "287022": {
+      "name": "Spaulders of Containment",
+      "reportedBy": "Henrik",
+      "date": "2026-12-05",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "The item tooltip names no dropper.",
+      "kept": "Dungeon trash in Alcaz Prison. The pin is the Dustwallow Marsh entrance, the same door as the other Alcaz hunts.",
+      "lock": {"sourceType": "raid_trash", "zone": "Alcaz Prison"}
+    },
+    "279253": {
+      "name": "Outlaw's Collar",
+      "reportedBy": "Henrik",
+      "date": "2026-12-05",
+      "where": "in chat",
+      "verifiedInGame": true,
+      "wowheadSays": "Pattern: Outlaw's Collar (279302) requires Leatherworking (300) and teaches the craft. The item tooltip names no dropper. The pattern is not a trainer recipe. The craft requires 3 Malleable Essence of Nature.",
+      "kept": "Out of the addon until 9 December 2026. Malleable Essence of Nature (274030) says it is acquired from disenchanting items from Hyjal Summit or Barrow Deeps. Every other craft that requires that reagent is locked the same way in forever_absent.json.",
+      "lock": {}
+    },
+    "286646": {
+      "name": "Gill's Gills",
+      "reportedBy": "Henrik",
+      "date": "2026-12-05",
+      "where": "in chat",
+      "verifiedInGame": true,
+      "wowheadSays": "Dropped by Gill. The creature tooltip is a rare elite and lists no coordinates.",
+      "kept": "Gill is a rare in The Drowned City. The pin is the Stranglethorn Vale entrance. Gill is not an absent boss.",
+      "lock": {"sourceType": "rare_npc", "npc": "Gill", "zone": "The Drowned City"}
+    },
+    "286649": {
+      "name": "Tidebound Dagger",
+      "reportedBy": "Henrik",
+      "date": "2026-12-05",
+      "where": "in chat",
+      "verifiedInGame": true,
+      "wowheadSays": "Dropped by Gill. The creature tooltip is a rare elite and lists no coordinates.",
+      "kept": "Gill is a rare in The Drowned City. The pin is the Stranglethorn Vale entrance. Gill is not an absent boss.",
+      "lock": {"sourceType": "rare_npc", "npc": "Gill", "zone": "The Drowned City"}
+    },
+    "14554": {
+      "name": "Cloudkeeper Legplates",
+      "reportedBy": "Henrik",
+      "date": "2026-12-05",
+      "where": "in chat",
+      "verifiedInGame": true,
+      "wowheadSays": "The Forever item tooltip names no dropper. The stored source said Colossus of Zora, Colossus of Regal, and Colossus of Ashi.",
+      "kept": "World drop from elites around level 55-63. The Silithus colossi are not the source, and those pins are gone.",
+      "lock": {"sourceType": "world_drop"}
+    },
+    "12895": {
+      "name": "Breastplate of the Chromatic Flight",
+      "reportedBy": "Henrik",
+      "date": "2026-12-05",
+      "where": "in chat",
+      "verifiedInGame": true,
+      "wowheadSays": "Quest 5166. Bring Jeziba 1 Chromatic Carapace, 10 Brilliant Chromatic Scales, 10 Blood of Heroes, and 10 Frayed Abomination Stitchings. The quest level is 60.",
+      "kept": "Awbee in Upper Blackrock Spire starts it after Gyth drops the Chromatic Carapace. The pin is the Blackrock Spire entrance. Blackwing Lair and Onyxia are not required.",
+      "lock": {"sourceType": "quest_reward", "questName": "Breastplate of the Chromatic Flight"}
+    },
+    "12903": {
+      "name": "Legguards of the Chromatic Defier",
+      "reportedBy": "Henrik",
+      "date": "2026-12-05",
+      "where": "in chat",
+      "verifiedInGame": true,
+      "wowheadSays": "Quest 5167, Legplates of the Chromatic Defier. Bring Jeziba 1 Chromatic Carapace, 10 Brilliant Chromatic Scales, 10 Blood of Heroes, and 5 Skin of Shadow.",
+      "kept": "The same Upper Blackrock Spire start as the breastplate. The pin is the Blackrock Spire entrance.",
+      "lock": {"sourceType": "quest_reward", "questName": "Legplates of the Chromatic Defier"}
+    },
+    "12945": {
+      "name": "Legplates of the Chromatic Defier",
+      "reportedBy": "Henrik",
+      "date": "2026-12-05",
+      "where": "in chat",
+      "verifiedInGame": true,
+      "wowheadSays": "Quest 5167. Bring Jeziba 1 Chromatic Carapace, 10 Brilliant Chromatic Scales, 10 Blood of Heroes, and 5 Skin of Shadow.",
+      "kept": "The same Upper Blackrock Spire start as the breastplate. The pin is the Blackrock Spire entrance.",
+      "lock": {"sourceType": "quest_reward", "questName": "Legplates of the Chromatic Defier"}
+    },
+    "22385": {
+      "name": "Titanic Leggings",
+      "reportedBy": "Henrik",
+      "date": "2026-12-05",
+      "where": "in chat",
+      "verifiedInGame": true,
+      "wowheadSays": "Plans: Titanic Leggings (22388) requires Blacksmithing (300) and Armorsmith. The pattern tooltip names no dropper. Reagents are 12 Arcanite Bar, 20 Enchanted Thorium Bar, 10 Essence of Earth, and 2 Flask of the Titans.",
+      "kept": "The pattern drops from Crimson Gallant in Stratholme. The pin stays the Stratholme entrance. Ahn'Qiraj is not required.",
+      "lock": {"sourceType": "raid_trash", "npc": "Crimson Gallant", "zone": "Stratholme"}
+    },
     "227024":     {
       "name": "Chain of The Five Thunders",
       "reportedBy": "Henrik",

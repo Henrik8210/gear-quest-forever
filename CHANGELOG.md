@@ -2,7 +2,105 @@
 
 Forked from [GearQuest](https://github.com/Henrik8210/gear-quest) `v0.1.1-beta.3-bcc` for **World of Warcraft: Forever**.
 
-## v1.4.6
+## v1.4.7
+
+The log header reads **GearQuest Forever v1.4.7**. `/reload` after the update.
+
+A Stats button sits beside Filter. The equipped compare tooltip names the worn piece and shows its GearQuest rank. At level 60 the dungeon filters name the three raids that open on 9 December, and they are not hunts yet. Hunts that can be done today are back. Crafts that need Hyjal Summit or Barrow Deeps are off the lists.
+
+### Stats
+
+**Who:** Every class and spec, Alliance and Horde, at the level on screen.
+
+**What you see:** **Stats** sits after Filter and before Play style. The menu lists the stats on the current hunt list, including the jackpot line of a random suffix such as of the Monkey. Unchecking a stat hides the hunts that have it. Rank numbers and the (i) list stay. The paper doll and the score bar do not follow this filter. A chance-on-hit proc is not the Hit stat. The button reads Stats* while any listed stat is off. The choice is remembered for that class and spec, and a filter set while simulating is remembered only for that simulated spec.
+
+### Equipped compare
+
+**Who:** Anyone holding Shift on a piece of gear, or looking at the character sheet.
+
+**What you see:** The worn piece's tooltip shows the same GearQuest block as the piece you are hovering: the header, the rank, and the index. Rings say Ring 1 or Ring 2. Trinkets say Trinket 1 or Trinket 2. The weaker worn piece says it is the one a new piece replaces.
+
+### Both rings and both trinkets can read 100
+
+**Who:** Every class. Vetrax reported this.
+
+**What you see:** On the 0–100 GearQuest index, the best ring and the second-best ring both read 100. The same is true for trinkets. Other slots are unchanged: one best piece reads 100.
+
+### Raids on 9 December
+
+**Who:** Level 60, every class. Below 60 the block is hidden.
+
+**What you see:** At the bottom of Boss drop, and again at the bottom of Dungeon & Raid trash, a grey block says **Available from Dec. 9th**. Under it, not as checkboxes: **Barrow Deeps (10-player)**, **Hyjal Summit (20-player)**, and **Onyxia's Lair (40-player)**. Nothing from those raids is a hunt yet. Onyxia's stored loot stays off the lists. Barrow Deeps has no gear stored yet. The old Hyjal vendor sets are not Forever loot.
+
+### Hunts that are back
+
+**Who:** The classes that can wear each piece. Both factions, except where the quest is Horde.
+
+**Gill's Gills** and **Tidebound Dagger** drop from Gill, a rare in The Drowned City. The pin is the Stranglethorn Vale entrance. Gill's Gills is a trinket from 35. Tidebound Dagger is a frost-spell dagger, so it ranks for a mage.
+
+**Cloudkeeper Legplates** are a world drop from elites around level 55–63, required level 57. Plate legs, so warrior and paladin. The Silithus colossi are not the source, and those pins are gone.
+
+**Breastplate of the Chromatic Flight**, **Legguards of the Chromatic Defier**, and **Legplates of the Chromatic Defier** are Jeziba's quests, required level 57. Awbee in Upper Blackrock Spire starts them after Gyth drops the Chromatic Carapace. The pin is the Blackrock Spire entrance. The materials come from Blackrock Spire, Scholomance, Stratholme, and the Plaguelands. Legplates of the Chromatic Defier stays Horde. Chromatic Cloak stays out. It still needs Blackwing Lair.
+
+**Titanic Leggings** are Blacksmithing 300 and Armorsmith, required level 55. The pattern drops from Crimson Gallant in Stratholme. The pin is that entrance. Plate legs, so warrior and paladin.
+
+### Crafts that wait for 9 December
+
+**Who:** Level 60 lists that were showing these as a trainer craft. Leatherworking, Blacksmithing, Tailoring, Enchanting, and Engineering.
+
+**What you see:** They leave the hunt, the rank list, and the (i) list. The next real piece takes their number. The reagent is **Malleable Essence of Nature**, and that tooltip says it comes from disenchanting Hyjal Summit or Barrow Deeps items.
+
+**Outlaw's Collar** is one of them. It is not a trainer recipe. The pattern is Bind on Pickup and needs a Sewing Machine, and the craft needs three of that essence.
+
+The same lock covers the rest of that craft list: Elderwild, Eternity Pauldrons, Tranquil Wristguards, Mourning Handguards, Grovekeeper, Grimstitch, Spiritcaller, Wildstalker, Justice, Glory, Conviction, Manaflare, Demonheart, Ironwood Blade, Forest Defender's Axe, Greenhammer, Evergreen Shield, Depleted Thorium Sabatons, Heavy Thorium Gauntlets, Azerothium Legplates, Robes of Fiery Devastation, Fel Cape, Cloak of Earth and Sky, Mana-infused Cord, Rime-encrusted Boots, Torch of Light, the librams, totems, and idols of that craft, and Hyper Deluxe Sniper Rifle Mk XVII.
+
+### Retribution
+
+**Who:** Retribution paladin, both factions, every level.
+
+**What you see:** The off hand stays empty. Shields and held items are not on that hunt. Holy and Shockadin still keep a shield beside the two-hander. Protection stays one-hand and shield.
+
+### Sources players can follow
+
+**Who:** The classes that hunt these pieces.
+
+**Pristine Scorpid Leggings** say the Leatherworking pattern drops from Spectral Researcher in Scholomance. The pin is that entrance.
+
+**Devilsaur Gauntlets** drop as a pattern from Devilsaur in Un'Goro Crater. Nergal at Marshal's Refuge also sells the pattern for 2 gold 20 silver. Tribal Leatherworking.
+
+**Stormshroud Gloves** drop as a pattern from The Windreaver in Silithus and Princess Tempestria in Winterspring. Elemental Leatherworking, at a Sewing Machine. **Stormshroud Shoulders** drop as a pattern from Son of Arkkoroc in Azshara. **Stormshroud Pants** are gone. The pattern names no dropper and no seller.
+
+**Gloves of Spell Mastery** name the pattern drops: Gordok Brute in Dire Maul, Scholomance Handler and Risen Construct in Scholomance, Blackhand Summoner and Firebrand Invoker in Blackrock Spire, Venom Belcher in Stratholme, and Legashi Slayer in Azshara. Crafted at a Loom. The pins are those dungeon entrances.
+
+**Wit's Edge** is made with a Scroll of Wit on the Witchblade. The Witchblade drops from Darkmaster Gandling in Scholomance.
+
+**Crownroar Chestplate** drops from Snowtalon, Vitrix, and King Op in Shaper's Terrace. The pin is the Un'Goro entrance.
+
+**Alcaz Prison** trash: Compound Gloves, Defias Enforcer's Mask, Defias Enforcer's Chest, Defias Enforcer's Prowlers, and Spaulders of Containment. The pin is the Dustwallow Marsh entrance.
+
+**Ring of Scorn** (Horde) lists the chain from The Decrepit Ferry through The Dead Fields, Rot Hide Clues, The Engraved Ring, and Raleigh and the Undercity, then A Husband's Revenge. The pin stays High Executor Hadrec at the Sepulcher. **Reconnaissance Boots** start at the same ferry.
+
+### New at this level
+
+**Who:** Anyone simulating a level, including a Beast Mastery hunter looking at the next level. Cowboy reported this.
+
+**What you see:** **New at this level** means that piece just entered the hunts shown at the level on screen, inside Hunts per gear slot. Simulating the next level changes the line to **Since level N** when the piece was already inside that count. N is that first shown level, not the required level.
+
+### Spanish suffixes
+
+**Who:** The Spanish (Spain) client.
+
+**What you see:** Wrath suffixes say cólera. Hammer of Wrath stays Martillo de ira.
+
+### Addon list
+
+GearQuest is in the addon compartment on the minimap, beside the other compartment icons. Clicking it opens the log.
+
+### Donations
+
+**Ehmantel** is on the donators list, under Jerome.
+
+### v1.4.6
 
 The log header reads **GearQuest Forever v1.4.6**. `/reload` after the update.
 

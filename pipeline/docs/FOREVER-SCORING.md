@@ -49,8 +49,16 @@ When a raid opens, take only that name off `absentRaids` and put it in
 Barrow Deeps, Hyjal Summit, and Onyxia's Lair. The other raids stay listed.
 Also delete the single ids that exist only for the raid that opened:
 Quel'Serrar (18348), For All To See (18403, 18404, 18406), Onyxia Scale
-Cloak (15138), and Hyjal trash (274560). Chromatic Cloak (18509) and the
-other chromatic pieces also need Blackwing Lair, so they stay. The Perfect
+Cloak (15138), and Hyjal trash (274560). Chromatic Cloak (18509) still needs the scales from Onyxia and Blackwing Lair, so it
+stays. Breastplate of the Chromatic Flight (12895), Legguards of the Chromatic
+Defier (12903), and Legplates of the Chromatic Defier (12945) are Jeziba's
+quests. Awbee in Upper Blackrock Spire starts them after Gyth drops the
+Chromatic Carapace. They stay. Wowhead still marks those three unconfirmed.
+The locked source type is quest_reward, and a re-emit keeps that type. Cloudkeeper Legplates (14554) are a world drop
+from elites around level 55-63, not the Silithus colossi. They stay. Titanic
+Leggings (22385) are Blacksmithing 300 and Armorsmith. The pattern drops from
+Crimson Gallant in Stratholme. They stay. Gill is a rare in The Drowned City.
+Gill's Gills (286646) and Tidebound Dagger (286649) stay. Malleable Essence of Nature (274030) is acquired from disenchanting items from Hyjal Summit or Barrow Deeps. Every craft that requires it stays out until those raids are open, including Outlaw's Collar (279253). The Perfect
 Poison stays until Ahn'Qiraj and Zul'Gurub are open. Run
 `apply_forever_absent.py`, then `apply_client_missing.py --refresh` on the
 new client build, then one `score_all.py`. Gear the client build does not
@@ -1138,6 +1146,10 @@ After the active spec is warm, the other specs' rank lists are built one spec an
 
 - **Armor types** sits on the hunt list footer, to the right of Hunts per gear slot. The button is a quarter of the list width, the hunts bar takes the rest, and the button's right edge lines up with the hunt list. An (i) sits at the left of that bar. Hovering it names Hunts per gear slot and says the list updates when you let go. The words are not painted on the bar. Mage, warlock, and priest wear cloth only, so those classes keep the full bar and no button. A simulated class follows the class on screen, and the footer updates when that class changes. The menu lists Cloth, Leather, Mail, and Plate, and only a type on the current hunt list after the source filter, the play style, and Hunts per gear slot. Unchecking a type hides those pieces on Head, Shoulder, Chest, Wrist, Hands, Waist, Legs, and Feet. The checkbox stays. Weapons, shields, cloaks, jewelry, relics, and ranged stay. Rank numbers and the (i) list stay the unfiltered order. The paper doll and the score bar do not follow this filter. The choice is remembered per class and spec, and a filter set while simulating is remembered only for that simulated spec. The button reads Armor types* while any listed type is off. An armor slot with nothing left is not listed.
 
+**Stats** sits on the hunt list header, after Filter and before Play style. The menu lists the stats that are on the current hunt list after the source filter and the play style, including the jackpot line of a random suffix. Unchecking a stat hides the hunts that have it. Rank numbers and the (i) list stay the unfiltered order. The paper doll and the score bar do not follow this filter. A chance-on-hit proc is not the Hit stat. "+Hit" and "chance to hit" are. The button reads Stats* while any listed stat is off. The choice is remembered per class and spec, and a filter set while simulating is remembered only for that simulated spec.
+
+At level 60, the Boss drop flyout and the Dungeon & Raid trash flyout end with a grey block. It is not a checkbox. The header is Available from Dec. 9th, then Barrow Deeps (10-player), Hyjal Summit (20-player), and Onyxia's Lair (40-player). Below 60 the block is hidden. Those three raids stay in `absentRaids` until that day. Turning the names on is a later change: take only those names off `absentRaids`, delete the single ids that exist only for them, delete the Malleable Essence of Nature crafts, ingest the new Forever loot, then one `score_all.py`. The Onyxia rows stored today are not hunts. Barrow Deeps has no gear rows yet. The 85 Hyjal rows stored under that zone are the old item-level 146 sets sold by Tydormu, and the scorer does not treat those as Forever loot.
+
 The source **Filter** closes on a click outside the menu. The Profession
   flyout closes when the cursor leaves both the row and the flyout. Boss drop
   has the same flyout, but only for dungeons that have a boss-drop hunt in
@@ -2048,7 +2060,7 @@ Hand for a shield spec. Fury does not list a shield. Before Dual Wield at
 20 the off hand is empty. From 20 the off hand is a One-Hand or Off Hand
 weapon, the same split as a rogue (`UsesRogueWeaponHands`). A shield kept
 from before 20 does not stay on that list (`hand_still_legal` in
-`score.py`). Protection paladin never lists a two-hander. The main hand is a one-hander and the off hand is the shield. The Two-hand box is not offered, and a saved check does not bring a two-hander back onto the hunt, the rank list, or the paper doll. A weapon the client equips as two-hand stays off those lists. Holy,
+`score.py`). Protection paladin never lists a two-hander. The main hand is a one-hander and the off hand is the shield. Retribution does not list a shield or a held off-hand. Only two-handers are on that hunt. The Two-hand box is not offered, and a saved check does not bring a two-hander back onto the hunt, the rank list, or the paper doll. A weapon the client equips as two-hand stays off those lists. Holy,
 Shockadin, Elemental, and Restoration start with both styles on.
 
 **Source filter.** `EntrySourceAllowed` used to return `not hidden[src]`.

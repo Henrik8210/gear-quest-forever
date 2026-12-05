@@ -594,26 +594,28 @@ local function ShowEquippedCompare(entry)
     end
 
     local tips = {}
+    local rows = {}
     for _, invSlot in ipairs(GQ.Data:GetInventorySlots(entry.slot)) do
         if #tips >= 2 then
             break
         end
-        if GetInventoryItemLink("player", invSlot) then
+        local worn = GetInventoryItemLink("player", invSlot)
+        if worn then
             local tip = _G["ShoppingTooltip" .. (#tips + 1)]
             if tip and tip.SetInventoryItem then
                 tip.gqScoreLineAdded = nil
                 tip.gqEnchantAdded = nil
                 tip.gqScoreBusy = nil
+                tip.gqCompareNoted = nil
                 tip:SetOwner(GameTooltip, "ANCHOR_NONE")
                 tip:SetInventoryItem("player", invSlot)
-                if GQ.Data.AddGearScoreToItemTooltip then
-                    GQ.Data:AddGearScoreToItemTooltip(tip)
-                end
-                tip:AddLine(L["Currently equipped"], 1, 0.82, 0)
-                tip:Show()
+                rows[#rows + 1] = { tip = tip, link = worn, slot = invSlot }
                 tips[#tips + 1] = tip
             end
         end
+    end
+    if GQ.Data.NoteEquippedCompareTips then
+        GQ.Data:NoteEquippedCompareTips(rows)
     end
 
     if #tips == 0 then
@@ -2622,6 +2624,14 @@ GQ.Log.DUNGEON_FILTERS = {
     "Zul'Gurub",
 }
 
+-- Closed until 9 December 2026. Shown grey at the bottom of the boss and
+-- trash flyouts at level 60. They are not checkboxes.
+GQ.Log.COMING_RAIDS = {
+    "Barrow Deeps (10-player)",
+    "Hyjal Summit (20-player)",
+    "Onyxia's Lair (40-player)",
+}
+
 -- A few instance bosses are stored under the entrance zone, or with no zone.
 -- The flyout still files them with the instance.
 GQ.Log.BOSS_DUNGEON = {
@@ -2643,6 +2653,7 @@ GQ.Log.BOSS_DUNGEON = {
     ["Bolt"] = "Shaper's Terrace",
     ["Snowtalon"] = "Shaper's Terrace",
     ["Vitrix"] = "Shaper's Terrace",
+    ["King Op"] = "Shaper's Terrace",
     ["Nanaya"] = "Shaper's Terrace",
     ["Izha'Rel and Tor'Rel"] = "Shaper's Terrace",
     ["Withermaw"] = "Blackmaw Hold",
@@ -5364,6 +5375,343 @@ function GQ.Log:ArmorPassesFilter(entry, slotName)
     return self:ArmorTypeChecked(kind)
 end
 
+-- Stats the hunt list can hide. The label is an existing GQ.L key.
+-- Fact names are the stored item row. Words are the suffix range.
+GQ.Log.StatFilterOrder = {
+    { key = "str", label = "Strength" },
+    { key = "agi", label = "Agility" },
+    { key = "sta", label = "Stamina" },
+    { key = "int", label = "Intellect" },
+    { key = "spi", label = "Spirit" },
+    { key = "ap", label = "Attack power" },
+    { key = "rap", label = "Ranged attack power" },
+    { key = "feralAp", label = "Feral attack power" },
+    { key = "sp", label = "Spell power" },
+    { key = "heal", label = "Healing" },
+    { key = "spHoly", label = "Holy spell power" },
+    { key = "spFire", label = "Fire spell power" },
+    { key = "spFrost", label = "Frost spell power" },
+    { key = "spNature", label = "Nature spell power" },
+    { key = "spArcane", label = "Arcane spell power" },
+    { key = "spShadow", label = "Shadow spell power" },
+    { key = "hit", label = "Hit" },
+    { key = "crit", label = "Critical strike" },
+    { key = "haste", label = "Haste" },
+    { key = "expertise", label = "Expertise" },
+    { key = "armor", label = "Armor" },
+    { key = "health", label = "Health" },
+    { key = "hp5", label = "Health per 5" },
+    { key = "mana", label = "Mana" },
+    { key = "mp5", label = "Mana per 5" },
+    { key = "defense", label = "Defense" },
+    { key = "dodge", label = "Dodge" },
+    { key = "parry", label = "Parry" },
+    { key = "blockRating", label = "Block" },
+    { key = "blockValue", label = "Block value" },
+    { key = "resist", label = "Resistance" },
+}
+
+GQ.Log.StatFilterFacts = {
+    str = { "str" },
+    agi = { "agi" },
+    sta = { "sta" },
+    int = { "int" },
+    spi = { "spi" },
+    ap = { "ap" },
+    rap = { "rap" },
+    feralAp = { "feralAp" },
+    sp = { "sp", "damageDone", "spSchool" },
+    heal = { "heal" },
+    spHoly = { "spHoly" },
+    spFire = { "spFire" },
+    spFrost = { "spFrost" },
+    spNature = { "spNature" },
+    spArcane = { "spArcane" },
+    spShadow = { "spShadow" },
+    hit = { "hit", "spellHit", "hitRanged" },
+    crit = { "crit", "spellCrit", "critRanged" },
+    haste = { "haste", "spellHaste" },
+    expertise = { "expertise" },
+    armor = { "armor" },
+    health = { "health" },
+    hp5 = { "hp5" },
+    mana = { "mana" },
+    mp5 = { "mp5" },
+    defense = { "defense" },
+    dodge = { "dodge" },
+    parry = { "parry" },
+    blockRating = { "blockRating" },
+    blockValue = { "blockValue" },
+    resist = {
+        "resist", "resistShadow", "resistFire", "resistFrost", "resistNature", "resistArcane",
+        "shadowResist", "fireResist", "frostResist", "natureResist", "arcaneResist",
+    },
+}
+
+GQ.Log.StatFilterPhrases = {
+    { "ranged attack power", "rap" },
+    { "feral attack power", "feralAp" },
+    { "nature spell power", "spNature" },
+    { "arcane spell power", "spArcane" },
+    { "shadow spell power", "spShadow" },
+    { "frost spell power", "spFrost" },
+    { "fire spell power", "spFire" },
+    { "holy spell power", "spHoly" },
+    { "attack power", "ap" },
+    { "spell power", "sp" },
+    { "health per 5", "hp5" },
+    { "mana per 5", "mp5" },
+    { "block value", "blockValue" },
+    { "critical strike", "crit" },
+}
+
+GQ.Log.StatFilterWords = {
+    strength = "str", agility = "agi", stamina = "sta", intellect = "int", spirit = "spi",
+    healing = "heal", hit = "hit", haste = "haste", expertise = "expertise", armor = "armor",
+    defense = "defense", dodge = "dodge", parry = "parry", block = "blockRating",
+    resistance = "resist", critical = "crit", crit = "crit",
+    str = "str", agi = "agi", sta = "sta", int = "int", spi = "spi", ap = "ap", rap = "rap",
+    heal = "heal", sp = "sp",
+    spholy = "spHoly", spfire = "spFire", spfrost = "spFrost", spnature = "spNature",
+    sparcane = "spArcane", spshadow = "spShadow",
+    feralap = "feralAp", mp5 = "mp5", hp5 = "hp5",
+}
+
+function GQ.Log:StatFilterRecord()
+    if not GearQuestForeverDB then
+        return nil
+    end
+    GearQuestForeverDB.settings = GearQuestForeverDB.settings or {}
+    GearQuestForeverDB.settings.statFilter = GearQuestForeverDB.settings.statFilter or {}
+    local store = GearQuestForeverDB.settings.statFilter
+    local classFile = (GQ.GetEffectiveClass and GQ:GetEffectiveClass()) or "?"
+    local spec = (GQ.GetEffectiveSpec and GQ:GetEffectiveSpec()) or "?"
+    local simulating = GQ.IsPreviewEnabled and GQ:IsPreviewEnabled()
+    local key = (simulating and "sim:" or "play:") .. classFile .. ":" .. spec
+    local rec = store[key]
+    if not rec then
+        rec = {}
+        store[key] = rec
+    end
+    return rec
+end
+
+function GQ.Log:StatChecked(key)
+    local rec = self:StatFilterRecord()
+    if not rec or rec[key] == nil then
+        return true
+    end
+    return rec[key] and true or false
+end
+
+function GQ.Log:EntryStatSet(entry)
+    if not entry or not entry.itemId then
+        return nil
+    end
+    local id = tostring(entry.itemId) .. "\0" .. tostring(entry.suffixId or entry.suffix or "")
+    self._entryStatCache = self._entryStatCache or {}
+    local cached = self._entryStatCache[id]
+    if cached then
+        return cached
+    end
+    local found = {}
+    local facts = GQ.Log.StatFilterFacts
+    local itemId = tonumber(entry.itemId) or entry.itemId
+    local function absorbRow(row)
+        if type(row) ~= "table" or not facts then
+            return
+        end
+        for key, names in pairs(facts) do
+            for i = 1, #names do
+                local value = row[names[i]]
+                if type(value) == "number" and value ~= 0 then
+                    found[key] = true
+                    break
+                end
+            end
+        end
+    end
+    local function absorbText(text)
+        if type(text) ~= "string" or text == "" then
+            return
+        end
+        -- "Chance on hit: fires a cannonball" is a proc. "+1 hit" and
+        -- "chance to hit" are the Hit stat.
+        local lower = text:lower():gsub("on hit", "on proc")
+        local phrases = GQ.Log.StatFilterPhrases
+        for i = 1, #phrases do
+            if lower:find(phrases[i][1], 1, true) then
+                found[phrases[i][2]] = true
+            end
+        end
+        local words = GQ.Log.StatFilterWords
+        for token in lower:gmatch("[%a%d]+") do
+            local key = words[token]
+            if key then
+                found[key] = true
+            end
+        end
+    end
+    local fact = GQ.Data and GQ.Data.GetItemFact and GQ.Data:GetItemFact(itemId)
+    absorbRow(fact)
+    if GQ.Data and GQ.Data.itemStats then
+        absorbRow(GQ.Data.itemStats[itemId] or GQ.Data.itemStats[entry.itemId])
+    end
+    absorbText(entry.suffixRange)
+    absorbText(entry.proc)
+    absorbText(fact and fact.proc)
+    -- An empty read from before the stat rows load must not stick.
+    if next(found) or (GQ.Data and GQ.Data.itemStats) then
+        self._entryStatCache[id] = found
+    end
+    return found
+end
+
+function GQ.Log:StatsOnList(force)
+    if self._collectingStats then
+        return self._statTypes or {}
+    end
+    -- Hunt rows store the equip line. The numbers live in the item-stats
+    -- addon, which a normal spec does not load. Load it before the menu
+    -- decides the list has no stats.
+    if GQ.Data and GQ.Data.EnsureItemStats and not GQ.Data.itemStats then
+        GQ.Data:EnsureItemStats()
+        self._entryStatCache = nil
+        self._statTypesKey = nil
+    end
+    local key = (self.GetActiveListCacheContextKey and self:GetActiveListCacheContextKey() or "")
+        .. "|" .. tostring(self:HuntsPerSlot())
+    -- An empty menu cached before the hunt rows existed stays empty. Opening
+    -- the menu always reads the list again.
+    if not force and self._statTypesKey == key and self._statTypes and self._statTypesExamined then
+        return self._statTypes
+    end
+    self._collectingStats = true
+    self._statTypes = {}
+    local found = {}
+    local examined = 0
+    local function note(entry)
+        if not entry or not entry.itemId then
+            return
+        end
+        examined = examined + 1
+        local stats = self:EntryStatSet(entry)
+        if stats then
+            for statKey in pairs(stats) do
+                found[statKey] = true
+            end
+        end
+    end
+    local rows = self.listRows
+    if rows then
+        for i = 1, #rows do
+            local row = rows[i]
+            if row and row.entry then
+                note(row.entry)
+            end
+        end
+    end
+    local cache = self._slotRankCache
+    if cache then
+        for _, list in pairs(cache) do
+            if type(list) == "table" then
+                for i = 1, #list do
+                    note(list[i])
+                end
+            end
+        end
+    end
+    if examined == 0 and GQ.Data and GQ.Data.GetSlotsForClass and GQ.GetEffectiveClass then
+        local classFile = GQ:GetEffectiveClass()
+        local slots = classFile and GQ.Data:GetSlotsForClass(classFile)
+        if slots then
+            for i = 1, #slots do
+                local list = self.GetActiveSlotListEntries and self:GetActiveSlotListEntries(slots[i])
+                if list then
+                    for j = 1, #list do
+                        note(list[j])
+                    end
+                end
+            end
+        end
+    end
+    local rec = self:StatFilterRecord()
+    if rec then
+        for statKey, value in pairs(rec) do
+            if value == false then
+                found[statKey] = true
+            end
+        end
+    end
+    local order = {}
+    for i = 1, #GQ.Log.StatFilterOrder do
+        local row = GQ.Log.StatFilterOrder[i]
+        if found[row.key] then
+            order[#order + 1] = row
+        end
+    end
+    self._collectingStats = nil
+    self._statTypes = order
+    if examined > 0 then
+        self._statTypesKey = key
+        self._statTypesExamined = examined
+    else
+        self._statTypesKey = nil
+        self._statTypesExamined = nil
+    end
+    return order
+end
+
+function GQ.Log:StatFilterNarrowed()
+    local types = self:StatsOnList()
+    for i = 1, #types do
+        if not self:StatChecked(types[i].key) then
+            return true
+        end
+    end
+    return false
+end
+
+function GQ.Log:StatPassesFilter(entry)
+    if self._collectingStats or not entry then
+        return true
+    end
+    local stats = self:EntryStatSet(entry)
+    if not stats then
+        return true
+    end
+    for key in pairs(stats) do
+        if not self:StatChecked(key) then
+            return false
+        end
+    end
+    return true
+end
+
+function GQ.Log:ToggleStat(key)
+    local known
+    for i = 1, #GQ.Log.StatFilterOrder do
+        if GQ.Log.StatFilterOrder[i].key == key then
+            known = true
+            break
+        end
+    end
+    if not known then
+        return
+    end
+    local rec = self:StatFilterRecord()
+    if not rec then
+        return
+    end
+    if rec[key] == nil then
+        rec[key] = true
+    end
+    rec[key] = not rec[key]
+    self._statTypesKey = nil
+    self._reopenStatMenu = true
+    self:Refresh()
+end
+
 function GQ.Log:ToggleArmorType(kind)
     if not GQ.Log.ArmorTypeSet[kind] then
         return
@@ -5532,7 +5880,7 @@ function GQ.Log:RankedHuntEntries(slotName, applyFilters, limit)
             break
         end
         if entry and not self:ShouldHideFromActiveList(entry, slotName)
-            and (not applyFilters or (self:EntrySourceAllowed(entry) and self:EntryMatchesPlayStyle(entry) and self:RangedPassesFilter(entry, slotName) and self:ArmorPassesFilter(entry, slotName))) then
+            and (not applyFilters or (self:EntrySourceAllowed(entry) and self:EntryMatchesPlayStyle(entry) and self:RangedPassesFilter(entry, slotName) and self:ArmorPassesFilter(entry, slotName) and self:StatPassesFilter(entry))) then
             local name = (GQ.Data.GetEntryDisplayName and GQ.Data:GetEntryDisplayName(entry)) or ""
             if name == "" or not seenName[name] then
                 if name ~= "" then
@@ -5589,7 +5937,8 @@ function GQ.Log:GetActiveSlotListEntries(slotName, plain)
                     and self:EntrySourceAllowed(entry)
                     and self:EntryMatchesPlayStyle(entry)
                     and self:RangedPassesFilter(entry, slotName)
-                    and self:ArmorPassesFilter(entry, slotName) then
+                    and self:ArmorPassesFilter(entry, slotName)
+                    and self:StatPassesFilter(entry) then
                     addEntry(entry)
                 end
             end
@@ -5609,7 +5958,8 @@ function GQ.Log:GetActiveSlotListEntries(slotName, plain)
                 and GQ.Data:EntryMatchesPlayer(entry)
                 and self:EntryMatchesTrackedHunt(entry)
                 and self:RangedPassesFilter(entry, slotName)
-                and self:ArmorPassesFilter(entry, slotName) then
+                and self:ArmorPassesFilter(entry, slotName)
+                    and self:StatPassesFilter(entry) then
                 addEntry(entry)
             end
         end
@@ -8093,6 +8443,7 @@ function GQ.Log:RepositionSpecButton(frame)
         frame.sourceFilterBtn:SetPoint("LEFT", frame.collapseAllBtn, "RIGHT", 4, 0)
         frame.sourceFilterBtn:SetFrameLevel(frame.collapseAllBtn:GetFrameLevel() or 1)
     end
+    self:EnsureStatFilter(frame)
     self:PlacePlayStyleButton(frame)
 end
 
@@ -9689,7 +10040,273 @@ function GQ.Log:ToggleArmorMenu(anchor)
         menu:Hide()
         return
     end
+    if self.statMenu then
+        self.statMenu:Hide()
+    end
     self:ShowArmorMenu(anchor)
+end
+
+function GQ.Log:EnsureStatMenu()
+    if self.statMenu then
+        return self.statMenu
+    end
+    local parent = self.frame or UIParent
+    local menu = CreateFrame("Frame", "GearQuestStatMenu", parent, "BackdropTemplate")
+    menu:SetFrameStrata("FULLSCREEN_DIALOG")
+    menu:SetFrameLevel(400)
+    menu:EnableMouse(true)
+    menu:EnableMouseWheel(true)
+    menu:SetClampedToScreen(true)
+    menu:SetBackdrop({
+        bgFile = "Interface\\Buttons\\WHITE8X8",
+        edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
+        tile = true, tileSize = 16, edgeSize = 16,
+        insets = { left = 4, right = 4, top = 4, bottom = 4 },
+    })
+    if menu.SetBackdropColor then
+        menu:SetBackdropColor(0.07, 0.06, 0.05, 1)
+    end
+    if menu.SetBackdropBorderColor then
+        menu:SetBackdropBorderColor(0.78, 0.72, 0.58, 1)
+    end
+    menu.checks = {}
+    menu.scroll = 0
+    menu.empty = menu:CreateFontString(nil, "OVERLAY", "GameFontDisable")
+    menu.empty:SetPoint("TOPLEFT", menu, "TOPLEFT", 12, -12)
+    menu.empty:SetJustifyH("LEFT")
+    menu.empty:SetText(L["No stats on this list."])
+    menu.empty:Hide()
+    menu.more = menu:CreateFontString(nil, "OVERLAY", "GameFontDisable")
+    menu.more:SetJustifyH("LEFT")
+    menu.more:SetText(L["Scroll for more stats."])
+    menu.more:Hide()
+    menu:SetScript("OnMouseWheel", function(self, delta)
+        local log = _G.GearQuest and _G.GearQuest.Log
+        if not log then
+            return
+        end
+        local count = #(log:StatsOnList() or {})
+        local window = GQ.Log.StatMenuRows or 16
+        local maxScroll = math.max(0, count - window)
+        local nextScroll = (self.scroll or 0) - delta
+        if nextScroll < 0 then
+            nextScroll = 0
+        elseif nextScroll > maxScroll then
+            nextScroll = maxScroll
+        end
+        if nextScroll ~= self.scroll then
+            self.scroll = nextScroll
+            log:FillStatMenu()
+        end
+    end)
+    local catcher = CreateFrame("Frame", nil, parent)
+    catcher:SetAllPoints(parent)
+    catcher:SetFrameStrata("FULLSCREEN_DIALOG")
+    catcher:SetFrameLevel(300)
+    catcher:EnableMouse(true)
+    catcher:Hide()
+    catcher:SetScript("OnMouseDown", function()
+        menu:Hide()
+    end)
+    menu.catcher = catcher
+    menu:SetScript("OnShow", function(self)
+        self:SetFrameStrata("FULLSCREEN_DIALOG")
+        self:SetFrameLevel(400)
+        if self.Raise then
+            self:Raise()
+        end
+        local catcherFrame = self.catcher
+        if catcherFrame and C_Timer and C_Timer.After then
+            C_Timer.After(0, function()
+                if self:IsShown() then
+                    catcherFrame:SetFrameStrata("FULLSCREEN_DIALOG")
+                    catcherFrame:SetFrameLevel(300)
+                    catcherFrame:Show()
+                    self:SetFrameLevel(400)
+                    if self.Raise then
+                        self:Raise()
+                    end
+                end
+            end)
+        end
+    end)
+    menu:SetScript("OnHide", function(self)
+        if self.catcher then
+            self.catcher:Hide()
+        end
+    end)
+    menu:Hide()
+    self.statMenu = menu
+    return menu
+end
+
+function GQ.Log:FillStatMenu()
+    local menu = self:EnsureStatMenu()
+    local types = self:StatsOnList(true)
+    local window = GQ.Log.StatMenuRows or 16
+    local scroll = menu.scroll or 0
+    local maxScroll = math.max(0, #types - window)
+    if scroll > maxScroll then
+        scroll = maxScroll
+        menu.scroll = scroll
+    end
+    local shown = #types
+    if shown > window then
+        shown = window
+    end
+    local width = 180
+    for i = 1, shown do
+        local spec = types[scroll + i]
+        local check = menu.checks[i]
+        if not check then
+            check = CreateFrame("CheckButton", nil, menu, "UICheckButtonTemplate")
+            check:SetSize(22, 22)
+            check.label = check:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+            check.label:SetPoint("LEFT", check, "RIGHT", 2, 0)
+            check.label:SetJustifyH("LEFT")
+            check:SetScript("OnClick", function(self)
+                if self._gqQuiet then
+                    return
+                end
+                local log = _G.GearQuest and _G.GearQuest.Log
+                if log then
+                    log:ToggleStat(self.choiceId)
+                end
+            end)
+            menu.checks[i] = check
+        end
+        check.choiceId = spec.key
+        check.label:SetText(L[spec.label] or spec.label)
+        check.label:SetTextColor(1, 1, 1)
+        check._gqQuiet = true
+        check:SetChecked(self:StatChecked(spec.key))
+        check._gqQuiet = nil
+        check:ClearAllPoints()
+        check:SetPoint("TOPLEFT", menu, "TOPLEFT", 8, -8 - ((i - 1) * 20))
+        local rowWidth = 36 + (check.label:GetStringWidth() or 80)
+        if rowWidth > width then
+            width = rowWidth
+        end
+        check:SetHitRectInsets(0, -((check.label:GetStringWidth() or 80) + 12), -1, -1)
+        check:Show()
+    end
+    for i = shown + 1, #menu.checks do
+        menu.checks[i]:Hide()
+    end
+    if #types == 0 then
+        menu.empty:Show()
+        menu.more:Hide()
+        width = math.max(width, 24 + (menu.empty:GetStringWidth() or 80))
+        menu:SetSize(width + 16, 36)
+        return
+    end
+    menu.empty:Hide()
+    local height = 16 + (shown * 20)
+    if maxScroll > 0 then
+        menu.more:ClearAllPoints()
+        menu.more:SetPoint("BOTTOMLEFT", menu, "BOTTOMLEFT", 12, 8)
+        menu.more:Show()
+        local moreWidth = 24 + (menu.more:GetStringWidth() or 80)
+        if moreWidth > width then
+            width = moreWidth
+        end
+        height = height + 16
+    else
+        menu.more:Hide()
+    end
+    menu:SetSize(width + 16, height)
+end
+
+function GQ.Log:ShowStatMenu(anchor)
+    if not anchor then
+        return
+    end
+    if self.weaponMenu and self.weaponMenu.Hide then
+        self.weaponMenu:Hide()
+    end
+    if self.armorMenu then
+        self.armorMenu:Hide()
+    end
+    if self.frame and self.frame.playStylePanel then
+        self.frame.playStylePanel:Hide()
+    end
+    if self.frame and self.frame.sourceFilterMenu then
+        self.frame.sourceFilterMenu:Hide()
+    end
+    local menu = self:EnsureStatMenu()
+    local parent = self.frame or UIParent
+    if menu:GetParent() ~= parent then
+        menu:SetParent(parent)
+    end
+    menu:SetFrameStrata("FULLSCREEN_DIALOG")
+    menu:SetFrameLevel(400)
+    menu:ClearAllPoints()
+    menu:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 0, -2)
+    self:FillStatMenu()
+    menu:Show()
+    if menu.Raise then
+        menu:Raise()
+    end
+end
+
+function GQ.Log:ToggleStatMenu(anchor)
+    local menu = self:EnsureStatMenu()
+    if menu:IsShown() then
+        menu:Hide()
+        return
+    end
+    self:ShowStatMenu(anchor)
+end
+
+function GQ.Log:EnsureStatFilter(frame)
+    frame = frame or self.frame
+    if not frame or frame.statFilterBtn then
+        self:UpdateStatFilterButton()
+        return
+    end
+    local btn = CreateFrame("Button", "GearQuestStatFilterButton", frame.logPage or frame, "UIPanelButtonTemplate")
+    btn:SetHeight(22)
+    btn:SetText(L["Stats"])
+    if GQ.FitButton then
+        GQ:FitButton(btn, 64)
+    else
+        btn:SetWidth(64)
+    end
+    btn:SetScript("OnClick", function(self)
+        local log = _G.GearQuest and _G.GearQuest.Log
+        if log then
+            log:ToggleStatMenu(self)
+        end
+    end)
+    btn:SetScript("OnEnter", function(self)
+        GameTooltip:SetOwner(self, "ANCHOR_TOP")
+        GameTooltip:SetText(L["Stats"])
+        GameTooltip:AddLine(L["Choose which stats stay on the hunt list."], 1, 1, 1, true)
+        GameTooltip:AddLine(L["Turning a stat off hides hunts that have it. Rank numbers stay."], 1, 1, 1, true)
+        GameTooltip:Show()
+    end)
+    btn:SetScript("OnLeave", function()
+        GameTooltip:Hide()
+    end)
+    btn:RegisterForClicks("AnyUp")
+    btn:EnableMouse(true)
+    frame.statFilterBtn = btn
+    self:UpdateStatFilterButton()
+end
+
+function GQ.Log:UpdateStatFilterButton()
+    local btn = self.frame and self.frame.statFilterBtn
+    if not btn then
+        return
+    end
+    local text = L["Stats"]
+    if self:StatFilterNarrowed() then
+        text = text .. "*"
+    end
+    btn:SetText(text)
+    if GQ.FitButton then
+        GQ:FitButton(btn, 64)
+    end
 end
 
 function GQ.Log:PlacePlayStyleButton(frame)
@@ -9699,12 +10316,25 @@ function GQ.Log:PlacePlayStyleButton(frame)
     if not btn or not filter then
         return
     end
+    local anchor = filter
+    local statBtn = frame.statFilterBtn
+    if statBtn and statBtn:IsShown() then
+        anchor = statBtn
+    end
     local parent = filter:GetParent() or frame
     if btn:GetParent() ~= parent then
         btn:SetParent(parent)
     end
+    if statBtn and statBtn:GetParent() ~= parent then
+        statBtn:SetParent(parent)
+    end
+    if statBtn then
+        statBtn:ClearAllPoints()
+        statBtn:SetPoint("LEFT", filter, "RIGHT", 4, 0)
+        statBtn:SetFrameLevel(filter:GetFrameLevel() or 1)
+    end
     btn:ClearAllPoints()
-    btn:SetPoint("LEFT", filter, "RIGHT", 4, 0)
+    btn:SetPoint("LEFT", anchor, "RIGHT", 4, 0)
     btn:SetFrameLevel(filter:GetFrameLevel() or 1)
 end
 
@@ -10402,6 +11032,9 @@ function GQ.Log:TogglePlayStylePanel()
         panel:Hide()
         return
     end
+    if self.statMenu then
+        self.statMenu:Hide()
+    end
     self:RefreshPlayStylePanel()
     panel:SetFrameStrata("FULLSCREEN_DIALOG")
     panel:SetFrameLevel(300)
@@ -10456,6 +11089,7 @@ function GQ.Log:LayoutFooterButtons(frame)
     end
 
     self:EnsurePlayStyle(frame)
+    self:EnsureStatFilter(frame)
     self:PlacePlayStyleButton(frame)
     self:EnsureTooltipsPanel(frame)
     if frame.tooltipsBtn then
@@ -10584,6 +11218,18 @@ function GQ.Log:ApplyPageTab()
                 self.frame.playStylePanel:Hide()
             end
         end
+    end
+    if self.frame.statFilterBtn then
+        if page == "log" then
+            self.frame.statFilterBtn:Show()
+            self:UpdateStatFilterButton()
+        else
+            self.frame.statFilterBtn:Hide()
+            if self.statMenu then
+                self.statMenu:Hide()
+            end
+        end
+        self:PlacePlayStyleButton(self.frame)
     end
     if self.frame.tooltipsBtn then
         if page == "log" then
@@ -12221,6 +12867,50 @@ function GQ.Log:CreateDungeonFilterBranch(menu)
     menu.dungeonBranch = branch
 end
 
+function GQ.Log:LayoutComingRaids(branch, lastRow, width)
+    local level = GQ.GetEffectiveLevel and GQ:GetEffectiveLevel() or 1
+    local show = level >= 60
+    local block = branch.coming
+    if not block then
+        block = CreateFrame("Frame", nil, branch)
+        block:SetHeight(76)
+        local line = block:CreateTexture(nil, "ARTWORK")
+        line:SetHeight(1)
+        line:SetPoint("TOPLEFT", block, "TOPLEFT", 0, 0)
+        line:SetPoint("TOPRIGHT", block, "TOPRIGHT", 0, 0)
+        line:SetColorTexture(0.45, 0.4, 0.32, 0.95)
+        local header = block:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+        header:SetPoint("TOPLEFT", line, "BOTTOMLEFT", 0, -6)
+        header:SetJustifyH("LEFT")
+        header:SetText(L["Available from Dec. 9th"])
+        header:SetTextColor(0.62, 0.58, 0.5)
+        local prev = header
+        local names = self.COMING_RAIDS or {}
+        for i = 1, #names do
+            local label = block:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+            label:SetPoint("TOPLEFT", prev, "BOTTOMLEFT", 0, -2)
+            label:SetJustifyH("LEFT")
+            label:SetText(L[names[i]])
+            label:SetTextColor(0.55, 0.55, 0.55)
+            prev = label
+        end
+        branch.coming = block
+    end
+    if not show then
+        block:Hide()
+        return 0
+    end
+    block:SetWidth(math.max(180, (width or 220) - 28))
+    block:ClearAllPoints()
+    if lastRow then
+        block:SetPoint("TOPLEFT", lastRow, "BOTTOMLEFT", 2, -8)
+    else
+        block:SetPoint("TOPLEFT", branch, "TOPLEFT", 14, -12)
+    end
+    block:Show()
+    return 84
+end
+
 function GQ.Log:PopulateDungeonBranch(menu)
     local branch = menu and menu.dungeonBranch
     if not branch then
@@ -12280,8 +12970,13 @@ function GQ.Log:PopulateDungeonBranch(menu)
         branch.rows[i]:Hide()
     end
     if #names == 0 then
+        local extra = self:LayoutComingRaids(branch, nil, 236)
         if branch.empty then
-            branch.empty:Show()
+            if extra > 0 then
+                branch.empty:Hide()
+            else
+                branch.empty:Show()
+            end
         end
         branch._selectKeys = nil
         if branch.selectBtn then
@@ -12290,7 +12985,7 @@ function GQ.Log:PopulateDungeonBranch(menu)
         if branch.applyBtn then
             branch.applyBtn:Hide()
         end
-        branch:SetSize(236, 32)
+        branch:SetSize(236, extra > 0 and (20 + extra) or 32)
         return
     end
     if branch.empty then
@@ -12308,7 +13003,8 @@ function GQ.Log:PopulateDungeonBranch(menu)
     if branch.applyBtn then
         branch.applyBtn:Show()
     end
-    branch:SetSize(width, 68 + (#names * 20))
+    local extra = self:LayoutComingRaids(branch, branch.rows[#names], width)
+    branch:SetSize(width, 68 + (#names * 20) + extra)
 end
 
 function GQ.Log:ShowDungeonBranch(check)
@@ -12465,8 +13161,13 @@ function GQ.Log:PopulateTrashBranch(menu)
         branch.rows[i]:Hide()
     end
     if #names == 0 then
+        local extra = self:LayoutComingRaids(branch, nil, 236)
         if branch.empty then
-            branch.empty:Show()
+            if extra > 0 then
+                branch.empty:Hide()
+            else
+                branch.empty:Show()
+            end
         end
         branch._selectKeys = nil
         if branch.selectBtn then
@@ -12475,7 +13176,7 @@ function GQ.Log:PopulateTrashBranch(menu)
         if branch.applyBtn then
             branch.applyBtn:Hide()
         end
-        branch:SetSize(236, 32)
+        branch:SetSize(236, extra > 0 and (20 + extra) or 32)
         return
     end
     if branch.empty then
@@ -12493,7 +13194,8 @@ function GQ.Log:PopulateTrashBranch(menu)
     if branch.applyBtn then
         branch.applyBtn:Show()
     end
-    branch:SetSize(width, 68 + (#names * 20))
+    local extra = self:LayoutComingRaids(branch, branch.rows[#names], width)
+    branch:SetSize(width, 68 + (#names * 20) + extra)
 end
 
 function GQ.Log:ShowTrashBranch(check)
@@ -12546,6 +13248,9 @@ function GQ.Log:ToggleSourceFilterMenu()
     if menu:IsShown() then
         menu:Hide()
         return
+    end
+    if self.statMenu then
+        self.statMenu:Hide()
     end
     self:CopyFilterDraft()
     if menu.sync then
@@ -15256,7 +15961,7 @@ function GQ.Log:EnsureSettingsPage(frame)
     donationNames:SetPoint("RIGHT", donationChild, "RIGHT", -8, 0)
     donationNames:SetJustifyH("LEFT")
     donationNames:SetWordWrap(true)
-    donationNames:SetText("Rodeaschmi\nHugefan\nFucnred\nKamujin\nGuiggiani\nTony\nGarrett\nKestyn\nBonnie\nHendrik\nKrazedKlow\nGabriyel\nBugri\nJerome")
+    donationNames:SetText("Rodeaschmi\nHugefan\nFucnred\nKamujin\nGuiggiani\nTony\nGarrett\nKestyn\nBonnie\nHendrik\nKrazedKlow\nGabriyel\nBugri\nJerome\nEhmantel")
     donationNames:SetTextColor(DETAIL_TEXT_COLOR[1], DETAIL_TEXT_COLOR[2], DETAIL_TEXT_COLOR[3])
     donationNames:Hide()
     frame.settingsDonationNames = donationNames
@@ -17760,15 +18465,12 @@ function GQ.Log:PlaceHuntNotes(row, nameLeft, entry, status, showNewLabel)
         return
     end
     local notes = {}
-    local timingReady = true
-    if showNewLabel and GQ.Data and GQ.Data.PreviousLevelShownKeys then
-        timingReady = GQ.Data:PreviousLevelShownKeys() ~= nil
-    end
-    if timingReady and showNewLabel and entry and GQ.Data:IsEntryNewForPlayer(entry) then
+    local viewedLevel = GQ.GetEffectiveLevel and GQ:GetEffectiveLevel() or 1
+    if showNewLabel and entry and GQ.Data:IsEntryNewForPlayer(entry) then
         notes[#notes + 1] = L["|cffFFD200New at this level|r"]
-    elseif timingReady and entry and GQ.Data.EntryListSinceLevel then
+    elseif entry and GQ.Data.EntryListSinceLevel then
         local since = GQ.Data:EntryListSinceLevel(entry)
-        if since then
+        if since and since < viewedLevel then
             notes[#notes + 1] = "|cffd0d0d0" .. string.format(L["Since level %s"], since) .. "|r"
         end
     end
@@ -22114,6 +22816,8 @@ end
 function GQ.Log:Refresh()
     self._wornRankFloor = nil
     self._armorTypesKey = nil
+    self._statTypesKey = nil
+    self._statTypesExamined = nil
     if self:HideLowerRanksEnabled() then
         self._weaponFiltered = nil
         self._heldOffHand = nil
@@ -22324,6 +23028,14 @@ function GQ.Log:Refresh()
                 break
             end
         end
+    elseif self._reopenStatMenu then
+        self._reopenStatMenu = nil
+        if self.weaponMenu then
+            self.weaponMenu:Hide()
+        end
+        if self.frame and self.frame.statFilterBtn then
+            self:ShowStatMenu(self.frame.statFilterBtn)
+        end
     elseif self._reopenArmorMenu then
         self._reopenArmorMenu = nil
         if self.weaponMenu then
@@ -22397,6 +23109,8 @@ function GQ.Log:Refresh()
         elseif tab == "active" and not self:EntryMatchesPlayStyle(entry) then
             clearSelection = true
         elseif tab == "active" and not self:ArmorPassesFilter(entry) then
+            clearSelection = true
+        elseif tab == "active" and not self:StatPassesFilter(entry) then
             clearSelection = true
         end
 

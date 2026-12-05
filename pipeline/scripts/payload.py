@@ -38,6 +38,12 @@ def pvp_pick_side(pick):
     return None
 rand=json.load(open(G+"items_random.json", encoding="utf-8")); W=json.load(open(G+"weights.json", encoding="utf-8"))
 srcs=json.load(open(G+"sources.json", encoding="utf-8"))
+_REV = json.load(open(G+"hunt_revisions.json", encoding="utf-8"))
+LOCKED_SOURCE = {
+    int(k): (row.get("lock") or {}).get("sourceType")
+    for k, row in (_REV.get("items") or {}).items()
+    if (row.get("lock") or {}).get("sourceType")
+}
 LORE=json.load(open(G+"lore.json", encoding="utf-8"))
 
 # Embrace of the Viper. The drop line stays on the source. The rest is the
@@ -291,7 +297,10 @@ def build_facts(used):
     out=[]
     for iid in sorted(used):
         s=srcs[str(iid)]; it=items[str(iid)]
-        st = "unsourced" if int(iid) in UNCONFIRMED else s["sourceType"]
+        # A locked source type stays even when Wowhead still says unconfirmed.
+        # The three chromatic quest rewards are that case.
+        locked = LOCKED_SOURCE.get(int(iid))
+        st = locked or ("unsourced" if int(iid) in UNCONFIRMED else s["sourceType"])
         instructions = set_piece_instructions(iid, s)
         kv=[f'sourceType={lua(st)}',f'instructions={lua(instructions)}']
         if is_labeled_set_piece(iid):

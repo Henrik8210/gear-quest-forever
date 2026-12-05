@@ -302,7 +302,7 @@ GQ.Data.hunterEarly1to9Facts = {
     [7166]={name="Copper Dagger",quality=2,ilvl=11,reqLevel=6,sourceType="profession",instructions="Crafted with Blacksmithing (requires skill 25).",profession="Blacksmithing"},
     [7276]={name="Handstitched Leather Cloak",quality=1,ilvl=9,reqLevel=4,sourceType="profession",instructions="Crafted with Leatherworking (requires skill 40).",profession="Leatherworking"},
     [7277]={name="Handstitched Leather Bracers",quality=1,ilvl=9,reqLevel=4,sourceType="profession",instructions="Crafted with Leatherworking (requires skill 40).",profession="Leatherworking"},
-    [7280]={name="Rugged Leather Pants",quality=2,ilvl=11,reqLevel=6,sourceType="unsourced",instructions="Indexed from Wowhead Forever. Source not listed yet."},
+    [7280]={name="Rugged Leather Pants",quality=2,ilvl=11,reqLevel=6,sourceType="profession",instructions="Crafted with Leatherworking (requires skill 30).",profession="Leatherworking"},
     [7281]={name="Light Leather Bracers",quality=2,ilvl=14,reqLevel=9,sourceType="profession",instructions="Crafted with Leatherworking (requires skill 45).",profession="Leatherworking"},
     [7955]={name="Copper Claymore",quality=2,ilvl=11,reqLevel=6,sourceType="profession",instructions="Crafted with Blacksmithing (requires skill 25).",profession="Blacksmithing"},
     [8177]={name="Practice Sword",quality=1,ilvl=7,reqLevel=2,sourceType="world_drop",instructions="World drop around level 5-9.",zone="Westfall"},

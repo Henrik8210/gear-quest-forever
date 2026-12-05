@@ -1,0 +1,12 @@
+---
+description: Copy GearQuest Forever into the live WoW addons folder after every change
+alwaysApply: true
+---
+
+# Sync the live addon
+
+After any change under `GearQuest/` (Lua, generated catalogs, art, locales), run `.\scripts\sync-addon.ps1` from the repo root before the reply. That is the copy WoW loads:
+
+`C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns`
+
+Do not leave a finished change only in the git tree. Do not copy to any other client. Tell Henrik to `/reload`. A change that is still mid-pass stays in the repo until that pass is complete, then sync once.

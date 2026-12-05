@@ -27,7 +27,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from commerce_camps import camp_instructions
-from gq_paths import G, DATA, forever_beta_copy_ids
+from gq_paths import G, DATA, ADDON_GEN, forever_beta_copy_ids
 
 def _client_pins():
     path = os.path.join(G, "client_item_overrides.json")
@@ -544,20 +544,79 @@ def apply_tempest_quest_class(sources):
     return n
 
 
+def _craft_skills():
+    """Item id -> (profession, skill) from the generated craft table."""
+    path = os.path.join(ADDON_GEN, "CraftSkills.generated.lua")
+    if not os.path.exists(path):
+        return {}
+    text = open(path, encoding="utf-8").read()
+    return {
+        int(m.group(1)): (m.group(2), int(m.group(3)))
+        for m in re.finditer(
+            r'GQ\.CraftSkills\[(\d+)\] = \{ profession = "([^"]+)", skill = (\d+)',
+            text,
+        )
+    }
+
+
+def _boss_pins():
+    path = os.path.join(G, "forever_boss_sources.json")
+    if not os.path.exists(path):
+        return {}
+    rows = json.load(open(path, encoding="utf-8"))
+    return {int(row["id"]): row for row in rows}
+
+
 def apply_held_unsourced(sources):
-    """Keep an unconfirmed drop or plans seller unsourced until it is seen."""
+    """A guessed camp or city trainer stays off the hunt.
+
+    The item is still crafted when the spell says so, and a drop pin stays.
+    An id with neither goes back to unsourced. The guessed seller is not restored.
+    """
+    crafts = _craft_skills()
+    pins = _boss_pins()
+    entrances = {}
+    bosses = {}
+    door = os.path.join(G, "dungeon_entrances.json")
+    if os.path.exists(door):
+        blob = json.load(open(door, encoding="utf-8"))
+        entrances = blob.get("entrances") or {}
+        bosses = blob.get("bossNpcs") or {}
     n = 0
     for iid in held_unsourced_ids():
         src = sources.get(str(iid))
         if not src:
             continue
-        src["sourceType"] = "unsourced"
-        src["instructions"] = "Indexed from Wowhead Forever. Source not listed yet."
-        src["zone"] = None
-        src["npc"] = None
-        src["questName"] = None
-        src["profession"] = None
+        pin = pins.get(iid)
+        craft = crafts.get(iid)
         src["alts"] = []
+        src["questName"] = None
+        if pin:
+            npc = pin["npc"]
+            zone = pin.get("zone")
+            src["npc"] = npc
+            src["zone"] = zone
+            if pin.get("zones"):
+                src["zones"] = list(pin["zones"])
+            src["instructions"] = pin.get("instructions") or f"Drops from {npc}."
+            if npc not in bosses and zone in entrances:
+                src["sourceType"] = "raid_trash"
+            else:
+                src["sourceType"] = "boss_drop"
+            src["profession"] = craft[0] if craft else None
+        elif craft:
+            prof, skill = craft
+            src["sourceType"] = "profession"
+            src["profession"] = prof
+            src["npc"] = None
+            src["zone"] = None
+            src["instructions"] = f"Crafted with {prof} (requires skill {skill})."
+        else:
+            src["sourceType"] = "unsourced"
+            src["instructions"] = "Indexed from Wowhead Forever. Source not listed yet."
+            src["zone"] = None
+            src["npc"] = None
+            src["profession"] = None
         n += 1
     return n
 

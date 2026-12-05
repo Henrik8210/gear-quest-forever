@@ -1225,6 +1225,12 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
                         if not keep_two:
                             continue
                 if sl=="SecondaryHand":
+                    # Retribution is two-hand only. A shield or a held item
+                    # is not a hunt for that spec. Holy and Shockadin still
+                    # keep a shield beside the two-hander. Protection stays
+                    # one-hand and shield.
+                    if cls == "PALADIN" and spec_key == "retribution":
+                        continue
                     # Assassination cannot put a sword, mace, axe, or fist in the off hand.
                     if mhKinds and it.get("cls") == 2 and it.get("kind") not in mhKinds:
                         continue
