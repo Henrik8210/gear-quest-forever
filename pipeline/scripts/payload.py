@@ -328,7 +328,8 @@ def build_facts(used):
             ) + "}")
         if LORE.get(str(iid)): kv.append(f'lore={lua(LORE[str(iid)])}')
         pr=(it.get("procs") or [])
-        if pr: kv.append(f'proc={lua(pr[0][:180])}')
+        # CustomSpec parses cooldowns from this text; preserve the full effect.
+        if pr: kv.append(f'proc={lua(pr[0])}')
         extra=[]
         if it.get("quality") is not None: extra.append(f'quality={int(it["quality"])}')
         if it.get("ilvl"): extra.append(f'ilvl={int(it["ilvl"])}')
