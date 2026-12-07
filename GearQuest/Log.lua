@@ -7758,9 +7758,27 @@ function GQ.Log:CreateListRow(index)
         end
         ShowItemTooltipForRow(self)
         UpdateListRowHighlight(self)
+
+        local entry = self.entry
+        if entry and C_Timer and C_Timer.After and GameTooltip_ShowCompareItem then
+            -- Refresh native stat differences after GearQuest rebuilds the comparison tips.
+            local hover = {}
+            self.gqCompareHover = hover
+            C_Timer.After(0.1, function()
+                if self.gqCompareHover == hover and self.entry == entry and self:IsVisible()
+                    and GameTooltip:IsShown() and GameTooltip:GetOwner() == self then
+                    GameTooltip_ShowCompareItem(GameTooltip)
+                end
+            end)
+        end
+    end)
+
+    row:HookScript("OnHide", function(self)
+        self.gqCompareHover = nil
     end)
 
     row:SetScript("OnLeave", function(self)
+        self.gqCompareHover = nil
         if self.recommendInfo and self.recommendInfo:IsMouseOver() then
             UpdateListRowHighlight(self)
             return
@@ -18530,6 +18548,9 @@ function GQ.Log:ConfigureRow(row, yOffset, rowType, slotName, entry, label, hand
     row.rowType = rowType
     row.slotName = slotName
     row.handKind = handKind
+    if row.entry ~= entry then
+        row.gqCompareHover = nil
+    end
     row.entry = entry
     row.huntId = entry and entry.id or nil
     if row.info then
