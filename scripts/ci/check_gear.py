@@ -127,10 +127,21 @@ def _locked_source_types() -> dict[int, str]:
     }
 
 
+def _stored_source_types() -> dict[int, str]:
+    path = DATA / "sources.json"
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    return {
+        int(k): row.get("sourceType")
+        for k, row in rows.items()
+        if isinstance(row, dict)
+    }
+
+
 SEASON1_EPIC_TITLES = _season1_epic_titles()
 ABSENT_ITEMS = _absent_item_ids()
 UNCONFIRMED = _unconfirmed_ids()
 LOCKED_SOURCE = _locked_source_types()
+STORED_SOURCE = _stored_source_types()
 RECORD_NAME = re.compile(
     r"UNUSED|\(DNT\)|\[DNT\]|Placeholder|^Restored |^DNT |^Test |^QA |^QATest",
     re.I,
@@ -275,9 +286,15 @@ def check_banned(cat: Catalog, fail) -> None:
                 fail(f"{cls}: {item} {name} is a Season 1 rank epic and is not sold yet")
             source = (facts.get(item) or (None, None))[1]
             locked = LOCKED_SOURCE.get(item)
+            stored_type = STORED_SOURCE.get(item)
             if locked and source != locked:
                 fail(f"{cls}: {item} {name} source is {source}, and the hunt revision locks {locked}")
-            elif item in UNCONFIRMED and not locked and source != "unsourced":
+            elif (
+                item in UNCONFIRMED
+                and not locked
+                and source != "unsourced"
+                and stored_type in (None, "", "unsourced", "unknown")
+            ):
                 fail(f"{cls}: {item} {name} is Unconfirmed and must stay on the Unsourced filter")
     for path in GENERATED.glob("Data.*.generated.lua"):
         if re.match(r"Data\.(Paladin|Warrior)\.Horde\.1to9", path.name):

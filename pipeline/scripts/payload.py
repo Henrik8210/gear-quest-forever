@@ -298,9 +298,16 @@ def build_facts(used):
     for iid in sorted(used):
         s=srcs[str(iid)]; it=items[str(iid)]
         # A locked source type stays even when Wowhead still says unconfirmed.
-        # The three chromatic quest rewards are that case.
+        # A stored dropper, quest, vendor, profession, or zone stays too.
+        # Unconfirmed forces Unsourced only when none of those is stored.
         locked = LOCKED_SOURCE.get(int(iid))
-        st = locked or ("unsourced" if int(iid) in UNCONFIRMED else s["sourceType"])
+        stored = s.get("sourceType")
+        if locked:
+            st = locked
+        elif int(iid) in UNCONFIRMED and stored in (None, "", "unsourced", "unknown"):
+            st = "unsourced"
+        else:
+            st = stored
         instructions = set_piece_instructions(iid, s)
         kv=[f'sourceType={lua(st)}',f'instructions={lua(instructions)}']
         if is_labeled_set_piece(iid):

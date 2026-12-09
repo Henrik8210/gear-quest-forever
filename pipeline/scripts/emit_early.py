@@ -73,7 +73,13 @@ assert bands and all(b["hi"]<=9 for _, b in bands), "band range guard"
 facts=[]
 for iid in sorted(used):
     s=srcs[str(iid)]; it=items[str(iid)]
-    st = "unsourced" if int(iid) in UNCONFIRMED else s["sourceType"]
+    stored = s.get("sourceType")
+    # Same rule as payload.py. A stored source stays. Unconfirmed forces
+    # Unsourced only when the row has no source type of its own.
+    if int(iid) in UNCONFIRMED and stored in (None, "", "unsourced", "unknown"):
+        st = "unsourced"
+    else:
+        st = stored
     kv=[f'sourceType={lua(st)}',f'instructions={lua(s["instructions"])}']
     for k,val in (("zone",s.get("zone")),("npc",s.get("npc")),
                   ("questName",s.get("questName")),("profession",s.get("profession"))):

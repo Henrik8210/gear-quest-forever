@@ -1099,9 +1099,25 @@ function GQ.Tracker:OpenHunt(entryId)
         return
     end
 
-    if log.GetListTab and log:GetListTab() ~= "active" then
-        GearQuestForeverDB.ui = GearQuestForeverDB.ui or {}
-        GearQuestForeverDB.ui.listTab = "active"
+    local entry = GQ.Data and GQ.Data.GetEntryById and GQ.Data:GetEntryById(entryId)
+    local slotName = entry and entry.slot and GQ.Data.NormalizeSlotName and GQ.Data:NormalizeSlotName(entry.slot)
+    if slotName == "TwoHand" or slotName == "OneHand" or slotName == "OffHand" then
+        slotName = "MainHand"
+    end
+    GearQuestForeverDB.ui = GearQuestForeverDB.ui or {}
+    GearQuestForeverDB.ui.pageTab = "log"
+    local onActive = false
+    if entry and slotName and log.EntryShownOnActiveList then
+        onActive = log:EntryShownOnActiveList(entry, slotName) and true or false
+        if slotName == "MainHand" and log.WeaponShownInHunt and not log:WeaponShownInHunt(entry) then
+            onActive = false
+        end
+    end
+    -- A filter or a play style can hide the row on Active. The Tracked tab
+    -- still has it, and the slot opens either way.
+    GearQuestForeverDB.ui.listTab = onActive and "active" or "tracked"
+    if slotName and log.SetSlotCollapsed then
+        log:SetSlotCollapsed(slotName, false)
     end
 
     log:Show()

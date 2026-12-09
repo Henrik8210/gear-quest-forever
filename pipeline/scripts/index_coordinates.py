@@ -125,6 +125,9 @@ HAND_FACTION = {
     # Aeonas the Vindicated is an Alliance paladin quest. The journal and the
     # Forever tooltip both say Stormwind. Horde must not see the pauldrons.
     277236: "Alliance",
+    # Sentiments of the Lost is Side: Alliance. The stored quest races were 0,
+    # so Horde balance was shown Hearts of the Lost. There is no Horde chain.
+    281258: "Alliance",
 }
 
 EXTRA_CHAIN_ROOTS = {

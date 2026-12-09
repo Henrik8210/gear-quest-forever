@@ -2624,8 +2624,9 @@ GQ.Log.DUNGEON_FILTERS = {
     "Zul'Gurub",
 }
 
--- Closed until 9 December 2026. Shown grey at the bottom of the boss and
--- trash flyouts at level 60. They are not checkboxes.
+-- Closed until those raids open. Shown grey at the bottom of the boss and
+-- trash flyouts at level 60. They are not checkboxes. The heading says
+-- Coming soon.
 GQ.Log.COMING_RAIDS = {
     "Barrow Deeps (10-player)",
     "Hyjal Summit (20-player)",
@@ -4431,7 +4432,9 @@ function GQ.Log:EntryMatchesPlayStyle(entry)
     if self:BuyItEnabled() and not self:EntryCanBeBought(entry) then
         return false
     end
-    if self:FocusZoneEnabled() and not self:EntryInPlayerZone(entry) then
+    -- Crafts stay on the list. The zone test is for quests, rares, world
+    -- drops, and the other hunts that have a place.
+    if self:FocusZoneEnabled() and not self:EntryInPlayerZone(entry) and not self:CraftedProfession(entry) then
         return false
     end
     if self:TheirCitiesEnabled() and self:EntryInEnemyCityDungeon(entry) then
@@ -12882,7 +12885,7 @@ function GQ.Log:LayoutComingRaids(branch, lastRow, width)
         local header = block:CreateFontString(nil, "OVERLAY", "GameFontNormal")
         header:SetPoint("TOPLEFT", line, "BOTTOMLEFT", 0, -6)
         header:SetJustifyH("LEFT")
-        header:SetText(L["Available from Dec. 9th"])
+        header:SetText(L["Coming soon"])
         header:SetTextColor(0.62, 0.58, 0.5)
         local prev = header
         local names = self.COMING_RAIDS or {}
@@ -14921,6 +14924,62 @@ function GQ.Log:CreateTrackerSetting(frame, detail, anchor)
     frame.settingsTrackerHint = hint
 end
 
+function GQ.Log:CreatePaperDollSetting(frame, detail, anchor)
+    local label = CreateFontStringWithFallback(detail, QUEST_DETAIL_TITLE_FONTS)
+    label:SetJustifyH("LEFT")
+    label:SetText(L["Hide character panel list"])
+    label:SetTextColor(DETAIL_TEXT_COLOR[1], DETAIL_TEXT_COLOR[2], DETAIL_TEXT_COLOR[3])
+    frame.settingsPaperDollLabel = label
+
+    local hit = CreateFrame("Button", nil, detail)
+    hit:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 0, -16)
+    hit:SetSize(math.max(label:GetStringWidth() or 0, 1) + 4, math.max(label:GetStringHeight() or 0, 18))
+    label:SetParent(hit)
+    label:ClearAllPoints()
+    label:SetPoint("LEFT", hit, "LEFT", 0, 0)
+    frame.settingsPaperDollLabelHit = hit
+
+    local function ApplyPaperDollCheck(checked)
+        GearQuestForeverDB.settings = GearQuestForeverDB.settings or {}
+        GearQuestForeverDB.settings.hidePaperDollList = checked and true or false
+        if checked and GQ.Popup and GQ.Popup.Hide then
+            GQ.Popup:Hide()
+        end
+    end
+
+    local check = GQ.Log.CreateSettingsCheck(detail, "")
+    check:SetPoint("RIGHT", hit, "LEFT", -6, 0)
+    local saved = GearQuestForeverDB and GearQuestForeverDB.settings
+    check:SetChecked(saved and saved.hidePaperDollList and true or false)
+    if check.text then
+        check.text:SetText("")
+        check.text:Hide()
+    end
+    check:SetScript("OnClick", function(self)
+        ApplyPaperDollCheck(self:GetChecked())
+    end)
+    hit:SetScript("OnClick", function()
+        local checked = not check:GetChecked()
+        check:SetChecked(checked)
+        ApplyPaperDollCheck(checked)
+    end)
+    frame.settingsPaperDollCheck = check
+
+    local hint = CreateFontStringWithFallback(detail, {
+        "QuestFontNormalSmall",
+        "SystemFont_Small",
+        "SystemFont_Shadow_Small",
+        "QuestFont",
+    })
+    hint:SetPoint("TOPLEFT", hit, "BOTTOMLEFT", 0, -4)
+    hint:SetPoint("RIGHT", detail, "RIGHT", -16, 0)
+    hint:SetJustifyH("LEFT")
+    hint:SetWordWrap(true)
+    hint:SetText(L["Right-click on the character panel no longer opens the upgrade list."])
+    hint:SetTextColor(LORE_TEXT_COLOR[1], LORE_TEXT_COLOR[2], LORE_TEXT_COLOR[3])
+    frame.settingsPaperDollHint = hint
+end
+
 function GQ.Log:CreateMapPinSetting(frame, detail, anchor)
     local label = CreateFontStringWithFallback(detail, QUEST_DETAIL_TITLE_FONTS)
     label:SetJustifyH("LEFT")
@@ -15696,10 +15755,15 @@ function GQ.Log:EnsureSettingsPage(frame)
     frame.settingsGuideHint = guideHint
 
     self:CreateMapPinSetting(frame, detail, guideHint)
-    self:CreateTrackerSetting(
+    self:CreatePaperDollSetting(
         frame,
         detail,
         frame.settingsMapPinSizeHint or frame.settingsMapPinHint or guideHint
+    )
+    self:CreateTrackerSetting(
+        frame,
+        detail,
+        frame.settingsPaperDollHint or frame.settingsMapPinSizeHint or frame.settingsMapPinHint or guideHint
     )
     if frame.settingsMapPinLabelHit then
         frame.settingsMapPinLabelHit:Hide()
@@ -15721,6 +15785,15 @@ function GQ.Log:EnsureSettingsPage(frame)
     end
     if frame.settingsMapPinSizeHint then
         frame.settingsMapPinSizeHint:Hide()
+    end
+    if frame.settingsPaperDollLabelHit then
+        frame.settingsPaperDollLabelHit:Hide()
+    end
+    if frame.settingsPaperDollCheck then
+        frame.settingsPaperDollCheck:Hide()
+    end
+    if frame.settingsPaperDollHint then
+        frame.settingsPaperDollHint:Hide()
     end
     if frame.settingsTrackerLabelHit then
         frame.settingsTrackerLabelHit:Hide()
@@ -16128,6 +16201,7 @@ function GQ.Log:MountSettingsHunts(frame, detail)
         frame.settingsGuideLabelHit, frame.settingsGuideCheck, frame.settingsGuideHint,
         frame.settingsMapPinLabelHit, frame.settingsMapPinCheck, frame.settingsMapPinHint,
         frame.settingsMapPinSizeHit, frame.settingsMapPinSizeValue, frame.settingsMapPinSizeSlider, frame.settingsMapPinSizeHint,
+        frame.settingsPaperDollLabelHit, frame.settingsPaperDollCheck, frame.settingsPaperDollHint,
         frame.settingsTrackerLabelHit, frame.settingsTrackerCheck, frame.settingsTrackerHint,
     }
     for i = 1, #widgets do
@@ -16150,6 +16224,7 @@ function GQ.Log:MountSettingsHunts(frame, detail)
                 { frame.settingsGuideLabelHit, frame.settingsGuideHint },
                 { frame.settingsMapPinLabelHit, frame.settingsMapPinHint },
                 { frame.settingsMapPinSizeHit, frame.settingsMapPinSizeHint },
+                { frame.settingsPaperDollLabelHit, frame.settingsPaperDollHint },
                 { frame.settingsTrackerLabelHit, frame.settingsTrackerHint },
             },
         },
@@ -16157,7 +16232,7 @@ function GQ.Log:MountSettingsHunts(frame, detail)
     local hints = {
         frame.settingsLowerHint, frame.settingsToastHint, frame.settingsArrowHint,
         frame.settingsGuideHint, frame.settingsMapPinHint,
-        frame.settingsMapPinSizeHint, frame.settingsTrackerHint,
+        frame.settingsMapPinSizeHint, frame.settingsPaperDollHint, frame.settingsTrackerHint,
     }
     for i = 1, #hints do
         if hints[i] then
@@ -16472,6 +16547,9 @@ function GQ.Log:SetSettingsSection(section)
         frame.settingsMapPinSizeValue,
         frame.settingsMapPinSizeSlider,
         frame.settingsMapPinSizeHint,
+        frame.settingsPaperDollLabelHit,
+        frame.settingsPaperDollCheck,
+        frame.settingsPaperDollHint,
         frame.settingsTrackerLabelHit,
         frame.settingsTrackerCheck,
         frame.settingsTrackerHint,
@@ -16773,6 +16851,11 @@ function GQ.Log:RefreshSettings()
     if mapPinCheck then
         local settings = GearQuestForeverDB and GearQuestForeverDB.settings
         mapPinCheck:SetChecked(settings and settings.hideMapPins and true or false)
+    end
+    local paperDollCheck = frame.settingsPaperDollCheck
+    if paperDollCheck then
+        local settings = GearQuestForeverDB and GearQuestForeverDB.settings
+        paperDollCheck:SetChecked(settings and settings.hidePaperDollList and true or false)
     end
     local unitGearCheck = frame.settingsUnitGearCheck
     if unitGearCheck then
@@ -18001,10 +18084,10 @@ function GQ.Log:UpdateHuntAdvice(layoutRows, tab)
     if not layoutRows then
         return
     end
-    if GQ.IsPreviewEnabled and GQ:IsPreviewEnabled() then
-        return
-    end
-    local wantRecommend = tab == "active"
+    -- Simulation still names a rank #1 this character already has. The
+    -- recommendation compares against worn gear, so it stays off.
+    local simulating = GQ.IsPreviewEnabled and GQ:IsPreviewEnabled()
+    local wantRecommend = not simulating and tab == "active"
         and GQ.Data and GQ.Data.GearScoreTooltipEnabled and GQ.Data:GearScoreTooltipEnabled()
     local picks = {}
     for i = 1, #layoutRows do
@@ -18575,7 +18658,10 @@ function GQ.Log:ConfigureRow(row, yOffset, rowType, slotName, entry, label, hand
             header = header .. "*"
         end
         local rankCount = self.CachedRankListCount and self:CachedRankListCount(slotName, handKind)
-        if rankCount then
+        local filteredCount = rankCount and self.FilteredRankCount and self:FilteredRankCount(slotName, handKind)
+        if rankCount and filteredCount and filteredCount < rankCount then
+            header = header .. " (" .. filteredCount .. "/" .. rankCount .. ")"
+        elseif rankCount then
             header = header .. " (" .. rankCount .. ")"
         end
         row.text:SetText(header)
@@ -20027,6 +20113,35 @@ function GQ.Log:CachedRankListCount(slotName, handKind)
     return #cached
 end
 
+-- How many of that (i) list still pass the source filter and the play style.
+-- The header shows this over the full count when a filter is hiding rows.
+function GQ.Log:FilteredRankCount(slotName, handKind)
+    local weaponList = (slotName == "MainHand" or slotName == "WeaponPair") and self:IsWeaponHandKind(handKind)
+    if weaponList then
+        local pool = self:CollectWeaponPool()
+        local count = 0
+        for i = 1, #pool do
+            if self:WeaponShownInHunt(pool[i]) then
+                count = count + 1
+            end
+        end
+        return count
+    end
+    local list = self:GetSlotRankList(slotName, handKind)
+    if not list then
+        return nil
+    end
+    local count = 0
+    for i = 1, #list do
+        local entry = list[i]
+        if entry and self:EntrySourceAllowed(entry) and self:EntryMatchesPlayStyle(entry)
+            and self:ArmorPassesFilter(entry, slotName) and self:StatPassesFilter(entry) then
+            count = count + 1
+        end
+    end
+    return count
+end
+
 function GQ.Log:SlotRankListEntries(row)
     local slotName = row.slotName
     local handKind = row.handKind
@@ -20040,6 +20155,7 @@ function GQ.Log:SlotRankListEntries(row)
     end
     local title = row.text and row.text:GetText()
     if title and title ~= "" then
+        title = title:gsub("%s*%(%d+/%d+%)%s*$", "")
         title = title:gsub("%s*%(%d+%)%s*$", "")
     end
     if not title or title == "" then

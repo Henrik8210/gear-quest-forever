@@ -80,6 +80,7 @@ GQ.Data.vendorCost[11304] = { copper = 4861 }
 GQ.Data.vendorCost[11308] = { copper = 78828 }
 GQ.Data.vendorCost[12247] = { copper = 28372 }
 GQ.Data.vendorCost[12254] = { copper = 22416 }
+GQ.Data.vendorCost[15057] = { copper = 16000, sellers = { ["Leonard Porter"] = 16000, ["Werg Thickblade"] = 16941 } }
 GQ.Data.vendorCost[15200] = { copper = 20000 }
 GQ.Data.vendorCost[15807] = { copper = 294 }
 GQ.Data.vendorCost[16335] = { copper = 40000 }
@@ -2806,6 +2807,10 @@ GQ.Data.questChain[281254] = 1
 GQ.Data.questChain[281256] = 1
 GQ.Data.questChain[281257] = 1
 GQ.Data.questChain[281258] = { {87318, "Hearts of the Lost"}, {88757, "Accessories of the Lost"}, {88758, "Sentiments of the Lost"} }
+GQ.Data.questChain[11193] = { Alliance = { {732, "Tremors of the Earth"}, {717, "Tremors of the Earth"} }, Horde = { {782, "Broken Alliances"}, {793, "Broken Alliances"} } }
+GQ.Data.questChain[11194] = { Alliance = { {732, "Tremors of the Earth"}, {717, "Tremors of the Earth"} }, Horde = { {782, "Broken Alliances"}, {793, "Broken Alliances"} } }
+GQ.Data.questChain[11195] = { Alliance = { {732, "Tremors of the Earth"}, {717, "Tremors of the Earth"} }, Horde = { {782, "Broken Alliances"}, {793, "Broken Alliances"} } }
+GQ.Data.questChain[11196] = { Alliance = { {732, "Tremors of the Earth"}, {717, "Tremors of the Earth"} }, Horde = { {782, "Broken Alliances"}, {793, "Broken Alliances"} } }
 GQ.Data.questChain[281266] = 1
 GQ.Data.questChain[281267] = 1
 GQ.Data.questChain[281268] = 1

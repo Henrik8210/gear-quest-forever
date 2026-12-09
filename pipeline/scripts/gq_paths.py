@@ -46,9 +46,9 @@ def forever_beta_copy_ids():
 def unconfirmed_item_ids():
     """Ids Wowhead Forever still marks unconfirmed.
 
-    Those hunts stay on the scored list, and the log files them as
-    Unsourced until the flag is gone. A rescore must not put the old
-    boss, quest, or vendor type back while this list still has the id.
+    Those hunts stay on the scored list. The log files one as Unsourced
+    only when the stored row has no dropper, quest, vendor, profession,
+    or zone. A stored source stays while Wowhead still says unconfirmed.
     """
     import json
     path = os.path.join(DATA, "forever_wowhead", "env_change.json")

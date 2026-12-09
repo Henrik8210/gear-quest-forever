@@ -2,209 +2,101 @@
 
 Forked from [GearQuest](https://github.com/Henrik8210/gear-quest) `v0.1.1-beta.3-bcc` for **World of Warcraft: Forever**.
 
-## v1.4.7
+## v1.4.8
 
-The log header reads **GearQuest Forever v1.4.7**. `/reload` after the update.
+The log header reads **GearQuest Forever v1.4.8**. `/reload` after the update.
 
-A Stats button sits beside Filter. The equipped compare tooltip names the worn piece and shows its GearQuest rank. At level 60 the dungeon filters name the three raids that open on 9 December, and they are not hunts yet. Hunts that can be done today are back. Crafts that need Hyjal Summit or Barrow Deeps are off the lists.
+Simulation no longer treats your worn gear as the recommendation. A filter shows how many hunts are still on screen. Focus Zone keeps crafts. The tracker opens the slot you clicked. The three raids that are not open yet say Coming soon. Hunts that already had a real source stay on that source, and several pieces players reported are on the right faction, quest, or seller.
 
-### Stats
+### Simulation
 
-**Who:** Every class and spec, Alliance and Horde, at the level on screen.
+**Who:** Anyone using Simulate. Cowboy reported the acquired line.
 
-**What you see:** **Stats** sits after Filter and before Play style. The menu lists the stats on the current hunt list, including the jackpot line of a random suffix such as of the Monkey. Unchecking a stat hides the hunts that have it. Rank numbers and the (i) list stay. The paper doll and the score bar do not follow this filter. A chance-on-hit proc is not the Hit stat. The button reads Stats* while any listed stat is off. The choice is remembered for that class and spec, and a filter set while simulating is remembered only for that simulated spec.
+**What you see:** **Rank #1 BiS acquired** still shows on a slot header while you are simulating. **Recommended** stays off, because that mark compares against what you are wearing. The rank line on an item says **(Simulated)**. The 0–100 GearQuest score stays off, and the line says to turn simulation off to see it.
 
-### Equipped compare
+### How many hunts a filter leaves
 
-**Who:** Anyone holding Shift on a piece of gear, or looking at the character sheet.
+**Who:** Every class, at the level on screen. CookiesShorts asked for the count.
 
-**What you see:** The worn piece's tooltip shows the same GearQuest block as the piece you are hovering: the header, the rank, and the index. Rings say Ring 1 or Ring 2. Trinkets say Trinket 1 or Trinket 2. The weaker worn piece says it is the one a new piece replaces.
+**What you see:** A slot header that a source filter, a play style, Armor types, or Stats is narrowing reads **Chest (6/20)**. 6 is how many of that (i) list still pass. 20 is the full list. The (i) title does not keep the number. With nothing hiding rows, the header stays **Chest (20)**.
 
-### Both rings and both trinkets can read 100
+### Focus Zone keeps crafts
 
-**Who:** Every class. Vetrax reported this.
+**Who:** Anyone with Focus Zone on. CookiesShorts asked for crafts to stay.
 
-**What you see:** On the 0–100 GearQuest index, the best ring and the second-best ring both read 100. The same is true for trinkets. Other slots are unchanged: one best piece reads 100.
+**What you see:** A crafted hunt stays while you are in another zone. Fishing, skinning, mining, and herbalism still follow the zone. Quests, rares, and world drops still have to be in the zone you are standing in.
 
-### Raids on 9 December
+### Tracker opens the slot
 
-**Who:** Level 60, every class. Below 60 the block is hidden.
+**Who:** Anyone who clicks a hunt on the tracker. Keldooran reported the click.
 
-**What you see:** At the bottom of Boss drop, and again at the bottom of Dungeon & Raid trash, a grey block says **Available from Dec. 9th**. Under it, not as checkboxes: **Barrow Deeps (10-player)**, **Hyjal Summit (20-player)**, and **Onyxia's Lair (40-player)**. Nothing from those raids is a hunt yet. Onyxia's stored loot stays off the lists. Barrow Deeps has no gear stored yet. The old Hyjal vendor sets are not Forever loot.
+**What you see:** The log opens with that slot expanded. If a filter or a play style is hiding the row, the Tracked tab opens instead of Active. The slot is still expanded.
 
-### Hunts that are back
+### Character panel list
 
-**Who:** The classes that can wear each piece. Both factions, except where the quest is Horde.
+**Who:** Anyone who right-clicks the paper doll. The report was to stop that list.
 
-**Gill's Gills** and **Tidebound Dagger** drop from Gill, a rare in The Drowned City. The pin is the Stranglethorn Vale entrance. Gill's Gills is a trinket from 35. Tidebound Dagger is a frost-spell dagger, so it ranks for a mage.
+**What you see:** Hunt settings has **Hide character panel list**, the last box before Hide tracker. Checking it closes the upgrade list, and a right-click on the character panel no longer opens it. The hint under the box says the same.
 
-**Cloudkeeper Legplates** are a world drop from elites around level 55–63, required level 57. Plate legs, so warrior and paladin. The Silithus colossi are not the source, and those pins are gone.
+### Coming soon
 
-**Breastplate of the Chromatic Flight**, **Legguards of the Chromatic Defier**, and **Legplates of the Chromatic Defier** are Jeziba's quests, required level 57. Awbee in Upper Blackrock Spire starts them after Gyth drops the Chromatic Carapace. The pin is the Blackrock Spire entrance. The materials come from Blackrock Spire, Scholomance, Stratholme, and the Plaguelands. Legplates of the Chromatic Defier stays Horde. Chromatic Cloak stays out. It still needs Blackwing Lair.
+**Who:** Level 60, every class. Below 60 the block stays hidden.
 
-**Titanic Leggings** are Blacksmithing 300 and Armorsmith, required level 55. The pattern drops from Crimson Gallant in Stratholme. The pin is that entrance. Plate legs, so warrior and paladin.
+**What you see:** At the bottom of Boss drop, and again at the bottom of Dungeon & Raid trash, the grey block says **Coming soon**. Under it, still not checkboxes: **Barrow Deeps (10-player)**, **Hyjal Summit (20-player)**, and **Onyxia's Lair (40-player)**. Nothing from those raids is a hunt.
 
-### Crafts that wait for 9 December
+### Secret tooltip lines
 
-**Who:** Level 60 lists that were showing these as a trainer craft. Leatherworking, Blacksmithing, Tailoring, Enchanting, and Engineering.
+**Who:** Anyone whose other addons taint the equipped compare tooltip. PericoPapi hit the error.
 
-**What you see:** They leave the hunt, the rank list, and the (i) list. The next real piece takes their number. The reagent is **Malleable Essence of Nature**, and that tooltip says it comes from disenchanting Hyjal Summit or Barrow Deeps items.
+**What you see:** Mousing a piece no longer throws "attempt to index local 'text' (a secret string)". The GearQuest lines still appear when the tooltip text can be read.
 
-**Outlaw's Collar** is one of them. It is not a trainer recipe. The pattern is Bind on Pickup and needs a Sewing Machine, and the craft needs three of that essence.
+### Essene's Hope
 
-The same lock covers the rest of that craft list: Elderwild, Eternity Pauldrons, Tranquil Wristguards, Mourning Handguards, Grovekeeper, Grimstitch, Spiritcaller, Wildstalker, Justice, Glory, Conviction, Manaflare, Demonheart, Ironwood Blade, Forest Defender's Axe, Greenhammer, Evergreen Shield, Depleted Thorium Sabatons, Heavy Thorium Gauntlets, Azerothium Legplates, Robes of Fiery Devastation, Fel Cape, Cloak of Earth and Sky, Mana-infused Cord, Rime-encrusted Boots, Torch of Light, the librams, totems, and idols of that craft, and Hyper Deluxe Sniper Rifle Mk XVII.
+**Who:** Alliance casters who hunt that neck, from the high 20s. Horde balance was seeing it. The report was Sound.
 
-### Retribution
+**What you see:** **Essene's Hope** is Sentiments of the Lost, Alliance only. The chain is Hearts of the Lost, Accessories of the Lost, then Sentiments of the Lost. Horde does not get the hunt, and the ranks close up.
 
-**Who:** Retribution paladin, both factions, every level.
+### Tremors of the Earth
 
-**What you see:** The off hand stays empty. Shields and held items are not on that hunt. Holy and Shockadin still keep a shield beside the two-hander. Protection stays one-hand and shield.
+**Who:** The classes that wear these four rewards, both factions, from the required level. The report was Tigerfeet, on a Horde feral cat.
 
-### Sources players can follow
+**What you see:** **Blazewind Breastplate**, **Prismscale Hauberk**, **Warforged Chestplate**, and **Mindburst Medallion** stay on both lists. Alliance still starts with Garek in the Badlands, Tremors of the Earth. Horde starts with Gorn in the Badlands, Broken Alliances, and the parchment, the quest title, and the pin follow that chain. Horde is not sent to Garek.
 
-**Who:** The classes that hunt these pieces.
+### Sul'thraze the Lasher
 
-**Pristine Scorpid Leggings** say the Leatherworking pattern drops from Spectral Researcher in Scholomance. The pin is that entrance.
+**Who:** Warrior, paladin, and hunter, both factions, from required level 50. The report was Agenda.
 
-**Devilsaur Gauntlets** drop as a pattern from Devilsaur in Un'Goro Crater. Nergal at Marshal's Refuge also sells the pattern for 2 gold 20 silver. Tribal Leatherworking.
+**What you see:** **Sul'thraze the Lasher** is a hunt again. Combine Jang'thraze the Protector from Chief Ukorz Sandscalp with Sang'thraze the Deflector from Antu'sul. The pin is the Zul'Farrak entrance in Tanaris.
 
-**Stormshroud Gloves** drop as a pattern from The Windreaver in Silithus and Princess Tempestria in Winterspring. Elemental Leatherworking, at a Sewing Machine. **Stormshroud Shoulders** drop as a pattern from Son of Arkkoroc in Azshara. **Stormshroud Pants** are gone. The pattern names no dropper and no seller.
+### Stormshroud
 
-**Gloves of Spell Mastery** name the pattern drops: Gordok Brute in Dire Maul, Scholomance Handler and Risen Construct in Scholomance, Blackhand Summoner and Firebrand Invoker in Blackrock Spire, Venom Belcher in Stratholme, and Legashi Slayer in Azshara. Crafted at a Loom. The pins are those dungeon entrances.
+**Who:** The classes that wear the leather, both factions.
 
-**Wit's Edge** is made with a Scroll of Wit on the Witchblade. The Witchblade drops from Darkmaster Gandling in Scholomance.
+**What you see:** **Stormshroud Pants** are a vendor hunt. The pattern is bought from Leonard Porter in Western Plaguelands for 1 gold 60 silver, and from Werg Thickblade in Tirisfal Glades for 1 gold 69 silver 41 copper. Leatherworking 250 is the skill line. The description still says Elemental Leatherworking. **Stormshroud Armor** is the pattern from Arkkoran Oracle, and that description says the same specialization.
 
-**Crownroar Chestplate** drops from Snowtalon, Vitrix, and King Op in Shaper's Terrace. The pin is the Un'Goro entrance.
+### Weapon types on a filtered hand
 
-**Alcaz Prison** trash: Compound Gloves, Defias Enforcer's Mask, Defias Enforcer's Chest, Defias Enforcer's Prowlers, and Spaulders of Containment. The pin is the Dustwallow Marsh entrance.
+**Who:** Specs whose off hand or main hand was showing only daggers once a type box was in use, including Survival. The reports were WhatAShock and Cope.
 
-**Ring of Scorn** (Horde) lists the chain from The Decrepit Ferry through The Dead Fields, Rot Hide Clues, The Engraved Ring, and Raleigh and the Undercity, then A Husband's Revenge. The pin stays High Executor Hadrec at the Sepulcher. **Reconnaissance Boots** start at the same ferry.
+**What you see:** A hand keeps a sword, an axe, or another type it can use when that type would otherwise be missing from the list. The best weapon stays rank 1. The extra types are further down.
 
-### New at this level
+### Sources that were already known
 
-**Who:** Anyone simulating a level, including a Beast Mastery hunter looking at the next level. Cowboy reported this.
+**Who:** Every class. Hunts Wowhead still marks unconfirmed were showing as Unsourced even when a dropper, a quest, a vendor, or a profession was already stored.
 
-**What you see:** **New at this level** means that piece just entered the hunts shown at the level on screen, inside Hunts per gear slot. Simulating the next level changes the line to **Since level N** when the piece was already inside that count. N is that first shown level, not the required level.
+**What you see:** Those hunts stay on that source. Unsourced is only a piece with no stored place. The filter, the icon, and the parchment follow the stored source.
 
-### Spanish suffixes
+### v1.4.7
 
-**Who:** The Spanish (Spain) client.
-
-**What you see:** Wrath suffixes say cólera. Hammer of Wrath stays Martillo de ira.
-
-### Addon list
-
-GearQuest is in the addon compartment on the minimap, beside the other compartment icons. Clicking it opens the log.
-
-### Donations
-
-**Ehmantel** is on the donators list, under Jerome.
+Stats sits beside Filter and hides hunts by the stats they have. The equipped compare tooltip names the worn piece and its rank. Both rings and both trinkets can read 100. At 60 the dungeon filters named the three raids that were dated 9 December. Gill's Gills, Tidebound Dagger, Cloudkeeper Legplates, the chromatic quest rewards, and Titanic Leggings came back. Crafts that need Malleable Essence of Nature left the lists. Retribution no longer lists a shield. Pristine Scorpid Leggings, Devilsaur Gauntlets, Stormshroud Gloves and Shoulders, Gloves of Spell Mastery, Wit's Edge, Crownroar Chestplate, and the Alcaz Prison trash name their real sources. The minimap icon sits in the addon compartment. Ehmantel is on the donators list.
 
 ### v1.4.6
 
-The log header reads **GearQuest Forever v1.4.6**. `/reload` after the update.
-
-Raids that are not open are off the hunt lists, including pieces that were filed as outdoor drops. Stillwind String is gone. A piece labeled (PvP) is a battleground or rank purchase. Premier Dragonhide Helm is druid only.
-
-### Raids that are not open
-
-**Who:** Every class and spec, Alliance and Horde. The pieces below were on level 60 lists. Blackrock Spire, Blackrock Depths, and the other dungeons stay.
-
-**What you see:** These leave the hunt, the rank list, and the (i) list. The next real piece takes their number.
-
-**The Perfect Poison** starts in Silithus and needs Kurinnaxx and High Priest Venoxis. These six stay out: **Fahrad's Reloading Repeater**, **Doomulus Prime**, **The Thunderwood Poker**, **Ravenholdt Slicer**, **Shivsprocket's Shiv**, and **Simone's Cultivating Hammer**.
-
-**Naxxramas** stays out. **Seal of the Damned** and **Warmth of Forgiveness** are the Four Horsemen chest. They were stored as Bottle of Disease in Ashenvale. **Ring of the Eternal Flame** drops from Dread Creeper. It was stored as an Eastern Plaguelands world drop, and it was finger rank 1 for fire mage. **Atiesh** stays out.
-
-**Temple of Ahn'Qiraj** stays out. **Ritssyn's Ring of Chaos** and **Gloves of the Immortal** drop from Vekniss Soldier. The ring was stored as a Silithus world drop, and it was finger rank 2 for frost mage. **Ritssyn's Wand of Bad Mojo** is Baron Rivendare in Stratholme and stays.
-
-**Molten Core** crafts that were still showing are out, including **Core Marksman Rifle**. The rifle had no zone stored, so it had been left on the list.
-
-World bosses stay off: **Azuregos**, **Lord Kazzak**, **Emeriss**, **Lethon**, **Taerar**, and **Ysondre**, and the Silithus lords and colossi.
-
-**What stays:** Upper and Lower Blackrock Spire, including **For The Horde!** (**Blackhand's Breadth**, **Mark of Tyranny**, **Eye of the Beast**). Blackrock Depths, including **A Taste of Flame** from Bael'Gar (**Shaleskin Cape**, **Wyrmhide Spaulders**, **Valconian Sash**). **Drakefire Amulet** from General Drakkisath. **The Brood of Onyxia** in Dustwallow Marsh. Dire Maul, Scholomance, Stratholme, Sunken Temple, and the Deadmines. Horde can still loot Edwin VanCleef. Horde still cannot pick up The Defias Brotherhood (**Tunic of Westfall**, **Staff of Westfall**, **Chausses of Westfall** stay Alliance).
-
-### Stillwind String
-
-**Who:** Hunter ranged, and warrior ranged at 60. Rogue had the bow in the item list.
-
-**What you see:** **Stillwind String** is gone. It is a datamined placeholder, quality 0, with no source. It is the same kind of record as the other test items.
-
-### Class lock and Season 1
-
-**Who:** Hunter, for the helm. Every class that was seeing a Season 1 epic rank title, including a Premier copy.
-
-**What you see:** **Premier Dragonhide Helm** says Classes: Druid. It is a druid hunt. Leather does not put it on a hunter. The blue Premier sets stay: Plate, Beasthide, Chainmail, Dreadweave, Lunarhide, and Dreamhide, from Sergeant Major Clate or First Sergeant Hola'mahi. The epic rank titles stay off, including a name that starts with Premier. Knight-Champion's is Alliance. Centurion's is Horde.
-
-### Vindicator's Belt
-
-**Who:** Paladin and warrior, both factions, level 60 waist.
-
-**What you see:** **Vindicator's Belt** says Classes: Paladin. It is a paladin hunt. It leaves the warrior list, and the warrior ranks close up. Pix Xizzix in Stranglethorn Vale sells it.
-
-### PvP labels
-
-**Who:** Beast Mastery hunter, and every class that hunts these pieces. Both factions. Cowboy reported this on a level 32 hunter.
-
-**What you see:** **Rune of Duty** is labeled (PvP). The required level 40 piece and the level 20 copy both need Friendly with your Warsong Gulch faction. Alliance and Horde both keep the hunt. The pins stay Illiyana Moonblaze and Kelm Hargunth.
-
-**Relentless Raider's Seal** and **Darkspear Voodoo Seal** are labeled (PvP). Creeg Bothunk sells them for Darkspear Raiders. That is the required level 33 pair and the required level 48 pair.
-
-**Champion's Girdle of the Falcon** is not labeled (PvP). It is a green world drop in Stranglethorn Vale, required level 41. The name is not the rank set.
-
-**New at this level** means that piece just entered the hunts shown at the level on screen, inside Hunts per gear slot. It is not the item's required level. A piece that was already inside that count says Since level N.
+Raids that are not open left the hunts, including pieces that had been filed as outdoor drops. Stillwind String is gone. Premier Dragonhide Helm is druid only. Vindicator's Belt is paladin only. Rune of Duty, Relentless Raider's Seal, and Darkspear Voodoo Seal are labeled (PvP). Champion's Girdle of the Falcon is not. New at this level means the piece just entered the hunts on screen.
 
 ### v1.4.5
 
-The log header reads **GearQuest Forever v1.4.5**. `/reload` after the update.
-
-Pix Xizzix in Booty Bay prices his gear in Tarnished Undermine Real, and hovering the coin shows that currency. The lookup (i) tooltip is one heading per spec and faction. Bloodmaster's Ring is Horde. A few pins and the Crimson Silk pieces match the game.
-
-#### Tarnished Undermine Real
-
-**Who:** Both factions, anyone hunting gear Pix Xizzix sells in Booty Bay. Ranger's Belt is the piece players asked about.
-
-**What you see:** The parchment says **Costs** and the amount, with the tarnished coin. Hovering the coin shows the Tarnished Undermine Real tooltip. Belts are 100, including **Ranger's Belt**. Rings and cloaks are 75. Relics are 50. **Adaptive Combat Assistant**, **Weakness Analyzer**, **Serenity Field**, and **Defender's Grip Stabilizer** are 125. **Libram of Holy Alacrity** and **Totem of Thunder** are 15, and those two name Pix Xizzix. The pin is Pix Xizzix in Stranglethorn Vale.
-
-#### Lookup ranks
-
-**Who:** Anyone who opens Lookup and hovers the (i) on a result, especially a class with many specs.
-
-**What you see:** One heading per spec and faction, such as **Beast Mastery - Alliance**, and the ranks on the lines under that heading: rank 4 at 30, rank 7 at 32. The tooltip is wider. It is no longer one line for every level band.
-
-#### Bloodmaster's Ring
-
-**Who:** Horde, every class that can wear the rings. The report was latray.
-
-**What you see:** **Bloodmaster's Ring**, **Bloodsport Band**, and **Ogre Horn Ring** are Horde only. The required level stays 40. The pin is **Clugfist** in Riverglades, where the chain starts. The parchment lists the eleven steps from that first Bloodmaster's Ring through Pay to Play and Our Ogre Friend to the turn-in. Alliance does not see them, and the ranks close up.
-
-#### Black Mageweave Shoulders
-
-**Who:** Tailors, both factions. The report was 0xlevi.
-
-**What you see:** The pins are **Daryl Stack** in Hillsbrad Foothills, **Meilosh** in Felwood, and **Timothy Worthington** in Dustwallow Marsh. The hunt no longer points at the Stormwind and Orgrimmar trainers.
-
-#### Maw of Min'loth
-
-**Who:** Both factions. The report was thraynemolko.
-
-**What you see:** The zone is **The Drowned City**. No personal spawn is published, so the pin is the dungeon entrance in Stranglethorn Vale, the same door as the other hunts there.
-
-#### Rune of Perfection
-
-**Who:** Both factions, from level 20. The report was overlover.
-
-**What you see:** The parchment asks for Friendly with your own battleground faction. Alliance sees Silverwing Sentinels. Horde sees Warsong Outriders. Get it now uses that same standing. Both factions still have the hunt.
-
-#### Crimson Silk
-
-**Who:** Mage, priest, and warlock, both factions.
-
-**What you see:** **Crimson Silk Vest** and **Crimson Silk Pantaloons** use the green Forever stats. The vest is 49 armor, 10 intellect, and 12 damage and healing. The pantaloons are 45 armor, 13 intellect, and 8 damage and healing. Those classes were scored again from those stats.
-
-#### Donations
-
-**Jerome** is on the donators list, under Bugri.
+Pix Xizzix prices his gear in Tarnished Undermine Real, and hovering the coin shows that currency. The lookup (i) tooltip is one heading per spec and faction. Bloodmaster's Ring, Bloodsport Band, and Ogre Horn Ring are Horde, from Clugfist. Black Mageweave Shoulders pin Daryl Stack, Meilosh, and Timothy Worthington. Maw of Min'loth pins the Drowned City entrance. Rune of Perfection asks for your own battleground faction. Crimson Silk Vest and Pantaloons use the green Forever stats. Jerome is on the donators list.
 
 ### v1.4.4
 

@@ -10,7 +10,16 @@
       "wowheadSays": "Requires Silverwing Sentinels - Friendly and Requires Warsong Outriders - Friendly. Sold by both Warsong Gulch quartermasters.",
       "kept": "Both standings on reqRep. npc and zone stay empty. The parchment shows the character's faction.",
       "lock": {
-        "reqRep": [["Silverwing Sentinels", "Friendly"], ["Warsong Outriders", "Friendly"]]
+        "reqRep": [
+          [
+            "Silverwing Sentinels",
+            "Friendly"
+          ],
+          [
+            "Warsong Outriders",
+            "Friendly"
+          ]
+        ]
       }
     },
     "21566": {
@@ -22,7 +31,16 @@
       "wowheadSays": "Requires Silverwing Sentinels - Friendly and Requires Warsong Outriders - Friendly. The level-20 copy of 21565.",
       "kept": "Both standings on reqRep. npc and zone stay empty. The parchment shows the character's faction.",
       "lock": {
-        "reqRep": [["Silverwing Sentinels", "Friendly"], ["Warsong Outriders", "Friendly"]]
+        "reqRep": [
+          [
+            "Silverwing Sentinels",
+            "Friendly"
+          ],
+          [
+            "Warsong Outriders",
+            "Friendly"
+          ]
+        ]
       }
     },
     "21567": {
@@ -34,7 +52,16 @@
       "wowheadSays": "Requires Level 40. Requires Silverwing Sentinels - Friendly and Requires Warsong Outriders - Friendly. Sold by both Warsong Gulch quartermasters.",
       "kept": "Both standings on reqRep, the same as Rune of Perfection. npc and zone stay empty. The pins stay Illiyana Moonblaze in Ashenvale and Kelm Hargunth in the Barrens.",
       "lock": {
-        "reqRep": [["Silverwing Sentinels", "Friendly"], ["Warsong Outriders", "Friendly"]]
+        "reqRep": [
+          [
+            "Silverwing Sentinels",
+            "Friendly"
+          ],
+          [
+            "Warsong Outriders",
+            "Friendly"
+          ]
+        ]
       }
     },
     "21568": {
@@ -46,7 +73,16 @@
       "wowheadSays": "Requires Level 20. Requires Silverwing Sentinels - Friendly and Requires Warsong Outriders - Friendly. The level-20 copy of 21567.",
       "kept": "Both standings on reqRep. npc and zone stay empty. The pins stay the same two quartermasters.",
       "lock": {
-        "reqRep": [["Silverwing Sentinels", "Friendly"], ["Warsong Outriders", "Friendly"]]
+        "reqRep": [
+          [
+            "Silverwing Sentinels",
+            "Friendly"
+          ],
+          [
+            "Warsong Outriders",
+            "Friendly"
+          ]
+        ]
       }
     },
     "275043": {
@@ -1119,7 +1155,7 @@
       "kept": "Both factions. npc stays empty so Horde is not hidden behind Gaelden. The character needs their own faction's Exalted standing, not both. The same vendor row is The Lobotomizer, the four tomes, Lei of the Lifegiver, Therazane's Touch, The Immovable Object, and The Unstoppable Force.",
       "lock": {}
     },
-    "252483":     {
+    "252483": {
       "name": "Dawn Armor",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1129,7 +1165,7 @@
       "kept": "Dungeon trash, both factions. The pattern drops from Gordok Ogre-Mage. The pin is the Dire Maul entrances already used for Living Crown.",
       "lock": {}
     },
-    "21994":     {
+    "21994": {
       "name": "Belt of Heroism",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1139,7 +1175,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Belt of Valor and Gauntlets of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "21995":     {
+    "21995": {
       "name": "Boots of Heroism",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1149,7 +1185,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Boots of Valor, Legplates of Valor and Spaulders of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "21996":     {
+    "21996": {
       "name": "Bracers of Heroism",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1159,7 +1195,7 @@
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Bracers of Valor, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "21997":     {
+    "21997": {
       "name": "Breastplate of Heroism",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1169,7 +1205,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Helm of Valor and Breastplate of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "21998":     {
+    "21998": {
       "name": "Gauntlets of Heroism",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1179,7 +1215,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Belt of Valor and Gauntlets of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "21999":     {
+    "21999": {
       "name": "Helm of Heroism",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1189,7 +1225,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Helm of Valor and Breastplate of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22000":     {
+    "22000": {
       "name": "Legplates of Heroism",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1199,7 +1235,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Boots of Valor, Legplates of Valor and Spaulders of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22001":     {
+    "22001": {
       "name": "Spaulders of Heroism",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1209,7 +1245,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Boots of Valor, Legplates of Valor and Spaulders of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22003":     {
+    "22003": {
       "name": "Darkmantle Boots",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1219,7 +1255,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Shadowcraft Boots, Shadowcraft Pants and Shadowcraft Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
       "lock": {}
     },
-    "22004":     {
+    "22004": {
       "name": "Darkmantle Bracers",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1229,7 +1265,7 @@
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Shadowcraft Bracers, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar.",
       "lock": {}
     },
-    "22005":     {
+    "22005": {
       "name": "Darkmantle Cap",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1239,7 +1275,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Shadowcraft Cap and Shadowcraft Tunic to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
       "lock": {}
     },
-    "22006":     {
+    "22006": {
       "name": "Darkmantle Gloves",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1249,7 +1285,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Shadowcraft Belt and Shadowcraft Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
       "lock": {}
     },
-    "22007":     {
+    "22007": {
       "name": "Darkmantle Pants",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1259,7 +1295,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Shadowcraft Boots, Shadowcraft Pants and Shadowcraft Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
       "lock": {}
     },
-    "22009":     {
+    "22009": {
       "name": "Darkmantle Tunic",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1269,7 +1305,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Shadowcraft Cap and Shadowcraft Tunic to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
       "lock": {}
     },
-    "22010":     {
+    "22010": {
       "name": "Beastmaster's Belt",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1279,7 +1315,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Beaststalker's Belt and Beaststalker's Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
       "lock": {}
     },
-    "22015":     {
+    "22015": {
       "name": "Beastmaster's Gloves",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1289,7 +1325,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Beaststalker's Belt and Beaststalker's Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
       "lock": {}
     },
-    "22016":     {
+    "22016": {
       "name": "Beastmaster's Mantle",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1299,7 +1335,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Beaststalker's Boots, Beaststalker's Pants and Beaststalker's Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
       "lock": {}
     },
-    "22017":     {
+    "22017": {
       "name": "Beastmaster's Pants",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1309,7 +1345,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Beaststalker's Boots, Beaststalker's Pants and Beaststalker's Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
       "lock": {}
     },
-    "22062":     {
+    "22062": {
       "name": "Sorcerer's Belt",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1319,7 +1355,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Magister's Belt and Magister's Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
       "lock": {}
     },
-    "22063":     {
+    "22063": {
       "name": "Sorcerer's Bindings",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1329,7 +1365,7 @@
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Magister's Bindings, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar.",
       "lock": {}
     },
-    "22064":     {
+    "22064": {
       "name": "Sorcerer's Boots",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1339,7 +1375,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Magister's Boots, Magister's Leggings and Magister's Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
       "lock": {}
     },
-    "22065":     {
+    "22065": {
       "name": "Sorcerer's Crown",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1349,7 +1385,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Magister's Crown and Magister's Robes to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
       "lock": {}
     },
-    "22066":     {
+    "22066": {
       "name": "Sorcerer's Gloves",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1359,7 +1395,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Magister's Belt and Magister's Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
       "lock": {}
     },
-    "22067":     {
+    "22067": {
       "name": "Sorcerer's Leggings",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1369,7 +1405,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Magister's Boots, Magister's Leggings and Magister's Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
       "lock": {}
     },
-    "22068":     {
+    "22068": {
       "name": "Sorcerer's Mantle",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1379,7 +1415,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Magister's Boots, Magister's Leggings and Magister's Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
       "lock": {}
     },
-    "22070":     {
+    "22070": {
       "name": "Deathmist Belt",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1389,7 +1425,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Dreadmist Belt and Dreadmist Wraps to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
       "lock": {}
     },
-    "22071":     {
+    "22071": {
       "name": "Deathmist Bracers",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1399,7 +1435,7 @@
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Dreadmist Bracers, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar.",
       "lock": {}
     },
-    "22072":     {
+    "22072": {
       "name": "Deathmist Leggings",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1409,7 +1445,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Dreadmist Sandals, Dreadmist Leggings and Dreadmist Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
       "lock": {}
     },
-    "22073":     {
+    "22073": {
       "name": "Deathmist Mantle",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1419,7 +1455,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Dreadmist Sandals, Dreadmist Leggings and Dreadmist Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
       "lock": {}
     },
-    "22074":     {
+    "22074": {
       "name": "Deathmist Mask",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1429,7 +1465,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Dreadmist Mask and Dreadmist Robe to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
       "lock": {}
     },
-    "22075":     {
+    "22075": {
       "name": "Deathmist Robe",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1439,7 +1475,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Dreadmist Mask and Dreadmist Robe to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
       "lock": {}
     },
-    "22076":     {
+    "22076": {
       "name": "Deathmist Sandals",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1449,7 +1485,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Dreadmist Sandals, Dreadmist Leggings and Dreadmist Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
       "lock": {}
     },
-    "22078":     {
+    "22078": {
       "name": "Virtuous Belt",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1459,7 +1495,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Devout Belt and Devout Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22079":     {
+    "22079": {
       "name": "Virtuous Bracers",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1469,7 +1505,7 @@
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Devout Bracers, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22080":     {
+    "22080": {
       "name": "Virtuous Crown",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1479,7 +1515,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Devout Crown and Devout Robe to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22081":     {
+    "22081": {
       "name": "Virtuous Gloves",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1489,7 +1525,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Devout Belt and Devout Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22082":     {
+    "22082": {
       "name": "Virtuous Mantle",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1499,7 +1535,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Devout Sandals, Devout Skirt and Devout Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22083":     {
+    "22083": {
       "name": "Virtuous Robe",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1509,7 +1545,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Devout Crown and Devout Robe to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22084":     {
+    "22084": {
       "name": "Virtuous Sandals",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1519,7 +1555,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Devout Sandals, Devout Skirt and Devout Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22085":     {
+    "22085": {
       "name": "Virtuous Skirt",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1529,7 +1565,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Devout Sandals, Devout Skirt and Devout Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22086":     {
+    "22086": {
       "name": "Soulforge Belt",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1539,7 +1575,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Lightforge Belt and Lightforge Gauntlets to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22087":     {
+    "22087": {
       "name": "Soulforge Boots",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1549,7 +1585,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Lightforge Boots, Lightforge Legplates and Lightforge Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22088":     {
+    "22088": {
       "name": "Soulforge Bracers",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1559,7 +1595,7 @@
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Lightforge Bracers, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22089":     {
+    "22089": {
       "name": "Soulforge Breastplate",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1569,7 +1605,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Lightforge Helm and Lightforge Breastplate to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22090":     {
+    "22090": {
       "name": "Soulforge Gauntlets",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1579,7 +1615,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Lightforge Belt and Lightforge Gauntlets to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22091":     {
+    "22091": {
       "name": "Soulforge Helm",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1589,7 +1625,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Lightforge Helm and Lightforge Breastplate to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22092":     {
+    "22092": {
       "name": "Soulforge Legplates",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1599,7 +1635,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Lightforge Boots, Lightforge Legplates and Lightforge Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22093":     {
+    "22093": {
       "name": "Soulforge Spaulders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1609,7 +1645,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Lightforge Boots, Lightforge Legplates and Lightforge Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22095":     {
+    "22095": {
       "name": "Bindings of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1619,7 +1655,7 @@
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Bindings of Elements, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22096":     {
+    "22096": {
       "name": "Boots of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1629,7 +1665,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Boots of Elements, Kilt of Elements and Pauldrons of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22097":     {
+    "22097": {
       "name": "Coif of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1639,7 +1675,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Coif of Elements and Vest of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22098":     {
+    "22098": {
       "name": "Cord of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1649,7 +1685,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Cord of Elements and Gauntlets of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22099":     {
+    "22099": {
       "name": "Gauntlets of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1659,7 +1695,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Cord of Elements and Gauntlets of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22100":     {
+    "22100": {
       "name": "Kilt of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1669,7 +1705,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Boots of Elements, Kilt of Elements and Pauldrons of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22101":     {
+    "22101": {
       "name": "Pauldrons of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1679,7 +1715,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Boots of Elements, Kilt of Elements and Pauldrons of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22102":     {
+    "22102": {
       "name": "Vest of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1689,7 +1725,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Coif of Elements and Vest of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22106":     {
+    "22106": {
       "name": "Feralheart Belt",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1699,7 +1735,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Wildheart Belt and Wildheart Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22107":     {
+    "22107": {
       "name": "Feralheart Boots",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1709,7 +1745,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Wildheart Boots, Wildheart Kilt and Wildheart Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22108":     {
+    "22108": {
       "name": "Feralheart Bracers",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1719,7 +1755,7 @@
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Wildheart Bracers, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22109":     {
+    "22109": {
       "name": "Feralheart Cowl",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1729,7 +1765,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Wildheart Cowl and Wildheart Vest to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22110":     {
+    "22110": {
       "name": "Feralheart Gloves",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1739,7 +1775,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Wildheart Belt and Wildheart Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22111":     {
+    "22111": {
       "name": "Feralheart Kilt",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1749,7 +1785,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Wildheart Boots, Wildheart Kilt and Wildheart Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22112":     {
+    "22112": {
       "name": "Feralheart Spaulders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1759,7 +1795,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Wildheart Boots, Wildheart Kilt and Wildheart Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "22113":     {
+    "22113": {
       "name": "Feralheart Vest",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1769,7 +1805,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Wildheart Cowl and Wildheart Vest to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226772":     {
+    "226772": {
       "name": "Feralheart Sash",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1779,7 +1815,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Wildheart Belt and Wildheart Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226773":     {
+    "226773": {
       "name": "Feralheart Cowl",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1789,7 +1825,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Wildheart Cowl and Wildheart Vest to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226774":     {
+    "226774": {
       "name": "Feralheart Galoshes",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1799,7 +1835,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Wildheart Boots, Wildheart Kilt and Wildheart Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226775":     {
+    "226775": {
       "name": "Feralheart Wraps",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1809,7 +1845,7 @@
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Wildheart Bracers, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226776":     {
+    "226776": {
       "name": "Feralheart Vest",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1819,7 +1855,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Wildheart Cowl and Wildheart Vest to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226777":     {
+    "226777": {
       "name": "Feralheart Hands",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1829,7 +1865,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Wildheart Belt and Wildheart Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226778":     {
+    "226778": {
       "name": "Feralheart Spaulders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1839,7 +1875,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Wildheart Boots, Wildheart Kilt and Wildheart Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226779":     {
+    "226779": {
       "name": "Feralheart Kilt",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1849,7 +1885,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Wildheart Boots, Wildheart Kilt and Wildheart Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226780":     {
+    "226780": {
       "name": "Feralheart Cord",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1859,7 +1895,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Wildheart Belt and Wildheart Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226781":     {
+    "226781": {
       "name": "Feralheart Sandals",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1869,7 +1905,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Wildheart Boots, Wildheart Kilt and Wildheart Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226782":     {
+    "226782": {
       "name": "Feralheart Bindings",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1879,7 +1915,7 @@
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Wildheart Bracers, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226783":     {
+    "226783": {
       "name": "Feralheart Embrace",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1889,7 +1925,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Wildheart Cowl and Wildheart Vest to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226784":     {
+    "226784": {
       "name": "Feralheart Gauntlets",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1899,7 +1935,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Wildheart Belt and Wildheart Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226785":     {
+    "226785": {
       "name": "Feralheart Mantle",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1909,7 +1945,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Wildheart Boots, Wildheart Kilt and Wildheart Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226786":     {
+    "226786": {
       "name": "Feralheart Headdress",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1919,7 +1955,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Wildheart Cowl and Wildheart Vest to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226787":     {
+    "226787": {
       "name": "Feralheart Pants",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1929,7 +1965,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Wildheart Boots, Wildheart Kilt and Wildheart Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226788":     {
+    "226788": {
       "name": "Feralheart Bands",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1939,7 +1975,7 @@
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Wildheart Bracers, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226789":     {
+    "226789": {
       "name": "Feralheart Girdle",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1949,7 +1985,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Wildheart Belt and Wildheart Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226790":     {
+    "226790": {
       "name": "Feralheart Epaulets",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1959,7 +1995,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Wildheart Boots, Wildheart Kilt and Wildheart Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226791":     {
+    "226791": {
       "name": "Feralheart Trousers",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1969,7 +2005,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Wildheart Boots, Wildheart Kilt and Wildheart Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226792":     {
+    "226792": {
       "name": "Feralheart Cap",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1979,7 +2015,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Wildheart Cowl and Wildheart Vest to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226793":     {
+    "226793": {
       "name": "Feralheart Fists",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1989,7 +2025,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Wildheart Belt and Wildheart Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226794":     {
+    "226794": {
       "name": "Feralheart Walkers",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -1999,7 +2035,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Wildheart Boots, Wildheart Kilt and Wildheart Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226795":     {
+    "226795": {
       "name": "Feralheart Tunic",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2009,7 +2045,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Wildheart Cowl and Wildheart Vest to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226796":     {
+    "226796": {
       "name": "Feralheart Wristguards",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2019,7 +2055,7 @@
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Wildheart Bracers, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226797":     {
+    "226797": {
       "name": "Feralheart Waistguard",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2029,7 +2065,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Wildheart Belt and Wildheart Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226798":     {
+    "226798": {
       "name": "Feralheart Pauldrons",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2039,7 +2075,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Wildheart Boots, Wildheart Kilt and Wildheart Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226799":     {
+    "226799": {
       "name": "Feralheart Legguards",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2049,7 +2085,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Wildheart Boots, Wildheart Kilt and Wildheart Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226801":     {
+    "226801": {
       "name": "Feralheart Faceguard",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2059,7 +2095,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Wildheart Cowl and Wildheart Vest to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226802":     {
+    "226802": {
       "name": "Feralheart Grips",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2069,7 +2105,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Wildheart Belt and Wildheart Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226803":     {
+    "226803": {
       "name": "Feralheart Treads",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2079,7 +2115,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Wildheart Boots, Wildheart Kilt and Wildheart Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226804":     {
+    "226804": {
       "name": "Feralheart Armor",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2089,7 +2125,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Wildheart Cowl and Wildheart Vest to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226857":     {
+    "226857": {
       "name": "Battleboots of Heroism",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2099,7 +2135,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Boots of Valor, Legplates of Valor and Spaulders of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226858":     {
+    "226858": {
       "name": "Spaulders of Heroism",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2109,7 +2145,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Boots of Valor, Legplates of Valor and Spaulders of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226859":     {
+    "226859": {
       "name": "Legplates of Heroism",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2119,7 +2155,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Boots of Valor, Legplates of Valor and Spaulders of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226860":     {
+    "226860": {
       "name": "Crown of Heroism",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2129,7 +2165,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Helm of Valor and Breastplate of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226861":     {
+    "226861": {
       "name": "Gauntlets of Heroism",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2139,7 +2175,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Belt of Valor and Gauntlets of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226862":     {
+    "226862": {
       "name": "Breastplate of Heroism",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2149,7 +2185,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Helm of Valor and Breastplate of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226863":     {
+    "226863": {
       "name": "Bracers of Heroism",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2159,7 +2195,7 @@
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Bracers of Valor, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226864":     {
+    "226864": {
       "name": "Belt of Heroism",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2169,7 +2205,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Belt of Valor and Gauntlets of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226865":     {
+    "226865": {
       "name": "Wristguards of Heroism",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2179,7 +2215,7 @@
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Bracers of Valor, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226866":     {
+    "226866": {
       "name": "Waistguard of Heroism",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2189,7 +2225,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Belt of Valor and Gauntlets of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226867":     {
+    "226867": {
       "name": "Pauldrons of Heroism",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2199,7 +2235,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Boots of Valor, Legplates of Valor and Spaulders of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226868":     {
+    "226868": {
       "name": "Legguards of Heroism",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2209,7 +2245,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Boots of Valor, Legplates of Valor and Spaulders of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226869":     {
+    "226869": {
       "name": "Faceguard of Heroism",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2219,7 +2255,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Helm of Valor and Breastplate of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226870":     {
+    "226870": {
       "name": "Handguards of Heroism",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2229,7 +2265,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Belt of Valor and Gauntlets of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226871":     {
+    "226871": {
       "name": "Sabatons of Heroism",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2239,7 +2275,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Boots of Valor, Legplates of Valor and Spaulders of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226872":     {
+    "226872": {
       "name": "Chestguard of Heroism",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2249,7 +2285,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Helm of Valor and Breastplate of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226945":     {
+    "226945": {
       "name": "Virtuous Robe",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2259,7 +2295,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Devout Crown and Devout Robe to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226946":     {
+    "226946": {
       "name": "Virtuous Skirt",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2269,7 +2305,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Devout Sandals, Devout Skirt and Devout Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226947":     {
+    "226947": {
       "name": "Virtuous Crown",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2279,7 +2315,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Devout Crown and Devout Robe to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226948":     {
+    "226948": {
       "name": "Virtuous Belt",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2289,7 +2325,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Devout Belt and Devout Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226949":     {
+    "226949": {
       "name": "Virtuous Bracers",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2299,7 +2335,7 @@
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Devout Bracers, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226950":     {
+    "226950": {
       "name": "Virtuous Mitts",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2309,7 +2345,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Devout Belt and Devout Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226951":     {
+    "226951": {
       "name": "Virtuous Mantle",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2319,7 +2355,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Devout Sandals, Devout Skirt and Devout Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226952":     {
+    "226952": {
       "name": "Virtuous Sandals",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2329,7 +2365,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Devout Sandals, Devout Skirt and Devout Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226953":     {
+    "226953": {
       "name": "Virtuous Wraps",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2339,7 +2375,7 @@
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Devout Bracers, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226954":     {
+    "226954": {
       "name": "Virtuous Cord",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2349,7 +2385,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Devout Belt and Devout Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226955":     {
+    "226955": {
       "name": "Virtuous Epaulets",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2359,7 +2395,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Devout Sandals, Devout Skirt and Devout Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226956":     {
+    "226956": {
       "name": "Virtuous Leggings",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2369,7 +2405,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Devout Sandals, Devout Skirt and Devout Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226957":     {
+    "226957": {
       "name": "Virtuous Cowl",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2379,7 +2415,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Devout Crown and Devout Robe to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226958":     {
+    "226958": {
       "name": "Virtuous Hands",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2389,7 +2425,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Devout Belt and Devout Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226959":     {
+    "226959": {
       "name": "Virtuous Slippers",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2399,7 +2435,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Devout Sandals, Devout Skirt and Devout Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226960":     {
+    "226960": {
       "name": "Virtuous Gown",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2409,7 +2445,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Devout Crown and Devout Robe to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226969":     {
+    "226969": {
       "name": "Soulforge Spaulders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2419,7 +2455,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Lightforge Boots, Lightforge Legplates and Lightforge Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226970":     {
+    "226970": {
       "name": "Soulforge Bracers",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2429,7 +2465,7 @@
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Lightforge Bracers, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226971":     {
+    "226971": {
       "name": "Soulforge Belt",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2439,7 +2475,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Lightforge Belt and Lightforge Gauntlets to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226972":     {
+    "226972": {
       "name": "Soulforge Legplates",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2449,7 +2485,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Lightforge Boots, Lightforge Legplates and Lightforge Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226973":     {
+    "226973": {
       "name": "Soulforge Breastplate",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2459,7 +2495,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Lightforge Helm and Lightforge Breastplate to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226974":     {
+    "226974": {
       "name": "Soulforge Warboots",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2469,7 +2505,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Lightforge Boots, Lightforge Legplates and Lightforge Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226975":     {
+    "226975": {
       "name": "Soulforge Gauntlets",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2479,7 +2515,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Lightforge Belt and Lightforge Gauntlets to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226976":     {
+    "226976": {
       "name": "Soulforge Greathelm",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2489,7 +2525,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Lightforge Helm and Lightforge Breastplate to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226977":     {
+    "226977": {
       "name": "Soulforge Bindings",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2499,7 +2535,7 @@
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Lightforge Bracers, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226978":     {
+    "226978": {
       "name": "Soulforge Cord",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2509,7 +2545,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Lightforge Belt and Lightforge Gauntlets to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226979":     {
+    "226979": {
       "name": "Soulforge Epaulets",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2519,7 +2555,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Lightforge Boots, Lightforge Legplates and Lightforge Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226980":     {
+    "226980": {
       "name": "Soulforge Leggings",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2529,7 +2565,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Lightforge Boots, Lightforge Legplates and Lightforge Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226981":     {
+    "226981": {
       "name": "Soulforge Crown",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2539,7 +2575,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Lightforge Helm and Lightforge Breastplate to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226982":     {
+    "226982": {
       "name": "Soulforge Fists",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2549,7 +2585,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Lightforge Belt and Lightforge Gauntlets to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226983":     {
+    "226983": {
       "name": "Soulforge Treads",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2559,7 +2595,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Lightforge Boots, Lightforge Legplates and Lightforge Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226984":     {
+    "226984": {
       "name": "Soulforge Embrace",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2569,7 +2605,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Lightforge Helm and Lightforge Breastplate to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226985":     {
+    "226985": {
       "name": "Soulforge Wristguards",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2579,7 +2615,7 @@
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Lightforge Bracers, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226986":     {
+    "226986": {
       "name": "Soulforge Waistguard",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2589,7 +2625,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Lightforge Belt and Lightforge Gauntlets to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226987":     {
+    "226987": {
       "name": "Soulforge Pauldrons",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2599,7 +2635,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Lightforge Boots, Lightforge Legplates and Lightforge Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226988":     {
+    "226988": {
       "name": "Soulforge Legguards",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2609,7 +2645,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Lightforge Boots, Lightforge Legplates and Lightforge Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226989":     {
+    "226989": {
       "name": "Soulforge Faceguard",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2619,7 +2655,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Lightforge Helm and Lightforge Breastplate to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226990":     {
+    "226990": {
       "name": "Soulforge Handguards",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2629,7 +2665,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Lightforge Belt and Lightforge Gauntlets to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226991":     {
+    "226991": {
       "name": "Soulforge Sabatons",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2639,7 +2675,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Lightforge Boots, Lightforge Legplates and Lightforge Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "226992":     {
+    "226992": {
       "name": "Soulforge Chestguards",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2649,7 +2685,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Lightforge Helm and Lightforge Breastplate to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "227001":     {
+    "227001": {
       "name": "Bindings of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2659,7 +2695,7 @@
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Bindings of Elements, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "227002":     {
+    "227002": {
       "name": "Coif of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2669,7 +2705,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Coif of Elements and Vest of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "227003":     {
+    "227003": {
       "name": "Pauldrons of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2679,7 +2715,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Boots of Elements, Kilt of Elements and Pauldrons of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "227004":     {
+    "227004": {
       "name": "Vest of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2689,7 +2725,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Coif of Elements and Vest of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "227005":     {
+    "227005": {
       "name": "Kilt of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2699,7 +2735,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Boots of Elements, Kilt of Elements and Pauldrons of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "227006":     {
+    "227006": {
       "name": "Gauntlets of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2709,7 +2745,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Cord of Elements and Gauntlets of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "227007":     {
+    "227007": {
       "name": "Slippers of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2719,7 +2755,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Boots of Elements, Kilt of Elements and Pauldrons of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "227008":     {
+    "227008": {
       "name": "Cord of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2729,7 +2765,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Cord of Elements and Gauntlets of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "227009":     {
+    "227009": {
       "name": "Bracers of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2739,7 +2775,7 @@
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Bindings of Elements, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "227010":     {
+    "227010": {
       "name": "Sash of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2749,7 +2785,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Cord of Elements and Gauntlets of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "227011":     {
+    "227011": {
       "name": "Mantle of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2759,7 +2795,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Boots of Elements, Kilt of Elements and Pauldrons of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "227012":     {
+    "227012": {
       "name": "Leggings of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2769,7 +2805,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Boots of Elements, Kilt of Elements and Pauldrons of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "227013":     {
+    "227013": {
       "name": "Crown of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2779,7 +2815,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Coif of Elements and Vest of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "227014":     {
+    "227014": {
       "name": "Grasp of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2789,7 +2825,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Cord of Elements and Gauntlets of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "227015":     {
+    "227015": {
       "name": "Greaves of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2799,7 +2835,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Boots of Elements, Kilt of Elements and Pauldrons of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "227016":     {
+    "227016": {
       "name": "Tunic of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2809,7 +2845,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Coif of Elements and Vest of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "227017":     {
+    "227017": {
       "name": "Bands of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2819,7 +2855,7 @@
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Bindings of Elements, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "227018":     {
+    "227018": {
       "name": "Girdle of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2829,7 +2865,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Cord of Elements and Gauntlets of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "227019":     {
+    "227019": {
       "name": "Spaulders of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2839,7 +2875,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Boots of Elements, Kilt of Elements and Pauldrons of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "227020":     {
+    "227020": {
       "name": "Legplates of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2849,7 +2885,7 @@
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Boots of Elements, Kilt of Elements and Pauldrons of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "227021":     {
+    "227021": {
       "name": "Face of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2859,7 +2895,7 @@
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Coif of Elements and Vest of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "227022":     {
+    "227022": {
       "name": "Fists of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2869,7 +2905,7 @@
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Cord of Elements and Gauntlets of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
     },
-    "227023":     {
+    "227023": {
       "name": "Treads of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -2907,7 +2943,9 @@
       "verifiedInGame": false,
       "wowheadSays": "Pattern: Gloves of Spell Mastery (14511) requires Tailoring (295). The item tooltip names no dropper. The profession row's focus is a Loom.",
       "kept": "The Tailoring pattern drops from Gordok Brute in Dire Maul, Scholomance Handler and Risen Construct in Scholomance, Blackhand Summoner and Firebrand Invoker in Blackrock Spire, Venom Belcher in Stratholme, and Legashi Slayer in Azshara. Crafted at a Loom. Pins are those dungeon entrances.",
-      "lock": {"sourceType": "world_drop"}
+      "lock": {
+        "sourceType": "world_drop"
+      }
     },
     "15058": {
       "name": "Stormshroud Shoulders",
@@ -2917,7 +2955,11 @@
       "verifiedInGame": false,
       "wowheadSays": "Pattern: Stormshroud Shoulders (15764) requires Leatherworking (270) and Elemental Leatherworking. Dropped by Son of Arkkoroc.",
       "kept": "The Leatherworking pattern drops from Son of Arkkoroc in Azshara. This is pattern 15764. Pattern: Stormshroud Gloves is 21548.",
-      "lock": {"sourceType": "rare_npc", "npc": "Son of Arkkoroc", "zone": "Azshara"}
+      "lock": {
+        "sourceType": "rare_npc",
+        "npc": "Son of Arkkoroc",
+        "zone": "Azshara"
+      }
     },
     "15063": {
       "name": "Devilsaur Gauntlets",
@@ -2927,7 +2969,11 @@
       "verifiedInGame": false,
       "wowheadSays": "Pattern: Devilsaur Gauntlets (15758) requires Leatherworking (265) and Tribal Leatherworking. Dropped by Devilsaur, drop chance 0.82%. The profession row has one vendor.",
       "kept": "The pattern drops from Devilsaur in Un'Goro Crater. Nergal at Marshal's Refuge (43, 7) also sells it for 2 gold 20 silver.",
-      "lock": {"sourceType": "world_drop", "npc": "Devilsaur", "zone": "Un'Goro Crater"}
+      "lock": {
+        "sourceType": "world_drop",
+        "npc": "Devilsaur",
+        "zone": "Un'Goro Crater"
+      }
     },
     "21278": {
       "name": "Stormshroud Gloves",
@@ -2937,7 +2983,11 @@
       "verifiedInGame": false,
       "wowheadSays": "Pattern: Stormshroud Gloves (21548) requires Leatherworking (290) and Elemental Leatherworking. The tooltip names no dropper. The profession focus is a Sewing Machine.",
       "kept": "The pattern drops from The Windreaver in Silithus and Princess Tempestria in Winterspring. Crafted at a Sewing Machine.",
-      "lock": {"sourceType": "rare_npc", "npc": "The Windreaver", "zone": "Silithus"}
+      "lock": {
+        "sourceType": "rare_npc",
+        "npc": "The Windreaver",
+        "zone": "Silithus"
+      }
     },
     "287022": {
       "name": "Spaulders of Containment",
@@ -2947,7 +2997,10 @@
       "verifiedInGame": false,
       "wowheadSays": "The item tooltip names no dropper.",
       "kept": "Dungeon trash in Alcaz Prison. The pin is the Dustwallow Marsh entrance, the same door as the other Alcaz hunts.",
-      "lock": {"sourceType": "raid_trash", "zone": "Alcaz Prison"}
+      "lock": {
+        "sourceType": "raid_trash",
+        "zone": "Alcaz Prison"
+      }
     },
     "279253": {
       "name": "Outlaw's Collar",
@@ -2967,7 +3020,11 @@
       "verifiedInGame": true,
       "wowheadSays": "Dropped by Gill. The creature tooltip is a rare elite and lists no coordinates.",
       "kept": "Gill is a rare in The Drowned City. The pin is the Stranglethorn Vale entrance. Gill is not an absent boss.",
-      "lock": {"sourceType": "rare_npc", "npc": "Gill", "zone": "The Drowned City"}
+      "lock": {
+        "sourceType": "rare_npc",
+        "npc": "Gill",
+        "zone": "The Drowned City"
+      }
     },
     "286649": {
       "name": "Tidebound Dagger",
@@ -2977,7 +3034,11 @@
       "verifiedInGame": true,
       "wowheadSays": "Dropped by Gill. The creature tooltip is a rare elite and lists no coordinates.",
       "kept": "Gill is a rare in The Drowned City. The pin is the Stranglethorn Vale entrance. Gill is not an absent boss.",
-      "lock": {"sourceType": "rare_npc", "npc": "Gill", "zone": "The Drowned City"}
+      "lock": {
+        "sourceType": "rare_npc",
+        "npc": "Gill",
+        "zone": "The Drowned City"
+      }
     },
     "14554": {
       "name": "Cloudkeeper Legplates",
@@ -2987,7 +3048,9 @@
       "verifiedInGame": true,
       "wowheadSays": "The Forever item tooltip names no dropper. The stored source said Colossus of Zora, Colossus of Regal, and Colossus of Ashi.",
       "kept": "World drop from elites around level 55-63. The Silithus colossi are not the source, and those pins are gone.",
-      "lock": {"sourceType": "world_drop"}
+      "lock": {
+        "sourceType": "world_drop"
+      }
     },
     "12895": {
       "name": "Breastplate of the Chromatic Flight",
@@ -2997,7 +3060,10 @@
       "verifiedInGame": true,
       "wowheadSays": "Quest 5166. Bring Jeziba 1 Chromatic Carapace, 10 Brilliant Chromatic Scales, 10 Blood of Heroes, and 10 Frayed Abomination Stitchings. The quest level is 60.",
       "kept": "Awbee in Upper Blackrock Spire starts it after Gyth drops the Chromatic Carapace. The pin is the Blackrock Spire entrance. Blackwing Lair and Onyxia are not required.",
-      "lock": {"sourceType": "quest_reward", "questName": "Breastplate of the Chromatic Flight"}
+      "lock": {
+        "sourceType": "quest_reward",
+        "questName": "Breastplate of the Chromatic Flight"
+      }
     },
     "12903": {
       "name": "Legguards of the Chromatic Defier",
@@ -3007,7 +3073,10 @@
       "verifiedInGame": true,
       "wowheadSays": "Quest 5167, Legplates of the Chromatic Defier. Bring Jeziba 1 Chromatic Carapace, 10 Brilliant Chromatic Scales, 10 Blood of Heroes, and 5 Skin of Shadow.",
       "kept": "The same Upper Blackrock Spire start as the breastplate. The pin is the Blackrock Spire entrance.",
-      "lock": {"sourceType": "quest_reward", "questName": "Legplates of the Chromatic Defier"}
+      "lock": {
+        "sourceType": "quest_reward",
+        "questName": "Legplates of the Chromatic Defier"
+      }
     },
     "12945": {
       "name": "Legplates of the Chromatic Defier",
@@ -3017,7 +3086,10 @@
       "verifiedInGame": true,
       "wowheadSays": "Quest 5167. Bring Jeziba 1 Chromatic Carapace, 10 Brilliant Chromatic Scales, 10 Blood of Heroes, and 5 Skin of Shadow.",
       "kept": "The same Upper Blackrock Spire start as the breastplate. The pin is the Blackrock Spire entrance.",
-      "lock": {"sourceType": "quest_reward", "questName": "Legplates of the Chromatic Defier"}
+      "lock": {
+        "sourceType": "quest_reward",
+        "questName": "Legplates of the Chromatic Defier"
+      }
     },
     "22385": {
       "name": "Titanic Leggings",
@@ -3027,9 +3099,13 @@
       "verifiedInGame": true,
       "wowheadSays": "Plans: Titanic Leggings (22388) requires Blacksmithing (300) and Armorsmith. The pattern tooltip names no dropper. Reagents are 12 Arcanite Bar, 20 Enchanted Thorium Bar, 10 Essence of Earth, and 2 Flask of the Titans.",
       "kept": "The pattern drops from Crimson Gallant in Stratholme. The pin stays the Stratholme entrance. Ahn'Qiraj is not required.",
-      "lock": {"sourceType": "raid_trash", "npc": "Crimson Gallant", "zone": "Stratholme"}
+      "lock": {
+        "sourceType": "raid_trash",
+        "npc": "Crimson Gallant",
+        "zone": "Stratholme"
+      }
     },
-    "227024":     {
+    "227024": {
       "name": "Chain of The Five Thunders",
       "reportedBy": "Henrik",
       "date": "2026-11-29",
@@ -3038,6 +3114,106 @@
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Coif of Elements and Vest of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
       "lock": {}
+    },
+    "15056": {
+      "name": "Stormshroud Armor",
+      "reportedBy": "Henrik",
+      "date": "2026-12-09",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Pattern: Stormshroud Armor (15753) requires Leatherworking (260) and Elemental Leatherworking. Dropped by Arkkoran Oracle, drop chance 2.85%. The tooltip names no zone.",
+      "kept": "The Leatherworking pattern drops from Arkkoran Oracle. Requires Elemental Leatherworking. No pin until a camp is published.",
+      "lock": {
+        "sourceType": "world_drop",
+        "npc": "Arkkoran Oracle"
+      }
+    },
+    "15057": {
+      "name": "Stormshroud Pants",
+      "reportedBy": "Henrik",
+      "date": "2026-12-09",
+      "where": "in chat",
+      "verifiedInGame": true,
+      "wowheadSays": "Pattern: Stormshroud Pants (15741) is sold by Leonard Porter in Western Plaguelands for 1 gold 60 silver (friendly to Alliance) and Werg Thickblade in Tirisfal Glades for 1 gold 69 silver 41 copper (friendly to Horde). Requires Leatherworking (250) and Elemental Leatherworking.",
+      "kept": "Same filing as the other bought patterns, such as Warbear Woolies. Source is vendor. Leatherworking is the profession on the hunt. Alliance buys the pattern from Leonard Porter at Western Plaguelands 43.0, 84.2. Horde buys it from Werg Thickblade at Tirisfal Glades 82.5, 70.7, 83.2, 69.4, and 83.2, 69.6. Requires Elemental Leatherworking.",
+      "lock": {
+        "sourceType": "vendor",
+        "profession": "Leatherworking",
+        "pin": "Alliance Leonard Porter, Western Plaguelands 43.0, 84.2. Horde Werg Thickblade, Tirisfal Glades 82.5, 70.7, 83.2, 69.4, and 83.2, 69.6."
+      }
+    },
+    "9372": {
+      "name": "Sul'thraze the Lasher",
+      "reportedBy": "Agenda",
+      "date": "2026-12-09",
+      "where": "Discord, warrior, Russian client",
+      "verifiedInGame": true,
+      "wowheadSays": "Source was unresolved, so the item was not obtainable. The client shows a personal two-hand sword made by combining the two Zul'Farrak swords.",
+      "kept": "Combine Jang'thraze the Protector (Chief Ukorz Sandscalp) and Sang'thraze the Deflector (Antu'sul). The pin is the Zul'Farrak entrance in Tanaris.",
+      "lock": {
+        "sourceType": "boss_drop",
+        "zone": "Zul'Farrak"
+      }
+    },
+    "281258": {
+      "name": "Essene's Hope",
+      "reportedBy": "Sound",
+      "date": "2026-12-09",
+      "where": "Discord, Horde balance",
+      "verifiedInGame": false,
+      "wowheadSays": "Sentiments of the Lost is Side: Alliance in the Wetlands. The stored quest races were 0, so Horde was shown Hearts of the Lost, Accessories of the Lost, and Sentiments of the Lost.",
+      "kept": "Alliance only. There is no Horde chain.",
+      "lock": {
+        "questFaction": "Alliance"
+      }
+    },
+    "11193": {
+      "name": "Blazewind Breastplate",
+      "reportedBy": "Tigerfeet",
+      "date": "2026-12-09",
+      "where": "Discord, Horde feral cat",
+      "verifiedInGame": false,
+      "wowheadSays": "Alliance reward of Tremors of the Earth from Garek. Horde reward of Broken Alliances from Gorn. The stored paragraph and pin were only the Alliance start.",
+      "kept": "Alliance pin stays Garek in the Badlands at 61.8, 54.2. Horde pin is Gorn in the Badlands at 2.9, 45.6. Alliance chain is Tremors of the Earth (732) then Tremors of the Earth (717). Horde chain is Broken Alliances (782) then Broken Alliances (793).",
+      "lock": {
+        "pin": "Alliance Garek, Badlands 61.8, 54.2. Horde Gorn, Badlands 2.9, 45.6."
+      }
+    },
+    "11194": {
+      "name": "Prismscale Hauberk",
+      "reportedBy": "Tigerfeet",
+      "date": "2026-12-09",
+      "where": "Discord, Horde feral cat",
+      "verifiedInGame": false,
+      "wowheadSays": "Alliance reward of Tremors of the Earth from Garek. Horde reward of Broken Alliances from Gorn. The stored paragraph and pin were only the Alliance start.",
+      "kept": "Alliance pin stays Garek in the Badlands at 61.8, 54.2. Horde pin is Gorn in the Badlands at 2.9, 45.6. Alliance chain is Tremors of the Earth (732) then Tremors of the Earth (717). Horde chain is Broken Alliances (782) then Broken Alliances (793).",
+      "lock": {
+        "pin": "Alliance Garek, Badlands 61.8, 54.2. Horde Gorn, Badlands 2.9, 45.6."
+      }
+    },
+    "11195": {
+      "name": "Warforged Chestplate",
+      "reportedBy": "Tigerfeet",
+      "date": "2026-12-09",
+      "where": "Discord, Horde feral cat",
+      "verifiedInGame": false,
+      "wowheadSays": "Alliance reward of Tremors of the Earth from Garek. Horde reward of Broken Alliances from Gorn. The stored paragraph and pin were only the Alliance start.",
+      "kept": "Alliance pin stays Garek in the Badlands at 61.8, 54.2. Horde pin is Gorn in the Badlands at 2.9, 45.6. Alliance chain is Tremors of the Earth (732) then Tremors of the Earth (717). Horde chain is Broken Alliances (782) then Broken Alliances (793).",
+      "lock": {
+        "pin": "Alliance Garek, Badlands 61.8, 54.2. Horde Gorn, Badlands 2.9, 45.6."
+      }
+    },
+    "11196": {
+      "name": "Mindburst Medallion",
+      "reportedBy": "Tigerfeet",
+      "date": "2026-12-09",
+      "where": "Discord, Horde feral cat",
+      "verifiedInGame": false,
+      "wowheadSays": "Alliance reward of Tremors of the Earth from Garek. Horde reward of Broken Alliances from Gorn. The stored paragraph and pin were only the Alliance start.",
+      "kept": "Alliance pin stays Garek in the Badlands at 61.8, 54.2. Horde pin is Gorn in the Badlands at 2.9, 45.6. Alliance chain is Tremors of the Earth (732) then Tremors of the Earth (717). Horde chain is Broken Alliances (782) then Broken Alliances (793).",
+      "lock": {
+        "pin": "Alliance Garek, Badlands 61.8, 54.2. Horde Gorn, Badlands 2.9, 45.6."
+      }
     }
   }
 }

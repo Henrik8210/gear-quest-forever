@@ -1512,6 +1512,8 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
                             continue
                         kept.append(r)
                     rows = kept
+                rows = keep_missing_weapon_types(
+                    rows, ranked_all, sl, cls, spec_key, level, dw_level)
                 per[(faction,level,sl)]=rows
                 # Alternates for the source filter. The shipped top stays as
                 # ranked above. The tail is weapons kept through their item
@@ -1731,6 +1733,71 @@ def hand_still_legal(it, sl, cls, spec_key, level, dw):
     if cls == "PALADIN" and spec_key == "protection" and sl == "MainHand":
         return not is_two_hand_item(it)
     return True
+
+WEAPON_TYPE_OF_KIND = {
+    "Dagger": "Dagger",
+    "Sword1H": "Sword",
+    "Sword2H": "Sword",
+    "Axe1H": "Axe",
+    "Axe2H": "Axe",
+    "Mace1H": "Mace",
+    "Mace2H": "Mace",
+    "Fist": "Fist",
+    "Polearm": "Polearm",
+    "Staff": "Staff",
+}
+
+def weapon_type_name(it):
+    return WEAPON_TYPE_OF_KIND.get(it.get("kind"))
+
+def keep_missing_weapon_types(rows, ranked_all, sl, cls, spec_key, level, dw):
+    """A type box only appears when that type is still in the band.
+
+    The best dagger used to be the only one-hand weapon left, so a sword,
+    axe, or fist the class can equip had no box. Keep the best eligible
+    weapon of each missing type. It is appended, so it does not take rank 1.
+    """
+    if sl not in ("MainHand", "SecondaryHand") or not ranked_all:
+        return rows
+    rows = list(rows or [])
+    have = {r[1]["id"] for r in rows}
+    names = {r[1]["name"] for r in rows}
+
+    def hand_key(it):
+        kind = weapon_type_name(it)
+        if not kind:
+            return None
+        if is_two_hand_item(it):
+            return ("two", kind)
+        return ("one", kind)
+
+    present = set()
+    for r in rows:
+        key = hand_key(r[1])
+        if key:
+            present.add(key)
+    best = {}
+    for r in ranked_all:
+        it = r[1]
+        if it["id"] in have or it["name"] in names:
+            continue
+        if slot_rejects_item(it, sl, cls, spec_key, level, dw, False):
+            continue
+        key = hand_key(it)
+        if not key or key in present:
+            continue
+        if sl == "SecondaryHand" and key[0] != "one":
+            continue
+        cur = best.get(key)
+        if cur is None or r[0] > cur[0]:
+            best[key] = r
+    for r in best.values():
+        if len(rows) >= VIABLE_LATER:
+            break
+        rows.append(r)
+        have.add(r[1]["id"])
+        names.add(r[1]["name"])
+    return rows
 
 def slot_rejects_item(it, sl, cls, spec_key, level, dw, skip_spell):
     """The piece cannot be worn in this slot for this spec at this level."""

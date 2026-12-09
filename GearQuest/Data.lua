@@ -1963,6 +1963,14 @@ function GQ.Data:GetEntryInstructions(entry)
 
     local text = entry.instructions
     local itemId = entry.itemId
+    -- Tremors of the Earth and Broken Alliances reward the same four pieces.
+    -- The stored paragraph is Garek. Horde starts with Gorn.
+    if itemId and (itemId == 11193 or itemId == 11194 or itemId == 11195 or itemId == 11196) then
+        local faction = GQ.GetEffectiveFaction and GQ:GetEffectiveFaction()
+        if faction == "Horde" then
+            text = "Reward from the quest 'Broken Alliances'. Pick it over the other reward choices. Starts with Gorn in the Badlands. Objective: Use the Sign of the Earth to activate the Pillars of Diamond, Opal, and Amethyst and obtain the Runestones. Place the runestones in the Seal of the Earth to free Blacklash and Hematus. Slay them and return Blacklash's Bindings, the Chains of Hematus, and the Sign of the Earth to Gorn."
+        end
+    end
     if itemId and (self.RUNE_BROKER_ALLIANCE[itemId] or self.RUNE_BROKER_HORDE[itemId]) then
         local faction = GQ:GetEffectiveFaction()
         if self.RUNE_BROKER_ALLIANCE[itemId] and self.RUNE_BROKER_HORDE[itemId] then
@@ -2418,6 +2426,12 @@ function GQ.Data:RewardQuestTitle(entry)
                 if type(step) == "table" and step[2] == name then
                     return self:QuestStepTitle(tonumber(step[1]), name)
                 end
+            end
+            -- Horde Broken Alliances rewards the same pieces as Alliance
+            -- Tremors of the Earth. The stored name is the Alliance quest.
+            local last = steps[#steps]
+            if type(last) == "table" and type(last[2]) == "string" and last[2] ~= "" then
+                return self:QuestStepTitle(tonumber(last[1]), last[2])
             end
         end
     end
@@ -6475,12 +6489,12 @@ function GQ.Data:GearScoreTrail(entry, ctx)
 end
 
 function GQ.Data:GearScoreTooltipLine(entry)
-    if not GQ._tooltipsPanelPreview and GQ.IsPreviewEnabled and GQ:IsPreviewEnabled() then
-        return L["|cffb0b0b0Turn off simulation mode to see your GearQuest Score for this item|r"]
-    end
     if not entry then
         return nil
     end
+    -- The 0-100 score stays off while simulating. The rank is the simulated
+    -- level, and the line says so.
+    local simulating = not GQ._tooltipsPanelPreview and GQ.IsPreviewEnabled and GQ:IsPreviewEnabled()
     local slotName, handKind
     if GQ.Log and GQ.Log.RankListContext then
         slotName, handKind = GQ.Log:RankListContext(entry)
@@ -6489,6 +6503,9 @@ function GQ.Data:GearScoreTooltipLine(entry)
     end
     local ctx = self:GearScoreContext(slotName, handKind)
     local lineKey = entry.id or entry.itemId
+    if simulating and lineKey then
+        lineKey = tostring(lineKey) .. ":sim"
+    end
     if ctx and ctx.lines and lineKey and ctx.lines[lineKey] ~= nil then
         local cached = ctx.lines[lineKey]
         if cached == false then
@@ -6529,16 +6546,22 @@ function GQ.Data:GearScoreTooltipLine(entry)
             rankText = rankText .. " " .. pairNote
         end
     end
-    local trail = ctx and self:GearScoreTrail(entry, ctx) or ""
+    if simulating and rankText then
+        rankText = rankText .. " " .. L["(Simulated)"]
+    end
+    local trail = (not simulating and ctx) and self:GearScoreTrail(entry, ctx) or ""
     local note
     if entry.setPiece and entry.curatedRank == 1 and ctx and ctx.bestListScore
         and type(entry.pipelineScore) == "number"
         and entry.pipelineScore < ctx.bestListScore - 0.01 then
         note = "|cffd9bf73Rank 1 when you wear multiple pieces of this set.|r"
     end
+    if simulating and rankText and not note then
+        note = L["|cffb0b0b0Turn off simulation mode to see your GearQuest Score for this item|r"]
+    end
     local line
     if not rankText then
-        line = nil
+        line = simulating and L["|cffb0b0b0Turn off simulation mode to see your GearQuest Score for this item|r"] or nil
     elseif trail == "" then
         line = "|cffffd100" .. rankText .. "|r"
     else
@@ -6782,7 +6805,8 @@ function GQ.Data:LinkFromTooltipData(data)
 end
 
 function GQ.Data:WornLinkForItemName(text)
-    if type(text) ~= "string" or text == "" or not GetInventoryItemLink then
+    text = GQ.PublicText and GQ.PublicText(text) or nil
+    if not text or not GetInventoryItemLink then
         return nil
     end
     local plain = text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
@@ -6830,11 +6854,22 @@ function GQ.Data:TooltipShowsGearQuest(tooltip)
     if not name or not tooltip.NumLines then
         return false
     end
+    -- AutoBiographer and other addons taint the equipped compare tooltip.
+    -- A secret line still reports as a string, and calling :find on it throws.
+    name = GQ.PublicText and GQ.PublicText(name) or nil
+    if not name then
+        return false
+    end
+    local okCount, count = pcall(tooltip.NumLines, tooltip)
+    if not okCount or type(count) ~= "number" or count < 1 then
+        return false
+    end
     local needle = L["GearQuest"] or "GearQuest"
-    for i = tooltip:NumLines(), 1, -1 do
+    for i = count, 1, -1 do
         local line = _G[name .. "TextLeft" .. i]
-        local text = line and line.GetText and line:GetText()
-        if type(text) == "string" and text:find(needle, 1, true) then
+        local raw = line and line.GetText and line:GetText()
+        local text = GQ.PublicText and GQ.PublicText(raw) or nil
+        if text and text:find(needle, 1, true) then
             return true
         end
     end

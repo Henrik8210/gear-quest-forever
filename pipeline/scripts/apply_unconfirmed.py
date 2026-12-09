@@ -6,11 +6,11 @@ new, updated, unchanged, or unconfirmed. An unconfirmed page shows the
 in WoW: Forever". `env_change.json` is that list, crawled from
 https://www.wowhead.com/forever/items?filter=195;1;0 in item-level slices.
 
-An unconfirmed item keeps its stored instructions, zone, npc, and pins, so
-the hunt still says where it would come from. Its sourceType becomes
-`unsourced`, which the log labels Unconfirmed and hides until the player
-turns it on. The old sourceType is kept in `unconfirmedFrom`. When a later
-crawl no longer marks the item unconfirmed, the old sourceType comes back.
+An unconfirmed item that already names a dropper, a quest, a vendor, a
+profession, or a zone keeps that source. The log files it as Unsourced
+only when none of those is stored. The old sourceType is kept in
+`unconfirmedFrom` when a row is moved. When a later crawl no longer marks
+the item unconfirmed, the old sourceType comes back.
 
 The rows stay scored, so rank numbers do not move when Unconfirmed is
 turned on or off. Writes sources.json, patches the generated class Lua in
@@ -40,6 +40,13 @@ LUA = ROOT / "GearQuest" / "_generated" / "Data.Unconfirmed.generated.lua"
 NOT_GEAR = {217727}
 
 
+def has_source(src: dict) -> bool:
+    if src.get("npc") or src.get("questName") or src.get("profession") or src.get("zone"):
+        return True
+    kind = src.get("unconfirmedFrom") or src.get("sourceType")
+    return kind not in (None, "", "unsourced", "unknown")
+
+
 def main() -> None:
     env = json.loads(ENV.read_text(encoding="utf-8"))["items"]
     sources = json.loads(SOURCES.read_text(encoding="utf-8"))
@@ -57,7 +64,12 @@ def main() -> None:
         iid = int(key)
         status = (env.get(key, {}).get("envChange") or {}).get("status")
         if iid in flagged:
-            if src.get("sourceType") != "unsourced":
+            if has_source(src):
+                if src.get("sourceType") == "unsourced" and src.get("unconfirmedFrom"):
+                    src["sourceType"] = src.pop("unconfirmedFrom")
+                    restored += 1
+                    patched[key] = src
+            elif src.get("sourceType") != "unsourced":
                 src["unconfirmedFrom"] = src.get("sourceType")
                 src["sourceType"] = "unsourced"
                 moved += 1
