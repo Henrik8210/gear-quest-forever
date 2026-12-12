@@ -418,11 +418,14 @@ local function CreatureLimited(low)
 end
 
 local function CooldownSeconds(low)
+    -- Older generated data may omit the closing parenthesis due to truncation.
     local minutes = low:match("%((%d+)%s*min[^%)]*cooldown%)")
+        or low:match("%((%d+)%s*min[^%)]*cooldown%s*$")
     if minutes then
         return ProcNum(minutes) * 60
     end
     local seconds = low:match("%((%d+)%s*sec[^%)]*cooldown%)")
+        or low:match("%((%d+)%s*sec[^%)]*cooldown%s*$")
     if seconds then
         return ProcNum(seconds)
     end
