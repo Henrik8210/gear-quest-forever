@@ -99,6 +99,13 @@ BOTH_FACTION_QUEST_ITEMS = {
     # chooses it from The Crone of the Kraul (1101). The stored quest name is
     # the Alliance one, and that Side must not stamp the item Horde-only off.
     6725,
+    # The Head of Onyxia chain: For All To See (Horde) and Celebrating Good
+    # Times (Alliance) offer the same three rewards.
+    18403,  # Dragonslayer's Signet
+    18404,  # Onyxia Tooth Pendant
+    18406,  # Onyxia Blood Talisman
+    # Eye of the Beast: For The Horde! (Horde) or General Drakkisath's Demise (Alliance).
+    13968,
 }
 
 HAND_FACTION = {
@@ -803,6 +810,11 @@ def beginning_spots(quest_id: int, cache: dict, faction: str | None) -> list[dic
     seen: set = set()
     for place in row.get("places") or []:
         if place.get("point") != "start":
+            continue
+        if not place.get("x") and not place.get("y") and place.get("map") in DOORS["entrances"]:
+            # Pip Quickwit stands inside Blackrock Spire: the mapper says the instance at 0,0.
+            for spot in entrance_spots(place["map"]):
+                _add_spot(spots, seen, spot)
             continue
         _add_spot(spots, seen, _stamp_spot(place, place.get("faction") or faction))
     if spots:

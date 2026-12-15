@@ -6865,11 +6865,13 @@ function GQ.Data:TooltipShowsGearQuest(tooltip)
         return false
     end
     local needle = L["GearQuest"] or "GearQuest"
+    -- An unranked piece gets only the grey miss line, which does not say GearQuest.
+    local missLine = tooltip.gqMissLine
     for i = count, 1, -1 do
         local line = _G[name .. "TextLeft" .. i]
         local raw = line and line.GetText and line:GetText()
         local text = GQ.PublicText and GQ.PublicText(raw) or nil
-        if text and text:find(needle, 1, true) then
+        if text and (text:find(needle, 1, true) or text == missLine) then
             return true
         end
     end
@@ -6917,6 +6919,7 @@ function GQ.Data:AddGearScoreToItemTooltip(tooltip, explicitLink)
         end
         if miss then
             tooltip:AddLine(miss, 0.69, 0.69, 0.69)
+            tooltip.gqMissLine = miss
         end
         self:AppendOtherSpecRanks(tooltip, link)
         tooltip.gqScoreBusy = nil
@@ -6936,6 +6939,7 @@ function GQ.Data:AddGearScoreToItemTooltip(tooltip, explicitLink)
             end
             if miss then
                 tooltip:AddLine(miss, 0.69, 0.69, 0.69)
+                tooltip.gqMissLine = miss
             end
         end
     end
@@ -7257,6 +7261,7 @@ function GQ.Data:HookOneShoppingTip(tip)
         self.gqEnchantAdded = nil
         self.gqGearQuestHeader = nil
         self.gqCompareNoted = nil
+        self.gqMissLine = nil
     end)
 end
 
@@ -7441,6 +7446,7 @@ function GQ.Data:HookItemScoreTooltips()
             self.gqEnchantAdded = nil
             self.gqGearQuestHeader = nil
             self.gqCompareNoted = nil
+            self.gqMissLine = nil
         end)
     end
 

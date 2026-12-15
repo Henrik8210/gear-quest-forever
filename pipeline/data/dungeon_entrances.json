@@ -174,6 +174,28 @@
         "y": 76.8
       }
     ],
+    "Barrow Deeps": [
+      {
+        "map": "Mount Hyjal",
+        "mapId": 2482,
+        "x": 70.0,
+        "y": 62.0
+      },
+      {
+        "map": "Winterspring",
+        "mapId": 1452,
+        "x": 49.8,
+        "y": 47.2
+      }
+    ],
+    "Hyjal Summit": [
+      {
+        "map": "Mount Hyjal",
+        "mapId": 2482,
+        "x": 85.0,
+        "y": 33.0
+      }
+    ],
     "Ragefire Chasm": [
       {
         "map": "Orgrimmar",

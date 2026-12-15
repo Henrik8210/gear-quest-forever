@@ -227,9 +227,9 @@ def main():
             ids.add(iid)
         ids = sorted(ids)
     if only is not None:
-        ids = [i for i in ids if i in only] or [
-            i for i in sorted(only) if str(i) not in pins and i != WAND and str(i) in items
-        ]
+        # A new tier piece is in neither the index nor a hunt list yet. The
+        # tooltip still has to be fetched so the row can be added from it.
+        ids = [i for i in sorted(only) if str(i) not in pins and i != WAND]
     ids = [i for i in ids if i not in BETA_COPIES]
 
     def retryable(raw: dict) -> bool:

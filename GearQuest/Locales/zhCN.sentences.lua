@@ -7,6 +7,9 @@ end
 
 local sentences = GQ.LocaleSentences
 for k, v in pairs({
+    ["Starts from Nostro's Compendium of Dragon Slaying (formerly Foror's), which drops from bosses across all wings of Dire Maul or can be looted directly off the ground from A Dusty Tome floor spawns inside the dungeons."] = "从诺斯特罗的屠龙纲要（原为弗洛尔的）开始。厄运之槌各区首领都会掉落，也可以在地下城地面的尘封典籍上直接拾取。",
+    ["The book is Bind on Equip (BoE) and can also be bought on the Auction House."] = "这本书装备后绑定，也可以在拍卖行购买。",
+    ["Completing the chain requires turning the book in at the Dire Maul Athenaeum and tempering the blade during the Onyxia encounter in Onyxia's Lair."] = "完成这条任务链需要把书交给厄运之槌的图书馆，并在奥妮克希亚的巢穴与奥妮克希亚的战斗中给剑淬火。",
     ["Binds when picked up."] = "拾取后绑定。",
     ["Leather wrist, 15 armor — more than the Classic grey bracers in this band."] = "皮甲手腕，15点护甲——高于这一档的经典灰色护腕。",
     ["Leather wrist, 15 armor."] = "皮甲手腕，15点护甲。",
@@ -532,4 +535,10 @@ for k, v in pairs({
     ["Place the runestones in the Seal of the Earth to free Blacklash and Hematus."] = "将符石放入大地封印，释放布莱克拉什和赫玛图斯。",
     ["Slay them and return Blacklash's Bindings, the Chains of Hematus, and the Sign of the Earth to Gorn."] = "杀死他们，并把布莱克拉什的镣铐、赫玛图斯的锁链和大地符印交还给戈恩。",
     ["Requires Elemental Leatherworking."] = "需要元素制皮。",
+    ["Onyxia drops the Head of Onyxia in Onyxia's Lair, and it starts the quest."] = "奥妮克希亚在奥妮克希亚的巢穴掉落奥妮克希亚的头颅，它会开始任务。",
+    ["Horde: take it to Thrall in Orgrimmar for 'Victory for the Horde', then report to Overlord Runthak in the Valley of Strength for 'For All To See'."] = "部落：把它交给奥格瑞玛的萨尔，完成“部落的胜利”，然后到力量谷找伦萨克，完成“万众敬仰”。",
+    ["Alliance: take it to Highlord Bolvar Fordragon in Stormwind for 'Victory for the Alliance', then report to Major Mattingly in the Valley of Heroes for 'Celebrating Good Times'."] = "联盟：把它交给暴风城的伯瓦尔·弗塔根公爵，完成“联盟的胜利”，然后到英雄谷找玛丁雷少校，完成“英雄庆典”。",
+    ["The last quest, 'The Journey Has Just Begun', teaches the Onyxia Scale Cloak recipe to leatherworkers."] = "最后一个任务“一切才刚刚开始”会教给制皮师奥妮克希亚鳞片披风的图样。",
+    ["Alliance: Marshal Maxwell in the Burning Steppes sends you to slay General Drakkisath in Blackrock Spire."] = "联盟：燃烧平原的麦克斯韦尔元帅派你去黑石塔杀死达基萨斯将军。",
+    ["Horde: Thrall in Orgrimmar sends you to slay Warchief Rend Blackhand in Blackrock Spire and bring back his head."] = "部落：奥格瑞玛的萨尔派你去黑石塔杀死大酋长雷德·黑手，并带回他的头颅。",
 }) do sentences[k] = v end

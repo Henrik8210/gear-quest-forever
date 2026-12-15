@@ -1,12 +1,14 @@
-"""Pull the Wowhead Forever level-60 BiS pages into pipeline/guides/forever_bis.json.
+"""Pull the Wowhead Forever level-60 Season 1 BiS pages into forever_bis.json.
+
+The page's Season 1 set is the raid list: the Raid BiS / Phase 1 tab, not the
+Pre-Raid tab and not the option tables under it. That set is the summary table
+when the tab has one, otherwise the gear-planner hash in that tab.
 
 Only pages whose final URL stays on /forever/ and whose title says WoW: Forever.
 A retail redirect (feral, guardian) is not a Forever list and is left out.
 The scorer reads this file at level 60. Classic guides_*.json stay unused.
 
-An id on a page whose Forever tooltip (dataEnv=16) is a 404 is left out and
-written to pipeline/guides/forever_bis_skipped.json. The next import reads
-that list and asks Wowhead again.
+One Wowhead page every 10 seconds. A burst gets a human-verification wall.
 """
 from __future__ import annotations
 
@@ -175,61 +177,263 @@ def markup(page: str) -> str:
     return text
 
 
+# One Forever page, then wait. A burst gets the human-verification wall.
+PAGE_DELAY = 10.0
+
+B64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_"
+B64_INDEX = {ch: i for i, ch in enumerate(B64)}
+# Inventory type the gear planner stores, in the order the hash lists them.
+PLANNER_SLOT = {
+    1: "Head",
+    2: "Neck",
+    3: "Shoulder",
+    5: "Chest",
+    6: "Waist",
+    7: "Legs",
+    8: "Feet",
+    9: "Wrist",
+    10: "Hands",
+    11: "Finger",
+    12: "Finger",
+    13: "Trinket",
+    14: "Trinket",
+    15: "Back",
+    16: "MainHand",
+    17: "SecondaryHand",
+    18: "Ranged",
+}
+SUMMARY_SLOT = {
+    "head": "Head",
+    "neck": "Neck",
+    "shoulder": "Shoulder",
+    "shoulders": "Shoulder",
+    "back": "Back",
+    "cloak": "Back",
+    "chest": "Chest",
+    "wrist": "Wrist",
+    "wrists": "Wrist",
+    "bracers": "Wrist",
+    "hands": "Hands",
+    "gloves": "Hands",
+    "waist": "Waist",
+    "belt": "Waist",
+    "legs": "Legs",
+    "feet": "Feet",
+    "boots": "Feet",
+    "finger": "Finger",
+    "ring": "Finger",
+    "ring 1": "Finger",
+    "ring 2": "Finger",
+    "rings": "Finger",
+    "trinket": "Trinket",
+    "trinket 1": "Trinket",
+    "trinket 2": "Trinket",
+    "trinkets": "Trinket",
+    "main hand": "MainHand",
+    "main-hand": "MainHand",
+    "weapon": "MainHand",
+    "weapons": "MainHand",
+    "2h weapon": "MainHand",
+    "2h weapons": "MainHand",
+    "two-hand": "MainHand",
+    "two-handed": "MainHand",
+    "off hand": "SecondaryHand",
+    "off-hand": "SecondaryHand",
+    "shield": "SecondaryHand",
+    "held in off-hand": "SecondaryHand",
+    "ranged": "Ranged",
+    "ranged weapon": "Ranged",
+    "wand": "Ranged",
+    "relic": "Ranged",
+    "libram": "Ranged",
+    "totem": "Ranged",
+    "idol": "Ranged",
+    "gun": "Ranged",
+    "bow": "Ranged",
+}
+SLOT_ORDER = [
+    "Head", "Neck", "Shoulder", "Back", "Chest", "Wrist", "Hands", "Waist",
+    "Legs", "Feet", "Finger", "Trinket", "MainHand", "SecondaryHand", "Ranged",
+]
+# Quoted names have spaces (Raid BiS). Unquoted names do not (Spendy).
+TAB_BLOCK = re.compile(
+    r'\[tab name=(?:"([^"]+)"|([^\s\]]+))\](.*?)\[/tab\]',
+    re.S | re.I,
+)
+PLANNER = re.compile(r"\[gear-planner=[^/\]]+/[^/\]]+/([A-Za-z0-9_-]+)\]", re.I)
+ROW_BB = re.compile(r"\[tr\](.*?)\[/tr\]", re.S | re.I)
 CELL_BB = re.compile(r"\[td(?:\s[^\]]*)?\](.*?)\[/td\]", re.S | re.I)
-CELL_HTML = re.compile(r"<td\b[^>]*>(.*?)</td>", re.S | re.I)
+ITEM_BB = re.compile(r"\[item=(\d+)")
 
 
-def rows_in(section: str):
-    """The item column only. The source column lists reagents as item links."""
-    rows = ROW_BB.findall(section)
-    cell = CELL_BB
-    if not rows:
-        rows = ROW_HTML.findall(section)
-        cell = CELL_HTML
+def _has_bit(value: int, bit: int) -> bool:
+    return (value // (2 ** bit)) % 2 == 1
+
+
+def _planner_values(hash_: str):
+    digits = []
+    for ch in hash_:
+        if ch not in B64_INDEX:
+            return None
+        digits.append(B64_INDEX[ch])
+    pos = 0
+    out = []
+    while pos < len(digits):
+        first = digits[pos]
+        extra = 0
+        while extra < 6 and _has_bit(first, 5 - extra):
+            extra += 1
+        if pos + extra >= len(digits):
+            break
+        value = (first % (2 ** (5 - extra))) if extra < 6 else 0
+        offset = 0
+        for i in range(1, extra + 1):
+            value = value * 64 + digits[pos + i]
+            offset += 2 ** (5 * i)
+        out.append(value + offset)
+        pos += extra + 1
+    return out
+
+
+def planner_items(hash_: str):
+    """Item ids in gear-planner order. Enchants are not items."""
+    vals = _planner_values(hash_)
+    if not vals:
+        return []
+    best = []
+    for i in range(len(vals) - 3):
+        run = []
+        seen = set()
+        j = i
+        while j + 2 < len(vals):
+            flags, slot, iid = vals[j], vals[j + 1], vals[j + 2]
+            if flags > 129 or slot not in PLANNER_SLOT or not (20 <= iid <= 400000):
+                break
+            if slot in seen:
+                break
+            if flags & ~129:
+                break
+            step = 3 + (1 if flags & 1 else 0) + (1 if flags & 128 else 0)
+            if j + step - 1 >= len(vals):
+                break
+            run.append((PLANNER_SLOT[slot], iid))
+            seen.add(slot)
+            j += step
+        if len(run) > len(best):
+            best = run
+    return best
+
+
+def _cell_text(cell: str) -> str:
+    text = re.sub(r"\[[^\]]+\]", " ", cell)
+    text = re.sub(r"<[^>]+>", " ", text)
+    return re.sub(r"\s+", " ", text).strip().lower()
+
+
+def summary_items(tab_body: str):
+    """The Raid BiS summary table. Option tables start with BiS/Great, not a slot."""
     found = []
-    for row in rows:
-        cells = cell.findall(row)
-        label = re.sub(r"<[^>]+>", " ", cells[0]) if cells else ""
-        label = re.sub(r"\[[^\]]+\]", " ", label)
-        label = re.sub(r"\s+", " ", label).strip()
-        if len(cells) < 2 or not RANK_LABEL.match(label):
+    for row in ROW_BB.findall(tab_body):
+        cells = CELL_BB.findall(row)
+        if len(cells) < 2:
             continue
-        ids = [int(n) for n in ITEM_BB.findall(cells[1])]
-        if not ids:
-            ids = [int(n) for n in ITEM_HREF.findall(cells[1])]
-        for iid in ids:
-            found.append(iid)
+        slot = SUMMARY_SLOT.get(_cell_text(cells[0]))
+        if not slot:
+            continue
+        for iid in ITEM_BB.findall(cells[1]):
+            found.append((slot, int(iid)))
     return found
 
 
-def parse_page(page: str):
-    text = markup(page)
-    slots = {}
-    unknown = []
-    order = []
+def _tab_rank(name: str) -> int:
+    key = name.lower()
+    if any(part in key for part in ("pre-raid", "pre-bis", "pre bis", "prebis", "budget")):
+        return 99
+    if any(part in key for part in ("raid", "phase", "season")):
+        return 0
+    return 1
+
+
+def _tabs(text: str):
+    found = []
+    for quoted, bare, body in TAB_BLOCK.findall(text):
+        found.append((quoted or bare, body))
+    return found
+
+
+def _set_from_tab(body: str):
+    table = summary_items(body)
+    hashed = []
+    planner = PLANNER.search(body)
+    if planner:
+        hashed = planner_items(planner.group(1))
+    if len(table) >= 8:
+        return table
+    if len(hashed) >= 8:
+        return hashed
+    return table or hashed
+
+
+def _raid_count(pairs) -> int:
+    return sum(1 for _slot, iid in pairs if iid >= 278000)
+
+
+def _is_bis_label(label: str) -> bool:
+    return label == "bis" or label.startswith("bis ") or label.startswith("bis-")
+
+
+def bis_column(text: str):
+    """First BiS row of each slot heading, when the page has no Season 1 planner."""
+    found = []
     for attrs, body in H3.findall(text):
         toc_m = TOC.search(attrs)
         toc = toc_m.group(1) if toc_m else ""
         slot = slot_of(toc)
-        ids = rows_in(body)
-        if slot is None:
-            if ids:
-                unknown.append(toc or attrs[:40])
+        if not slot:
             continue
-        if slot not in slots:
-            slots[slot] = []
-            order.append(slot)
-        slots[slot].extend(ids)
-    for slot in slots:
-        seen = set()
-        kept = []
-        for iid in slots[slot]:
-            if iid in seen:
+        for row in ROW_BB.findall(body):
+            cells = CELL_BB.findall(row)
+            if len(cells) < 2:
                 continue
-            seen.add(iid)
-            kept.append(iid)
-        slots[slot] = kept
-    return slots, unknown
+            if not _is_bis_label(_cell_text(cells[0])):
+                continue
+            for iid in ITEM_BB.findall(cells[1]):
+                found.append((slot, int(iid)))
+    return found
+
+
+def season_set(page: str):
+    """(tab name, [(slot, id), ...]) for the Season 1 set. Pre-Raid stays out.
+
+    The tab with the most raid pieces wins. A page that has not published a
+    planner uses the BiS row of each slot when that row lists more raid pieces.
+    """
+    text = markup(page)
+    best_name = ""
+    best_pairs = []
+    # Raid / Phase / Season before a playstyle tab. The first full set wins.
+    # A later playstyle is not taken because it lists one more raid piece.
+    ordered = sorted(
+        enumerate(_tabs(text)),
+        key=lambda row: (_tab_rank(row[1][0]), row[0]),
+    )
+    for _index, (name, body) in ordered:
+        if _tab_rank(name) >= 99:
+            continue
+        pairs = _set_from_tab(body)
+        if len(pairs) < 8:
+            continue
+        best_name, best_pairs = name, pairs
+        break
+    column = bis_column(text)
+    # A page with no planner still has a BiS row per slot. Raid count 0 is
+    # that page, not an empty guide. A planner that exists still wins unless
+    # the column lists more raid pieces.
+    if not best_pairs and len(column) >= 8:
+        return "BiS column", column
+    if _raid_count(column) > _raid_count(best_pairs) and len(column) >= 8:
+        return "BiS column", column
+    return best_name, best_pairs
 
 
 def write_lua(tree: dict):
@@ -288,40 +492,42 @@ def main():
     tree = {}
     missing = []
     skipped = []
-    tooltip_404 = []
-    for cls, spec, slug in PAGES:
+    for index, (cls, spec, slug) in enumerate(PAGES):
+        if index:
+            time.sleep(PAGE_DELAY)
         url = BASE % slug
-        final, page = fetch(url)
+        try:
+            final, page = fetch(url)
+        except urllib.error.HTTPError as err:
+            print(f"STOP {cls} {spec} HTTP {err.code}")
+            print("Wowhead refused the page. Not requesting another.")
+            break
         title_m = re.search(r"<title>(.*?)</title>", page, re.I | re.S)
         title = html.unescape(title_m.group(1)) if title_m else ""
         if "/forever/" not in final or "WoW: Forever" not in title:
             print(f"SKIP {cls} {spec} -> {final} | {title[:80]}")
+            tree.setdefault(cls, {})[spec] = {"url": url, "slots": {}}
             continue
-        slots, unknown = parse_page(page)
+        tab, pairs = season_set(page)
         clean = {}
-        for slot, ids in slots.items():
-            kept = []
-            for iid in ids:
-                if iid in skip:
-                    skipped.append((cls, spec, slot, iid))
-                    continue
-                if iid not in known and tooltip_missing(iid):
-                    tooltip_404.append((cls, spec, slot, iid))
-                    continue
-                kept.append(iid)
-                if iid not in known:
-                    missing.append(iid)
-            if kept:
-                clean[slot] = kept
+        order = []
+        for slot, iid in pairs:
+            if iid in skip:
+                skipped.append((cls, spec, slot, iid))
+                continue
+            if slot not in clean:
+                clean[slot] = []
+                order.append(slot)
+            if iid not in clean[slot]:
+                clean[slot].append(iid)
+            if iid not in known:
+                missing.append(iid)
         count = sum(len(v) for v in clean.values())
-        print(f"{cls} {spec}: {count} items, slots {', '.join(clean) or '-'}")
-        if unknown:
-            print("  unknown headings:", ", ".join(unknown))
+        raid = sum(1 for ids in clean.values() for iid in ids if iid >= 278000)
+        print(f"{cls} {spec}: tab {tab or '-'} {count} items, raid-range {raid}")
         if count == 0:
-            at = markup(page).find("BiS")
-            print("  no rows; snippet:", markup(page)[max(0, at - 80):at + 180].replace("\n", " ")[:240])
+            print("  no Season 1 set on this page")
         tree.setdefault(cls, {})[spec] = {"url": url, "slots": clean}
-        time.sleep(0.4)
 
     out = os.path.join(GUIDES_DIR, "forever_bis.json")
     with open(out, "w", encoding="utf-8", newline="\n") as handle:
@@ -332,40 +538,13 @@ def main():
     with open(miss_path, "w", encoding="utf-8", newline="\n") as handle:
         json.dump(uniq, handle)
         handle.write("\n")
-    # Ids the page names that Forever's own tooltip does not have yet.
-    # The next run of this script probes each one again.
-    skipped_note = {
-        "note": (
-            "These ids are on a Wowhead Forever BiS page, but "
-            "https://nether.wowhead.com/tooltip/item/{id}?dataEnv=16 returned 404, "
-            "so they were not indexed. Recheck them on the next import. "
-            "When the tooltip exists, index the item with the same source, "
-            "quest chain, and description as any other hunt, then put it back "
-            "on the level-60 list."
-        ),
-        "checked": time.strftime("%Y-%m-%d"),
-        "items": [
-            {
-                "id": iid,
-                "class": cls,
-                "spec": spec,
-                "slot": slot,
-                "reason": "Forever tooltip dataEnv=16 returned 404",
-            }
-            for cls, spec, slot, iid in tooltip_404
-        ],
-    }
-    skip_path = os.path.join(GUIDES_DIR, "forever_bis_skipped.json")
-    with open(skip_path, "w", encoding="utf-8", newline="\n") as handle:
-        json.dump(skipped_note, handle, indent=2)
-        handle.write("\n")
     write_lua(tree)
     print(
-        f"pages {sum(len(v) for v in tree.values())} missing {len(uniq)} "
-        f"tooltip-404 {len(tooltip_404)} skipped-banned {len(skipped)}"
+        f"pages {sum(len(v) for v in tree.values())} "
+        f"missing {len(uniq)} skipped-banned {len(skipped)}"
     )
-    if tooltip_404:
-        print("tooltip 404, left for the next import:", ", ".join(str(row[3]) for row in tooltip_404))
+    if uniq:
+        print("not in items.json:", ", ".join(str(iid) for iid in uniq))
     if skipped:
         print("banned left out:", ", ".join(str(row[3]) for row in skipped[:40]))
 

@@ -2581,12 +2581,14 @@ local PROFESSION_FILTERS = {
     "Tailoring",
 }
 
--- Dungeons and raids, alphabetical. The flyout only lists the ones that
--- have a boss-drop hunt in the current level window, including ranks below
--- the top 3. A cleared box stays cleared.
+-- Dungeons and raids, alphabetical. Each flyout lists the ones that have a
+-- hunt of that source in the current level window, including ranks below
+-- the top 3. Barrow Deeps, Hyjal Summit, and Onyxia's Lair stay on both
+-- flyouts from level 60. A cleared box stays cleared.
 GQ.Log.DUNGEON_FILTERS = {
     "Ahn'Qiraj",
     "Alcaz Prison",
+    "Barrow Deeps",
     "Blackfathom Deeps",
     "Blackmaw Hold",
     "Blackrock Depths",
@@ -2597,6 +2599,7 @@ GQ.Log.DUNGEON_FILTERS = {
     "Excavation Site",
     "Gnomeregan",
     "Hall of Thanes",
+    "Hyjal Summit",
     "Krol'dok Stronghold",
     "Maraudon",
     "Molten Core",
@@ -2624,13 +2627,9 @@ GQ.Log.DUNGEON_FILTERS = {
     "Zul'Gurub",
 }
 
--- Closed until those raids open. Shown grey at the bottom of the boss and
--- trash flyouts at level 60. They are not checkboxes. The heading says
--- Coming soon.
+-- Onyxia's Lair, Hyjal Summit, and Barrow Deeps are open. The grey block
+-- stays empty until another raid is listed here. It is not a checkbox.
 GQ.Log.COMING_RAIDS = {
-    "Barrow Deeps (10-player)",
-    "Hyjal Summit (20-player)",
-    "Onyxia's Lair (40-player)",
 }
 
 -- A few instance bosses are stored under the entrance zone, or with no zone.
@@ -3098,6 +3097,19 @@ function GQ.Log:DungeonFilterSet()
     return set
 end
 
+-- The three open raids are checkboxes on Boss drop and on Dungeon & Raid
+-- trash from level 60. Closed raids stay off the flyout until a hunt from
+-- them is actually in the band.
+function GQ.Log:MarkOpenRaids(present)
+    local level = GQ.GetEffectiveLevel and GQ:GetEffectiveLevel() or 1
+    if level < 60 or not present then
+        return
+    end
+    present["Barrow Deeps"] = true
+    present["Hyjal Summit"] = true
+    present["Onyxia's Lair"] = true
+end
+
 function GQ.Log:BossDungeonKey(entry)
     local zone = entry and entry.zone
     if zone and zone ~= "" and self:DungeonFilterSet()[zone] then
@@ -3141,6 +3153,7 @@ function GQ.Log:ReachableBossDungeons()
             end
         end
     end
+    self:MarkOpenRaids(present)
     local names = {}
     local catalog = self.DUNGEON_FILTERS or {}
     for i = 1, #catalog do
@@ -3181,6 +3194,7 @@ function GQ.Log:ReachableTrashDungeons()
             end
         end
     end
+    self:MarkOpenRaids(present)
     local names = {}
     local catalog = self.DUNGEON_FILTERS or {}
     for i = 1, #catalog do
@@ -3805,6 +3819,61 @@ function GQ.Log:ReputationRequirementLine(faction, standing)
         color,
         haveName
     )
+end
+
+-- Current PvP rank number (0 when unranked) and the client's name for it,
+-- or nil when the client does not answer.
+function GQ.Log:PlayerPvpRank()
+    if type(UnitPVPRank) ~= "function" then
+        return nil
+    end
+    local ok, rankId = pcall(UnitPVPRank, "player")
+    if not ok or type(rankId) ~= "number" or (issecretvalue and issecretvalue(rankId)) then
+        return nil
+    end
+    if rankId < 5 then
+        return 0
+    end
+    local number, name = rankId - 4, nil
+    if type(GetPVPRankInfo) == "function" then
+        local okInfo, rankName, rankNumber = pcall(GetPVPRankInfo, rankId)
+        if okInfo then
+            name = type(rankName) == "string" and rankName ~= "" and rankName or nil
+            number = tonumber(rankNumber) or number
+        end
+    end
+    return number, name
+end
+
+-- `label` is the stored tooltip rank: "Sergeant (Rank 3)" or
+-- "Grand Marshal / High Warlord (Rank 14)" (Alliance title first).
+function GQ.Log:PvpRankRequirementLine(label)
+    local titles, need = label:match("^(.-)%s*%(Rank (%d+)%)$")
+    need = tonumber(need)
+    if not titles or not need then
+        return string.format(L["\nRequires %s."], L[label])
+    end
+    local alliance, horde = titles:match("^(.-)%s*/%s*(.+)$")
+    local title = titles
+    if alliance then
+        local faction = GQ.GetEffectiveFaction and GQ:GetEffectiveFaction()
+        title = faction == "Horde" and horde or alliance
+    end
+    local needText = L[string.format("%s (Rank %d)", title, need)]
+    if GQ.IsPreviewEnabled and GQ:IsPreviewEnabled() then
+        return string.format(L["\nRequires %s."], needText)
+    end
+    local have, haveName = self:PlayerPvpRank()
+    if not have then
+        return string.format(L["\nRequires %s."], needText)
+    end
+    if have == 0 then
+        return string.format(L["\nRequires %s. |cff6e1212You have no PvP rank yet.|r"], needText)
+    end
+    local haveText = haveName and string.format(L["%s (Rank %d)"], haveName, have)
+        or string.format(L["Rank %d"], have)
+    local color = have >= need and "|cff0c4a1c" or "|cff6e1212"
+    return string.format(L["\nRequires %s. %sYour current rank is %s.|r"], needText, color, haveText)
 end
 
 function GQ.Log:ReadFactionStandings()
@@ -12872,7 +12941,7 @@ end
 
 function GQ.Log:LayoutComingRaids(branch, lastRow, width)
     local level = GQ.GetEffectiveLevel and GQ:GetEffectiveLevel() or 1
-    local show = level >= 60
+    local show = level >= 60 and #(self.COMING_RAIDS or {}) > 0
     local block = branch.coming
     if not block then
         block = CreateFrame("Frame", nil, branch)
@@ -18920,7 +18989,10 @@ function GQ.Log:BuildDetailLines(entry)
     if entry and GQ.Data and GQ.Data.PatternDropCraft then
         patternProf, patternSkill = GQ.Data:PatternDropCraft(entry)
     end
-    if patternProf and intro and intro ~= ""
+    -- A drop that starts a quest chain (Head of Onyxia) is not the pattern; the chain teaches the recipe.
+    local chainTeaches = entry and entry.itemId and GQ.Data and GQ.Data.questChain
+        and GQ.Data.questChain[entry.itemId] ~= nil
+    if patternProf and intro and intro ~= "" and not chainTeaches
         and not intro:find("pattern drops", 1, true)
         and not intro:find("pattern is dropped", 1, true) then
         if intro:sub(1, 11) == "Drops from " then
@@ -19064,7 +19136,7 @@ function GQ.Log:BuildDetailLines(entry)
     end
 
     local src = GQ.NormalizeSourceType and GQ:NormalizeSourceType(entry.sourceType or "") or (entry.sourceType or "")
-    if src == "quest_reward" and GQ.Data and GQ.Data.QuestChainSteps then
+    if (src == "quest_reward" or src == "boss_drop") and GQ.Data and GQ.Data.QuestChainSteps then
         local chainSteps = GQ.Data:QuestChainSteps(entry)
         if chainSteps then
             table.insert(lines, L["\nPart of a quest chain."])
@@ -19076,27 +19148,58 @@ function GQ.Log:BuildDetailLines(entry)
                     completedMap = map
                 end
             end
+            local function questStepDone(questId)
+                if useFlag and questId then
+                    local ok, flagged = pcall(C_QuestLog.IsQuestFlaggedCompleted, questId)
+                    if ok then
+                        return true, flagged and true or false
+                    end
+                elseif completedMap and questId then
+                    return true, completedMap[questId] and true or false
+                end
+                return false, false
+            end
             for i = 1, #chainSteps do
                 local step = chainSteps[i]
                 local questId = step and tonumber(step[1])
                 local questName = step and step[2]
-                if type(questName) == "string" and questName ~= "" then
+                if type(step) == "table" and step.later then
+                    table.insert(lines, L["Quest chain will be added later when we know more."])
+                elseif type(step) == "table" and step.item then
+                    -- A raid token is the first step. Holding it, or having
+                    -- finished a later step that took it, completes the step.
+                    local token = C_Item and C_Item.GetItemNameByID and C_Item.GetItemNameByID(step.item)
+                    if type(token) ~= "string" or token == "" then
+                        token = GQ.TAny and GQ.TAny(questName) or questName
+                    end
+                    local zone = GQ.TN and GQ.TN("zone", step.zone) or step.zone
+                    local text
+                    if step.boss then
+                        local boss = GQ.TAny and GQ.TAny(step.boss) or step.boss
+                        text = string.format(L["Loot %s from %s in %s."], token, boss, zone)
+                    else
+                        text = string.format(L["Loot %s in %s. The boss is not confirmed yet."], token, zone)
+                    end
+                    local done = GetItemCount and (GetItemCount(step.item, true) or 0) > 0
+                    for j = i + 1, #chainSteps do
+                        local later = chainSteps[j]
+                        local _, laterDone = questStepDone(type(later) == "table" and tonumber(later[1]))
+                        if laterDone then
+                            done = true
+                        end
+                    end
+                    if done then
+                        table.insert(lines, text .. L[" - |cff0c4a1ccompleted|r"])
+                    else
+                        table.insert(lines, text .. L[" - not completed yet"])
+                    end
+                elseif type(questName) == "string" and questName ~= "" then
                     if GQ.Data and GQ.Data.QuestStepTitle then
                         questName = GQ.Data:QuestStepTitle(questId, questName)
                     elseif GQ.TN then
                         questName = GQ.TN("quest", questName)
                     end
-                    local known, done = false, false
-                    if useFlag and questId then
-                        local ok, flagged = pcall(C_QuestLog.IsQuestFlaggedCompleted, questId)
-                        if ok then
-                            known = true
-                            done = flagged and true or false
-                        end
-                    elseif completedMap and questId then
-                        known = true
-                        done = completedMap[questId] and true or false
-                    end
+                    local known, done = questStepDone(questId)
                     if known and done then
                         table.insert(lines, questName .. L[" - |cff0c4a1ccompleted|r"])
                     elseif known then
@@ -19197,7 +19300,7 @@ function GQ.Log:BuildDetailLines(entry)
             pvpRank = GQ.Data:PvpRankLabel(entry.name)
         end
         if type(pvpRank) == "string" and pvpRank ~= "" then
-            table.insert(lines, string.format(L["\nRequires %s."], L[pvpRank]))
+            table.insert(lines, self:PvpRankRequirementLine(pvpRank))
         end
     end
 
@@ -19901,6 +20004,9 @@ function GQ.Log:GetSlotRankList(slotName, handKind, scoredOnly)
             local scoreB = scores[b]
             if scoreA ~= scoreB then
                 return scoreA > scoreB
+            end
+            if (a.curatedRank or 99) ~= (b.curatedRank or 99) then
+                return (a.curatedRank or 99) < (b.curatedRank or 99)
             end
             return (a.itemId or 0) < (b.itemId or 0)
         end
@@ -22008,6 +22114,10 @@ function GQ.Log:BuildCollectWeaponPool()
         if scoreA ~= scoreB then
             return scoreA > scoreB
         end
+        -- An exact tie keeps the scorer's order, which puts the higher quality first.
+        if (a.curatedRank or 99) ~= (b.curatedRank or 99) then
+            return (a.curatedRank or 99) < (b.curatedRank or 99)
+        end
         return (a.itemId or 0) < (b.itemId or 0)
     end)
     self._weaponPoolBand = ctx
@@ -22529,6 +22639,9 @@ function GQ.Log:HeldOffHandEntries()
             local scoreB = b.pipelineScore or 0
             if scoreA ~= scoreB then
                 return scoreA > scoreB
+            end
+            if (a.curatedRank or 99) ~= (b.curatedRank or 99) then
+                return (a.curatedRank or 99) < (b.curatedRank or 99)
             end
             return (a.itemId or 0) < (b.itemId or 0)
         end)

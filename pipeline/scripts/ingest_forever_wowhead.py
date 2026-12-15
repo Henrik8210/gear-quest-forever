@@ -99,6 +99,9 @@ PATS = [
     (r"Increases attack power by (\d+) when fighting \w+", "apVs"),
     (r"Increases attack power by (\d+)", "ap"),
     (r"Increases ranged attack power by (\d+)", "rap"),
+    (r"^\+(\d+) Attack Power in Cat, Bear,? (?:and )?Dire Bear(?:,? and Moonkin)? forms only", "feralAp"),
+    # Rune of the Guard Captain: "Equip: +14 Attack Power. This effect is tripled ..."
+    (r"^\+(\d+) Attack Power\b(?! against| in )", "ap"),
     (r"Restores (\d+) mana per 5 sec", "mp5"),
     (r"Increases damage done by (Shadow|Fire|Frost|Nature|Arcane|Holy) spells and effects by up to (\d+)", "spSchoolNamed"),
     (r"Increases the block value of your shield by (\d+)", "blockValue"),
@@ -166,11 +169,18 @@ def parse_tooltip(t):
         else:
             UNKNOWN_RTG[sid] = UNKNOWN_RTG.get(sid, 0) + 1
 
-    for m in re.finditer(r'<span class="q2">Equip:(.*?)</span>', t, re.S):
+    # Newer Forever tooltips write <span id="useText1" class="q2">Equip:.
+    for m in re.finditer(r'<span[^>]*\bclass="q2"[^>]*>Equip:(.*?)</span>', t, re.S):
         raw = m.group(1)
         # Forever prints "by 1%". The rtg comment is the old rating (14 = 1%
         # crit, 10 = 1% hit, 12 = 1% dodge). The percent is the stored stat.
         visible = plain(raw)
+        # Girdle of Living Granite: "... while in Mountainous areas." works
+        # only in that terrain. "This effect is doubled in Forest areas" keeps
+        # the first sentence, which is always on.
+        if re.search(r"\bwhile in\b[^.]*\bareas?\b", visible, re.I):
+            o["flags"].append("unscored:" + visible.strip()[:70])
+            continue
         percent_key = None
         percent_value = None
         for key, rx in (
@@ -246,7 +256,12 @@ def parse_tooltip(t):
 
     # Forever green stats: Spell Power (both), Damage Done (spell dmg only),
     # Healing Done (heal only). Rating comments are preferred; text is fallback.
-    text = plain(t)
+    # The item-set block lists the set bonuses ("(4) Set : +24 Attack Power.").
+    # Those are not this piece's stats.
+    cut = re.search(r'<a href="/[^"]*item-set=(\d+)', t)
+    if cut:
+        o["itemset"] = int(cut.group(1))
+    text = plain(t[:cut.start()] if cut else t)
     for amt in re.findall(r"\+(\d+) Spell Power", text):
         if "sp" not in o["stats"]:
             add("sp", int(amt))

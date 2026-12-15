@@ -1,9 +1,9 @@
 {
   "summary": {
     "boss_drop": {
-      "ok": 1000,
-      "gap": 5,
-      "gap:not indexed since the source changed": 4,
+      "ok": 1243,
+      "gap": 9,
+      "gap:not indexed since the source changed": 8,
       "gap:not indexed yet": 1
     },
     "container": {
@@ -19,59 +19,59 @@
     },
     "object_drop": {
       "ok": 10,
-      "gap": 14,
+      "gap": 16,
       "gap:not indexed yet": 7,
-      "gap:container is not a named object": 7
+      "gap:container is not a named object": 7,
+      "gap:not indexed since the source changed": 2
     },
     "profession": {
-      "ok": 235,
-      "gap": 484,
-      "gap:not indexed yet": 186,
-      "gap:not indexed since the source changed": 293,
-      "gap:recipe trainer is not listed on the Wowhead page we can fetch": 5
+      "ok": 274,
+      "gap": 410,
+      "gap:not indexed yet": 138,
+      "gap:not indexed since the source changed": 270,
+      "gap:recipe trainer is not listed on the Wowhead page we can fetch": 2
     },
     "quest_reward": {
-      "ok": 1656,
-      "gap": 315,
-      "gap:not indexed yet": 113,
-      "gap:not indexed since the source changed": 157,
+      "ok": 1676,
+      "gap": 312,
+      "gap:not indexed yet": 112,
+      "gap:not indexed since the source changed": 159,
       "gap:quest starter has no map pin": 15,
-      "gap:Wowhead page not cached yet": 30
+      "gap:Wowhead page not cached yet": 26
     },
     "raid_trash": {
-      "ok": 190
+      "ok": 228
     },
     "rare_npc": {
-      "ok": 297,
-      "gap": 33,
-      "gap:not indexed yet": 20,
+      "ok": 302,
+      "gap": 37,
+      "gap:not indexed yet": 21,
       "gap:Wowhead page not cached yet": 7,
-      "gap:not indexed since the source changed": 6
+      "gap:not indexed since the source changed": 9
     },
     "unsourced": {
-      "gap": 223,
-      "gap:not indexed since the source changed": 107,
-      "gap:not indexed yet": 105,
-      "gap:source not listed yet": 11,
-      "ok": 23
+      "gap": 199,
+      "gap:not indexed since the source changed": 96,
+      "gap:not indexed yet": 100,
+      "gap:source not listed yet": 3
     },
     "vendor": {
-      "gap": 358,
+      "gap": 165,
       "gap:vendor has no map pin": 108,
-      "ok": 1022,
-      "gap:not indexed yet": 26,
-      "gap:not indexed since the source changed": 204,
+      "ok": 1235,
+      "gap:not indexed yet": 25,
+      "gap:not indexed since the source changed": 19,
       "gap:vendor is not named": 10,
-      "gap:Wowhead page not cached yet": 10
+      "gap:Wowhead page not cached yet": 3
     },
     "world_drop": {
-      "ok": 2176,
-      "gap": 783,
-      "gap:not indexed yet": 660,
-      "gap:Wowhead page not cached yet": 28,
+      "ok": 2182,
+      "gap": 787,
+      "gap:not indexed yet": 657,
+      "gap:Wowhead page not cached yet": 21,
       "gap:drop creature has no map pin": 23,
       "gap:world drop names no creature": 53,
-      "gap:not indexed since the source changed": 19
+      "gap:not indexed since the source changed": 33
     }
   },
   "gaps": [
@@ -4567,15 +4567,6 @@
       "questName": null
     },
     {
-      "id": 10136,
-      "name": "High Councillor's Bracers",
-      "sourceType": "world_drop",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
       "id": 10140,
       "name": "High Councillor's Gloves",
       "sourceType": "world_drop",
@@ -4945,15 +4936,6 @@
       "questName": null
     },
     {
-      "id": 10217,
-      "name": "Elegant Leggings",
-      "sourceType": "world_drop",
-      "reason": "Wowhead page not cached yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
       "id": 10220,
       "name": "Nightshade Tunic",
       "sourceType": "world_drop",
@@ -5089,53 +5071,8 @@
       "questName": null
     },
     {
-      "id": 10246,
-      "name": "Master's Vest",
-      "sourceType": "world_drop",
-      "reason": "Wowhead page not cached yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 10249,
-      "name": "Master's Cloak",
-      "sourceType": "world_drop",
-      "reason": "Wowhead page not cached yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 10250,
-      "name": "Master's Hat",
-      "sourceType": "world_drop",
-      "reason": "Wowhead page not cached yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
       "id": 10251,
       "name": "Master's Gloves",
-      "sourceType": "world_drop",
-      "reason": "Wowhead page not cached yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 10252,
-      "name": "Master's Leggings",
-      "sourceType": "world_drop",
-      "reason": "Wowhead page not cached yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 10253,
-      "name": "Master's Mantle",
       "sourceType": "world_drop",
       "reason": "Wowhead page not cached yet",
       "zone": null,
@@ -5146,7 +5083,7 @@
       "id": 10255,
       "name": "Master's Belt",
       "sourceType": "world_drop",
-      "reason": "Wowhead page not cached yet",
+      "reason": "not indexed yet",
       "zone": null,
       "npc": null,
       "questName": null
@@ -5165,6 +5102,15 @@
       "name": "Adventurer's Boots",
       "sourceType": "world_drop",
       "reason": "Wowhead page not cached yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10259,
+      "name": "Adventurer's Belt",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
       "zone": null,
       "npc": null,
       "questName": null
@@ -5190,15 +5136,6 @@
     {
       "id": 10263,
       "name": "Adventurer's Shoulders",
-      "sourceType": "world_drop",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 10264,
-      "name": "Adventurer's Tunic",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -5937,7 +5874,7 @@
     {
       "id": 12059,
       "name": "Conqueror's Medallion",
-      "sourceType": "unsourced",
+      "sourceType": "quest_reward",
       "reason": "not indexed since the source changed",
       "zone": "Blackrock Depths",
       "npc": null,
@@ -6135,8 +6072,8 @@
     {
       "id": 12532,
       "name": "Spire of the Stoneshaper",
-      "sourceType": "unsourced",
-      "reason": "source not listed yet",
+      "sourceType": "world_drop",
+      "reason": "not indexed since the source changed",
       "zone": null,
       "npc": null,
       "questName": null
@@ -6585,8 +6522,8 @@
     {
       "id": 13260,
       "name": "Wind Dancer Boots",
-      "sourceType": "unsourced",
-      "reason": "not indexed yet",
+      "sourceType": "world_drop",
+      "reason": "not indexed since the source changed",
       "zone": null,
       "npc": null,
       "questName": null
@@ -6749,15 +6686,6 @@
       "name": "Mark of Tyranny",
       "sourceType": "quest_reward",
       "reason": "not indexed yet",
-      "zone": "Blackrock Spire",
-      "npc": null,
-      "questName": "For The Horde!"
-    },
-    {
-      "id": 13968,
-      "name": "Eye of the Beast",
-      "sourceType": "quest_reward",
-      "reason": "Wowhead page not cached yet",
       "zone": "Blackrock Spire",
       "npc": null,
       "questName": "For The Horde!"
@@ -6943,8 +6871,8 @@
       "questName": null
     },
     {
-      "id": 14333,
-      "name": "Eternal Gloves",
+      "id": 14332,
+      "name": "Eternal Crown",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -7134,6 +7062,15 @@
     {
       "id": 14551,
       "name": "Edgemaster's Handguards",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14554,
+      "name": "Cloudkeeper Legplates",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -7809,19 +7746,19 @@
     {
       "id": 15056,
       "name": "Stormshroud Armor",
-      "sourceType": "unsourced",
+      "sourceType": "world_drop",
       "reason": "not indexed since the source changed",
       "zone": null,
-      "npc": null,
+      "npc": "Arkkoran Oracle",
       "questName": null
     },
     {
       "id": 15058,
       "name": "Stormshroud Shoulders",
-      "sourceType": "profession",
+      "sourceType": "rare_npc",
       "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
+      "zone": "Azshara",
+      "npc": "Son of Arkkoroc",
       "questName": null
     },
     {
@@ -7855,15 +7792,6 @@
       "id": 15062,
       "name": "Devilsaur Leggings",
       "sourceType": "profession",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 15063,
-      "name": "Devilsaur Gauntlets",
-      "sourceType": "unsourced",
       "reason": "not indexed since the source changed",
       "zone": null,
       "npc": null,
@@ -9049,26 +8977,8 @@
       "questName": null
     },
     {
-      "id": 15437,
-      "name": "Supreme Cape",
-      "sourceType": "world_drop",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
       "id": 15438,
       "name": "Supreme Gloves",
-      "sourceType": "world_drop",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 15439,
-      "name": "Supreme Crown",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -9087,15 +8997,6 @@
     {
       "id": 15441,
       "name": "Supreme Shoulders",
-      "sourceType": "world_drop",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 15442,
-      "name": "Supreme Breastplate",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -9823,15 +9724,6 @@
       "questName": null
     },
     {
-      "id": 15680,
-      "name": "Triumphant Chestpiece",
-      "sourceType": "world_drop",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
       "id": 15682,
       "name": "Triumphant Gauntlets",
       "sourceType": "world_drop",
@@ -9906,7 +9798,7 @@
     {
       "id": 15854,
       "name": "Dancing Sliver",
-      "sourceType": "unsourced",
+      "sourceType": "quest_reward",
       "reason": "not indexed since the source changed",
       "zone": "Scholomance",
       "npc": null,
@@ -9996,8 +9888,8 @@
     {
       "id": 17061,
       "name": "Juno's Shadow",
-      "sourceType": "unsourced",
-      "reason": "not indexed yet",
+      "sourceType": "world_drop",
+      "reason": "not indexed since the source changed",
       "zone": null,
       "npc": null,
       "questName": null
@@ -10181,15 +10073,6 @@
       "zone": "Dire Maul",
       "npc": null,
       "questName": "The Emerald Dream..."
-    },
-    {
-      "id": 18471,
-      "name": "Royal Seal of Eldre'Thalas",
-      "sourceType": "quest_reward",
-      "reason": "Wowhead page not cached yet",
-      "zone": "Dire Maul",
-      "npc": null,
-      "questName": "Frost Shock and You"
     },
     {
       "id": 18472,
@@ -10383,7 +10266,7 @@
     {
       "id": 18538,
       "name": "Treant's Bane",
-      "sourceType": "unsourced",
+      "sourceType": "object_drop",
       "reason": "not indexed since the source changed",
       "zone": null,
       "npc": "a container",
@@ -10408,9 +10291,18 @@
       "questName": null
     },
     {
+      "id": 18677,
+      "name": "Zephyr Cloak",
+      "sourceType": "rare_npc",
+      "reason": "not indexed yet",
+      "zone": "Kalimdor",
+      "npc": "The Windreaver",
+      "questName": null
+    },
+    {
       "id": 18678,
       "name": "Tempestria's Frozen Necklace",
-      "sourceType": "unsourced",
+      "sourceType": "rare_npc",
       "reason": "not indexed since the source changed",
       "zone": "Winterspring",
       "npc": "Princess Tempestria",
@@ -10437,8 +10329,8 @@
     {
       "id": 18701,
       "name": "Innervating Band",
-      "sourceType": "unsourced",
-      "reason": "source not listed yet",
+      "sourceType": "world_drop",
+      "reason": "not indexed since the source changed",
       "zone": null,
       "npc": null,
       "questName": null
@@ -10473,8 +10365,8 @@
     {
       "id": 18741,
       "name": "Morlune's Bracer",
-      "sourceType": "unsourced",
-      "reason": "source not listed yet",
+      "sourceType": "world_drop",
+      "reason": "not indexed since the source changed",
       "zone": null,
       "npc": null,
       "questName": null
@@ -10491,8 +10383,8 @@
     {
       "id": 18743,
       "name": "Gracious Cape",
-      "sourceType": "unsourced",
-      "reason": "source not listed yet",
+      "sourceType": "world_drop",
+      "reason": "not indexed since the source changed",
       "zone": null,
       "npc": null,
       "questName": null
@@ -10509,7 +10401,7 @@
     {
       "id": 18758,
       "name": "Specter's Blade",
-      "sourceType": "unsourced",
+      "sourceType": "boss_drop",
       "reason": "not indexed since the source changed",
       "zone": "Scholomance",
       "npc": "Death Knight Darkreaver",
@@ -10518,7 +10410,7 @@
     {
       "id": 18759,
       "name": "Malicious Axe",
-      "sourceType": "unsourced",
+      "sourceType": "boss_drop",
       "reason": "not indexed since the source changed",
       "zone": "Scholomance",
       "npc": "Death Knight Darkreaver",
@@ -10941,10 +10833,10 @@
     {
       "id": 21278,
       "name": "Stormshroud Gloves",
-      "sourceType": "unsourced",
+      "sourceType": "rare_npc",
       "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
+      "zone": "Silithus",
+      "npc": "The Windreaver",
       "questName": null
     },
     {
@@ -11049,8 +10941,8 @@
     {
       "id": 22317,
       "name": "Lefty's Brass Knuckle",
-      "sourceType": "unsourced",
-      "reason": "source not listed yet",
+      "sourceType": "world_drop",
+      "reason": "not indexed since the source changed",
       "zone": null,
       "npc": "Gnashjaw",
       "questName": null
@@ -11058,8 +10950,8 @@
     {
       "id": 22318,
       "name": "Malgen's Long Bow",
-      "sourceType": "unsourced",
-      "reason": "source not listed yet",
+      "sourceType": "world_drop",
+      "reason": "not indexed since the source changed",
       "zone": null,
       "npc": "Dredge Worm",
       "questName": null
@@ -11067,7 +10959,7 @@
     {
       "id": 22322,
       "name": "The Jaw Breaker",
-      "sourceType": "unsourced",
+      "sourceType": "boss_drop",
       "reason": "not indexed since the source changed",
       "zone": "Dire Maul",
       "npc": "Mor Grayhoof",
@@ -11076,7 +10968,7 @@
     {
       "id": 22327,
       "name": "Amulet of the Redeemed",
-      "sourceType": "unsourced",
+      "sourceType": "object_drop",
       "reason": "not indexed since the source changed",
       "zone": null,
       "npc": "a container",
@@ -11094,8 +10986,8 @@
     {
       "id": 22330,
       "name": "Shroud of Arcane Mastery",
-      "sourceType": "unsourced",
-      "reason": "source not listed yet",
+      "sourceType": "world_drop",
+      "reason": "not indexed since the source changed",
       "zone": null,
       "npc": "Borer Beetle",
       "questName": null
@@ -11281,15 +11173,6 @@
       "questName": null
     },
     {
-      "id": 208222,
-      "name": "Old Guard Retaliator",
-      "sourceType": "quest_reward",
-      "reason": "Wowhead page not cached yet",
-      "zone": null,
-      "npc": null,
-      "questName": "Legacy of Valor"
-    },
-    {
       "id": 210195,
       "name": "Unbalanced Idol",
       "sourceType": "unsourced",
@@ -11328,8 +11211,8 @@
     {
       "id": 213513,
       "name": "Libram of Deliverance",
-      "sourceType": "unsourced",
-      "reason": "source not listed yet",
+      "sourceType": "world_drop",
+      "reason": "not indexed since the source changed",
       "zone": null,
       "npc": "Libram of Deliverance",
       "questName": null
@@ -13189,6 +13072,15 @@
       "questName": null
     },
     {
+      "id": 266152,
+      "name": "Bough of the World Tree",
+      "sourceType": "unsourced",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 267090,
       "name": "Semblance of Twilight",
       "sourceType": "quest_reward",
@@ -13630,15 +13522,6 @@
       "questName": "Saving Sharpbeak"
     },
     {
-      "id": 270276,
-      "name": "Cleansed Vilebranch Icon",
-      "sourceType": "quest_reward",
-      "reason": "Wowhead page not cached yet",
-      "zone": null,
-      "npc": null,
-      "questName": "Saving Sharpbeak"
-    },
-    {
       "id": 271658,
       "name": "Thendal Apprentice's Pants",
       "sourceType": "unsourced",
@@ -13864,15 +13747,6 @@
       "questName": "Tempered Expectations"
     },
     {
-      "id": 272180,
-      "name": "Spectral Magister's Commission",
-      "sourceType": "quest_reward",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": "Tempered Expectations"
-    },
-    {
       "id": 272181,
       "name": "Phantasmal Shiv",
       "sourceType": "quest_reward",
@@ -13898,1401 +13772,6 @@
       "zone": null,
       "npc": null,
       "questName": "Forlorn Necklace"
-    },
-    {
-      "id": 272453,
-      "name": "Premier Magus Footwraps",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272454,
-      "name": "Premier Magus Cuffs",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272455,
-      "name": "Premier Magus Gloves",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272456,
-      "name": "Premier Magus Belt",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272457,
-      "name": "Premier Magus Hood",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272458,
-      "name": "Premier Magus Pants",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272459,
-      "name": "Premier Magus Robes",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272461,
-      "name": "Premier Kodohide Armguards",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272462,
-      "name": "Premier Dragonhide Boots",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272463,
-      "name": "Premier Dragonhide Waistband",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272464,
-      "name": "Premier Kodohide Gauntlets",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272465,
-      "name": "Premier Shadowhide Armguards",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272467,
-      "name": "Premier Shadowhide Vices",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272468,
-      "name": "Premier Shadowhide Girdle",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272469,
-      "name": "Premier Dragonhide Spaulders",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272470,
-      "name": "Premier Dragonhide Trousers",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272471,
-      "name": "Premier Dragonhide Helm",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272472,
-      "name": "Premier Dragonhide Breastplate",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272473,
-      "name": "Premier Shadowhide Hauberk",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272474,
-      "name": "Premier Shadowhide Headguard",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272475,
-      "name": "Premier Shadowhide Mantle",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272476,
-      "name": "Premier Shadowhide Leggings",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272477,
-      "name": "Premier Mortarplate Boots",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272478,
-      "name": "Premier Mortarplate Gloves",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272479,
-      "name": "Premier Mortarplate Armor",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272480,
-      "name": "Premier Mortarplate Headguard",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272481,
-      "name": "Premier Mortarplate Legguards",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272483,
-      "name": "Premier Chain Bracers",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272484,
-      "name": "Premier Mail Walkers",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272485,
-      "name": "Premier Linked Grips",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272486,
-      "name": "Premier Mail Helm",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272487,
-      "name": "Premier Mail Chestpiece",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272488,
-      "name": "Premier Linked Leggings",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272489,
-      "name": "Premier Linked Shoulders",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272490,
-      "name": "Premier Chain Breastplate",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272491,
-      "name": "Premier Chain Headguard",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272492,
-      "name": "Premier Chain Leggings",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272494,
-      "name": "Premier Chain Girdle",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272495,
-      "name": "Premier Chain Gauntlets",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272496,
-      "name": "Premier Chain Boots",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272497,
-      "name": "Premier Linked Wristguards",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272548,
-      "name": "Premier Felweave Robe",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272549,
-      "name": "Premier Felweave Shoulders",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272550,
-      "name": "Premier Felweave Belt",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272551,
-      "name": "Premier Felweave Bracers",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272552,
-      "name": "Premier Felweave Boots",
-      "sourceType": "vendor",
-      "reason": "Wowhead page not cached yet",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272553,
-      "name": "Premier Felweave Gloves",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272562,
-      "name": "Premier Satin Cowl",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272563,
-      "name": "Premier Satin Trousers",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272564,
-      "name": "Premier Satin Vestments",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272565,
-      "name": "Premier Satin Shoulderpads",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272566,
-      "name": "Premier Satin Sash",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272567,
-      "name": "Premier Satin Cuffs",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272568,
-      "name": "Premier Satin Boots",
-      "sourceType": "vendor",
-      "reason": "Wowhead page not cached yet",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272569,
-      "name": "Premier Satin Gloves",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272578,
-      "name": "Premier Sergeant's Cloak",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Brave Stonehide",
-      "questName": null
-    },
-    {
-      "id": 272579,
-      "name": "Premier Mortarplate Bracers",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272582,
-      "name": "Premier Dragonhide Armguards",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272589,
-      "name": "Premier Sergeant's Cape",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Brave Stonehide",
-      "questName": null
-    },
-    {
-      "id": 272606,
-      "name": "Premier Kodohide Treads",
-      "sourceType": "vendor",
-      "reason": "Wowhead page not cached yet",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272608,
-      "name": "Premier Shadowhide Walkers",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272609,
-      "name": "Premier Linked Greaves",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272611,
-      "name": "Premier Silken Walkers",
-      "sourceType": "vendor",
-      "reason": "Wowhead page not cached yet",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272614,
-      "name": "Premier Dragonhide Grips",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272617,
-      "name": "Premier Mail Vices",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272619,
-      "name": "Premier Silken Handwraps",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272625,
-      "name": "Premier Linked Hauberk",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272626,
-      "name": "Premier Kodohide Chestpiece",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272627,
-      "name": "Premier Kodohide Leggings",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272630,
-      "name": "Premier Felweave Legguards",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272634,
-      "name": "Premier Silken Tunic",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272636,
-      "name": "Premier Mail Legguards",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272637,
-      "name": "Premier Mortarplate Shoulders",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272640,
-      "name": "Premier Chain Shoulders",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272641,
-      "name": "Premier Kodohide Headguard",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272642,
-      "name": "Premier Kodohide Shoulders",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272643,
-      "name": "Premier Felweave Cowl",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272647,
-      "name": "Premier Linked Headguard",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272648,
-      "name": "Premier Mail Pauldrons",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272649,
-      "name": "Premier Silken Hood",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272650,
-      "name": "Premier Silken Mantle",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272663,
-      "name": "Premier Silken Legguards",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272677,
-      "name": "Premier Mooncloth Hood",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272678,
-      "name": "Premier Mooncloth Mantle",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272680,
-      "name": "Premier Magus Mantle",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 272698,
-      "name": "Premier Sergeant's Cloak",
-      "sourceType": "unsourced",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 272699,
-      "name": "Premier Sergeant's Cape",
-      "sourceType": "unsourced",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 272700,
-      "name": "Premier Silk Sash",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272701,
-      "name": "Premier Silk Boots",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272702,
-      "name": "Premier Silk Cuffs",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272703,
-      "name": "Premier Silk Gloves",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272704,
-      "name": "Premier Leather Boots",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272706,
-      "name": "Premier Leather Bracers",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272708,
-      "name": "Premier Leather Gauntlets",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272710,
-      "name": "Premier Leather Belt",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272718,
-      "name": "Premier Chevalier Sabatons",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272719,
-      "name": "Premier Chevalier Gauntlets",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272720,
-      "name": "Premier Chevalier Cinch",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272721,
-      "name": "Premier Chevalier Armsplints",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272722,
-      "name": "Premier Silk Raiment",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272723,
-      "name": "Premier Silk Leggings",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272724,
-      "name": "Premier Silk Spaulders",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272725,
-      "name": "Premier Silk Crown",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272726,
-      "name": "Premier Leather Armor",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272727,
-      "name": "Premier Leather Veil",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272728,
-      "name": "Premier Leather Legguards",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272729,
-      "name": "Premier Leather Spaulders",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272742,
-      "name": "Premier Chevalier Breastplate",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272743,
-      "name": "Premier Chevalier Headguard",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272744,
-      "name": "Premier Chevalier Leggings",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272745,
-      "name": "Premier Chevalier Shoulders",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272810,
-      "name": "Premier Voidcloth Boots",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272811,
-      "name": "Premier Voidcloth Cuffs",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272812,
-      "name": "Premier Voidcloth Gloves",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272813,
-      "name": "Premier Voidcloth Cord",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272814,
-      "name": "Premier Voidcloth Diadem",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272815,
-      "name": "Premier Voidcloth Leggings",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272816,
-      "name": "Premier Voidcloth Robes",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272817,
-      "name": "Premier Voidcloth Amice",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272852,
-      "name": "Premier Luminous Breastplate",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272853,
-      "name": "Premier Luminous Leggings",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272854,
-      "name": "Premier Luminous Headguard",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 272855,
-      "name": "Premier Luminous Shoulders",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 273324,
-      "name": "Premier Mortarplate Girdle",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 273352,
-      "name": "Premier Linked Girdle",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 273353,
-      "name": "Premier Mail Wristguards",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 273355,
-      "name": "Premier Ringmail Walkers",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 273356,
-      "name": "Premier Ringmail Helm",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 273357,
-      "name": "Premier Ringmail Chestpiece",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 273358,
-      "name": "Premier Ringmail Vices",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 273359,
-      "name": "Premier Ringmail Legguards",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 273360,
-      "name": "Premier Ringmail Pauldrons",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 273361,
-      "name": "Premier Ringmail Wristguards",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 273362,
-      "name": "Premier Ringmail Girdle",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 273363,
-      "name": "Premier Luminous Gauntlets",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 273364,
-      "name": "Premier Luminous Armsplints",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 273365,
-      "name": "Premier Luminous Sabatons",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 273366,
-      "name": "Premier Luminous Cinch",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 273367,
-      "name": "Premier Kodohide Waistband",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 273372,
-      "name": "Premier Mail Girdle",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 273381,
-      "name": "Premier Wyrmhide Armguards",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 273382,
-      "name": "Premier Wyrmhide Gauntlets",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 273383,
-      "name": "Premier Wyrmhide Treads",
-      "sourceType": "vendor",
-      "reason": "not indexed yet",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 273384,
-      "name": "Premier Wyrmhide Chestpiece",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 273385,
-      "name": "Premier Wyrmhide Leggings",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 273386,
-      "name": "Premier Wyrmhide Headguard",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 273387,
-      "name": "Premier Wyrmhide Shoulders",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 273388,
-      "name": "Premier Wyrmhide Waistband",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 273443,
-      "name": "Premier Mooncloth Boots",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 273444,
-      "name": "Premier Mooncloth Cuffs",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 273445,
-      "name": "Premier Mooncloth Gloves",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 273447,
-      "name": "Premier Mooncloth Leggings",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 273448,
-      "name": "Premier Mooncloth Robes",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 273449,
-      "name": "Premier Mooncloth Cord",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Captain Dirgehammer",
-      "questName": null
-    },
-    {
-      "id": 273450,
-      "name": "Premier Silken Cuffs",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
     },
     {
       "id": 273654,
@@ -15322,402 +13801,6 @@
       "questName": null
     },
     {
-      "id": 273885,
-      "name": "Grovekeeper Grips",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273886,
-      "name": "Grovekeeper Shoulderpads",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273887,
-      "name": "Grovekeeper Stompers",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273889,
-      "name": "Grovekeeper Mitts",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273890,
-      "name": "Grovekeeper Mantle",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273891,
-      "name": "Grovekeeper Sandals",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273893,
-      "name": "Grovekeeper Handguards",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273894,
-      "name": "Grovekeeper Pauldrons",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273895,
-      "name": "Grovekeeper Boots",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273897,
-      "name": "Grovekeeper Gauntlets",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273898,
-      "name": "Grovekeeper Spaulders",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273899,
-      "name": "Grovekeeper Treads",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273908,
-      "name": "Justice Leggings",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273909,
-      "name": "Justice Gauntlets",
-      "sourceType": "profession",
-      "reason": "recipe trainer is not listed on the Wowhead page we can fetch",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273910,
-      "name": "Justice Spaulders",
-      "sourceType": "profession",
-      "reason": "recipe trainer is not listed on the Wowhead page we can fetch",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273911,
-      "name": "Justice Greaves",
-      "sourceType": "profession",
-      "reason": "recipe trainer is not listed on the Wowhead page we can fetch",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273912,
-      "name": "Justice Legplates",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273913,
-      "name": "Justice Gloves",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273914,
-      "name": "Justice Epaulets",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273915,
-      "name": "Justice Treads",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273916,
-      "name": "Justice Legguards",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273917,
-      "name": "Justice Handguards",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273918,
-      "name": "Justice Pauldrons",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273919,
-      "name": "Justice Sabatons",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273928,
-      "name": "Grimstitch Pants",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273929,
-      "name": "Grimstitch Gloves",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273930,
-      "name": "Grimstitch Spaulders",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273931,
-      "name": "Grimstitch Boots",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273932,
-      "name": "Spiritcaller Leggings",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273933,
-      "name": "Spiritcaller Grips",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273934,
-      "name": "Spiritcaller Spaulders",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273935,
-      "name": "Spiritcaller Treads",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273936,
-      "name": "Spiritcaller Pants",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273937,
-      "name": "Spiritcaller Gauntlets",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273938,
-      "name": "Spiritcaller Epaulets",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273939,
-      "name": "Spiritcaller Greaves",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273940,
-      "name": "Demonheart Leggings",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273944,
-      "name": "Legplates of Glory",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273945,
-      "name": "Gauntlets of Glory",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273946,
-      "name": "Shoulders of Glory",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273947,
-      "name": "Greaves of Glory",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273949,
-      "name": "Handguards of Glory",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273950,
-      "name": "Pauldrons of Glory",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 273951,
-      "name": "Sabatons of Glory",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
       "id": 274078,
       "name": "Boar Signet",
       "sourceType": "quest_reward",
@@ -15725,339 +13808,6 @@
       "zone": null,
       "npc": null,
       "questName": "Willix the Importer"
-    },
-    {
-      "id": 274177,
-      "name": "Premier Flatmail Grips",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 274178,
-      "name": "Premier Scalemail Helm",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 274179,
-      "name": "Premier Scalemail Chestpiece",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 274180,
-      "name": "Premier Flatmail Leggings",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 274181,
-      "name": "Premier Flatmail Shoulders",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 274182,
-      "name": "Premier Flatmail Wristguards",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 274193,
-      "name": "Premier Scalemail Vices",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 274194,
-      "name": "Premier Flatmail Hauberk",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 274195,
-      "name": "Premier Scalemail Legguards",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 274196,
-      "name": "Premier Flatmail Headguard",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 274197,
-      "name": "Premier Scalemail Pauldrons",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 274214,
-      "name": "Premier Flatmail Girdle",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 274215,
-      "name": "Premier Scalemail Wristguards",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 274218,
-      "name": "Premier Linkmail Helm",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 274219,
-      "name": "Premier Linkmail Chestpiece",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 274220,
-      "name": "Premier Linkmail Vices",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 274221,
-      "name": "Premier Linkmail Legguards",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 274222,
-      "name": "Premier Linkmail Pauldrons",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 274223,
-      "name": "Premier Linkmail Wristguards",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 274224,
-      "name": "Premier Linkmail Girdle",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 274225,
-      "name": "Premier Scalemail Girdle",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 274226,
-      "name": "Premier Scaled Sabatons",
-      "sourceType": "vendor",
-      "reason": "Wowhead page not cached yet",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 274227,
-      "name": "Premier Scaled Gauntlets",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 274228,
-      "name": "Premier Scaled Cinch",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 274229,
-      "name": "Premier Scaled Armsplints",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 274230,
-      "name": "Premier Scaled Breastplate",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 274231,
-      "name": "Premier Scaled Headguard",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 274232,
-      "name": "Premier Scaled Leggings",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 274233,
-      "name": "Premier Scaled Shoulders",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 274244,
-      "name": "Premier Lamellar Breastplate",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 274245,
-      "name": "Premier Lamellar Leggings",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 274246,
-      "name": "Premier Lamellar Headguard",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 274247,
-      "name": "Premier Lamellar Shoulders",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 274256,
-      "name": "Premier Lamellar Gauntlets",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 274257,
-      "name": "Premier Lamellar Armsplints",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 274258,
-      "name": "Premier Lamellar Sabatons",
-      "sourceType": "vendor",
-      "reason": "Wowhead page not cached yet",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
-    },
-    {
-      "id": 274259,
-      "name": "Premier Lamellar Cinch",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
     },
     {
       "id": 274265,
@@ -16492,24 +14242,6 @@
       "questName": "WANTED: Old Rot-Chum"
     },
     {
-      "id": 274968,
-      "name": "Premier Senior Sergeant's Insignia",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": "Alterac Valley",
-      "npc": "Brave Stonehide",
-      "questName": null
-    },
-    {
-      "id": 274969,
-      "name": "Premier Master Sergeant's Insignia",
-      "sourceType": "vendor",
-      "reason": "Wowhead page not cached yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
       "id": 275011,
       "name": "Thud Hammer",
       "sourceType": "quest_reward",
@@ -16670,15 +14402,6 @@
       "zone": null,
       "npc": null,
       "questName": "Water of Hyjal"
-    },
-    {
-      "id": 275437,
-      "name": "Premier Silken Sash",
-      "sourceType": "vendor",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": "Lady Palanseer",
-      "questName": null
     },
     {
       "id": 275441,
@@ -17227,42 +14950,6 @@
       "reason": "Wowhead page not cached yet",
       "zone": null,
       "npc": "Black Guard Swordsmith",
-      "questName": null
-    },
-    {
-      "id": 276538,
-      "name": "Spiritcaller Kilt",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 276539,
-      "name": "Spiritcaller Gloves",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 276540,
-      "name": "Spiritcaller Mantle",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 276541,
-      "name": "Spiritcaller Boots",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
       "questName": null
     },
     {
@@ -18283,226 +15970,19 @@
       "questName": "Twice Misplaced Trust"
     },
     {
-      "id": 279246,
-      "name": "Torch of Light",
-      "sourceType": "profession",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 279247,
-      "name": "Steadfast Libram",
-      "sourceType": "profession",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 279248,
-      "name": "Libram of Infusion",
-      "sourceType": "profession",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 279249,
-      "name": "Totem of Urgency",
-      "sourceType": "profession",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 279250,
-      "name": "Idol of Swiftness",
-      "sourceType": "profession",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 279251,
-      "name": "Idol of the Ursine Twins",
-      "sourceType": "profession",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 279252,
-      "name": "Elderwild Waistcord",
-      "sourceType": "profession",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 279253,
-      "name": "Outlaw's Collar",
-      "sourceType": "profession",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 279254,
-      "name": "Elderwild Pants",
-      "sourceType": "profession",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 279255,
-      "name": "Eternity Pauldrons",
-      "sourceType": "profession",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 279256,
-      "name": "Tranquil Wristguards",
-      "sourceType": "profession",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 279257,
-      "name": "Mourning Handguards",
-      "sourceType": "profession",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 279259,
-      "name": "Ironwood Blade",
-      "sourceType": "profession",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 279260,
-      "name": "Forest Defender's Axe",
-      "sourceType": "profession",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 279261,
-      "name": "Greenhammer",
-      "sourceType": "profession",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 279262,
-      "name": "Evergreen Shield",
-      "sourceType": "profession",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 279263,
-      "name": "Depleted Thorium Sabatons",
-      "sourceType": "profession",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 279264,
-      "name": "Heavy Thorium Gauntlets",
-      "sourceType": "profession",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 279265,
-      "name": "Azerothium Legplates",
-      "sourceType": "profession",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 279266,
-      "name": "Robes of Fiery Devastation",
-      "sourceType": "profession",
+      "id": 278408,
+      "name": "Chaps of Faded Reverie",
+      "sourceType": "unsourced",
       "reason": "not indexed yet",
       "zone": null,
       "npc": null,
       "questName": null
     },
     {
-      "id": 279267,
-      "name": "Mana-infused Cord",
-      "sourceType": "profession",
+      "id": 278487,
+      "name": "Wild God's Favor",
+      "sourceType": "unsourced",
       "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 279268,
-      "name": "Rime-encrusted Boots",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 279269,
-      "name": "Fel Cape",
-      "sourceType": "profession",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 279270,
-      "name": "Cloak of Earth and Sky",
-      "sourceType": "profession",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 279273,
-      "name": "Hyper Deluxe Sniper Rifle Mk XVII",
-      "sourceType": "profession",
-      "reason": "not indexed since the source changed",
       "zone": null,
       "npc": null,
       "questName": null
@@ -19471,6 +16951,15 @@
       "questName": null
     },
     {
+      "id": 284072,
+      "name": "Scarlet Judge's Mace",
+      "sourceType": "unsourced",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 284086,
       "name": "Scarlet Executioner's Guise",
       "sourceType": "world_drop",
@@ -19554,10 +17043,10 @@
     {
       "id": 284587,
       "name": "Ankle Slicers",
-      "sourceType": "unsourced",
-      "reason": "not indexed yet",
+      "sourceType": "boss_drop",
+      "reason": "not indexed since the source changed",
       "zone": null,
-      "npc": null,
+      "npc": "Maleki the Pallid",
       "questName": null
     },
     {
@@ -19903,15 +17392,6 @@
       "questName": null
     },
     {
-      "id": 287022,
-      "name": "Spaulders of Containment",
-      "sourceType": "unsourced",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
       "id": 287026,
       "name": "Escape Plan",
       "sourceType": "unsourced",
@@ -19950,10 +17430,10 @@
     {
       "id": 287031,
       "name": "Spearfisher's Waders",
-      "sourceType": "unsourced",
-      "reason": "not indexed yet",
+      "sourceType": "world_drop",
+      "reason": "not indexed since the source changed",
       "zone": null,
-      "npc": null,
+      "npc": "Swarming Imp",
       "questName": null
     },
     {
@@ -20022,19 +17502,19 @@
     {
       "id": 287041,
       "name": "Time-Forgotten Bindings",
-      "sourceType": "unsourced",
-      "reason": "not indexed yet",
+      "sourceType": "world_drop",
+      "reason": "not indexed since the source changed",
       "zone": null,
-      "npc": null,
+      "npc": "Seeping Slime",
       "questName": null
     },
     {
       "id": 287042,
       "name": "Pauldrons of the Stone Guardian",
-      "sourceType": "unsourced",
-      "reason": "not indexed yet",
+      "sourceType": "world_drop",
+      "reason": "not indexed since the source changed",
       "zone": null,
-      "npc": null,
+      "npc": "Ravasaur Matriarch",
       "questName": null
     },
     {

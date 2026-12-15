@@ -106,7 +106,7 @@ def parse_tooltip(t):
         k=MOD.get(int(sid))
         if k: add(k,int(val))
     # spell-driven equip effects (skip Use:, those are on-use procs)
-    for m in re.finditer(r'<span class="q2">Equip:(.*?)</span>',t,re.S):
+    for m in re.finditer(r'<span[^>]*\bclass="q2"[^>]*>Equip:(.*?)</span>',t,re.S):
         raw=m.group(1)
         if "<!--rtg" in raw:      # already captured by the rtg marker scan
             continue

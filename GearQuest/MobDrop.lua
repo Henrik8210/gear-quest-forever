@@ -456,6 +456,9 @@ local function CapPicksByPipelineScore(picks, cap)
         if sa ~= sb then
             return sa > sb
         end
+        if (a.entry.curatedRank or 99) ~= (b.entry.curatedRank or 99) then
+            return (a.entry.curatedRank or 99) < (b.entry.curatedRank or 99)
+        end
         return (a.entry.itemId or 0) < (b.entry.itemId or 0)
     end)
     local trimmed = {}

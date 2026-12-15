@@ -7,6 +7,9 @@ end
 
 local sentences = GQ.LocaleSentences
 for k, v in pairs({
+    ["Starts from Nostro's Compendium of Dragon Slaying (formerly Foror's), which drops from bosses across all wings of Dire Maul or can be looted directly off the ground from A Dusty Tome floor spawns inside the dungeons."] = "노스트로의 용 사냥 개론(이전에는 포로의 것)에서 시작합니다. 혈투의 전장 모든 지구의 우두머리에게서 떨어지거나, 던전 바닥의 먼지 쌓인 고서에서 바로 줍습니다.",
+    ["The book is Bind on Equip (BoE) and can also be bought on the Auction House."] = "책은 착용 시 귀속이며 경매장에서도 살 수 있습니다.",
+    ["Completing the chain requires turning the book in at the Dire Maul Athenaeum and tempering the blade during the Onyxia encounter in Onyxia's Lair."] = "사슬을 마치려면 혈투의 전장 도서관에 책을 맡기고 오닉시아의 둥지에서 오닉시아와 싸우는 동안 검을 달구어야 합니다.",
     ["Binds when picked up."] = "획득 시 귀속.",
     ["Leather wrist, 15 armor — more than the Classic grey bracers in this band."] = "가죽 손목, 방어도 15 — 이 구간의 클래식 회색 손목보호구보다 높습니다.",
     ["Leather wrist, 15 armor."] = "가죽 손목, 방어도 15.",
@@ -532,4 +535,10 @@ for k, v in pairs({
     ["Place the runestones in the Seal of the Earth to free Blacklash and Hematus."] = "룬석을 대지의 봉인에 놓아 블랙래시와 헤마투스를 풀어 냅니다.",
     ["Slay them and return Blacklash's Bindings, the Chains of Hematus, and the Sign of the Earth to Gorn."] = "그들을 처치하고 블랙래시의 결박, 헤마투스의 사슬, 대지의 인장을 고른에게 가져갑니다.",
     ["Requires Elemental Leatherworking."] = "원소 가죽세공이 필요합니다.",
+    ["Onyxia drops the Head of Onyxia in Onyxia's Lair, and it starts the quest."] = "오닉시아의 둥지에서 오닉시아가 오닉시아의 머리를 떨어뜨리며, 이 아이템으로 퀘스트가 시작됩니다.",
+    ["Horde: take it to Thrall in Orgrimmar for 'Victory for the Horde', then report to Overlord Runthak in the Valley of Strength for 'For All To See'."] = "호드: 오그리마의 스랄에게 가져가 '호드의 승리'를 완료한 뒤, 힘의 골짜기의 대군주 룬탁을 찾아가 '승리의 축제'를 완료하세요.",
+    ["Alliance: take it to Highlord Bolvar Fordragon in Stormwind for 'Victory for the Alliance', then report to Major Mattingly in the Valley of Heroes for 'Celebrating Good Times'."] = "얼라이언스: 스톰윈드의 대영주 볼바르 폴드라곤에게 가져가 '얼라이언스의 승리'를 완료한 뒤, 영웅의 계곡의 상사 매팅글리를 찾아가 '대축제'를 완료하세요.",
+    ["The last quest, 'The Journey Has Just Begun', teaches the Onyxia Scale Cloak recipe to leatherworkers."] = "마지막 퀘스트 '모험은 이제부터'에서 가죽세공사에게 오닉시아 비늘 망토 도안을 가르쳐 줍니다.",
+    ["Alliance: Marshal Maxwell in the Burning Steppes sends you to slay General Drakkisath in Blackrock Spire."] = "얼라이언스: 불타는 평원의 치안대장 맥스웰이 검은바위 첨탑의 사령관 드라키사스를 처치하라고 보냅니다.",
+    ["Horde: Thrall in Orgrimmar sends you to slay Warchief Rend Blackhand in Blackrock Spire and bring back his head."] = "호드: 오그리마의 스랄이 검은바위 첨탑의 대족장 렌드 블랙핸드를 처치하고 그의 머리를 가져오라고 보냅니다.",
 }) do sentences[k] = v end

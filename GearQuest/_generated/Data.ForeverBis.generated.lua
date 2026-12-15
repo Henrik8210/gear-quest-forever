@@ -28,6 +28,7 @@ GQ.Data.ForeverBisUrl = {
         survival = "https://www.wowhead.com/forever/guide/classes/hunter/survival/bis-gear",
     },
     ROGUE = {
+        assassination = "https://www.wowhead.com/forever/guide/classes/rogue/assassination/bis-gear",
         combat = "https://www.wowhead.com/forever/guide/classes/rogue/combat/bis-gear",
         subtlety = "https://www.wowhead.com/forever/guide/classes/rogue/subtlety/bis-gear",
     },

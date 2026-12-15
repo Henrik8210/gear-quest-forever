@@ -751,8 +751,10 @@ GQ.Data.vendorCost[272566] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet
 GQ.Data.vendorCost[272567] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
 GQ.Data.vendorCost[272568] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
 GQ.Data.vendorCost[272569] = { honor = 7500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272578] = { honor = 4500, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
 GQ.Data.vendorCost[272579] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
 GQ.Data.vendorCost[272582] = { honor = 4500, tokens = { {10, "inv_misc_rune_07", 20558} } }
+GQ.Data.vendorCost[272589] = { honor = 4500, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
 GQ.Data.vendorCost[272591] = { honor = 10500, tokens = { {10, "inv_misc_rune_14", 274895} } }
 GQ.Data.vendorCost[272592] = { honor = 12000, tokens = { {10, "inv_misc_rune_14", 274895} } }
 GQ.Data.vendorCost[272593] = { honor = 22500, tokens = { {20, "inv_jewelry_necklace_21", 20560} } }
@@ -986,6 +988,7 @@ GQ.Data.vendorCost[274751] = { copper = 29423 }
 GQ.Data.vendorCost[274753] = { copper = 94614 }
 GQ.Data.vendorCost[274757] = { copper = 46779 }
 GQ.Data.vendorCost[274758] = { copper = 109560 }
+GQ.Data.vendorCost[274968] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
 GQ.Data.vendorCost[274969] = { honor = 7500, tokens = { {10, "inv_misc_rune_14", 274895} } }
 GQ.Data.vendorCost[275229] = { honor = 2250 }
 GQ.Data.vendorCost[275238] = { honor = 2650 }
@@ -996,6 +999,10 @@ GQ.Data.vendorCost[275242] = { honor = 2650 }
 GQ.Data.vendorCost[275243] = { honor = 1500 }
 GQ.Data.vendorCost[275244] = { honor = 1500 }
 GQ.Data.vendorCost[275437] = { honor = 6000, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
+GQ.Data.vendorCost[275968] = { tokens = { {8, "inv_ingot_eternium", 12655}, {1, "inv_misc_gem_diamond_01", 12800} } }
+GQ.Data.vendorCost[275969] = { tokens = { {8, "inv_ingot_eternium", 12655}, {1, "inv_misc_gem_diamond_01", 12800} } }
+GQ.Data.vendorCost[275970] = { tokens = { {8, "inv_ingot_eternium", 12655}, {1, "inv_misc_gem_diamond_01", 12800} } }
+GQ.Data.vendorCost[275971] = { tokens = { {8, "inv_ingot_eternium", 12655}, {1, "inv_misc_gem_diamond_01", 12800} } }
 GQ.Data.vendorCost[276200] = { copper = 27439 }
 GQ.Data.vendorCost[276203] = { copper = 94614 }
 GQ.Data.vendorCost[276204] = { copper = 37989 }
@@ -1819,7 +1826,7 @@ GQ.Data.questChain[13961] = 1
 GQ.Data.questChain[13963] = 1
 GQ.Data.questChain[13965] = { {4903, "Warlord's Command"}, {4941, "Eitrigg's Wisdom"}, {4974, "For The Horde!"} }
 GQ.Data.questChain[13966] = { {4903, "Warlord's Command"}, {4941, "Eitrigg's Wisdom"}, {4974, "For The Horde!"} }
-GQ.Data.questChain[13968] = { {4903, "Warlord's Command"}, {4941, "Eitrigg's Wisdom"}, {4974, "For The Horde!"} }
+GQ.Data.questChain[13968] = { Alliance = { {5089, "General Drakkisath's Command"}, {5102, "General Drakkisath's Demise"} }, Horde = { {4903, "Warlord's Command"}, {4941, "Eitrigg's Wisdom"}, {4974, "For The Horde!"} } }
 GQ.Data.questChain[13982] = { {5382, "Doctor Theolen Krastinov, the Butcher"}, {5515, "Krastinov's Bag of Horrors"}, {5384, "Kirtonos the Herald"}, {5461, "The Human, Ras Frostwhisper"}, {5462, "The Dying, Ras Frostwhisper"}, {5463, "Menethil's Gift"}, {5464, "Menethil's Gift"}, {5465, "Soulbound Keepsake"}, {5466, "The Lich, Ras Frostwhisper"} }
 GQ.Data.questChain[13984] = { {5382, "Doctor Theolen Krastinov, the Butcher"}, {5515, "Krastinov's Bag of Horrors"}, {5384, "Kirtonos the Herald"}, {5461, "The Human, Ras Frostwhisper"}, {5462, "The Dying, Ras Frostwhisper"}, {5463, "Menethil's Gift"}, {5464, "Menethil's Gift"}, {5465, "Soulbound Keepsake"}, {5466, "The Lich, Ras Frostwhisper"} }
 GQ.Data.questChain[13986] = { {5382, "Doctor Theolen Krastinov, the Butcher"}, {5515, "Krastinov's Bag of Horrors"}, {5384, "Kirtonos the Herald"}, {5461, "The Human, Ras Frostwhisper"}, {5462, "The Dying, Ras Frostwhisper"}, {5463, "Menethil's Gift"}, {5464, "Menethil's Gift"}, {5465, "Soulbound Keepsake"}, {5466, "The Lich, Ras Frostwhisper"} }
@@ -1993,6 +2000,7 @@ GQ.Data.questChain[17907] = 0
 GQ.Data.questChain[17908] = 0
 GQ.Data.questChain[17909] = 0
 GQ.Data.questChain[18022] = 1
+GQ.Data.questChain[18348] = { {7507, "Nostro's Compendium"}, {7508, "The Forging of Quel'Serrar"}, {7509, "The Forging of Quel'Serrar"} }
 GQ.Data.questChain[18366] = 1
 GQ.Data.questChain[18367] = 1
 GQ.Data.questChain[18368] = 1
@@ -2874,7 +2882,122 @@ GQ.Data.questChain[287073] = 1
 GQ.Data.questChain[275043] = { {94668, "Bloodmaster's Ring"}, {94669, "Pay to Play"}, {94670, "Bloodmaster's Ring"}, {94739, "Bloodmaster's Ring"}, {94962, "Bloodmaster's Ring"}, {94964, "Bloodmaster's Ring"}, {94733, "Our Ogre Friend"}, {94734, "A Boar's Delight"}, {94737, "A Treat for a Friend"}, {94965, "Bloodmaster's Ring"}, {95063, "Bloodmaster's Ring"} }
 GQ.Data.questChain[275044] = { {94668, "Bloodmaster's Ring"}, {94669, "Pay to Play"}, {94670, "Bloodmaster's Ring"}, {94739, "Bloodmaster's Ring"}, {94962, "Bloodmaster's Ring"}, {94964, "Bloodmaster's Ring"}, {94733, "Our Ogre Friend"}, {94734, "A Boar's Delight"}, {94737, "A Treat for a Friend"}, {94965, "Bloodmaster's Ring"}, {95063, "Bloodmaster's Ring"} }
 GQ.Data.questChain[275045] = { {94668, "Bloodmaster's Ring"}, {94669, "Pay to Play"}, {94670, "Bloodmaster's Ring"}, {94739, "Bloodmaster's Ring"}, {94962, "Bloodmaster's Ring"}, {94964, "Bloodmaster's Ring"}, {94733, "Our Ogre Friend"}, {94734, "A Boar's Delight"}, {94737, "A Treat for a Friend"}, {94965, "Bloodmaster's Ring"}, {95063, "Bloodmaster's Ring"} }
+GQ.Data.questChain[280450] = { {false, "Corrupted Chestguard of the Warden", item = 279024, boss = "The Wild King", zone = "Hyjal Summit"}, {99020, "Heart of Flesh, Heart of Stone"} }
+GQ.Data.questChain[280451] = { {false, "Corrupted Gloves of the Warden", item = 279034, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280452] = { {false, "Corrupted Boots of the Warden", item = 279040, boss = "Tracker Stillwind", zone = "Hyjal Summit"}, {99042, "The Path of Frost"} }
+GQ.Data.questChain[280453] = { {false, "Corrupted Leggings of the Warden", item = 279037, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280454] = { {false, "Corrupted Pauldrons of the Warden", item = 279028, boss = "Kathris the Haunted", zone = "Hyjal Summit"}, {99004, "The Weight of the World"} }
+GQ.Data.questChain[280455] = { {false, "Corrupted Helm of the Warden", item = 279031, boss = "Onyxia", zone = "Onyxia's Lair"}, {98970, "The Eyes of the Spire"} }
+GQ.Data.questChain[280872] = { {false, "Corrupted Leggings of the Sentinel", item = 279038, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280875] = { {false, "Corrupted Gloves of the Sentinel", item = 279035, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280876] = { {false, "Corrupted Pauldrons of the Sentinel", item = 279029, boss = "Kathris the Haunted", zone = "Hyjal Summit"}, {98979, "The Weight of the World"} }
+GQ.Data.questChain[280877] = { {false, "Corrupted Helm of the Sentinel", item = 279032, boss = "Onyxia", zone = "Onyxia's Lair"}, {98974, "The Eyes of the Spire"} }
+GQ.Data.questChain[280878] = { {false, "Corrupted Boots of the Sentinel", item = 279041, boss = "Tracker Stillwind", zone = "Hyjal Summit"}, {99039, "The Path of Frost"} }
+GQ.Data.questChain[280879] = { {false, "Corrupted Chestguard of the Sentinel", item = 279025, boss = "The Wild King", zone = "Hyjal Summit"}, {99025, "Heart of Flesh, Heart of Stone"} }
+GQ.Data.questChain[280882] = { {false, "Corrupted Pauldrons of the Harbinger", item = 279030, boss = "Kathris the Haunted", zone = "Hyjal Summit"}, {98981, "The Weight of the World"} }
+GQ.Data.questChain[280883] = { {false, "Corrupted Chestguard of the Harbinger", item = 279026, boss = "The Wild King", zone = "Hyjal Summit"}, {false, "Heart of Flesh, Heart of Stone"} }
+GQ.Data.questChain[280886] = { {false, "Corrupted Leggings of the Harbinger", item = 279039, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280887] = { {false, "Corrupted Helm of the Harbinger", item = 279033, boss = "Onyxia", zone = "Onyxia's Lair"}, {98969, "The Eyes of the Spire"} }
+GQ.Data.questChain[280888] = { {false, "Corrupted Gloves of the Harbinger", item = 279036, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280889] = { {false, "Corrupted Boots of the Harbinger", item = 279042, boss = "Tracker Stillwind", zone = "Hyjal Summit"}, {99036, "The Path of Frost"} }
+GQ.Data.questChain[280893] = { {false, "Corrupted Gloves of the Warden", item = 279034, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280894] = { {false, "Corrupted Boots of the Warden", item = 279040, boss = "Tracker Stillwind", zone = "Hyjal Summit"}, {99042, "The Path of Frost"} }
+GQ.Data.questChain[280895] = { {false, "Corrupted Leggings of the Warden", item = 279037, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280896] = { {false, "Corrupted Chestguard of the Warden", item = 279024, boss = "The Wild King", zone = "Hyjal Summit"}, {99020, "Heart of Flesh, Heart of Stone"} }
+GQ.Data.questChain[280897] = { {false, "Corrupted Pauldrons of the Warden", item = 279028, boss = "Kathris the Haunted", zone = "Hyjal Summit"}, {99004, "The Weight of the World"} }
+GQ.Data.questChain[280898] = { {false, "Corrupted Helm of the Warden", item = 279031, boss = "Onyxia", zone = "Onyxia's Lair"}, {98970, "The Eyes of the Spire"} }
+GQ.Data.questChain[280899] = { {false, "Corrupted Gloves of the Harbinger", item = 279036, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280900] = { {false, "Corrupted Boots of the Harbinger", item = 279042, boss = "Tracker Stillwind", zone = "Hyjal Summit"}, {99036, "The Path of Frost"} }
+GQ.Data.questChain[280901] = { {false, "Corrupted Leggings of the Harbinger", item = 279039, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280902] = { {false, "Corrupted Chestguard of the Harbinger", item = 279026, boss = "The Wild King", zone = "Hyjal Summit"}, {false, "Heart of Flesh, Heart of Stone"} }
+GQ.Data.questChain[280903] = { {false, "Corrupted Pauldrons of the Harbinger", item = 279030, boss = "Kathris the Haunted", zone = "Hyjal Summit"}, {98981, "The Weight of the World"} }
+GQ.Data.questChain[280904] = { {false, "Corrupted Helm of the Harbinger", item = 279033, boss = "Onyxia", zone = "Onyxia's Lair"}, {98969, "The Eyes of the Spire"} }
+GQ.Data.questChain[280905] = { {false, "Corrupted Gloves of the Harbinger", item = 279036, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280906] = { {false, "Corrupted Boots of the Harbinger", item = 279042, boss = "Tracker Stillwind", zone = "Hyjal Summit"}, {99036, "The Path of Frost"} }
+GQ.Data.questChain[280907] = { {false, "Corrupted Leggings of the Harbinger", item = 279039, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280908] = { {false, "Corrupted Chestguard of the Harbinger", item = 279026, boss = "The Wild King", zone = "Hyjal Summit"}, {false, "Heart of Flesh, Heart of Stone"} }
+GQ.Data.questChain[280909] = { {false, "Corrupted Pauldrons of the Harbinger", item = 279030, boss = "Kathris the Haunted", zone = "Hyjal Summit"}, {98981, "The Weight of the World"} }
+GQ.Data.questChain[280910] = { {false, "Corrupted Helm of the Harbinger", item = 279033, boss = "Onyxia", zone = "Onyxia's Lair"}, {98969, "The Eyes of the Spire"} }
+GQ.Data.questChain[280912] = { {false, "Corrupted Chestguard of the Sentinel", item = 279025, boss = "The Wild King", zone = "Hyjal Summit"}, {99025, "Heart of Flesh, Heart of Stone"} }
+GQ.Data.questChain[280913] = { {false, "Corrupted Gloves of the Sentinel", item = 279035, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280914] = { {false, "Corrupted Boots of the Sentinel", item = 279041, boss = "Tracker Stillwind", zone = "Hyjal Summit"}, {99039, "The Path of Frost"} }
+GQ.Data.questChain[280915] = { {false, "Corrupted Leggings of the Sentinel", item = 279038, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280917] = { {false, "Corrupted Pauldrons of the Sentinel", item = 279029, boss = "Kathris the Haunted", zone = "Hyjal Summit"}, {98979, "The Weight of the World"} }
+GQ.Data.questChain[280918] = { {false, "Corrupted Helm of the Sentinel", item = 279032, boss = "Onyxia", zone = "Onyxia's Lair"}, {98974, "The Eyes of the Spire"} }
+GQ.Data.questChain[280919] = { {false, "Corrupted Chestguard of the Sentinel", item = 279025, boss = "The Wild King", zone = "Hyjal Summit"}, {99025, "Heart of Flesh, Heart of Stone"} }
+GQ.Data.questChain[280920] = { {false, "Corrupted Gloves of the Sentinel", item = 279035, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280921] = { {false, "Corrupted Boots of the Sentinel", item = 279041, boss = "Tracker Stillwind", zone = "Hyjal Summit"}, {99039, "The Path of Frost"} }
+GQ.Data.questChain[280922] = { {false, "Corrupted Leggings of the Sentinel", item = 279038, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280923] = { {false, "Corrupted Pauldrons of the Sentinel", item = 279029, boss = "Kathris the Haunted", zone = "Hyjal Summit"}, {98979, "The Weight of the World"} }
+GQ.Data.questChain[280924] = { {false, "Corrupted Helm of the Sentinel", item = 279032, boss = "Onyxia", zone = "Onyxia's Lair"}, {98974, "The Eyes of the Spire"} }
+GQ.Data.questChain[280925] = { {false, "Corrupted Gloves of the Sentinel", item = 279035, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280926] = { {false, "Corrupted Boots of the Sentinel", item = 279041, boss = "Tracker Stillwind", zone = "Hyjal Summit"}, {99039, "The Path of Frost"} }
+GQ.Data.questChain[280927] = { {false, "Corrupted Leggings of the Sentinel", item = 279038, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280928] = { {false, "Corrupted Chestguard of the Sentinel", item = 279025, boss = "The Wild King", zone = "Hyjal Summit"}, {99025, "Heart of Flesh, Heart of Stone"} }
+GQ.Data.questChain[280929] = { {false, "Corrupted Pauldrons of the Sentinel", item = 279029, boss = "Kathris the Haunted", zone = "Hyjal Summit"}, {98979, "The Weight of the World"} }
+GQ.Data.questChain[280930] = { {false, "Corrupted Helm of the Sentinel", item = 279032, boss = "Onyxia", zone = "Onyxia's Lair"}, {98974, "The Eyes of the Spire"} }
+GQ.Data.questChain[280931] = { {false, "Corrupted Gloves of the Sentinel", item = 279035, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280932] = { {false, "Corrupted Boots of the Sentinel", item = 279041, boss = "Tracker Stillwind", zone = "Hyjal Summit"}, {99039, "The Path of Frost"} }
+GQ.Data.questChain[280933] = { {false, "Corrupted Leggings of the Sentinel", item = 279038, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280934] = { {false, "Corrupted Chestguard of the Sentinel", item = 279025, boss = "The Wild King", zone = "Hyjal Summit"}, {99025, "Heart of Flesh, Heart of Stone"} }
+GQ.Data.questChain[280935] = { {false, "Corrupted Pauldrons of the Sentinel", item = 279029, boss = "Kathris the Haunted", zone = "Hyjal Summit"}, {98979, "The Weight of the World"} }
+GQ.Data.questChain[280936] = { {false, "Corrupted Helm of the Sentinel", item = 279032, boss = "Onyxia", zone = "Onyxia's Lair"}, {98974, "The Eyes of the Spire"} }
+GQ.Data.questChain[280937] = { {false, "Corrupted Helm of the Sentinel", item = 279032, boss = "Onyxia", zone = "Onyxia's Lair"}, {98974, "The Eyes of the Spire"} }
+GQ.Data.questChain[280938] = { {false, "Corrupted Gloves of the Sentinel", item = 279035, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280939] = { {false, "Corrupted Boots of the Sentinel", item = 279041, boss = "Tracker Stillwind", zone = "Hyjal Summit"}, {99039, "The Path of Frost"} }
+GQ.Data.questChain[280940] = { {false, "Corrupted Leggings of the Sentinel", item = 279038, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280941] = { {false, "Corrupted Chestguard of the Sentinel", item = 279025, boss = "The Wild King", zone = "Hyjal Summit"}, {99025, "Heart of Flesh, Heart of Stone"} }
+GQ.Data.questChain[280942] = { {false, "Corrupted Pauldrons of the Sentinel", item = 279029, boss = "Kathris the Haunted", zone = "Hyjal Summit"}, {98979, "The Weight of the World"} }
+GQ.Data.questChain[280944] = { {false, "Corrupted Pauldrons of the Harbinger", item = 279030, boss = "Kathris the Haunted", zone = "Hyjal Summit"}, {98981, "The Weight of the World"} }
+GQ.Data.questChain[280945] = { {false, "Corrupted Boots of the Harbinger", item = 279042, boss = "Tracker Stillwind", zone = "Hyjal Summit"}, {99036, "The Path of Frost"} }
+GQ.Data.questChain[280947] = { {false, "Corrupted Leggings of the Harbinger", item = 279039, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280949] = { {false, "Corrupted Gloves of the Harbinger", item = 279036, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280950] = { {false, "Corrupted Chestguard of the Harbinger", item = 279026, boss = "The Wild King", zone = "Hyjal Summit"}, {false, "Heart of Flesh, Heart of Stone"} }
+GQ.Data.questChain[280951] = { {false, "Corrupted Helm of the Harbinger", item = 279033, boss = "Onyxia", zone = "Onyxia's Lair"}, {98969, "The Eyes of the Spire"} }
+GQ.Data.questChain[280952] = { {false, "Corrupted Gloves of the Harbinger", item = 279036, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280953] = { {false, "Corrupted Boots of the Harbinger", item = 279042, boss = "Tracker Stillwind", zone = "Hyjal Summit"}, {99036, "The Path of Frost"} }
+GQ.Data.questChain[280954] = { {false, "Corrupted Leggings of the Harbinger", item = 279039, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280955] = { {false, "Corrupted Chestguard of the Harbinger", item = 279026, boss = "The Wild King", zone = "Hyjal Summit"}, {false, "Heart of Flesh, Heart of Stone"} }
+GQ.Data.questChain[280956] = { {false, "Corrupted Pauldrons of the Harbinger", item = 279030, boss = "Kathris the Haunted", zone = "Hyjal Summit"}, {98981, "The Weight of the World"} }
+GQ.Data.questChain[280957] = { {false, "Corrupted Helm of the Harbinger", item = 279033, boss = "Onyxia", zone = "Onyxia's Lair"}, {98969, "The Eyes of the Spire"} }
+GQ.Data.questChain[280958] = { {false, "Corrupted Gloves of the Harbinger", item = 279036, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280959] = { {false, "Corrupted Boots of the Harbinger", item = 279042, boss = "Tracker Stillwind", zone = "Hyjal Summit"}, {99036, "The Path of Frost"} }
+GQ.Data.questChain[280960] = { {false, "Corrupted Leggings of the Harbinger", item = 279039, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280961] = { {false, "Corrupted Chestguard of the Harbinger", item = 279026, boss = "The Wild King", zone = "Hyjal Summit"}, {false, "Heart of Flesh, Heart of Stone"} }
+GQ.Data.questChain[280962] = { {false, "Corrupted Pauldrons of the Harbinger", item = 279030, boss = "Kathris the Haunted", zone = "Hyjal Summit"}, {98981, "The Weight of the World"} }
+GQ.Data.questChain[280963] = { {false, "Corrupted Helm of the Harbinger", item = 279033, boss = "Onyxia", zone = "Onyxia's Lair"}, {98969, "The Eyes of the Spire"} }
+GQ.Data.questChain[280965] = { {false, "Corrupted Gloves of the Warden", item = 279034, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280967] = { {false, "Corrupted Boots of the Warden", item = 279040, boss = "Tracker Stillwind", zone = "Hyjal Summit"}, {99042, "The Path of Frost"} }
+GQ.Data.questChain[280971] = { {false, "Corrupted Leggings of the Warden", item = 279037, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280974] = { {false, "Corrupted Chestguard of the Warden", item = 279024, boss = "The Wild King", zone = "Hyjal Summit"}, {99020, "Heart of Flesh, Heart of Stone"} }
+GQ.Data.questChain[280976] = { {false, "Corrupted Pauldrons of the Warden", item = 279028, boss = "Kathris the Haunted", zone = "Hyjal Summit"}, {99004, "The Weight of the World"} }
+GQ.Data.questChain[280977] = { {false, "Corrupted Helm of the Warden", item = 279031, boss = "Onyxia", zone = "Onyxia's Lair"}, {98970, "The Eyes of the Spire"} }
+GQ.Data.questChain[280986] = { {false, "Corrupted Helm of the Warden", item = 279031, boss = "Onyxia", zone = "Onyxia's Lair"}, {98970, "The Eyes of the Spire"} }
+GQ.Data.questChain[280987] = { {false, "Corrupted Pauldrons of the Warden", item = 279028, boss = "Kathris the Haunted", zone = "Hyjal Summit"}, {99004, "The Weight of the World"} }
+GQ.Data.questChain[280988] = { {false, "Corrupted Chestguard of the Warden", item = 279024, boss = "The Wild King", zone = "Hyjal Summit"}, {99020, "Heart of Flesh, Heart of Stone"} }
+GQ.Data.questChain[280989] = { {false, "Corrupted Leggings of the Warden", item = 279037, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280990] = { {false, "Corrupted Boots of the Warden", item = 279040, boss = "Tracker Stillwind", zone = "Hyjal Summit"}, {99042, "The Path of Frost"} }
+GQ.Data.questChain[280991] = { {false, "Corrupted Gloves of the Warden", item = 279034, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280992] = { {false, "Corrupted Helm of the Warden", item = 279031, boss = "Onyxia", zone = "Onyxia's Lair"}, {98970, "The Eyes of the Spire"} }
+GQ.Data.questChain[280993] = { {false, "Corrupted Pauldrons of the Warden", item = 279028, boss = "Kathris the Haunted", zone = "Hyjal Summit"}, {99004, "The Weight of the World"} }
+GQ.Data.questChain[280994] = { {false, "Corrupted Chestguard of the Warden", item = 279024, boss = "The Wild King", zone = "Hyjal Summit"}, {99020, "Heart of Flesh, Heart of Stone"} }
+GQ.Data.questChain[280995] = { {false, "Corrupted Leggings of the Warden", item = 279037, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280996] = { {false, "Corrupted Boots of the Warden", item = 279040, boss = "Tracker Stillwind", zone = "Hyjal Summit"}, {99042, "The Path of Frost"} }
+GQ.Data.questChain[280997] = { {false, "Corrupted Gloves of the Warden", item = 279034, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[280998] = { {false, "Corrupted Helm of the Warden", item = 279031, boss = "Onyxia", zone = "Onyxia's Lair"}, {98970, "The Eyes of the Spire"} }
+GQ.Data.questChain[280999] = { {false, "Corrupted Pauldrons of the Warden", item = 279028, boss = "Kathris the Haunted", zone = "Hyjal Summit"}, {99004, "The Weight of the World"} }
+GQ.Data.questChain[281000] = { {false, "Corrupted Chestguard of the Warden", item = 279024, boss = "The Wild King", zone = "Hyjal Summit"}, {99020, "Heart of Flesh, Heart of Stone"} }
+GQ.Data.questChain[281001] = { {false, "Corrupted Leggings of the Warden", item = 279037, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[281002] = { {false, "Corrupted Boots of the Warden", item = 279040, boss = "Tracker Stillwind", zone = "Hyjal Summit"}, {99042, "The Path of Frost"} }
+GQ.Data.questChain[281003] = { {false, "Corrupted Gloves of the Warden", item = 279034, zone = "Barrow Deeps"}, {false, "", later = true} }
+GQ.Data.questChain[18403] = { Alliance = { {false, "Head of Onyxia", item = 18423, boss = "Onyxia", zone = "Onyxia's Lair"}, {7495, "Victory for the Alliance"}, {7496, "Celebrating Good Times"} }, Horde = { {false, "Head of Onyxia", item = 18422, boss = "Onyxia", zone = "Onyxia's Lair"}, {7490, "Victory for the Horde"}, {7491, "For All To See"} } }
+GQ.Data.questChain[18404] = { Alliance = { {false, "Head of Onyxia", item = 18423, boss = "Onyxia", zone = "Onyxia's Lair"}, {7495, "Victory for the Alliance"}, {7496, "Celebrating Good Times"} }, Horde = { {false, "Head of Onyxia", item = 18422, boss = "Onyxia", zone = "Onyxia's Lair"}, {7490, "Victory for the Horde"}, {7491, "For All To See"} } }
+GQ.Data.questChain[18406] = { Alliance = { {false, "Head of Onyxia", item = 18423, boss = "Onyxia", zone = "Onyxia's Lair"}, {7495, "Victory for the Alliance"}, {7496, "Celebrating Good Times"} }, Horde = { {false, "Head of Onyxia", item = 18422, boss = "Onyxia", zone = "Onyxia's Lair"}, {7490, "Victory for the Horde"}, {7491, "For All To See"} } }
+GQ.Data.questChain[15138] = { Alliance = { {false, "Head of Onyxia", item = 18423, boss = "Onyxia", zone = "Onyxia's Lair"}, {7495, "Victory for the Alliance"}, {7496, "Celebrating Good Times"}, {7497, "The Journey Has Just Begun"} }, Horde = { {false, "Head of Onyxia", item = 18422, boss = "Onyxia", zone = "Onyxia's Lair"}, {7490, "Victory for the Horde"}, {7491, "For All To See"}, {7493, "The Journey Has Just Begun"} } }
+GQ.Data.questChain[12752] = { {5047, "Pip Quickwit, At Your Service!"}, {5063, "Cap of the Scarlet Savant"} }
+GQ.Data.questChain[12756] = { {5047, "Pip Quickwit, At Your Service!"}, {5067, "Leggings of Arcana"} }
+GQ.Data.questChain[12757] = { {5047, "Pip Quickwit, At Your Service!"}, {5068, "Breastplate of Bloodthirst"} }
+GQ.Data.questChain[270225] = 1
+GQ.Data.questChain[270276] = { {2988, "Witherbark Cages"}, {2989, "The Altar of Zul"}, {2990, "Thadius Grimshade"}, {2991, "Nekrum's Medallion"}, {2992, "The Divination"}, {2993, "Return to the Hinterlands"}, {2994, "Saving Sharpbeak"} }
 
-GQ.Data.vendorCost[272578] = { honor = 4500, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }
 
-GQ.Data.vendorCost[272589] = { honor = 4500, tokens = { {10, "inv_jewelry_amulet_07", 20559} } }

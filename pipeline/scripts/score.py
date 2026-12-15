@@ -68,19 +68,20 @@ def unreleased_content(it):
     return any(part in name for part in UNRELEASED_NAME_PARTS)
 
 def season1_epic_unavailable(it):
-    """Rank-titled epics, including the Premier copies.
+    """Classic rank-titled epics.
 
-    Season 1 sells the blue Premier sets. A quality-4 piece whose name
-    starts with a rank title is not sold yet. A leading Premier is
-    stripped first, so Premier Knight-Champion's is the same lock as
-    Knight-Champion's. Quality 3 rares stay on season1_rare_unavailable.
-    Warsong leggings and Alterac insignias are not these titles.
+    A quality-4 piece whose name starts with a rank title is the classic
+    honor epic and is not sold. The Premier epics (Premier High Warlord's,
+    Premier Grand Marshal's, Premier Knight-Champion's, and the rest) are
+    the Forever copies and are hunts. Quality 3 rares stay on
+    season1_rare_unavailable. Warsong leggings and Alterac insignias are
+    not these titles.
     """
     if not it or it.get("quality") != 4:
         return False
     name = it.get("name") or ""
     if name.startswith("Premier "):
-        name = name[8:]
+        return False
     return any(name.startswith(title) for title in SEASON1_LOCKED_EPIC_TITLES)
 
 def season1_rare_unavailable(it, source_type=None):
@@ -566,8 +567,7 @@ def eligible(it, cls, spec, level, faction, prof, wsubs):
     if src.get("npc") == "Rune Broker":
         return False
     if not src["obtainable"]: return False
-    # Season 1 sells the blue Premier sets. The rank-titled epics stay out,
-    # including a Premier High Warlord or Premier Grand Marshal copy.
+    # Classic rank-titled epics stay out. The Premier epics are hunts.
     if season1_epic_unavailable(it): return False
     if season1_rare_unavailable(it, src.get("sourceType")): return False
     # Scarlet Enclave sets and the Ahn'Qiraj signet rings. The client has
@@ -860,13 +860,13 @@ def best_variant(it, w, level, rscale, fold_rap=False):
 #           Wowhead before being added here.
 #
 # Verified against Wowhead, kept OUT:
-#   15138 Onyxia Scale Cloak       -- pattern from the head turn-in; Onyxia's Lair is not open
 #   15141 Onyxia Scale Breastplate  -- "This item is not available to players"
 #    6730 Ironforge Chain           -- "the actual recipe ... is no longer available"
 #    2867 Rough Bronze Bracers      -- "no way to make or find this item. A way to
 #                                       learn the recipe was never made"
 # Verified against Wowhead, kept IN (do NOT add):
 #    7929 Orcish War Leggings       -- plans come from the Horde quest "The Old Ways"
+#   15138 Onyxia Scale Cloak        -- The Journey Has Just Begun teaches it after the Head of Onyxia turn-in
 #                                       in Orgrimmar; this world DB is missing that
 #                                       quest reward, so the audit flagged it wrongly.
 #   10020 Stormcloth Vest           -- inconclusive; only player speculation. Left in
@@ -874,7 +874,7 @@ def best_variant(it, w, level, rscale, fold_rap=False):
 # Not obtainable yet. Ashbringer's quest is not finished in the game.
 # The four Atiesh staves need Naxxramas, which is not open.
 # 22589 mage, 22630 warlock, 22631 priest, 22632 druid.
-HAND_EXCLUDED={15138, 15141, 6730, 2867, 13262, 22589, 22630, 22631, 22632}
+HAND_EXCLUDED={15141, 6730, 2867, 13262, 22589, 22630, 22631, 22632}
 # Forever lists these, but they are spells or QA items rather than gear you can hunt.
 # 280304 Invisible Dagger is spell 1308095, a hidden dummy aura.
 # 24358 is QATest +1000 Spell Dmg Ring. 19503 and 19504 are the 2200 Test swords.
@@ -916,6 +916,11 @@ WEAPON_LIST_CAP=30
 VIABLE_SHARE=0.25
 VIABLE_LATER=30
 VIABLE_KEEP=40
+
+def rank_order(r):
+    """Score first. An exact tie goes to the higher quality: Taldramir's wisp is
+    unscored, so it ties Bough of the World Tree and must still rank above it."""
+    return (-r[0], -(r[1].get("quality") or 0), r[1]["id"])
 
 def load_exclusions():
     try: ob=json.load(open("obtainability.json"))
@@ -1175,7 +1180,7 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
     notable={}; full60={}; source_alts={}
     armorClass=cfg.get("armorClass") or {}
     pool=[it for it in items.values() if slot_for(it,cls) and it['id'] not in EXCLUDED and it['id'] not in BETA_COPIES and not hidden_spell_item(it)]
-    pool=[it for it in pool if it["id"] in CLASSIC_IDS and it["id"] not in TBC_ONLY]
+    pool=[it for it in pool if (it["id"] in CLASSIC_IDS or it["id"] in FOREVER_SCORE_IDS) and it["id"] not in TBC_ONLY]
     per={}
     for faction in factions:
         for level in levels:
@@ -1399,7 +1404,7 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
                         and style in ("onehand_dual","twohand_or_onehand")):
                     if s>0: buckets["SecondaryHand"].append((s,it,suf,ch,st,chAny,s+_roll_gain,srange,sid))
             for sl,rows in buckets.items():
-                rows.sort(key=lambda r:(-r[0], r[1]["id"]))
+                rows.sort(key=rank_order)
                 # Best item in this slot whose value is an effect the score cannot
                 # price, when it did not make the top 3 on stats alone. Thunderfury
                 # prints 5 Agility and 8 Stamina and scores 30.9 against a 118-point
@@ -1468,7 +1473,7 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
                     else:
                         two = unique_name_rows([r for r in ranked_all if is_two_hand_item(r[1])], 4)
                     one = unique_name_rows([r for r in ranked_all if not is_two_hand_item(r[1])], 4)
-                    rows = sorted(two + one, key=lambda r: (-r[0], r[1]["id"]))
+                    rows = sorted(two + one, key=rank_order)
                 else:
                     rows=unique_name_rows(rows, 8)
                 # Spell-power pieces stay in this list and take whatever rank
@@ -1503,7 +1508,7 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
                         names.add(it["name"])
                         rows.append(r)
                     head, tail = rows[:8], rows[8:]
-                    tail.sort(key=lambda r: (-r[0], r[1]["id"]))
+                    tail.sort(key=rank_order)
                     rows = head + tail
                     kept = []
                     for r in rows:
@@ -1597,6 +1602,11 @@ DISPLACE_MARGIN = 0.20
 # directions (Thunderfury and Wraith Blade classic; King's Defender and Gronn-Bone
 # Club not).
 CLASSIC_IDS = set(json.load(open(G+"classic_item_ids.json")))
+# These staves are not in the Classic 1.12 id list. The item pages exist.
+# Twisted Bough is the Communing with Dreamers staff. Bough of the World
+# Tree and Taldramir, the Whispering Wood have no drop and no quest on
+# their pages yet, so they stay unsourced.
+FOREVER_SCORE_IDS = {266151, 266152, 266153}
 GUIDEFILE = os.path.join(GUIDES_DIR, os.environ.get("GQ_GUIDES","guides.json"))
 GUIDES = json.load(open(GUIDEFILE)) if os.path.exists(GUIDEFILE) else {}
 _displaced=[]
@@ -1939,7 +1949,7 @@ def best_distinct_weapon_pair_score(rows):
     """Two best one-handed weapons for a dual-wield loadout (distinct ids)."""
     seen_ids = set()
     picked = []
-    for r in sorted(rows, key=lambda x: (-x[0], x[1]["id"])):
+    for r in sorted(rows, key=rank_order):
         rid = r[1]["id"]
         if rid in seen_ids:
             continue
@@ -2197,8 +2207,16 @@ if __name__=="__main__":
                 # front of a higher-scoring alternate. A set piece may lead
                 # with a lower score; the insert does not land in that dip.
                 for r in (guide_rows or []):
-                    if r[1]["id"] in have or r[1]["name"] in have_names:
+                    if r[1]["id"] in have:
                         continue
+                    # The page names this id. A different item with the same
+                    # name is not the guide piece. Darkmantle Cap is both
+                    # 22005 and 226829.
+                    # Keep the other item. The page id is a different piece
+                    # that happens to share the name, and the scored list
+                    # still ranks it. Only Guide Gear shows the page id.
+                    if r[1]["name"] in have_names:
+                        have_names.discard(r[1]["name"])
                     score = r[0]
                     index = len(merged)
                     for i, existing in enumerate(merged):

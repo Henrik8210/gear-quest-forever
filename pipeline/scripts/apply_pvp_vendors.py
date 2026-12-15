@@ -77,6 +77,17 @@ ZONES = {
     2677: "Blackrock Spire",
 }
 
+# Where these quartermasters stand. Wowhead's seller zone on a Premier item is
+# the battleground (Lady Palanseer as Alterac Valley), not the city.
+VENDOR_HOME = {
+    "Captain Dirgehammer": "Stormwind City",
+    "Captain O'Neal": "Stormwind City",
+    "Master Sergeant Biggins": "Stormwind City",
+    "Lady Palanseer": "Orgrimmar",
+    "Brave Stonehide": "Orgrimmar",
+    "Sergeant Thunderhorn": "Orgrimmar",
+}
+
 # Quartermasters already known to sell rank gear. A vendor Wowhead shows with
 # at least three rank-named pieces is added to this set at apply time.
 SEED_VENDORS = {
@@ -190,7 +201,8 @@ def absorb_npc(npc_id: int, npc_name: str, cache: dict) -> None:
         if not isinstance(row, dict) or not row.get("id"):
             continue
         iid = str(row["id"])
-        if iid in cache["xml"]:
+        # The item page often has no Sold by tab. The vendor page still sells it.
+        if iid in cache["xml"] and cache["xml"][iid].get("sellers"):
             continue
         sellers = []
         for seller in row.get("sourcemore") or []:
@@ -449,10 +461,13 @@ def main() -> None:
         rank = tip or rank_from_name(name)
         if not tip and rare_set_honor_only(name, it.get("quality")):
             rank = None
+        # A Premier tooltip prints its rank when it has one. The blue sets do not.
+        if not tip and name.startswith("Premier "):
+            rank = None
         if sellers:
             npc = sellers[0]["name"]
             zone_id = sellers[0]["zone"]
-            zone = zone_name(zone_id, cache) if zone_id else None
+            zone = VENDOR_HOME.get(npc) or (zone_name(zone_id, cache) if zone_id else None)
             where = f" in {zone}" if zone else ""
             extra = ""
             others = [s["name"] for s in sellers[1:] if s["name"] != npc]

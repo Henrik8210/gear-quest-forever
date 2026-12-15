@@ -2,89 +2,129 @@
 
 Forked from [GearQuest](https://github.com/Henrik8210/gear-quest) `v0.1.1-beta.3-bcc` for **World of Warcraft: Forever**.
 
-## v1.4.8
+## v1.4.9
 
-The log header reads **GearQuest Forever v1.4.8**. `/reload` after the update.
+The log header reads **GearQuest Forever v1.4.9**. `/reload` after the update.
 
-Simulation no longer treats your worn gear as the recommendation. A filter shows how many hunts are still on screen. Focus Zone keeps crafts. The tracker opens the slot you clicked. The three raids that are not open yet say Coming soon. Hunts that already had a real source stay on that source, and several pieces players reported are on the right faction, quest, or seller.
+Onyxia's Lair, Hyjal Summit, and Barrow Deeps are open, and their gear is on the hunt lists. 718 pieces are new on the level-60 lists, across all nine classes and both factions. That covers the raid bosses and trash, the nine Tier 1 sets, the crafted tier, Taldramir and Bough of the World Tree, The Watchers signets, and the Premier PvP weapons and armor. Every new piece was read from its Wowhead Forever item page, with the stats from the Forever tooltip, the boss or seller, the pin, and the steps before it. Every level-60 guide page was read again for Season 1, raid gear included. Druid, priest, and shaman were scored again for the legendary staff, and the other classes were scored with the raid gear.
 
-### Simulation
+### The three raids on the filters
 
-**Who:** Anyone using Simulate. Cowboy reported the acquired line.
+**Who:** Level 60, every class, both factions.
 
-**What you see:** **Rank #1 BiS acquired** still shows on a slot header while you are simulating. **Recommended** stays off, because that mark compares against what you are wearing. The rank line on an item says **(Simulated)**. The 0–100 GearQuest score stays off, and the line says to turn simulation off to see it.
+**What you see:** The grey Coming soon block is gone. **Onyxia's Lair**, **Hyjal Summit**, and **Barrow Deeps** are checkboxes on the Boss drop flyout and on the Dungeon & Raid trash flyout from level 60. A raid hunt pins the raid entrance. Onyxia's Lair is Dustwallow Marsh. Hyjal Summit is Mount Hyjal at 85.0, 33.0. Molten Core, Blackwing Lair, Zul'Gurub, both Ahn'Qiraj raids, Naxxramas, Zul'Aman, and the Scarlet Enclave are still closed, and nothing from them is a hunt.
 
-### How many hunts a filter leaves
+### Onyxia's Lair
 
-**Who:** Every class, at the level on screen. CookiesShorts asked for the count.
+**Who:** Level 60, the classes that wear each piece.
 
-**What you see:** A slot header that a source filter, a play style, Armor types, or Stats is narrowing reads **Chest (6/20)**. 6 is how many of that (i) list still pass. 20 is the full list. The (i) title does not keep the number. With nothing hiding rows, the header stays **Chest (20)**.
+**What you see:** Onyxia's drops are boss drops named for Onyxia: **Ancient Cornerstone Grimoire**, **Deathbringer**, **Eskhandar's Collar**, **Ring of Binding**, **Sapphiron Drape**, **Shard of the Scale**, and **Vis'kag the Bloodletter**. The Forever drops **Black Court Bindings**, **Bracers of Royal Authority**, **Deceit**, **Dragonslayer's Javelin**, **Grips of Influence**, **Key to the Kingdom**, **Matron's Call**, **Prestor's Stride**, **Regent's Veil**, and **Sash of the Broodmother** are there too. The Head of Onyxia starts the reward quests. Horde takes it to Thrall, then Overlord Runthak for For All To See. Alliance takes it to Highlord Bolvar Fordragon, then Major Mattingly. **Dragonslayer's Signet** and **Onyxia Tooth Pendant** are the rewards on the lists. **Onyxia Scale Cloak** is the leatherworking recipe from The Journey Has Just Begun at the end of that chain. Onyxia also drops the Tier 1 head tokens (see Tier 1 below).
 
-### Focus Zone keeps crafts
+### Hyjal Summit
 
-**Who:** Anyone with Focus Zone on. CookiesShorts asked for crafts to stay.
+**Who:** Level 60, the classes that wear each piece.
 
-**What you see:** A crafted hunt stays while you are in another zone. Fishing, skinning, mining, and herbalism still follow the zone. Quests, rares, and world drops still have to be in the zone you are standing in.
+**What you see:** Every boss names its own drops. The pieces new on the lists include:
 
-### Tracker opens the slot
+- **Anara Chillwind:** Astral Bindings, Crown of the Crescent Hunt, Eventide Blade, Gauntlets of Lunar Resolve, Moon Guard Warhelm, Moonstep Slippers, Phasewalkers, Prism of Duality, Ring of Last Light, Robe of Veiled Stars, Shattering Star Girdle, Shoulders of the First Priestess, Starfall Leggings, Starshaper Vestments, Wand of Pale Light.
+- **Ancient of Decay:** Blightbark Hauberk, Bulwark of Lost Seasons, Cord of Ancient Burden, Decayer's Drape, Dynastic Breastplate, Fallen Grove Sabatons, Gloves of Unbound Thought, Grips of Fading Life, Hood of Twisted Renewal, Kaldorei Resistance Leggings, Leggings of Forgotten Duty, Mask of Festering Madness, Robe of Withered Boughs, Rootbound Girdle, Seed of Unreason, Shawl of the Seventh Vision, Sporebloom Bracers, Thornrot Treads, Wyr'raendor, the Rotcleaver.
+- **Bandalar, Summit Guardian:** Bandalar's Grasp, Belt of Fallen Kingdoms, Dreamcaller's Visage, Drape of the Black Thorn, Grovewalker Treads, Ironoak Breastplate, Longwatch Handguards, Mantle of the Greatstag, Moonwake Bands, Moonwoven Leggings, Rootbreaker Boots, Seed of Eternity, Starbreaker Gauntlets, Stormroot Bindings, Vest of the Lightless Sky, Votive Ring, Wildkeeper's Cord.
+- **Elder Minderel:** Bearclaw Bracers, Beastbreaker, Blackthorne Boots, Chain of the Dark Elder, Cowl of Winter's Grace, Dreamsap Wristguards, Foreststalker Treads, Frozen Shoulderpads, Great Bear's Mark, Headdress of Enduring Faith, Helm of the Unbreakable, Leggings of the White Summit, Shroud of Vitality, Snowdrift Bindings, Vest of Unshackled Beasts, Waistband of Ala'ro, Wildfang Chainmail.
+- **Gharalis the Abyssal:** Abysswalker Greathammer, Bands of the Abyss, Boots of Gentle Rain, Cincture of Possession, Dawnbloom Bracers, Gharalis' Nightmare, Halberd of Regret, Helm of the Empty Vessel, Leggings of Borrowed Flesh, Loop of Lingering Echoes, Monolith Sabatons, Pauldrons of the Hollow God, Rothide Handguards, Soulwake Gauntlets, Specterskin Bracers, Stagspeaker Sash, Sunken Spaulders, Totem of The Undergrove.
+- **Kathris the Haunted:** Legplates of Mourning, Phantomspeaker Mask, Shackles of Lost Sisters, Shriekstep Slippers, Soulrip Staff, Tunic of the Restless, Vambraces of Bound Spirit, Whisperchain Amulet, and the Tier 1 shoulder tokens.
+- **Lady Starsong:** Astralthorn Dagger, Nightsaber Leggings, Rootbinder's Boots, Starsong Circlet.
+- **Mave Whisperwind:** Ashleaf Treads, Gloves of Flourishing Grace, Leggings of Ancient Council.
+- **Nythus the Dreambound:** Despair's End, Drake Root Pauldrons, Dreambound Husk, Dreamless Sky Epaulets, Gloves of Bitter Service, Gorget of Remorse, Sky-Shorn Bracers, Twisted Bough of the World Tree.
+- **Old Gloomlurker:** Belt of Faded Steps, Boots of Hidden Tracks, Dreadmire Hatchet, Girdle of the Drowned, Gloomhide Chestguard, Gloomrunner's Ring, Helm of the Murkwatch, Last Seer's Handwraps, Mirewoven Mitts, Miststalker Leggings, Patient Terror Pauldrons, Robe of Unseen Whispers, Shroud of Bygone Thrones, Spaulders of Lost Paths, Suffocating Gauntlets, Thunderwake Handguards, Wand of Forgotten Wails.
+- **Sylvestris Dusksong:** Aerieguard Breastplate, Belt of Restorative Gales, Cuirass of the Broken Oath, Dusksong Dungarees, Featherstorm Longbow, Girdle of Soothing Winds, Great-Horn Gauntlets, Huntmaster's Gauntlets, Libram of the Wild Sky, Nighthunt Signet, Roostkeeper's Visage, Shockseed Amulet, Skywarden Pendant, Stormwraith's Talon, Summitrider Footpads, Tempestwing Circlet, Thundercrest Pauldrons.
+- **The Wild King:** Darkened Apotheosis Signet, Sorlandris, Branch of a Thousand Shapes, and the Tier 1 chest tokens.
+- **Tracker Stillwind:** Cloak of the Unerring, Godhunter Grips, Spaulders of the King's Hunt, Wildweave Pants, and the Tier 1 feet tokens.
+- **Vaelorian:** Astral Veil, Basaltus' Seal, Belt of Endless Marches, Echoesworn Brigandine, Footwraps of the Fallen Watch, Girdle of Living Granite, Greathelm of the Colossus, Legguards of the Last Stand, Legionstriders, Moonscribe Trousers, Pauldrons of Zin-Azshari, Phantom Commander Cloak, Spiritbound Wristguards, Spritewing Mantle, Starcaller Cord, Vaelorian's Clutches, Wraithfang Knives.
+- **Valdrus Blackthorne:** Amalgamation Splitter, Final Bloom Spaulders, Mantle of Malignant Ascension, Worldspine Maul.
+- **Trash:** Dream's Divide, Frost Giant Belt, Howling Peak Helm, Nordrassil's Ward, Overgrowth Leggings, Springtide Sash.
 
-**Who:** Anyone who clicks a hunt on the tracker. Keldooran reported the click.
+### Barrow Deeps
 
-**What you see:** The log opens with that slot expanded. If a filter or a play style is hiding the row, the Tracked tab opens instead of Active. The slot is still expanded.
+**Who:** Level 60, the classes that wear each piece.
 
-### Character panel list
+**What you see:**
 
-**Who:** Anyone who right-clicks the paper doll. The report was to stop that list.
+- **Amethrax:** Cabochon-Stitched Leggings, Crystalheart Skullcap, Crystalline Rampart, Garb of Endless Gleam, Gemcutter's Grips, Pulsewalker Boots, Ring of Violet Diamonds, Strataspike, Talusguard Legplates, Vambraces of Echoing Stone.
+- **Chillhowl:** Auroral Epaulets, Chillhowl's Dominion, Crown of the Hollow Queen, Crystalstring Hornbow, Deepscar Knucklebreaker, Deepwell Armguards, Legguards of Bitter Cold, Snowrunners, Winterhide Cinch.
+- **Elder Tangleclaw:** Blackmaw Chopper, Crown of the Blackmaw, Earthshaker Sabatons, Greatbear Legguards, Hands of the Ancestors, Omenfur Pelt, Skyhowl Spaulder, The Tangleclaw, Totem of Elders, Warbelt of the Wildlord.
+- **Khalith the Dreadspinner:** Broodweaver's Sabatons, Dreadspun Legwraps, Gallowsbough, Gravesilk Mantle, Mask of the Dreadmother, Scarletfang Vest, The Hanging Thread, Twin Fang Mantle, Venomclasp Gauntlets, Webwoven Sash.
+- **Well of Sorrow:** Breastplate of the Drowned Moon, Hexcalibur, Leggings of Overwhelming Power, Manaflow Bracers, Moonmist Mask, Purified Loop, Riptide Pendant, Sorrow's Reflection, Stillwater Striders, Undertow Legplates.
+- **Trash and recipe drops:** Ancient Verdict, Barrow Bastion, Ring of Feral Hunger, and Rootsilk Cuffs drop from the trash. The crafts whose recipes drop there are listed under Dungeon & Raid trash with the profession on the parchment: Azerothium Legplates, Cloak of Earth and Sky, Depleted Thorium Sabatons, Elderwild Pants, Elderwild Waistcord, Eternity Pauldrons, Evergreen Shield, Fel Cape, Forest Defender's Axe, Greenhammer, Heavy Thorium Gauntlets, Hyper Deluxe Sniper Rifle Mk XVII, Idol of Swiftness, Idol of the Ursine Twins, Ironwood Blade, Libram of Infusion, Mana-infused Cord, Mourning Handguards, Outlaw's Collar, Rime-encrusted Boots, Robes of Fiery Devastation, Steadfast Libram, Torch of Light, Totem of Urgency, and Tranquil Wristguards. They need Malleable Essence of Nature, which comes from disenchanting Hyjal Summit and Barrow Deeps gear.
 
-**What you see:** Hunt settings has **Hide character panel list**, the last box before Hide tracker. Checking it closes the upgrade list, and a right-click on the character panel no longer opens it. The hint under the box says the same.
+### Tier 1
 
-### Coming soon
+**Who:** Level 60, each class and spec its set is made for: **Grovekeeper** (druid), **Wildstalker's** (hunter), **Manaflare** (mage), **Justice** (paladin), **Conviction** (priest), **Grimstitch** (rogue), **Spiritcaller** (shaman), **Demonheart** (warlock), and **Glory** (warrior). Each spec ranks its own version of the piece.
 
-**Who:** Level 60, every class. Below 60 the block stays hidden.
+**What you see:** A tier piece is a boss drop, filed on the boss that drops its token. The parchment starts with that token as the first step, marked completed once you hold the token or have finished a later step. Loren Ravenlock in Mount Hyjal takes the token and gives the quest:
 
-**What you see:** At the bottom of Boss drop, and again at the bottom of Dungeon & Raid trash, the grey block says **Coming soon**. Under it, still not checkboxes: **Barrow Deeps (10-player)**, **Hyjal Summit (20-player)**, and **Onyxia's Lair (40-player)**. Nothing from those raids is a hunt.
+- **Head:** Onyxia. The Eyes of the Spire, with items from Warchief Rend Blackhand and General Drakkisath in Blackrock Spire.
+- **Shoulders:** Kathris the Haunted in Hyjal Summit. The Weight of the World, with items from Balnazzar and Baron Rivendare in Stratholme.
+- **Chest:** The Wild King in Hyjal Summit. Heart of Flesh, Heart of Stone, with items from Direhorn Matriarch and Nanaya in Shaper's Terrace.
+- **Feet:** Tracker Stillwind in Hyjal Summit. The Path of Frost, with items from Ras Frostwhisper and Darkmaster Gandling in Scholomance.
+- **Hands and legs:** Barrow Deeps. The boss is not confirmed yet, and the parchment says so. Hands are expected to send you into the west wing of Dire Maul and legs into the north wing. The parchment says the quest chain will be added later.
 
-### Secret tooltip lines
+The story paragraph of each of those four quests is on the parchment, in every language GearQuest ships.
 
-**Who:** Anyone whose other addons taint the equipped compare tooltip. PericoPapi hit the error.
+### Crafted tier
 
-**What you see:** Mousing a piece no longer throws "attempt to index local 'text' (a secret string)". The GearQuest lines still appear when the tooltip text can be read.
+**Who:** Leatherworkers, tailors, and blacksmiths at level 60, and the specs that wear those pieces.
 
-### Essene's Hope
+**What you see:** The crafted copies of the tier pieces say where the recipe comes from. Aisarra Nightmeadow in Mount Hyjal sells each recipe for Malleable Essence of Nature or a Seal of Armorcrafting, once you are Friendly with the Guardians of Hyjal and have finished Friendly Advice. Later recipes need more standing and the matching specialization. You can wear one crafted tier piece at a time, and Revered lets you buy the Rousing Seed Pod for 10 gold, which raises that to two. **Spiritcaller Greaves** and **Spiritcaller Leggings** score onto the shaman lists.
 
-**Who:** Alliance casters who hunt that neck, from the high 20s. Horde balance was seeing it. The report was Sound.
+### Taldramir, the Whispering Wood
 
-**What you see:** **Essene's Hope** is Sentiments of the Lost, Alliance only. The chain is Hearts of the Lost, Accessories of the Lost, then Sentiments of the Lost. Horde does not get the hunt, and the ranks close up.
+**Who:** Holy and discipline priest, restoration druid, and restoration shaman, at level 60. Shadow priest, balance druid, and elemental shaman list the staves further down.
 
-### Tremors of the Earth
+**What you see:** **Twisted Bough of the World Tree** is a boss drop from Nythus the Dreambound in Hyjal Summit. **Bough of the World Tree** and **Taldramir, the Whispering Wood** are the quest chain that begins with that staff. Equip it and accept Saturated Power from Noruu, near the Mount Hyjal inn. The later steps are the Seed of the World Tree under Nordrassil, the Stormrage Barrow Dens in Moonglade, Elaren's Ritual Notes, six ritual vessels at skill 300, and a turn-in to Zavirax in Hyjal Summit. The quest that awards the staff is not named yet, and the parchment says so. The pin is the Hyjal Summit entrance. Bough and Taldramir have the same score, so the legendary now ranks above the epic: Taldramir is main-hand rank 1, Bough is rank 2 for restoration shaman and rank 3 for the others.
 
-**Who:** The classes that wear these four rewards, both factions, from the required level. The report was Tigerfeet, on a Horde feral cat.
+### The Watchers signets
 
-**What you see:** **Blazewind Breastplate**, **Prismscale Hauberk**, **Warforged Chestplate**, and **Mindburst Medallion** stay on both lists. Alliance still starts with Garek in the Badlands, Tremors of the Earth. Horde starts with Gorn in the Badlands, Broken Alliances, and the parchment, the quest title, and the pin follow that chain. Horde is not sent to Garek.
+**Who:** Level 60, every class, both factions.
 
-### Sul'thraze the Lasher
+**What you see:** The sixteen signets are vendor hunts from **Nelanna Keeneye** in Winterspring, with the standing you need on the parchment, green when you have it and red when you do not. **Initiate's** is Friendly, **Tracker's** is Honored, **Watcher's** is Revered, and **Warden's** is Exalted. Each rank comes in Ferocity, Brilliance, Resolve, and Vigilance.
 
-**Who:** Warrior, paladin, and hunter, both factions, from required level 50. The report was Agenda.
+### Premier PvP
 
-**What you see:** **Sul'thraze the Lasher** is a hunt again. Combine Jang'thraze the Protector from Chief Ukorz Sandscalp with Sang'thraze the Deflector from Antu'sul. The pin is the Zul'Farrak entrance in Tanaris.
+**Who:** Level 60, every class. Alliance sees the Grand Marshal's and Field Marshal's names, Horde the High Warlord's and Warlord's.
 
-### Stormshroud
+**What you see:** The rank-14 weapons are vendor hunts. **Sergeant Thunderhorn** in Orgrimmar sells the Premier High Warlord's weapons, such as the **Recurve**, **Spellblade**, **Battle Mace**, **Barricade**, **Tome of Destruction**, and **Tome of Mending**. **Captain O'Neal** in Stormwind sells the Premier Grand Marshal's weapons, such as the **Bullseye**, **Mageblade**, **Warhammer**, **Barricade**, **Tome of Power**, and **Tome of Restoration**. The parchment shows the honor and Marks of Honor cost. It also shows the rank you need and your current rank, the same way it shows a reputation: green at or above it and red below it, or a line saying you have no PvP rank yet. The Premier epic armor for every rank title is on the lists too: Warlord's, General's, Legionnaire's, Centurion's, Champion's, Field Marshal's, Marshal's, Knight-Captain's, Knight-Champion's, and Lieutenant Commander's. Wowhead Forever does not list a seller for those pieces yet, so they are **Unsourced** and stay hidden until you turn that filter on.
 
-**Who:** The classes that wear the leather, both factions.
+### Pieces the new client brought back
 
-**What you see:** **Stormshroud Pants** are a vendor hunt. The pattern is bought from Leonard Porter in Western Plaguelands for 1 gold 60 silver, and from Werg Thickblade in Tirisfal Glades for 1 gold 69 silver 41 copper. Leatherworking 250 is the skill line. The description still says Elemental Leatherworking. **Stormshroud Armor** is the pattern from Arkkoran Oracle, and that description says the same specialization.
+**Who:** The classes that wear them, both factions.
 
-### Weapon types on a filtered hand
+**What you see:** The current game client has these, so they are hunts again: **Boots of Ferocity** and **Hammer of Revitalization** from Isalien and **Idol of Rejuvenation** from Mor Grayhoof in Dire Maul; the rares **Avalanchion's Stony Hide** (Azshara), **Baron Charr's Sceptre** (Un'Goro Crater), **Vilerend Slicer** (The Behemoth, Burning Steppes), and **High Priestess's Kilt** (High Priestess Hai'watna, Stranglethorn Vale); and Malyfous Darkhammer's **Cap of the Scarlet Savant**, **Leggings of Arcana**, and **Breastplate of Bloodthirst**, which start with Pip Quickwit in Blackrock Spire.
 
-**Who:** Specs whose off hand or main hand was showing only daggers once a type box was in use, including Survival. The reports were WhatAShock and Cope.
+The dungeon-set upgrades also gained the pieces the old client was missing. Druids get the epic **Feralheart Cowl**, **Vest**, **Embrace**, **Headdress**, **Cap**, **Tunic**, **Faceguard**, and **Armor**, and priests get the epic **Virtuous Robe**, **Crown**, **Cowl**, and **Gown**. Each one is a reward from Saving the Best for Last, the same level-60 chain as the rest of those sets, starting with An Earnest Proposition from Deliana in Ironforge or Mokvar in Orgrimmar.
 
-**What you see:** A hand keeps a sword, an axe, or another type it can use when that type would otherwise be missing from the list. The best weapon stays rank 1. The extra types are further down.
+Nothing indexed for this version comes from a raid that is still closed, and no world boss, test item, or level-30 beta copy is on the lists.
 
-### Sources that were already known
+### Level 60 guide pages
 
-**Who:** Every class. Hunts Wowhead still marks unconfirmed were showing as Unsourced even when a dropper, a quest, a vendor, or a profession was already stored.
+**Who:** Every spec with a Wowhead Forever Best in Slot page, at level 60.
 
-**What you see:** Those hunts stay on that source. Unsourced is only a piece with no stored place. The filter, the icon, and the parchment follow the stored source.
+**What you see:** All 26 pages were read again, and they are the Season 1 lists with the raid gear. That includes assassination rogue, enhancement shaman, and the three mage specs. **(Guide #N)** on the rank list and **Only Guide Gear!** follow the new pages. A guide piece is one entry whether Only Guide Gear! is on or off.
+
+### Names in every language
+
+**Who:** Anyone playing GearQuest in another language.
+
+**What you see:** The new items, bosses, and zones are named in French, German, Spanish, Portuguese, Russian, Korean, and both Chinese languages. The Taldramir chain and the tier quest steps are translated, and so are the four tier quest stories.
+
+### Compare tooltip
+
+**Who:** Anyone hovering a hunt while wearing a piece GearQuest does not rank.
+
+**What you see:** The worn-piece tooltip shows **Not ranked for your class.** once. A second copy no longer hangs below the tooltip.
+
+### v1.4.8
+
+Simulation keeps Rank #1 BiS acquired and drops Recommended. A slot header narrowed by a filter reads Chest (6/20). Focus Zone keeps crafts. Clicking a tracked hunt opens its slot. Hide character panel list stops the paper-doll list. The three December raids showed as Coming soon. A secret tooltip line no longer errors. Essene's Hope is Alliance only, the Tremors of the Earth rewards follow each faction's chain, Sul'thraze the Lasher is a hunt again, and Stormshroud Pants and Armor name their recipes. A filtered hand keeps its other weapon types, and hunts with a stored source no longer show as Unsourced.
 
 ### v1.4.7
 

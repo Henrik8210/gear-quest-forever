@@ -7,6 +7,9 @@ end
 
 local sentences = GQ.LocaleSentences
 for k, v in pairs({
+    ["Starts from Nostro's Compendium of Dragon Slaying (formerly Foror's), which drops from bosses across all wings of Dire Maul or can be looted directly off the ground from A Dusty Tome floor spawns inside the dungeons."] = "Empieza con el Compendio de matadragones de Nostro (antes de Foror), que sueltan los jefes de todas las alas de La Masacre, o se recoge del suelo en un tomo polvoriento dentro de las mazmorras.",
+    ["The book is Bind on Equip (BoE) and can also be bought on the Auction House."] = "El libro se liga al equiparlo y también se puede comprar en la casa de subastas.",
+    ["Completing the chain requires turning the book in at the Dire Maul Athenaeum and tempering the blade during the Onyxia encounter in Onyxia's Lair."] = "Completar la cadena exige entregar el libro en el Ateneo de La Masacre y templar la hoja durante el encuentro con Onyxia en la Guarida de Onyxia.",
     ["Binds when picked up."] = "Se liga al recogerlo.",
     ["Leather wrist, 15 armor — more than the Classic grey bracers in this band."] = "Brazales de cuero, 15 de armadura: más que los brazales grises de Classic de esta franja.",
     ["Leather wrist, 15 armor."] = "Brazales de cuero, 15 de armadura.",
@@ -532,4 +535,10 @@ for k, v in pairs({
     ["Place the runestones in the Seal of the Earth to free Blacklash and Hematus."] = "Coloca las piedras rúnicas en el Sello de la Tierra para liberar a Blacklash y a Hematus.",
     ["Slay them and return Blacklash's Bindings, the Chains of Hematus, and the Sign of the Earth to Gorn."] = "Mátalos y devuelve las Ataduras de Blacklash, las Cadenas de Hematus y el Sigilo de la Tierra a Gorn.",
     ["Requires Elemental Leatherworking."] = "Requiere Peletería elemental.",
+    ["Onyxia drops the Head of Onyxia in Onyxia's Lair, and it starts the quest."] = "Onyxia suelta la Cabeza de Onyxia en la Guarida de Onyxia, y esta inicia la misión.",
+    ["Horde: take it to Thrall in Orgrimmar for 'Victory for the Horde', then report to Overlord Runthak in the Valley of Strength for 'For All To See'."] = "Horda: llévala a Thrall en Orgrimmar para «Victoria para la Horda» y luego preséntate ante el Señor Supremo Runthak en el Valle de la Fuerza para «Para que todos lo vean».",
+    ["Alliance: take it to Highlord Bolvar Fordragon in Stormwind for 'Victory for the Alliance', then report to Major Mattingly in the Valley of Heroes for 'Celebrating Good Times'."] = "Alianza: llévala al Alto Señor Bolvar Fordragon en Ciudad de Ventormenta para «Victoria para la Alianza» y luego preséntate ante el mayor Mattingly en el Valle de los Héroes para «Celebrar los buenos momentos».",
+    ["The last quest, 'The Journey Has Just Begun', teaches the Onyxia Scale Cloak recipe to leatherworkers."] = "La última misión, «El viaje acaba de empezar», enseña a los peleteros el patrón de la Capa de escamas de Onyxia.",
+    ["Alliance: Marshal Maxwell in the Burning Steppes sends you to slay General Drakkisath in Blackrock Spire."] = "Alianza: el alguacil Maxwell, en Las Estepas Ardientes, te envía a matar al general Drakkisath en la Cumbre de Roca Negra.",
+    ["Horde: Thrall in Orgrimmar sends you to slay Warchief Rend Blackhand in Blackrock Spire and bring back his head."] = "Horda: Thrall, en Orgrimmar, te envía a matar al Jefe de Guerra Desgarro Puño Negro en la Cumbre de Roca Negra y traer su cabeza.",
 }) do sentences[k] = v end

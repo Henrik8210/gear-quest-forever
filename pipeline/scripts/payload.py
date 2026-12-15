@@ -23,7 +23,7 @@ def season1_epic_pick(pick):
         return False
     name = pick.get("name") or ""
     if name.startswith("Premier "):
-        name = name[8:]
+        return False
     return any(name.startswith(title) for title in EPIC_TITLES)
 
 def pvp_pick_side(pick):
@@ -367,7 +367,11 @@ for sp,blob in gen.items():
         for p in b["picks"]:
             if season1_epic_pick(p) or pvp_pick_side(p) not in (None, b.get("faction")):
                 continue
-            if p["id"] in FOREVER_MISSING or p["id"] in seen_ids or p.get("name") in seen_names:
+            # A page piece can share a name with a different item. Darkmantle
+            # Cap is both 22005 and 226829. The page id still ships.
+            if p["id"] in FOREVER_MISSING or p["id"] in seen_ids:
+                continue
+            if p.get("name") in seen_names and not p.get("guidePlace"):
                 continue
             seen_ids.add(p["id"]); seen_names.add(p.get("name"))
             band_picks.append(p)

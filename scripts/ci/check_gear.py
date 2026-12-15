@@ -279,11 +279,14 @@ def check_banned(cat: Catalog, fail) -> None:
                 fail(f"{cls}: {item} {name} is a Rune Broker relic and must not be a hunt")
             if RECORD_NAME.search(name):
                 fail(f"{cls}: {item} {name} is a placeholder record and must not be a hunt")
-            bare = name[8:] if name.startswith("Premier ") else name
             quality = facts.get(item)
             q = quality[4] if quality and len(quality) > 4 else None
-            if q in (4, 4.0) and any(bare.startswith(title) for title in SEASON1_EPIC_TITLES):
-                fail(f"{cls}: {item} {name} is a Season 1 rank epic and is not sold yet")
+            if (
+                q in (4, 4.0)
+                and not name.startswith("Premier ")
+                and any(name.startswith(title) for title in SEASON1_EPIC_TITLES)
+            ):
+                fail(f"{cls}: {item} {name} is a classic rank epic and is not sold")
             source = (facts.get(item) or (None, None))[1]
             locked = LOCKED_SOURCE.get(item)
             stored_type = STORED_SOURCE.get(item)

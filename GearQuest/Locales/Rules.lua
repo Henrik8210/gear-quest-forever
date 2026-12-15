@@ -321,6 +321,28 @@ function GQ.AddPhraseRules(P)
     add("spell_crit", "^Improves your chance to get a critical strike with spells by ([%d%.]+%%)%.$")
     add("defense_tip", "^Increased Defense %+(%d+)%.?$")
 
+    -- Tier 1 tokens (Loren Ravenlock) and crafted tier.
+    add("tier_token_drop", "^(.+) drops the token for this piece in (.+)%.$", function(b, z) return Thing(b), Zone(z) end)
+    add("tier_token_expected", "^The token for this piece is expected to drop in (.+)%.$", function(z) return Zone(z) end)
+    add("tier_boss_unconfirmed", "^The boss is not confirmed yet%.$")
+    add("tier_turn_in_accept", "^Turn it in to (.+) in (.+) and accept (.+)%.$", function(w, z, q) return Any(w), Zone(z), Quest(q) end)
+    add("tier_turn_in", "^Turn it in to (.+) in (.+)%.$", function(w, z) return Any(w), Zone(z) end)
+    add("tier_quest_items", "^The quest also needs items from (.+) and (.+) in (.+)%.$", function(a, b, z) return Thing(a), Thing(b), Zone(z) end)
+    add("tier_quest_west", "^The quest is expected to send you into the west wing of (.+)%.$", function(z) return Zone(z) end)
+    add("tier_quest_north", "^The quest is expected to send you into the north wing of (.+)%.$", function(z) return Zone(z) end)
+    add("tier_crafted_one", "^You can wear one crafted tier piece at a time%.$")
+    add("tier_seed_pod", "^Revered with the (.+) lets you buy the (.+) for (%d+) gold, which raises that limit to two%.$", function(f, i, n) return Faction(f), Thing(i), n end)
+    add("tier_recipe_buy", "^You can buy the recipe from (.+) in (.+) for (%d+) (.+) or a (.+)%.$", function(w, z, n, a, b) return Any(w), Zone(z), n, Thing(a), Thing(b) end)
+    add("tier_recipe_friendly", "^She sells it once you are Friendly with the (.+) and have completed the quest '(.+)'%.$", function(f, q) return Faction(f), Quest(q) end)
+    add("tier_recipe_spec", "^She sells it once your standing with the (.+) has grown further and you have chosen the (%a+) specialization%.$", function(f, s) return Faction(f), (P.tier_spec and P.tier_spec[s]) or s end)
+
+    -- Taldramir, the Whispering Wood, and Bough of the World Tree.
+    add("staff_chain_drop", "^The chain starts when (.+) drops from (.+)%.$", function(i, b) return Thing(i), Any(b) end)
+    add("staff_chain_accept", "^Equip that staff and accept (.+) from (.+), near the (.+) inn%.$", function(q, w, z) return Quest(q), Any(w), Zone(z) end)
+    add("staff_chain_later", "^Later steps are the (.+) under (.+), the (.+) in (.+), (.+), six ritual vessels at skill (%d+), and a turn%-in to (.+) in (.+)%.$",
+        function(a, b, c, d, e, n, w, z) return Thing(a), Any(b), Any(c), Zone(d), Thing(e), n, Any(w), Zone(z) end)
+    add("staff_chain_unnamed", "^The quest that awards this staff is not named yet%.$")
+
     if P.words then
         rules[#rules + 1] = { "^([%a][%a%- ]*)$", function(word) return P.words[word] end }
     end

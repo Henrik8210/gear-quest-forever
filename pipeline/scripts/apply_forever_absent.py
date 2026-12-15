@@ -136,14 +136,11 @@ def main() -> None:
             reason_key = "Temple of Ahn'Qiraj"
             reason = "Vekniss are Temple of Ahn'Qiraj trash. That raid is not open yet."
         if not reason_key:
-            # Season 1 sells the blue Premier sets. The rank-titled epics,
-            # including Premier High Warlord and Premier Grand Marshal,
-            # are in the client for a later season.
+            # Classic rank-titled epics are not sold. The Premier epics are
+            # the Forever copies and stay hunts.
             item = items.get(key) or {}
             name = item.get("name") or ""
-            if name.startswith("Premier "):
-                name = name[8:]
-            if item.get("quality") == 4:
+            if item.get("quality") == 4 and not name.startswith("Premier "):
                 for title in cfg.get("season1LockedEpicTitles") or []:
                     if name.startswith(title):
                         reason_key = "season1-pvp"
