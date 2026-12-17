@@ -40,7 +40,7 @@
       "gap:Wowhead page not cached yet": 26
     },
     "raid_trash": {
-      "ok": 228
+      "ok": 230
     },
     "rare_npc": {
       "ok": 302,
@@ -66,10 +66,10 @@
     },
     "world_drop": {
       "ok": 2182,
-      "gap": 787,
+      "gap": 785,
       "gap:not indexed yet": 657,
       "gap:Wowhead page not cached yet": 21,
-      "gap:drop creature has no map pin": 23,
+      "gap:drop creature has no map pin": 21,
       "gap:world drop names no creature": 53,
       "gap:not indexed since the source changed": 33
     }
@@ -13999,30 +13999,12 @@
       "questName": null
     },
     {
-      "id": 274612,
-      "name": "Waterlogged Burial Shroud",
-      "sourceType": "world_drop",
-      "reason": "drop creature has no map pin",
-      "zone": null,
-      "npc": "Primeval Elemental",
-      "questName": null
-    },
-    {
       "id": 274614,
       "name": "Knucklebone Ring",
       "sourceType": "world_drop",
       "reason": "drop creature has no map pin",
       "zone": null,
       "npc": "Deathless Marrow",
-      "questName": null
-    },
-    {
-      "id": 274615,
-      "name": "Heart of the Primeval",
-      "sourceType": "world_drop",
-      "reason": "drop creature has no map pin",
-      "zone": null,
-      "npc": "Primeval Elemental",
       "questName": null
     },
     {

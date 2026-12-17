@@ -544,4 +544,5 @@ for k, v in pairs({
     ["The last quest, 'The Journey Has Just Begun', teaches the Onyxia Scale Cloak recipe to leatherworkers."] = "Die letzte Quest, „Die Reise beginnt erst“, lehrt Lederverarbeitern das Muster für den Onyxiaschuppenumhang.",
     ["Alliance: Marshal Maxwell in the Burning Steppes sends you to slay General Drakkisath in Blackrock Spire."] = "Allianz: Marshal Maxwell in der Brennenden Steppe schickt dich los, General Drakkisath in der Blackrockspitze zu töten.",
     ["Horde: Thrall in Orgrimmar sends you to slay Warchief Rend Blackhand in Blackrock Spire and bring back his head."] = "Horde: Thrall in Orgrimmar schickt dich los, Kriegshäuptling Rend Blackhand in der Blackrockspitze zu töten und seinen Kopf zurückzubringen.",
+    ["This effect is tripled in Forest and Grassland areas."] = "Dieser Effekt wird in Wald- und Graslandgebieten verdreifacht.",
 }) do sentences[k] = v end

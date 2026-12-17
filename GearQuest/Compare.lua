@@ -106,6 +106,23 @@ local STAT_NAME_TO_KEY = {
     Parry = "parry",
     Dodge = "dodge",
     Block = "blockRating",
+    ["Mana per 5"] = "mp5",
+    ["Health per 5"] = "hp5",
+    Defense = "defense",
+    ["Block Value"] = "blockValue",
+    ["Spell Penetration"] = "spellPen",
+    ["Fire Resistance"] = "resFire",
+    ["Nature Resistance"] = "resNature",
+    ["Frost Resistance"] = "resFrost",
+    ["Shadow Resistance"] = "resShadow",
+    ["Arcane Resistance"] = "resArcane",
+}
+
+-- Pawn's stats that the spec row may leave at 0. A 0 is not written to
+-- ScoringWeights, and the 0.5 fallback must not price them.
+local ZERO_WHEN_UNSET = {
+    spellPen = true, blockValue = true,
+    resFire = true, resNature = true, resFrost = true, resShadow = true, resArcane = true,
 }
 
 local DEFAULT_STAT_WEIGHT = {
@@ -263,15 +280,21 @@ function GQ.Compare:GetStatWeight(statName)
     if key and unified[key] then
         key = unified[key]
     end
-    -- School spell power and armor are on the scoring row. The shorter
-    -- stat table does not carry them, and the 0.5 fallback would turn
-    -- +9 shadow spell power, or 21 armor, into a nonsense score.
+    -- The scoring row is weights.json, the sheet number the hunt list uses.
+    -- It wins over the older per-class table for every stat it covers. A
+    -- stat it leaves out is 0 for that spec. WARRIOR.weights.json still had
+    -- Protection hit at 2.5 and crit at 3.5 after the sheet said 25 and 42.
     if key then
         local scoring = GQ.ScoringWeights and GQ.ScoringWeights[classFile]
         local specRow = scoring and specId and scoring[specId]
         local weights = specRow and specRow.weights
-        if weights and weights[key] ~= nil and (not profile or profile[key] == nil) then
-            return weights[key]
+        if weights then
+            if weights[key] ~= nil then
+                return weights[key]
+            end
+            if GQ.ScoringWeightLabels and GQ.ScoringWeightLabels[key] then
+                return 0
+            end
         end
     end
     if profile then
@@ -282,7 +305,7 @@ function GQ.Compare:GetStatWeight(statName)
     -- A ranged attack power line uses the rap weight. Hunters store the same
     -- number as attack power. A spec that does not price it scores 0, not
     -- the attack power weight and not the generic 0.5 fallback.
-    if key == "rap" or key == "feralCombat" then
+    if key == "rap" or key == "feralCombat" or (key and ZERO_WHEN_UNSET[key]) then
         return 0
     end
 
@@ -430,6 +453,12 @@ local function ParseStatAmount(statKey)
         ITEM_MOD_NATURE_SPELL_POWER = "Nature Spell Power",
         ITEM_MOD_ARCANE_SPELL_POWER = "Arcane Spell Power",
         ITEM_MOD_HOLY_SPELL_POWER = "Holy Spell Power",
+        ITEM_MOD_SPELL_PENETRATION_SHORT = "Spell Penetration",
+        RESISTANCE2_NAME = "Fire Resistance",
+        RESISTANCE3_NAME = "Nature Resistance",
+        RESISTANCE4_NAME = "Frost Resistance",
+        RESISTANCE5_NAME = "Shadow Resistance",
+        RESISTANCE6_NAME = "Arcane Resistance",
     }
     local alias = modAliases[statKey]
     if alias then
@@ -520,6 +549,22 @@ local function ParseTooltipStatLine(text, byName)
     if not text then
         return
     end
+    -- "Restores 30 Health per 5 sec in Swamp areas." works only in that
+    -- terrain. Rune of Duty keeps "Increases all Resistances by 3." and drops
+    -- the Forest sentence after it.
+    if text:lower():find(" area", 1, true) then
+        local kept = {}
+        for sentence in text:gmatch("[^%.]+%.?") do
+            local s = sentence:lower()
+            if not (s:find("%sin%s") and s:find("%sareas?[%.%s]*$")) then
+                kept[#kept + 1] = sentence
+            end
+        end
+        text = table.concat(kept)
+        if not text:find("%d") then
+            return
+        end
+    end
 
     local lower = text:lower()
     -- A party-only line is not the wearer's stat.
@@ -530,6 +575,7 @@ local function ParseTooltipStatLine(text, byName)
             byName["Spell Damage"] = math.max(byName["Spell Damage"] or 0, tonumber(damage))
         end
         local both = text:match("[Ii]ncreases damage and healing done by magical spells and effects by up to (%d+)")
+            or text:match("^Equip: [Ii]ncreases spell damage and healing by up to (%d+)")
         if both then
             local amount = tonumber(both)
             byName.Healing = math.max(byName.Healing or 0, amount)
@@ -554,6 +600,15 @@ local function ParseTooltipStatLine(text, byName)
             end
         end
     end
+    -- "+5 All Resistances" is five points in each school. A set line is not the piece.
+    local allResist = text:match("^%+(%d+) All Resistances")
+        or text:match("^%+(%d+) to All Resistances")
+        or text:match("^Equip: [Ii]ncreases all [Rr]esistances by (%d+)")
+    if allResist then
+        for _, name in ipairs({ "Fire Resistance", "Nature Resistance", "Frost Resistance", "Shadow Resistance", "Arcane Resistance" }) do
+            byName[name] = math.max(byName[name] or 0, tonumber(allResist))
+        end
+    end
     local armorAmount = text:match("^(%d+) Armor%s*$")
     if armorAmount then
         byName.Armor = math.max(byName.Armor or 0, tonumber(armorAmount))
@@ -576,6 +631,15 @@ local function ParseTooltipStatLine(text, byName)
         { "[Ii]ncreases damage done by magical spells and effects by up to (%d+)", "Spell Damage" },
         { "[Ii]ncreases healing done by spells and effects by up to (%d+)", "Healing" },
         { "[Ii]ncreas[a-z]* [Ff]eral [Cc]ombat %+(%d+)", "Feral Combat" },
+        { "[Rr]estores %+?(%d+) mana per 5", "Mana per 5" },
+        { "[Rr]estores %+?(%d+) health per 5", "Health per 5" },
+        { "[Ii]ncreased [Dd]efense %+(%d+)", "Defense" },
+        { "[Ii]ncreases your defense skill by (%d+)", "Defense" },
+        { "[Ii]ncreases defense by (%d+)", "Defense" },
+        { "^Equip: [Ii]ncreases the block value of your shield by (%d+)", "Block Value" },
+        { "^Equip: [Ii]ncreases your spell penetration by (%d+)", "Spell Penetration" },
+        { "^Equip: [Yy]our spells pierce (%d+) [Mm]agical [Rr]esistance", "Spell Penetration" },
+        { "^Equip: [Dd]ecreases the magical resistances of your spell targets by (%d+)", "Spell Penetration" },
     }
 
     for _, pattern in ipairs(patterns) do
@@ -589,6 +653,8 @@ local function ParseTooltipStatLine(text, byName)
         end
     end
 end
+
+local RATING_REPLACED_BY_PERCENT
 
 local function ScoreItemStatsFromTooltip(itemId, itemLink, leveled)
     if not GQ.Data or not GQ.Data.GetTooltipScanner then
@@ -612,10 +678,25 @@ local function ScoreItemStatsFromTooltip(itemId, itemLink, leveled)
     end
 
     local byName = {}
+    local percentByName = {}
     local dps
     local penalty = 0
     local scannerName = scanner:GetName()
     local weightOf = leveled and LeveledStatWeight or SuffixStatWeight
+    -- A percent on the Equip line is that many percent. A stored rating
+    -- beside it is the old scale and must not be scored as well. A timed
+    -- proc ("for 9 sec") and a Chance on hit are not permanent stats.
+    local chancePercent = {
+        { "^equip: improves your chance to hit with ranged weapons by ([%d%.]+)%%", "Hit Rating" },
+        { "^equip: improves your chance to hit by ([%d%.]+)%%", "Hit Rating" },
+        { "^equip: improves your chance to get a critical strike with spells by ([%d%.]+)%%", "Critical Strike" },
+        { "^equip: improves your chance to get a critical strike by ([%d%.]+)%%", "Critical Strike" },
+        { "^equip: increases your chance to dodge an attack by ([%d%.]+)%%", "Dodge" },
+        { "^equip: increases your chance to parry an attack by ([%d%.]+)%%", "Parry" },
+        { "^equip: increases your chance to block attacks with a shield by ([%d%.]+)%%", "Block" },
+        { "^equip: increases your attack speed and casting speed by ([%d%.]+)%%", "Haste Rating" },
+        { "^equip: reduces chance to be dodged or parried by ([%d%.]+)%%", "Expertise Rating" },
+    }
     local chancePenalty = {
         { "^equip: decreases your chance to parry an attack by ([%d%.]+)%%", "Parry" },
         { "^equip: decreases your chance to dodge an attack by ([%d%.]+)%%", "Dodge" },
@@ -638,6 +719,20 @@ local function ScoreItemStatsFromTooltip(itemId, itemLink, leveled)
                     break
                 end
             end
+            local timed = lower:find(" for %d+ sec", 1) or lower:find("chance on hit", 1, true)
+            if not timed then
+                for _, pattern in ipairs(chancePercent) do
+                    local amount = lower:match(pattern[1])
+                    if amount then
+                        local value = tonumber(amount)
+                        if value and value > 0 then
+                            local statName = pattern[2]
+                            percentByName[statName] = math.max(percentByName[statName] or 0, value)
+                        end
+                        break
+                    end
+                end
+            end
             if not dps then
                 local found = text:match("%(([%d%.]+) damage per second%)")
                     or text:match("([%d%.]+) damage per second")
@@ -646,12 +741,86 @@ local function ScoreItemStatsFromTooltip(itemId, itemLink, leveled)
         end
     end
 
+    -- The visible percent replaces a rating on the same tooltip. 1% crit
+    -- must not sit beside 14 critical strike rating.
+    for statName, value in pairs(percentByName) do
+        local names = RATING_REPLACED_BY_PERCENT[statName]
+        if names then
+            for name in pairs(names) do
+                byName[name] = nil
+            end
+        end
+        byName[statName] = value
+    end
+
+    -- Mana per 5, health per 5, and defense are not in the client stat
+    -- table. They ride with the percent lines so the worn score still
+    -- counts them when the tooltip total is not the one that wins.
+    for _, name in ipairs({ "Mana per 5", "Health per 5", "Defense" }) do
+        if byName[name] then
+            percentByName[name] = byName[name]
+        end
+    end
+
     local total = 0
     for statName, amount in pairs(byName) do
         total = total + amount * weightOf(statName)
     end
 
-    return total, dps, penalty
+    return total, dps, penalty, percentByName
+end
+
+-- GetItemStats still reports the old rating (14 crit rating is 1% crit).
+-- When the tooltip states the percent, that rating is not a second bonus.
+RATING_REPLACED_BY_PERCENT = {
+    ["Hit Rating"] = { ["Hit Rating"] = true, ["Spell Hit Rating"] = true },
+    ["Critical Strike"] = {
+        ["Critical Strike Rating"] = true,
+        ["Critical Strike"] = true,
+        ["Spell Critical Strike Rating"] = true,
+        ["Spell Critical Strike"] = true,
+    },
+    Dodge = { Dodge = true },
+    Parry = { Parry = true },
+    Block = { Block = true },
+    ["Haste Rating"] = { ["Haste Rating"] = true, ["Spell Haste Rating"] = true },
+    ["Expertise Rating"] = { ["Expertise Rating"] = true },
+}
+
+local function WithoutReplacedRatings(statTable, percentByName)
+    if not percentByName or not next(percentByName) then
+        return statTable
+    end
+    local drop = {}
+    for statName in pairs(percentByName) do
+        local names = RATING_REPLACED_BY_PERCENT[statName]
+        if names then
+            for name in pairs(names) do
+                drop[name] = true
+            end
+        end
+    end
+    local cleaned = {}
+    for key, amount in pairs(statTable) do
+        local _, parsed = ParseStatAmount(key)
+        if not (parsed and drop[parsed]) then
+            cleaned[key] = amount
+        end
+    end
+    return cleaned
+end
+
+local function PercentStatScore(percentByName)
+    local total = 0
+    if not percentByName then
+        return total
+    end
+    for statName, amount in pairs(percentByName) do
+        if type(amount) == "number" and amount > 0 then
+            total = total + amount * SuffixStatWeight(statName)
+        end
+    end
+    return total
 end
 
 local function WeaponDpsWeight(slotName)
@@ -678,19 +847,6 @@ local function WeaponDpsWeight(slotName)
     return dps
 end
 
-local function StatTableHasSpell(statTable)
-    for key in pairs(statTable) do
-        if IsSpellPowerKey(key)
-            or key == "ITEM_MOD_SPELL_HEALING_DONE_SHORT"
-            or key == "ITEM_MOD_SPELL_HEALING_DONE"
-            or key == "ITEM_MOD_SPELL_DAMAGE_DONE_SHORT"
-            or key == "ITEM_MOD_SPELL_DAMAGE_DONE" then
-            return true
-        end
-    end
-    return false
-end
-
 -- The worn random-suffix link, scored the way the hunt scores stats.
 -- Spell power counts as healing and as spell damage. Weapon damage uses
 -- this spec's weapon weight in either hand.
@@ -709,14 +865,14 @@ function GQ.Compare:ScoreItemLinkStats(itemLink, slotName)
 
     local link = type(itemLink) == "string" and itemLink or nil
     local statTable = CollectItemStats(link, itemId)
-    local apiScore = next(statTable) and ScoreNormalizedStats(statTable, true) or 0
     local dpsWeight = WeaponDpsWeight(slotName)
-    local tooltipScore, dps, penalty
-    -- A healer's weapon weight is 0. Item stats are enough once healing or
-    -- spell power was actually read. Otherwise the tooltip still has the line.
-    if apiScore <= 0 or dpsWeight > 0 or not StatTableHasSpell(statTable) then
-        tooltipScore, dps, penalty = ScoreItemStatsFromTooltip(itemId, link, true)
-    end
+    local tooltipScore, dps, penalty, percentByName
+    -- The percent lines decide whether a rating key is real. Read the
+    -- tooltip first so 1% crit is not scored as 14 rating.
+    tooltipScore, dps, penalty, percentByName = ScoreItemStatsFromTooltip(itemId, link, true)
+    statTable = WithoutReplacedRatings(statTable, percentByName)
+    local apiScore = next(statTable) and ScoreNormalizedStats(statTable, true) or 0
+    apiScore = (apiScore or 0) + PercentStatScore(percentByName)
     local statScore = apiScore or 0
     if tooltipScore and tooltipScore > statScore then
         statScore = tooltipScore
@@ -753,13 +909,11 @@ function GQ.Compare:ScoreItemStats(entry)
     end
 
     local statTable = CollectItemStats(itemLink, entry.itemId)
+    local tooltipScore, _, penalty, percentByName = ScoreItemStatsFromTooltip(entry.itemId, itemLink)
+    statTable = WithoutReplacedRatings(statTable, percentByName)
     local apiScore = next(statTable) and ScoreNormalizedStats(statTable) or 0
-    if apiScore > 0 then
-        return apiScore * GetArmorClassMultiplier(entry.itemId)
-    end
-
-    local tooltipScore, _, penalty = ScoreItemStatsFromTooltip(entry.itemId, itemLink)
-    local statScore = math.max(apiScore, tooltipScore)
+    apiScore = (apiScore or 0) + PercentStatScore(percentByName)
+    local statScore = math.max(apiScore, tooltipScore or 0)
     if penalty then
         statScore = statScore + penalty
     end

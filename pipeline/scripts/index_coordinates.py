@@ -135,6 +135,9 @@ HAND_FACTION = {
     # Sentiments of the Lost is Side: Alliance. The stored quest races were 0,
     # so Horde balance was shown Hearts of the Lost. There is no Horde chain.
     281258: "Alliance",
+    # Earthen Echo has no Side on the quest record. The series is Elder
+    # Knowledge, then Earthen Echo, and both steps are Horde. DR. BRE.
+    271719: "Horde",
 }
 
 EXTRA_CHAIN_ROOTS = {

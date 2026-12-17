@@ -7,6 +7,13 @@
  * worse than range-only tooltips).
  *
  * Usage: node scripts/convert-classic-random-to-pipeline.mjs
+ *
+ * --fill-missing keeps every existing row in items_random.json and only adds rows
+ * for a random-enchant item in the pool that has none. Those rows come from another
+ * item in the same random-property group (that table belongs to the group), then
+ * from the item's own scrape, then from a scraped group member. The full rebuild
+ * drops the hand-checked Forever rows (of Magic, of the Sorcerer, Monstrous War Axe),
+ * so use --fill-missing after a scrape.
  */
 import fs from "fs";
 import path from "path";
@@ -24,6 +31,7 @@ const SIMPLE = {
   Agility: "agi",
   Spirit: "spi",
   "Attack Power": "ap",
+  "Ranged Attack Power": "rap",
   Defense: "defense",
   "Defense Rating": "defense",
   "Dodge Rating": "dodge",
@@ -120,11 +128,10 @@ let withId = 0;
 const unparsed = new Map();
 const skipped = [];
 
-for (const [id, row] of Object.entries(classic)) {
-  if (row.noClassicPage || !row.enchants?.length) continue;
+function convertEnchants(id, enchants) {
   const vs = [];
   const tbcBy = Object.fromEntries((tbc[id] || []).map((v) => [v.suffix, v]));
-  for (const e of row.enchants) {
+  for (const e of enchants) {
     const hi = parseStatsText(e.statsText, "hi");
     const lo = parseStatsText(e.statsText, "lo");
     if (!hi.ok || !lo.ok) {
@@ -149,6 +156,69 @@ for (const [id, row] of Object.entries(classic)) {
     vs.push(rec);
     variants++;
   }
+  return vs;
+}
+
+function fillMissing() {
+  const dataDir = path.join(root, "pipeline", "data");
+  const read = (name) => JSON.parse(fs.readFileSync(path.join(dataDir, name), "utf8"));
+  const itemFacts = read("items.json");
+  const pool = new Set(read("classic_item_ids.json").map(Number));
+  const rows = JSON.parse(fs.readFileSync(outPath, "utf8"));
+  const isProp = (it) => it && it.randProp && !it.randSuffix;
+
+  const groupRows = new Map();
+  const groupScrape = new Map();
+  for (const [id, it] of Object.entries(itemFacts)) {
+    if (!isProp(it)) continue;
+    if (rows[id]?.length && !groupRows.has(it.randProp)) groupRows.set(it.randProp, rows[id]);
+    if (classic[id]?.enchants?.length && !groupScrape.has(it.randProp)) groupScrape.set(it.randProp, id);
+  }
+
+  const added = { group: 0, own: 0, scrape: 0 };
+  const still = [];
+  for (const [id, it] of Object.entries(itemFacts)) {
+    if (!it.randomEnchant || rows[id]?.length || !pool.has(Number(id))) continue;
+    let vs = [];
+    if (isProp(it) && groupRows.has(it.randProp)) {
+      vs = structuredClone(groupRows.get(it.randProp));
+      if (vs.length) added.group++;
+    }
+    if (!vs.length && classic[id]?.enchants?.length) {
+      vs = convertEnchants(id, classic[id].enchants);
+      if (vs.length) added.own++;
+    }
+    if (!vs.length && isProp(it) && groupScrape.has(it.randProp)) {
+      vs = convertEnchants(id, classic[groupScrape.get(it.randProp)].enchants);
+      if (vs.length) added.scrape++;
+    }
+    if (vs.length) rows[id] = vs;
+    else still.push(id);
+  }
+
+  fs.writeFileSync(outPath, JSON.stringify(rows));
+  console.log(`wrote ${outPath}`);
+  console.log(
+    `filled from a group member's rows: ${added.group}, from the item's scrape: ${added.own}, from a group member's scrape: ${added.scrape}`,
+  );
+  console.log(`random-enchant items in the pool still without rows: ${still.length}`);
+  if (still.length) console.log(`  ${still.slice(0, 40).join(", ")}${still.length > 40 ? ", ..." : ""}`);
+  if (unparsed.size) {
+    console.log("UNPARSED fragments (those rolls were skipped):");
+    for (const [frag, n] of [...unparsed.entries()].sort((a, b) => b[1] - a[1])) {
+      console.log(`  ${String(n).padStart(4)}  ${frag}`);
+    }
+  }
+}
+
+if (process.argv.includes("--fill-missing")) {
+  fillMissing();
+  process.exit(0);
+}
+
+for (const [id, row] of Object.entries(classic)) {
+  if (row.noClassicPage || !row.enchants?.length) continue;
+  const vs = convertEnchants(id, row.enchants);
   if (vs.length) {
     out[id] = vs;
     items++;

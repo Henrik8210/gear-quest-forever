@@ -32,7 +32,7 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gq_paths import DATA, forever_beta_copy_ids
 from hunt_revisions import locked_rlvl, lock
-from ingest_forever_wowhead import ARMOR_SUB, parse_tooltip
+from ingest_forever_wowhead import ARMOR_SUB, RESIST_KEYS, parse_tooltip
 from probe_forever_hunt_tooltips import plain as plain_tip
 
 ITEMS = Path(DATA) / "items.json"
@@ -100,8 +100,10 @@ def apply_row(item: dict, raw: dict) -> bool:
     parsed = parse_tooltip(html)
     old = item.get("stats") or {}
     stats = dict(parsed.get("stats") or {})
-    if old.get("resist") and not stats.get("resist"):
-        stats["resist"] = old["resist"]
+    if not any(stats.get(k) for k in RESIST_KEYS.values()):
+        for k in RESIST_KEYS.values():
+            if old.get(k):
+                stats[k] = old[k]
     if stats:
         item["stats"] = stats
     stated = int(parsed.get("rlvl") or 0)

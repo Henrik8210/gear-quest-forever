@@ -340,9 +340,11 @@ def check_tooltips(cat: Catalog, fail, warn) -> None:
             if problem:
                 reported.add((item, slot))
                 fail(f"{cls}: {item} {name} on the {spec} {slot} list {problem}")
+    # The game hid these with EntryIsMainHandOnly, but the off-hand rank
+    # numbers still counted them. A Main Hand weapon is never stored there.
     for cls, items in sorted(leftovers.items()):
-        warn(f"{cls}: {len(items)} main-hand-only weapons are stored on off-hand lists; "
-             f"EntryIsMainHandOnly hides them in game (e.g. {sorted(items)[:5]})")
+        fail(f"{cls}: {len(items)} main-hand-only weapons are stored on off-hand lists "
+             f"({sorted(items)[:8]})")
 
 
 def classes_named_on_tip(tip: str) -> set[str] | None:

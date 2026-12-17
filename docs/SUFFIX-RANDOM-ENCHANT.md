@@ -124,6 +124,29 @@ Emit all four on suffixed pick rows **and** notable rows.
 
 ---
 
+## Filling the suffix tables (v1.5.0)
+
+`pipeline/data/items_random.json` holds one row per suffix an item can roll. An item with no rows scores on its base stats, never reaches a list, and is never scraped again. In v1.5.0 that was 1,061 items, including Abjurer's Cloak of Shadow Wrath (9938), which Phil reported as unscored.
+
+1. `node scripts/scrape-classic-random-enchants.mjs --missing-only` reads the Wowhead Classic random-enchant table for the items that have no rows, one page at a time, 12 seconds apart (`GQ_SCRAPE_DELAY_MS`). A 403 stops the pass, and the cache keeps what was read.
+2. `node scripts/convert-classic-random-to-pipeline.mjs --fill-missing` adds rows only for items that have none. It copies the rows of another item in the same random-property group first, then the item's own scrape, then a scraped group member.
+3. Rescore every class, one at a time.
+
+Do not run the converter without `--fill-missing`. The full rebuild writes the Classic tables over the rows that only Forever has, and those came from tooltips players posted in game:
+
+| item | Forever-only roll |
+|---|---|
+| Ebon Scimitar `8196` | of Magic |
+| Greater Scythe `15234`, Murphstar `1207` | of the Sorcerer |
+| Duskwoven Gloves `10062` | of Shadow Wrath |
+| Monstrous War Axe `1640` | all 17 client suffix rows, including of Agility +16-17 |
+
+`StoredFacts.test_forever_suffix_rows_survive_a_rebuild` in `tests/pipeline/test_score.py` fails when one of them is gone. A new Forever-only roll is added by hand from a player's tooltip, gets a `hunt_revisions.json` row naming that player, and is added to that test.
+
+Resistance suffixes are stored per school (`resFire`, `resNature`, `resFrost`, `resShadow`, `resArcane`). `build_random.py` maps `+N Fire Resistance` to `resFire`. There is no single `resist` key any more.
+
+---
+
 ## Regression cases
 
 | item | level | suffix | correct `suffixId` | wrong approaches |

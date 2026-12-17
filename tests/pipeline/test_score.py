@@ -27,6 +27,17 @@ class LevelingWeights(unittest.TestCase):
         self.assertEqual(BASE, before)
 
 
+class SetNameLock(unittest.TestCase):
+    def test_redemption_staff_is_not_the_paladin_set(self):
+        self.assertIsNone(score.family_class_lock("Redemption", 61))
+
+    def test_redemption_armor_stays_paladin(self):
+        self.assertEqual(score.family_class_lock("Redemption Headpiece", 60), {"PALADIN"})
+
+    def test_beastmaster_apostrophe_stays_hunter(self):
+        self.assertEqual(score.family_class_lock("Beastmaster's Cap", 60), {"HUNTER"})
+
+
 class ForeverStats(unittest.TestCase):
     def test_damage_done_folds_into_spell_power_once(self):
         out = score.forever_stats({"heal": 20, "damageDone": 20})
@@ -249,6 +260,158 @@ class EquipPercent(unittest.TestCase):
             60,
         )
         self.assertFalse(out.get("crit"))
+
+
+class TooltipHand(unittest.TestCase):
+    def test_tooltip_main_hand_beats_a_stored_one_hand(self):
+        # Bloodrazor is stored One-Hand. Forever says Main Hand.
+        it = {"id": 809, "slot": "OneHand", "inv": 13, "kind": "Sword1H"}
+        self.assertEqual(score.TIP_HAND.get(809), "Main Hand")
+        self.assertTrue(score.is_mainhand_only(it))
+        self.assertFalse(score.is_either_hand(it))
+        for cls, spec in (("ROGUE", "combat"), ("WARRIOR", "fury"), ("HUNTER", "survival"), ("WARRIOR", "arms")):
+            self.assertTrue(score.slot_rejects_item(it, "SecondaryHand", cls, spec, 50, 20, False))
+
+
+class ProcLines(unittest.TestCase):
+    def test_thunder_clap_wording_is_a_slow_and_damage(self):
+        import procs
+        line = ("Chance on hit: Blasts nearby enemies with thunder increasing the time between "
+                "their attacks by 11% for 10 sec and doing 42 Nature damage to them. "
+                "Will affect up to 4 targets.")
+        kinds = dict(procs.classify(line))
+        self.assertAlmostEqual(kinds["slow"]["pct"], 0.11)
+        self.assertEqual(kinds["slow"]["dur"], 10)
+        self.assertEqual(kinds["dmg"]["amt"], 42)
+        self.assertIn("aoe_threat", kinds)
+
+
+class StoredFacts(unittest.TestCase):
+    """v1.5.0 reports. A scrape or an ingest must not bring these back."""
+
+    @classmethod
+    def setUpClass(cls):
+        root = Path(__file__).resolve().parents[2] / "pipeline" / "data"
+        items = json.loads((root / "items.json").read_text(encoding="utf-8-sig"))
+        rows = items.values() if isinstance(items, dict) else items
+        cls.items = {str(r.get("id")): r for r in rows if isinstance(r, dict)}
+        cls.revisions = json.loads((root / "hunt_revisions.json").read_text(encoding="utf-8-sig"))
+        cls.overrides = json.loads((root / "client_item_overrides.json").read_text(encoding="utf-8-sig"))
+
+    def stats(self, item_id):
+        return self.items[str(item_id)].get("stats") or {}
+
+    def test_set_block_is_not_the_piece(self):
+        from ingest_forever_wowhead import parse_tooltip
+        tip = ('<table><tr><td>Item Level 58<br><!--stat7-->+7 Stamina<br></td></tr></table>'
+               '<a href="/forever/item-set=1234/blessed-plate">Blessed Plate</a>'
+               '<span class="q0">(2) Set: +10 All Resistances.</span>'
+               '<span class="q0">(6) Set: Increases damage done by Holy spells and effects by up to 29.</span>')
+        stats = parse_tooltip(tip)["stats"]
+        self.assertEqual(stats.get("sta"), 7)
+        self.assertNotIn("spHoly", stats)
+        self.assertNotIn("resFire", stats)
+
+    def test_blessed_plate_helm_has_no_set_bonus(self):
+        stats = self.stats(250593)
+        self.assertNotIn("spHoly", stats)
+        self.assertNotIn("resFire", stats)
+
+    def test_timed_parry_proc_is_not_stored(self):
+        from ingest_forever_wowhead import parse_tooltip
+        tip = ('<table><tr><td>Item Level 46<br><span class="q2">Equip: Increases your chance '
+               'to parry an attack by 2% for 9 sec.</span></td></tr></table>')
+        self.assertNotIn("parry", parse_tooltip(tip)["stats"])
+        self.assertNotIn("parry", self.stats(9379))
+
+    def test_one_resistance_key_is_gone(self):
+        holders = [i for i, r in self.items.items() if "resist" in (r.get("stats") or {})]
+        self.assertEqual(holders, [], "store resFire, resNature, resFrost, resShadow, resArcane")
+
+    def test_moonmist_mask_keeps_the_client_stats(self):
+        pin = self.overrides["278929"]["stats"]
+        self.assertEqual((pin["int"], pin["spi"], pin["heal"], pin["damageDone"]), (19, 27, 29, 10))
+
+    def test_every_revision_names_who_and_when(self):
+        rows = {k: v for k, v in self.revisions.items() if k.isdigit()}
+        missing = [k for k, v in rows.items() if not v.get("reportedBy") or not v.get("date")]
+        self.assertEqual(missing, [])
+
+    def test_forever_suffix_rows_survive_a_rebuild(self):
+        root = Path(__file__).resolve().parents[2] / "pipeline" / "data"
+        rows = json.loads((root / "items_random.json").read_text(encoding="utf-8-sig"))
+        suffixes = {k: {r["suffix"] for r in v} for k, v in rows.items()}
+        expected = {
+            "8196": "of Magic",
+            "15234": "of the Sorcerer",
+            "1207": "of the Sorcerer",
+            "10062": "of Shadow Wrath",
+            "9938": "of Shadow Wrath",
+            "1640": "of Agility",
+        }
+        for item_id, suffix in expected.items():
+            self.assertIn(suffix, suffixes.get(item_id, set()),
+                          f"{item_id} lost {suffix}: use convert-classic-random-to-pipeline.mjs --fill-missing")
+        self.assertEqual(len(rows["1640"]), 17)
+
+
+class ResistanceSchools(unittest.TestCase):
+    def test_each_school_and_all_resistances(self):
+        from ingest_forever_wowhead import parse_tooltip
+        tip = ("<table><tr><td>Item Level 40<br>+10 Fire Resistance<br>+10 Frost Resistance"
+               "<br>+3 All Resistances<br></td></tr></table>")
+        stats = parse_tooltip(tip)["stats"]
+        self.assertEqual(stats["resFire"], 13)
+        self.assertEqual(stats["resFrost"], 13)
+        self.assertEqual(stats["resShadow"], 3)
+        self.assertNotIn("resist", stats)
+
+    def test_forever_spell_penetration_wording(self):
+        from ingest_forever_wowhead import parse_tooltip
+        tip = ('<table><tr><td>Item Level 45<br><span class="q2">Equip: Your spells pierce 3 '
+               'Magical Resistances. Gain an additional 7 Spell Piercing in Forest and '
+               'Grassland areas.</span></td></tr></table>')
+        self.assertEqual(parse_tooltip(tip)["stats"].get("spellPen"), 3)
+
+    def test_all_resistances_wordings(self):
+        from ingest_forever_wowhead import parse_tooltip
+        staff = "<table><tr><td>Item Level 40<br>+6 to All Resistances<br></td></tr></table>"
+        self.assertEqual(parse_tooltip(staff)["stats"]["resArcane"], 6)
+        rune = ('<table><tr><td>Item Level 45<br>+10 Fire Resistance<br><span class="q2">Equip: '
+                'Increases all Resistances by 3. Gain an additional 7 to all Resistances in '
+                'Forest and Grassland areas.</span></td></tr></table>')
+        stats = parse_tooltip(rune)["stats"]
+        self.assertEqual(stats["resFire"], 13)
+        self.assertEqual(stats["resShadow"], 3)
+
+    def test_rotmender_two_piece_is_shadow_resistance(self):
+        self.assertEqual(score.rotmender_bonus({"resShadow": 0.1}, 2), 0.5)
+
+
+class ForeverStatLines(unittest.TestCase):
+    def parse(self, equip):
+        from ingest_forever_wowhead import parse_tooltip
+        return parse_tooltip('<table><tr><td>Item Level 50<br><span class="q2">Equip: '
+                             + equip + '</span></td></tr></table>')
+
+    def test_spell_damage_and_healing_is_both(self):
+        stats = self.parse("Increases spell damage and healing by up to 18.")["stats"]
+        self.assertEqual((stats.get("heal"), stats.get("damageDone")), (18, 18))
+
+    def test_capital_mana_per_5_keeps_the_always_on_sentence(self):
+        stats = self.parse("Restores 5 Mana per 5 sec. Restores an additional 10 Mana per 5 sec "
+                           "in Forest and Grassland areas.")["stats"]
+        self.assertEqual(stats.get("mp5"), 5)
+
+    def test_area_only_regen_is_not_scored(self):
+        out = self.parse("Restores 30 Health per 5 sec in Swamp areas.")
+        self.assertNotIn("hp5", out["stats"])
+        self.assertTrue(any(f.startswith("unscored:") for f in out["flags"]))
+
+    def test_attack_power_against_a_creature_type(self):
+        stats = self.parse("+<!--rtg131-->9 Attack Power against Beasts.")["stats"]
+        self.assertEqual(stats.get("apVs"), 9)
+        self.assertNotIn("ap", stats)
 
 
 if __name__ == "__main__":

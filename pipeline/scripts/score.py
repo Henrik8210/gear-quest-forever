@@ -172,6 +172,19 @@ if os.path.exists(_TIPS_PATH):
         if names:
             TIP_CLASS_LOCK[int(_id)] = set(names)
 
+# The hand line on the Forever tooltip. The stored slot can lag it: Bloodrazor,
+# Ironfoe, and Krol Blade were stored One-Hand while the client says Main Hand,
+# and that put them on rogue, warrior, and hunter off-hand lists. A glued
+# line ("Main HandSword") is the same hand.
+TIP_HAND = {}
+_HAND_LINE = re.compile(r"^(Two-Hand|One-Hand|Main Hand|Off Hand|Held In Off-hand)", re.M)
+if os.path.exists(_TIPS_PATH):
+    for _id, _row in _tips.items():
+        tip = _row.get("tip") if isinstance(_row, dict) else _row
+        m = _HAND_LINE.search(tip or "")
+        if m:
+            TIP_HAND[int(_id)] = m.group(1)
+
 # Class dungeon/raid/ZG/AQ sets whose Forever remakes omit "Classes:" on some
 # pieces (Deathmist Robe has no hunt tip; siblings say Classes: Warlock).
 _CLASS_SET_PREFIX = [
@@ -222,7 +235,11 @@ def family_class_lock(name, ilvl=0):
         return None
     nm = name.lower()
     for prefix, cls in _CLASS_SET_PREFIX:
-        if nm.startswith(prefix):
+        # "Redemption Headpiece" is the paladin set. The staff Redemption
+        # is the whole name, and it is not that set.
+        if nm == prefix:
+            continue
+        if nm.startswith(prefix) and nm[len(prefix)] in (" ", "'"):
             return {cls}
     for suf, cls in _CLASS_SET_SUFFIX:
         if nm.endswith(suf):
@@ -702,8 +719,10 @@ STAT_LABEL={"sta":"Stamina","int":"Intellect","str":"Strength","agi":"Agility",
  "sp_from_heal":"Spell Damage","spSchool":"Spell Damage","spHoly":"Holy Damage",
  "crit":"Crit","spellCrit":"Crit","hit":"Hit","haste":"Haste",
  "defense":"Defense","dodge":"Dodge","blockRating":"Block",
- "mp5":"Mana per 5","resArcane":"Arcane Resist","resNature":"Nature Resist",
- "resFire":"Fire Resist","resFrost":"Frost Resist","resShadow":"Shadow Resist"}
+ "mp5":"Mana per 5","resArcane":"Arcane Resistance","resNature":"Nature Resistance",
+ "resFire":"Fire Resistance","resFrost":"Frost Resistance","resShadow":"Shadow Resistance",
+ "damageDone":"Spell Damage","spShadow":"Shadow Spell Power","spFire":"Fire Spell Power",
+ "spFrost":"Frost Spell Power","spNature":"Nature Spell Power","spArcane":"Arcane Spell Power"}
 def fmt_range(lo,hi):
     """'+11-13 Healing, +4-5 Spell Damage' -- what the roll can actually come out as,
     so the addon shows the range rather than implying the jackpot."""
@@ -1106,7 +1125,7 @@ def rotmender_bonus(wl, pieces):
     """Points for wearing `pieces` of Rotmender's Raiment. Same currency as stats."""
     pts = 0.0
     if pieces >= 2:
-        pts += 5.0 * wl.get("resist", 0.0)
+        pts += 5.0 * wl.get("resShadow", 0.0)
     if pieces >= 3:
         pts += 10.0 * wl.get("int", 0.0)
     if pieces >= 4:
@@ -1420,6 +1439,11 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
                 # Wristguards of True Flight were all eligible and all invisible.
                 if level==60: full60[(faction,sl)]=list(rows)
                 ranked_all=rows
+                if sl == "SecondaryHand":
+                    # Every class and spec: a tooltip "Main Hand" weapon is never
+                    # an off-hand hunt. scripts/ci/check_gear.py fails on one.
+                    ranked_all = [r for r in ranked_all if not is_mainhand_only(r[1])]
+                    rows = ranked_all
                 if cls == "SHAMAN" and spec_key == "enhancement" and sl == "SecondaryHand":
                     # Enhancement shows two-handers only. Shields and held items stay off the list.
                     rows = []
@@ -1488,7 +1512,7 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
                 if rows:
                     floor = max(r[0] for r in rows) * VIABLE_SHARE
                     have = {r[1]["id"] for r in rows}
-                    names = {r[1]["name"] for r in rows}
+                    names = {hunt_name_key(r[1]) for r in rows}
                     skip_spell = not spec_uses_spell_power(wl)
                     for r in ranked_all:
                         if r[0] < floor:
@@ -1500,12 +1524,12 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
                             break
                         if later and len(rows) >= VIABLE_LATER:
                             continue
-                        if it["id"] in FOREVER_MISSING or it["id"] in have or it["name"] in names:
+                        if it["id"] in FOREVER_MISSING or it["id"] in have or hunt_name_key(it) in names:
                             continue
                         if slot_rejects_item(it, sl, cls, spec_key, level, dw_level, skip_spell):
                             continue
                         have.add(it["id"])
-                        names.add(it["name"])
+                        names.add(hunt_name_key(it))
                         rows.append(r)
                     head, tail = rows[:8], rows[8:]
                     tail.sort(key=rank_order)
@@ -1525,7 +1549,7 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
                 # level. These extras are the next items of each source, so a
                 # filtered list can still fill three hunts.
                 held_ids={r[1]["id"] for r in rows}
-                held_names={r[1]["name"] for r in rows}
+                held_names={hunt_name_key(r[1]) for r in rows}
                 skip_spell=not spec_uses_spell_power(wl)
                 # A source that already has three pieces in the scored list
                 # does not add weaker ones past them. That cap used to drop
@@ -1538,7 +1562,7 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
                 extra=[]
                 for r in ranked_all:
                     it=r[1]
-                    if it["id"] in FOREVER_MISSING or it["id"] in held_ids or it["name"] in held_names:
+                    if it["id"] in FOREVER_MISSING or it["id"] in held_ids or hunt_name_key(it) in held_names:
                         continue
                     if cls == "HUNTER" and sl == "MainHand" and not is_two_hand_item(it) and not is_mainhand_only(it):
                         if not hunter_main_one_hand(it, level, dw_level):
@@ -1565,7 +1589,7 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
                     if counts.get(src,0)>=3:
                         continue
                     counts[src]=counts.get(src,0)+1
-                    held_ids.add(it["id"]); held_names.add(it["name"])
+                    held_ids.add(it["id"]); held_names.add(hunt_name_key(it))
                     extra.append(r)
                 source_alts[(faction,level,sl)]=extra
             apply_embrace_package(per, faction, level, cls, spec_key, wl, dpsW, embrace_found)
@@ -1696,18 +1720,27 @@ def is_mainhand_only(it):
     """Tooltip says Main Hand. One-handed, and it cannot go in the off hand."""
     if is_two_hand_item(it):
         return False
+    hand = TIP_HAND.get(it.get("id"))
+    if hand:
+        return hand == "Main Hand"
     return it.get("slot") == "MainHand" or it.get("inv") == 21
 
 def is_either_hand(it):
     """Tooltip says One-Hand. It can be equipped in either hand."""
     if is_two_hand_item(it) or is_mainhand_only(it):
         return False
+    hand = TIP_HAND.get(it.get("id"))
+    if hand:
+        return hand == "One-Hand"
     return it.get("slot") == "OneHand" or it.get("inv") == 13
 
 def is_offhand_only(it):
     """Tooltip says Off Hand. It cannot go in the main hand."""
     if is_two_hand_item(it) or is_mainhand_only(it) or is_either_hand(it):
         return False
+    hand = TIP_HAND.get(it.get("id"))
+    if hand in ("Off Hand", "One-Hand", "Main Hand"):
+        return hand == "Off Hand"
     return it.get("slot") == "OffHand" or it.get("inv") == 22
 
 def hunter_main_one_hand(it, level, dw):
@@ -1722,6 +1755,8 @@ def hand_still_legal(it, sl, cls, spec_key, level, dw):
         if is_two_hand_item(it) or is_mainhand_only(it):
             return True
         return is_either_hand(it) and dw is not None and level < dw
+    if sl == "SecondaryHand" and is_mainhand_only(it):
+        return False
     if cls == "HUNTER" and sl == "SecondaryHand":
         return is_either_hand(it)
     if cls == "ROGUE" and spec_key == "assassination" and sl in ("MainHand", "SecondaryHand"):
@@ -1771,7 +1806,7 @@ def keep_missing_weapon_types(rows, ranked_all, sl, cls, spec_key, level, dw):
         return rows
     rows = list(rows or [])
     have = {r[1]["id"] for r in rows}
-    names = {r[1]["name"] for r in rows}
+    names = {hunt_name_key(r[1]) for r in rows}
 
     def hand_key(it):
         kind = weapon_type_name(it)
@@ -1789,7 +1824,7 @@ def keep_missing_weapon_types(rows, ranked_all, sl, cls, spec_key, level, dw):
     best = {}
     for r in ranked_all:
         it = r[1]
-        if it["id"] in have or it["name"] in names:
+        if it["id"] in have or hunt_name_key(it) in names:
             continue
         if slot_rejects_item(it, sl, cls, spec_key, level, dw, False):
             continue
@@ -1806,11 +1841,13 @@ def keep_missing_weapon_types(rows, ranked_all, sl, cls, spec_key, level, dw):
             break
         rows.append(r)
         have.add(r[1]["id"])
-        names.add(r[1]["name"])
+        names.add(hunt_name_key(r[1]))
     return rows
 
 def slot_rejects_item(it, sl, cls, spec_key, level, dw, skip_spell):
     """The piece cannot be worn in this slot for this spec at this level."""
+    if sl == "SecondaryHand" and is_mainhand_only(it):
+        return True
     if cls == "HUNTER" and sl == "MainHand" and not is_two_hand_item(it) and not is_mainhand_only(it):
         if not hunter_main_one_hand(it, level, dw):
             return True
@@ -1847,11 +1884,11 @@ def carry_through_ilvl(prev_rows, rows, level, sl, cls, spec_key):
         return []
     dw = dual_wield_level(cls, spec_key)
     held = {r[1]["id"] for r in rows}
-    names = {r[1]["name"] for r in rows}
+    names = {hunt_name_key(r[1]) for r in rows}
     out = []
     for r in prev_rows:
         it = r[1]
-        if it["id"] in held or it["name"] in names:
+        if it["id"] in held or hunt_name_key(it) in names:
             continue
         ilvl = it.get("ilvl") or 0
         if not ilvl or ilvl < level:
@@ -1859,7 +1896,7 @@ def carry_through_ilvl(prev_rows, rows, level, sl, cls, spec_key):
         if not hand_still_legal(it, sl, cls, spec_key, level, dw):
             continue
         held.add(it["id"])
-        names.add(it["name"])
+        names.add(hunt_name_key(it))
         out.append(r)
     return out
 
@@ -1903,13 +1940,35 @@ def pair_weapon_styles(rows):
     rest = [r for r in rows if r[1]["id"] not in (best[1]["id"], other[1]["id"])]
     return [best, other] + rest
 
+# Dungeon set 2 quests. The Forever spec copy and the classic piece share a
+# name. When the stats differ, both stay. Beastmaster's Cap is 22/21/12 in
+# hand and 23/23/14 on the copy. Identical stats still collapse (the belt).
+DUNGEON_SET_QUESTS = {
+    "An Earnest Proposition",
+    "Just Compensation",
+    "Anthion's Parting Words",
+    "Saving the Best for Last",
+}
+
+def hunt_name_key(it):
+    """One display name is one hunt, except a dungeon-set piece with its own stats."""
+    name = it.get("name")
+    if not it.get("itemset"):
+        return name
+    src = srcs.get(str(it.get("id"))) or {}
+    if (src.get("questName") or "") not in DUNGEON_SET_QUESTS:
+        return name
+    st = it.get("stats") or {}
+    frozen = tuple(sorted((k, st[k]) for k in st))
+    return (name, frozen)
+
 def unique_name_rows(rows, n=3):
     """Keep the best-scoring id per display name so PvP rank twins do not eat the list."""
     seen=set(); out=[]
     for r in rows:
         if r[1]["id"] in FOREVER_MISSING:
             continue
-        name=r[1]["name"]
+        name=hunt_name_key(r[1])
         if name in seen:
             continue
         seen.add(name)
@@ -1923,7 +1982,7 @@ def unique_name_pairs(picks, origins, n=3):
     for r, o in zip(picks, origins):
         if r[1]["id"] in FOREVER_MISSING:
             continue
-        name=r[1]["name"]
+        name=hunt_name_key(r[1])
         if name in seen:
             continue
         seen.add(name)
@@ -2192,14 +2251,14 @@ if __name__=="__main__":
                 # stay the rows this band already chose. A Forever BiS list is
                 # the whole order, so those extras stay off it.
                 have={r[1]["id"] for r in rows}
-                have_names={r[1]["name"] for r in rows}
+                have_names={hunt_name_key(r[1]) for r in rows}
                 merged=list(rows)
                 alt_ids=set()
                 if not guide_list:
                     for r in (_alts.get((faction,hi,sl)) or []):
-                        if r[1]["id"] in have or r[1]["name"] in have_names:
+                        if r[1]["id"] in have or hunt_name_key(r[1]) in have_names:
                             continue
-                        have.add(r[1]["id"]); have_names.add(r[1]["name"])
+                        have.add(r[1]["id"]); have_names.add(hunt_name_key(r[1]))
                         alt_ids.add(r[1]["id"])
                         merged.append(r)
                 # A page piece the scored list missed is inserted where its

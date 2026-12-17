@@ -1756,6 +1756,51 @@ function GQ.Indicator:RefreshAll()
     self:UpdateMerchantFrame()
 end
 
+-- One surface per frame. A quest turn-in fires several of these events on
+-- the frame the quest window is already using.
+function GQ.Indicator:RefreshAllSpread()
+    if self._refreshSpread then
+        self._refreshSpreadAgain = true
+        return
+    end
+    local steps = {
+        function() self:UpdateLootFrame() end,
+        function() self:UpdateGroupLootFrames() end,
+        function() self:UpdateQuestOfferRewards() end,
+        function() self:UpdateQuestLogRewards() end,
+        function() self:UpdateTradeSkillFrame() end,
+        function() self:UpdateCraftFrame() end,
+        function() self:UpdateMerchantFrame() end,
+    }
+    local index = 0
+    self._refreshSpread = true
+    local function step()
+        index = index + 1
+        local fn = steps[index]
+        if not fn then
+            self._refreshSpread = nil
+            if self._refreshSpreadAgain then
+                self._refreshSpreadAgain = nil
+                if GQ.Indicator then
+                    GQ.Indicator:RefreshAllSpread()
+                end
+            end
+            return
+        end
+        pcall(fn)
+        if C_Timer and C_Timer.After then
+            C_Timer.After(0, step)
+        else
+            step()
+        end
+    end
+    if C_Timer and C_Timer.After then
+        C_Timer.After(0, step)
+    else
+        step()
+    end
+end
+
 -- Gamepad UI calls SetPreferredGamepadInteractTarget from the quest giver's
 -- own update. Showing arrows inside that call taints it, and the action bar
 -- then stays blocked until /reload. Paint on the next frame instead.
@@ -1951,7 +1996,22 @@ function GQ.Indicator:Init()
             return
         end
 
-        GQ.Indicator:RefreshAll()
+        if event == "QUEST_DETAIL" or event == "QUEST_PROGRESS" or event == "QUEST_COMPLETE"
+            or event == "QUEST_FINISHED" then
+            GQ.Indicator:RefreshAllSpread()
+        elseif event == "QUEST_LOG_UPDATE" then
+            -- A turn-in writes the completed list over several of these events.
+            -- Spread that pass. An ordinary objective tick only paints next frame.
+            local armed = GQ.Data and GQ.Data._questCountArmedUntil
+            local now = GetTime and GetTime() or 0
+            if armed and now <= armed then
+                GQ.Indicator:RefreshAllSpread()
+            else
+                GQ.Indicator:ScheduleRefreshAll()
+            end
+        else
+            GQ.Indicator:RefreshAll()
+        end
 
         if event == "QUEST_DETAIL" or event == "QUEST_PROGRESS" or event == "QUEST_COMPLETE" then
             if C_Timer and C_Timer.After then

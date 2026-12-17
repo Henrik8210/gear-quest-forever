@@ -541,4 +541,5 @@ for k, v in pairs({
     ["The last quest, 'The Journey Has Just Begun', teaches the Onyxia Scale Cloak recipe to leatherworkers."] = "마지막 퀘스트 '모험은 이제부터'에서 가죽세공사에게 오닉시아 비늘 망토 도안을 가르쳐 줍니다.",
     ["Alliance: Marshal Maxwell in the Burning Steppes sends you to slay General Drakkisath in Blackrock Spire."] = "얼라이언스: 불타는 평원의 치안대장 맥스웰이 검은바위 첨탑의 사령관 드라키사스를 처치하라고 보냅니다.",
     ["Horde: Thrall in Orgrimmar sends you to slay Warchief Rend Blackhand in Blackrock Spire and bring back his head."] = "호드: 오그리마의 스랄이 검은바위 첨탑의 대족장 렌드 블랙핸드를 처치하고 그의 머리를 가져오라고 보냅니다.",
+    ["This effect is tripled in Forest and Grassland areas."] = "이 효과는 숲과 초원 지역에서 3배가 됩니다.",
 }) do sentences[k] = v end

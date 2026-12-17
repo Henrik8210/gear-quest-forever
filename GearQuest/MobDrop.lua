@@ -925,9 +925,14 @@ local function DropItemName(entry)
     if not base or base == "" then
         return nil
     end
+    -- ShownEntryName already ends in the translated suffix. Test that text,
+    -- not only the English one, or Russian reads "со знаком ловкости" twice.
     local suffix = entry.suffix
-    if suffix and suffix ~= "" and not string.find(base, suffix, 1, true) then
-        base = base .. " " .. (L[suffix] or suffix)
+    if suffix and suffix ~= "" then
+        local shown = L[suffix] or suffix
+        if not string.find(base, suffix, 1, true) and not string.find(base, shown, 1, true) then
+            base = base .. " " .. shown
+        end
     end
     return base
 end
@@ -1501,6 +1506,51 @@ function GQ.Data:UnitGearReady(key, hostile, mobLevel)
     return true
 end
 
+local function CachedLinesEmpty(cache, lineKey)
+    local kept = cache.lines[lineKey]
+    if kept == nil or (cache.retry and cache.retry[lineKey]) then
+        return false
+    end
+    return kept == false or #kept == 0
+end
+
+-- The Shift hint is a guess from the drop index, so it can name a creature
+-- whose drops are all downgrades. An answer already in memory turns it off:
+-- the per-level memo found nothing to hunt, or a finished scan for this gear
+-- kept no upgrade. Neither one walks hunt rows or starts a scan.
+local function HintKnownEmpty(data, key, hostile, mobLevel)
+    if data:UnitHintAnswer(key, hostile ~= false, mobLevel) == false then
+        return true
+    end
+    -- Read what is stored. A changed band or changed gear is unknown, not empty.
+    local band = data:GetActiveBandCacheKey()
+    local cache = data._unitGearCache
+    if not cache or cache.band ~= band or data._unitGearWornDirty
+        or not cache.gear or cache.gear ~= data._unitGearWornSig then
+        cache = { lines = {} }
+    end
+    local memo = data._unitHintMemo
+    local memoOk = memo and memo.band == band
+    local listed = key and ((data.mobDrops and data.mobDrops[key]) or (data.professionTrainers and data.professionTrainers[key]))
+    if listed and not (memoOk and memo.unit[key] == false) and not CachedLinesEmpty(cache, "unit:" .. key) then
+        return false
+    end
+    if hostile ~= false and mobLevel then
+        local noWorld = memoOk and memo.world[mobLevel] == false
+        if not noWorld then
+            local build = data._worldDropBuild
+            if build and build.done and build.band == band then
+                local top = build.top and build.top[mobLevel]
+                noWorld = not (top and top[1]) or CachedLinesEmpty(cache, "world:" .. mobLevel .. ":" .. (key or ""))
+            end
+        end
+        if not noWorld then
+            return false
+        end
+    end
+    return true
+end
+
 -- No Shift: one index lookup on the tooltip data the game already built.
 -- No unit calls, no hunt rows, no timer, no tooltip rebuild.
 function GQ.Data:AddUnitGearHint(tooltip, data)
@@ -1516,6 +1566,9 @@ function GQ.Data:AddUnitGearHint(tooltip, data)
     if not may and hostile ~= false and mobLevel then
         local ids = self.worldDropIdsByLevel and self.worldDropIdsByLevel[mobLevel]
         may = ids and ids[1] and true or false
+    end
+    if may and HintKnownEmpty(self, key, hostile, mobLevel) then
+        may = false
     end
     tooltip.gqUnitGear = guid
     tooltip.gqUnitGearPending = nil
@@ -1593,6 +1646,9 @@ function GQ.Data:AddUnitGearLines(tooltip, unit, hintedName, dataGuid, data)
         if not may and hostile and mobLevel then
             local ids = self.worldDropIdsByLevel and self.worldDropIdsByLevel[mobLevel]
             may = ids and ids[1] and true or false
+        end
+        if may and HintKnownEmpty(self, key, hostile, mobLevel) then
+            may = false
         end
         tooltip.gqUnitGear = guid
         tooltip.gqUnitGearPending = nil

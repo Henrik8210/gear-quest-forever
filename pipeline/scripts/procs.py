@@ -75,7 +75,8 @@ STATWORDS = {
  "spell critical strike rating":"spellCrit","hit rating":"hit","dodge rating":"dodge",
  "parry rating":"parry","defense rating":"defense","block value":"blockValue",
  "armor":"armor","healing":"heal","damage and healing done by magical spells and effects":"sp",
- "spell damage":"sp","fire resistance":"resist","shadow resistance":"resist",
+ "spell damage":"sp","fire resistance":"resFire","nature resistance":"resNature",
+ "frost resistance":"resFrost","shadow resistance":"resShadow","arcane resistance":"resArcane",
 }
 
 NUM = r"(\d[\d,]*)"
@@ -143,6 +144,10 @@ def classify(text):
     # "reduces ... attack speed". Getting this wrong is what kept Thunderfury at
     # 30 points: the clause sits 230 characters into the tooltip and uses "slowing".
     m=re.search(r"(?:slow\w*|reduc\w*)[^.]{0,40}attack speed by (\d+)%(?:\s*for\s*(\d+)\s*sec)?", low)
+    if not m:
+        # "increasing the time between their attacks by 11% for 10 sec"
+        # (The Hand of Antu'sul) is the same Thunder Clap slow.
+        m=re.search(r"increas\w*\s+the time between (?:their|its|the target's)\s+attacks by (\d+)%(?:\s*for\s*(\d+)\s*sec)?", low)
     if m: out.append(("slow",{"pct":n(m.group(1))/100.0,
                               "dur":n(m.group(2)) if m.group(2) else 12.0}))
     m=re.search(r"stuns? (?:the )?target for ([\d.]+) sec", low)
@@ -170,7 +175,7 @@ def classify(text):
         out.append(("dot",{"amt":(a+b)/2,"dur":n(m.group(3)),"cd":cd,"onUse":on_use}))
 
     # --- direct damage --------------------------------------------------------
-    m=re.search(r"(?:causing|causes|for|deal\w*|blasts?[^\d]{0,24}|bolt[^\d]{0,24})\s*"
+    m=re.search(r"(?:causing|causes|doing|for|deal\w*|blasts?[^\d]{0,24}|bolt[^\d]{0,24})\s*"
                 +NUM+r"(?:\s*to\s*"+NUM+r")?\s*(?:additional\s+)?"
                 r"(?:arcane|fire|frost|nature|shadow|holy|physical)?\s*damage", low)
     if m and not any(k=="dot" for k,_ in out):
@@ -193,8 +198,25 @@ def classify(text):
     mc=re.search(r"guaranteed to land and will be critical strikes for the next (\d+) sec", low)
     if mc: out.append(("guaranteed_crit",{"dur":n(mc.group(1))}))
 
+    # "Chance on hit: Increases your chance to Parry attacks by 2% for 9 sec"
+    # (Sang'thraze). The percent is the amount: parry weight is per 1%.
+    # A permanent Equip line has no "for N sec" and stays a passive stat.
+    timed = re.search(
+        r"chance to (parry|dodge|block) (?:an attack|attacks)(?: with a shield)? by "
+        + NUM + r"% for (\d+) sec",
+        low,
+    )
+    if timed:
+        key = {"parry": "parry", "dodge": "dodge", "block": "blockRating"}[timed.group(1)]
+        out.append(("stat_buff", {
+            "stat": key, "amt": n(timed.group(2)), "dur": n(timed.group(3)),
+            "cd": cd, "onUse": on_use,
+        }))
+
     # --- temporary stat buff --------------------------------------------------
     m=re.search(r"increas\w+\s+(?:your\s+)?(?:maximum\s+)?([a-z ]+?)\s+by "+NUM+r"(?:\s*for\s*(\d+)\s*sec)?", low)
+    if timed:
+        m = None
     if m:
         word=m.group(1).strip()
         key=None

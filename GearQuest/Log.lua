@@ -347,26 +347,147 @@ local function EnsureProgressTables(db)
     return db
 end
 
+-- The account tables are the old shared list. A character only keeps a row
+-- from that list when this character is high enough to have earned it.
+-- An alt below that required level loses the copied rows and does not take
+-- the claim, so creating one does not complete the other character's hunts.
+-- The check runs once per character. Levelling that alt past the old list
+-- later does not take the claim either.
 local function CharProgress()
     if type(GearQuestForeverCharDB) ~= "table" then
         GearQuestForeverCharDB = {}
         _G.GearQuestForeverCharDB = GearQuestForeverCharDB
     end
-    local guid = UnitGUID and UnitGUID("player")
-    if GearQuestForeverCharDB.progressReady then
+    if GearQuestForeverCharDB.claimChecked and GearQuestForeverCharDB.claimCheckedLevel then
         return EnsureProgressTables(GearQuestForeverCharDB)
     end
+    local level = UnitLevel and UnitLevel("player")
+    local guid = UnitGUID and UnitGUID("player")
     if not guid then
         return EnsureProgressTables(GearQuestForeverCharDB)
     end
-    GearQuestForeverDB.settings = GearQuestForeverDB.settings or {}
-    if not GearQuestForeverDB.settings.completedClaimedBy then
+    if not level or level < 1 then
+        return EnsureProgressTables(GearQuestForeverCharDB)
+    end
+
+    local function accountStampMatches(account, key, when)
+        if type(account) ~= "table" then
+            return false
+        end
+        if account[key] == when then
+            return true
+        end
+        local text = tostring(key)
+        if text ~= key and account[text] == when then
+            return true
+        end
+        local num = tonumber(key)
+        if num and num ~= key and account[num] == when then
+            return true
+        end
+        return false
+    end
+
+    local function accountObtainCeiling()
+        local data = GQ.Data
+        if not data or not data.GetItemFact then
+            return nil
+        end
+        local db = GearQuestForeverDB
+        local items = type(db) == "table" and db.obtainedItems
+        if type(items) ~= "table" or not next(items) then
+            return 0
+        end
+        local best, seen, resolved = 0, 0, 0
+        for key in pairs(items) do
+            seen = seen + 1
+            local itemId = tonumber(key) or tonumber(tostring(key):match("^(%d+)"))
+            local fact = itemId and data:GetItemFact(itemId)
+            if fact then
+                resolved = resolved + 1
+                local req = tonumber(fact.reqLevel) or tonumber(fact.minLevel) or 0
+                if req > best then
+                    best = req
+                end
+            end
+        end
+        if seen > 0 and resolved == 0 then
+            if type(data.itemFacts) == "table" and next(data.itemFacts) then
+                return 0
+            end
+            return nil
+        end
+        if best > 60 then
+            best = 60
+        end
+        return best
+    end
+
+    local function stripCopiedAccountProgress(progress)
+        local db = type(GearQuestForeverDB) == "table" and GearQuestForeverDB or {}
+        local function stripMap(charMap, accountMap)
+            if type(charMap) ~= "table" then
+                return
+            end
+            for key, when in pairs(charMap) do
+                if accountStampMatches(accountMap, key, when) then
+                    charMap[key] = nil
+                end
+            end
+        end
+        stripMap(progress.obtainedItems, db.obtainedItems)
+        stripMap(progress.obtained, db.obtained)
+        stripMap(progress.crafted, db.crafted)
+        if type(progress.hunts) == "table" and type(db.hunts) == "table" then
+            for id, record in pairs(progress.hunts) do
+                local account = db.hunts[id]
+                if type(record) == "table" and type(account) == "table"
+                    and record.status == account.status
+                    and record.completedAt == account.completedAt
+                    and record.trackedAt == account.trackedAt then
+                    progress.hunts[id] = nil
+                end
+            end
+        end
+        if GQ.Log then
+            GQ.Log._itemObtainedMemo = nil
+            GQ.Log._itemObtainedSignature = nil
+            GQ.Log._completedBySlot = nil
+            GQ.Log._filteredTopBySlot = nil
+        end
+    end
+
+    local function claimAccountProgress(guid)
         GearQuestForeverCharDB.hunts = CopyProgressMap(GearQuestForeverDB.hunts)
         GearQuestForeverCharDB.obtained = CopyProgressMap(GearQuestForeverDB.obtained)
         GearQuestForeverCharDB.obtainedItems = CopyProgressMap(GearQuestForeverDB.obtainedItems)
         GearQuestForeverCharDB.crafted = CopyProgressMap(GearQuestForeverDB.crafted)
         GearQuestForeverDB.settings.completedClaimedBy = guid
     end
+
+    local ceiling = accountObtainCeiling()
+    if ceiling == nil then
+        return EnsureProgressTables(GearQuestForeverCharDB)
+    end
+    GearQuestForeverDB.settings = GearQuestForeverDB.settings or {}
+    local settings = GearQuestForeverDB.settings
+    if ceiling > level then
+        stripCopiedAccountProgress(GearQuestForeverCharDB)
+        if settings.completedClaimedBy == guid then
+            settings.completedClaimedBy = nil
+        end
+        GearQuestForeverCharDB.claimChecked = true
+        GearQuestForeverCharDB.claimCheckedLevel = level
+        GearQuestForeverCharDB.progressReady = true
+        return EnsureProgressTables(GearQuestForeverCharDB)
+    end
+    -- Only a character with no progress of its own takes the old list. The
+    -- copy replaces the tables, so a character already in use keeps its own.
+    if not settings.completedClaimedBy and not GearQuestForeverCharDB.progressReady then
+        claimAccountProgress(guid)
+    end
+    GearQuestForeverCharDB.claimChecked = true
+    GearQuestForeverCharDB.claimCheckedLevel = level
     GearQuestForeverCharDB.progressReady = true
     return EnsureProgressTables(GearQuestForeverCharDB)
 end
@@ -604,6 +725,7 @@ local function ShowEquippedCompare(entry)
             local tip = _G["ShoppingTooltip" .. (#tips + 1)]
             if tip and tip.SetInventoryItem then
                 tip.gqScoreLineAdded = nil
+                tip.gqSpecRankItem = nil
                 tip.gqEnchantAdded = nil
                 tip.gqScoreBusy = nil
                 tip.gqCompareNoted = nil
@@ -652,6 +774,7 @@ local function ShowItemTooltipForRow(row)
 
     GameTooltip.gqSkipScoreHook = true
     GameTooltip.gqScoreLineAdded = nil
+    GameTooltip.gqSpecRankItem = nil
     GameTooltip.gqEnchantAdded = nil
     GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
     GQ.Data:PopulateEntryItemTooltip(GameTooltip, row.entry)
@@ -2627,9 +2750,27 @@ GQ.Log.DUNGEON_FILTERS = {
     "Zul'Gurub",
 }
 
--- Onyxia's Lair, Hyjal Summit, and Barrow Deeps are open. The grey block
--- stays empty until another raid is listed here. It is not a checkbox.
-GQ.Log.COMING_RAIDS = {
+-- Boss drop and Dungeon & Raid trash list dungeons first. These raids sit
+-- at the bottom, in this order, and only when the current band has them.
+-- Blackrock Spire is the UBRS row from level 60. Below that it stays with
+-- the dungeons, under its own name. The checkbox key stays the zone name.
+GQ.Log.RAID_FLYOUT = {
+    { key = "Blackrock Spire", label = "UBRS (10)", minLevel = 60 },
+    { key = "Barrow Deeps", label = "Barrow Deeps (10)" },
+    { key = "Hyjal Summit", label = "Hyjal Summit (20)" },
+    { key = "Onyxia's Lair", label = "Onyxia's Lair (40)" },
+}
+
+-- A closed raid that is somehow in the band still goes under those four,
+-- not in the middle of the dungeons.
+GQ.Log.OTHER_RAIDS = {
+    "Ahn'Qiraj",
+    "Blackwing Lair",
+    "Molten Core",
+    "Naxxramas",
+    "Ruins of Ahn'Qiraj",
+    "Temple of Ahn'Qiraj",
+    "Zul'Gurub",
 }
 
 -- A few instance bosses are stored under the entrance zone, or with no zone.
@@ -3110,6 +3251,142 @@ function GQ.Log:MarkOpenRaids(present)
     present["Onyxia's Lair"] = true
 end
 
+function GQ.Log:RaidFlyoutSpec(name)
+    local level = GQ.GetEffectiveLevel and GQ:GetEffectiveLevel() or 1
+    local rows = self.RAID_FLYOUT or {}
+    for i = 1, #rows do
+        local row = rows[i]
+        if row.key == name and (not row.minLevel or level >= row.minLevel) then
+            return row
+        end
+    end
+    if level >= 60 then
+        local other = self.OTHER_RAIDS or {}
+        for i = 1, #other do
+            if other[i] == name then
+                return { key = name }
+            end
+        end
+    end
+    return nil
+end
+
+function GQ.Log:DungeonFlyoutLabel(name)
+    local spec = self:RaidFlyoutSpec(name)
+    if spec and spec.label then
+        return L[spec.label]
+    end
+    return GQ.TX(name)
+end
+
+-- Dungeons keep the catalog order. Raids follow, in RAID_FLYOUT order.
+function GQ.Log:OrderDungeonFlyout(names)
+    local present = {}
+    for i = 1, #(names or {}) do
+        present[names[i]] = true
+    end
+    local raidAt = {}
+    local rows = self.RAID_FLYOUT or {}
+    for i = 1, #rows do
+        local key = rows[i].key
+        if present[key] and self:RaidFlyoutSpec(key) then
+            raidAt[key] = true
+        end
+    end
+    local level = GQ.GetEffectiveLevel and GQ:GetEffectiveLevel() or 1
+    local other = self.OTHER_RAIDS or {}
+    if level >= 60 then
+        for i = 1, #other do
+            if present[other[i]] then
+                raidAt[other[i]] = true
+            end
+        end
+    end
+    local dungeons, raids = {}, {}
+    for i = 1, #names do
+        if not raidAt[names[i]] then
+            dungeons[#dungeons + 1] = names[i]
+        end
+    end
+    for i = 1, #rows do
+        if raidAt[rows[i].key] then
+            raids[#raids + 1] = rows[i].key
+        end
+    end
+    if level >= 60 then
+        for i = 1, #other do
+            if raidAt[other[i]] then
+                raids[#raids + 1] = other[i]
+            end
+        end
+    end
+    local ordered = {}
+    for i = 1, #dungeons do
+        ordered[#ordered + 1] = dungeons[i]
+    end
+    for i = 1, #raids do
+        ordered[#ordered + 1] = raids[i]
+    end
+    return ordered, #dungeons
+end
+
+-- A yellow Dungeons heading over the first dungeon row and a Raids heading
+-- over the first raid row. Raids is only there when the band has a raid.
+-- Returns the extra height the headings take.
+function GQ.Log:PlaceFlyoutHeadings(branch, split, total)
+    if not branch then
+        return 0
+    end
+    local function heading(key, text)
+        local fs = branch[key]
+        if not fs then
+            fs = branch:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+            fs:SetJustifyH("LEFT")
+            branch[key] = fs
+        end
+        fs:SetText(text)
+        fs:SetTextColor(1, 0.82, 0)
+        fs:Hide()
+        return fs
+    end
+    local dungeonHead = heading("dungeonHead", L["Dungeons"])
+    local raidHead = heading("raidHead", L["Raids"])
+    total = total or 0
+    split = math.min(split or total, total)
+    if total == 0 then
+        return 0
+    end
+    local function above(fs, row)
+        local point, rel, relPoint, x, y = row:GetPoint(1)
+        fs:ClearAllPoints()
+        fs:SetPoint(point or "TOPLEFT", rel or branch, relPoint or "TOPLEFT", (x or 0) + 4, (y or 0) - 2)
+        fs:Show()
+        row:ClearAllPoints()
+        row:SetPoint("TOPLEFT", fs, "BOTTOMLEFT", -4, -1)
+    end
+    local gap = 0
+    local first = branch.rows[1]
+    if split > 0 and first then
+        above(dungeonHead, first)
+        gap = gap + 16
+    end
+    local firstRaid = branch.rows[split + 1]
+    if split < total and firstRaid then
+        if split > 0 then
+            raidHead:ClearAllPoints()
+            raidHead:SetPoint("TOPLEFT", branch.rows[split], "BOTTOMLEFT", 4, -4)
+            raidHead:Show()
+            firstRaid:ClearAllPoints()
+            firstRaid:SetPoint("TOPLEFT", raidHead, "BOTTOMLEFT", -4, -1)
+            gap = gap + 20
+        else
+            above(raidHead, firstRaid)
+            gap = gap + 16
+        end
+    end
+    return gap
+end
+
 function GQ.Log:BossDungeonKey(entry)
     local zone = entry and entry.zone
     if zone and zone ~= "" and self:DungeonFilterSet()[zone] then
@@ -3161,9 +3438,11 @@ function GQ.Log:ReachableBossDungeons()
             names[#names + 1] = catalog[i]
         end
     end
-    self._reachableDungeons = names
+    local ordered, split = self:OrderDungeonFlyout(names)
+    self._reachableDungeons = ordered
+    self._reachableDungeonSplit = split
     self._reachableDungeonsKey = cacheKey
-    return names
+    return ordered
 end
 
 function GQ.Log:ReachableTrashDungeons()
@@ -3202,9 +3481,11 @@ function GQ.Log:ReachableTrashDungeons()
             names[#names + 1] = catalog[i]
         end
     end
-    self._reachableTrash = names
+    local ordered, split = self:OrderDungeonFlyout(names)
+    self._reachableTrash = ordered
+    self._reachableTrashSplit = split
     self._reachableTrashKey = cacheKey
-    return names
+    return ordered
 end
 
 -- Dungeons inside the other faction's capital. Their Cities hides these
@@ -5515,6 +5796,7 @@ GQ.Log.StatFilterFacts = {
     blockRating = { "blockRating" },
     blockValue = { "blockValue" },
     resist = {
+        "resFire", "resNature", "resFrost", "resShadow", "resArcane",
         "resist", "resistShadow", "resistFire", "resistFrost", "resistNature", "resistArcane",
         "shadowResist", "fireResist", "frostResist", "natureResist", "arcaneResist",
     },
@@ -5574,6 +5856,22 @@ function GQ.Log:StatChecked(key)
         return true
     end
     return rec[key] and true or false
+end
+
+-- True when this class and spec has a stat box turned off. With every box on,
+-- the filter hides nothing, so the list is not read for stats and the 14 MB
+-- item-stats addon stays unloaded until the Stats menu is opened.
+function GQ.Log:StatFilterAnyOff()
+    local rec = self:StatFilterRecord()
+    if not rec then
+        return false
+    end
+    for _, on in pairs(rec) do
+        if on == false then
+            return true
+        end
+    end
+    return false
 end
 
 function GQ.Log:EntryStatSet(entry)
@@ -5645,8 +5943,10 @@ function GQ.Log:StatsOnList(force)
     end
     -- Hunt rows store the equip line. The numbers live in the item-stats
     -- addon, which a normal spec does not load. Load it before the menu
-    -- decides the list has no stats.
-    if GQ.Data and GQ.Data.EnsureItemStats and not GQ.Data.itemStats then
+    -- decides the list has no stats, and when a stat box is off, because the
+    -- filter needs the numbers. Painting the Stats button does not load it.
+    if (force or self:StatFilterAnyOff())
+        and GQ.Data and GQ.Data.EnsureItemStats and not GQ.Data.itemStats then
         GQ.Data:EnsureItemStats()
         self._entryStatCache = nil
         self._statTypesKey = nil
@@ -5735,6 +6035,9 @@ function GQ.Log:StatsOnList(force)
 end
 
 function GQ.Log:StatFilterNarrowed()
+    if not self:StatFilterAnyOff() then
+        return false
+    end
     local types = self:StatsOnList()
     for i = 1, #types do
         if not self:StatChecked(types[i].key) then
@@ -5745,7 +6048,7 @@ function GQ.Log:StatFilterNarrowed()
 end
 
 function GQ.Log:StatPassesFilter(entry)
-    if self._collectingStats or not entry then
+    if self._collectingStats or not entry or not self:StatFilterAnyOff() then
         return true
     end
     local stats = self:EntryStatSet(entry)
@@ -12939,50 +13242,6 @@ function GQ.Log:CreateDungeonFilterBranch(menu)
     menu.dungeonBranch = branch
 end
 
-function GQ.Log:LayoutComingRaids(branch, lastRow, width)
-    local level = GQ.GetEffectiveLevel and GQ:GetEffectiveLevel() or 1
-    local show = level >= 60 and #(self.COMING_RAIDS or {}) > 0
-    local block = branch.coming
-    if not block then
-        block = CreateFrame("Frame", nil, branch)
-        block:SetHeight(76)
-        local line = block:CreateTexture(nil, "ARTWORK")
-        line:SetHeight(1)
-        line:SetPoint("TOPLEFT", block, "TOPLEFT", 0, 0)
-        line:SetPoint("TOPRIGHT", block, "TOPRIGHT", 0, 0)
-        line:SetColorTexture(0.45, 0.4, 0.32, 0.95)
-        local header = block:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-        header:SetPoint("TOPLEFT", line, "BOTTOMLEFT", 0, -6)
-        header:SetJustifyH("LEFT")
-        header:SetText(L["Coming soon"])
-        header:SetTextColor(0.62, 0.58, 0.5)
-        local prev = header
-        local names = self.COMING_RAIDS or {}
-        for i = 1, #names do
-            local label = block:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-            label:SetPoint("TOPLEFT", prev, "BOTTOMLEFT", 0, -2)
-            label:SetJustifyH("LEFT")
-            label:SetText(L[names[i]])
-            label:SetTextColor(0.55, 0.55, 0.55)
-            prev = label
-        end
-        branch.coming = block
-    end
-    if not show then
-        block:Hide()
-        return 0
-    end
-    block:SetWidth(math.max(180, (width or 220) - 28))
-    block:ClearAllPoints()
-    if lastRow then
-        block:SetPoint("TOPLEFT", lastRow, "BOTTOMLEFT", 2, -8)
-    else
-        block:SetPoint("TOPLEFT", branch, "TOPLEFT", 14, -12)
-    end
-    block:Show()
-    return 84
-end
-
 function GQ.Log:PopulateDungeonBranch(menu)
     local branch = menu and menu.dungeonBranch
     if not branch then
@@ -13029,7 +13288,7 @@ function GQ.Log:PopulateDungeonBranch(menu)
         end
         self:AnchorBranchCheck(branch, row, i)
         row.dungeonName = name
-        row.label:SetText(GQ.TX(name))
+        row.label:SetText(self:DungeonFlyoutLabel(name))
         row:SetChecked(not hidden[name])
         row:SetHitRectInsets(0, -((row.label:GetStringWidth() or 90) + 8), -2, -2)
         row:Show()
@@ -13042,13 +13301,8 @@ function GQ.Log:PopulateDungeonBranch(menu)
         branch.rows[i]:Hide()
     end
     if #names == 0 then
-        local extra = self:LayoutComingRaids(branch, nil, 236)
         if branch.empty then
-            if extra > 0 then
-                branch.empty:Hide()
-            else
-                branch.empty:Show()
-            end
+            branch.empty:Show()
         end
         branch._selectKeys = nil
         if branch.selectBtn then
@@ -13057,7 +13311,8 @@ function GQ.Log:PopulateDungeonBranch(menu)
         if branch.applyBtn then
             branch.applyBtn:Hide()
         end
-        branch:SetSize(236, extra > 0 and (20 + extra) or 32)
+        self:PlaceFlyoutHeadings(branch, 0, 0)
+        branch:SetSize(236, 32)
         return
     end
     if branch.empty then
@@ -13075,8 +13330,8 @@ function GQ.Log:PopulateDungeonBranch(menu)
     if branch.applyBtn then
         branch.applyBtn:Show()
     end
-    local extra = self:LayoutComingRaids(branch, branch.rows[#names], width)
-    branch:SetSize(width, 68 + (#names * 20) + extra)
+    local gap = self:PlaceFlyoutHeadings(branch, self._reachableDungeonSplit or #names, #names)
+    branch:SetSize(width, 68 + (#names * 20) + gap)
 end
 
 function GQ.Log:ShowDungeonBranch(check)
@@ -13220,7 +13475,7 @@ function GQ.Log:PopulateTrashBranch(menu)
         end
         self:AnchorBranchCheck(branch, row, i)
         row.dungeonName = name
-        row.label:SetText(GQ.TX(name))
+        row.label:SetText(self:DungeonFlyoutLabel(name))
         row:SetChecked(not hidden[name])
         row:SetHitRectInsets(0, -((row.label:GetStringWidth() or 90) + 8), -2, -2)
         row:Show()
@@ -13233,13 +13488,8 @@ function GQ.Log:PopulateTrashBranch(menu)
         branch.rows[i]:Hide()
     end
     if #names == 0 then
-        local extra = self:LayoutComingRaids(branch, nil, 236)
         if branch.empty then
-            if extra > 0 then
-                branch.empty:Hide()
-            else
-                branch.empty:Show()
-            end
+            branch.empty:Show()
         end
         branch._selectKeys = nil
         if branch.selectBtn then
@@ -13248,7 +13498,8 @@ function GQ.Log:PopulateTrashBranch(menu)
         if branch.applyBtn then
             branch.applyBtn:Hide()
         end
-        branch:SetSize(236, extra > 0 and (20 + extra) or 32)
+        self:PlaceFlyoutHeadings(branch, 0, 0)
+        branch:SetSize(236, 32)
         return
     end
     if branch.empty then
@@ -13266,8 +13517,8 @@ function GQ.Log:PopulateTrashBranch(menu)
     if branch.applyBtn then
         branch.applyBtn:Show()
     end
-    local extra = self:LayoutComingRaids(branch, branch.rows[#names], width)
-    branch:SetSize(width, 68 + (#names * 20) + extra)
+    local gap = self:PlaceFlyoutHeadings(branch, self._reachableTrashSplit or #names, #names)
+    branch:SetSize(width, 68 + (#names * 20) + gap)
 end
 
 function GQ.Log:ShowTrashBranch(check)
@@ -19529,15 +19780,20 @@ function GQ.Log:SuffixEntryForSpec(itemId, suffix)
 end
 
 -- "Restoration: Rank #3 for your level" for every other spec of this class
--- that ranks the linked piece at this level, and a grey "not ranked" line for
--- the rest. Nil when no spec of this class ranks the piece at any level. A hunt
+-- that ranks the linked piece at this level. A spec that ranks it at another
+-- level names that rank and level. A grey "not ranked" line is only for a
+-- spec that never ranks it. Nil when no spec of this class ranks the piece
+-- at any level. A hunt
 -- entry with a suffix is matched on that suffix, not on the link. Each spec
 -- ranks its own jackpot roll, so a spec without that roll shows the rank of
 -- the roll it does rank, named in the line.
 function GQ.Log:CurrentSpecRankLine(link, baseEntry)
-    -- Same sentence as the other specs. A rank is already on the score line,
-    -- so this is only the grey line that stays when the spec on screen has
-    -- no rank. The Tooltips checkbox does not hide it.
+    -- The spec on screen is named the same way as the others: its rank at
+    -- this level, or the grey line when it has none. GearQuest score on
+    -- tooltips off hides this line. The other-specs checkbox does not.
+    if GQ.Data and GQ.Data.GearScoreTooltipEnabled and not GQ.Data:GearScoreTooltipEnabled() then
+        return nil
+    end
     if not GQ.Spec or not GQ.Spec.IsActive or not GQ.Spec:IsActive() then
         return nil
     end
@@ -19564,16 +19820,43 @@ function GQ.Log:CurrentSpecRankLine(link, baseEntry)
     if not anySpec or not label or label == "" then
         return nil
     end
+    local suffix = baseEntry and baseEntry.suffix
+    if suffix == "" then
+        suffix = nil
+    end
     local level = GQ.GetEffectiveLevel and GQ:GetEffectiveLevel() or 1
-    local faction = GQ.GetEffectiveFaction and GQ:GetEffectiveFaction()
-    for _, row in ipairs(data:GetEntriesByItemId(itemId)) do
-        if type(row.pipelineScore) == "number"
-            and (not row.classes or row.classes[classFile])
-            and row.specs and row.specs[spec]
-            and (not row.factions or not faction or row.factions[faction])
-            and level >= (row.minLevel or 1) and level <= (row.maxLevel or level) then
-            return nil
+    local entry
+    if suffix then
+        entry = self:SuffixEntryForSpec(itemId, suffix) or self:SuffixEntryForSpec(itemId, nil)
+    else
+        entry = baseEntry
+        if (not entry or not entry.specs or not entry.specs[spec]) and data.EntryForItemLink and link then
+            entry = data:EntryForItemLink(link)
         end
+    end
+    local rank, rolled
+    if entry and type(entry.pipelineScore) == "number"
+        and (not entry.classes or entry.classes[classFile])
+        and entry.specs and entry.specs[spec] then
+        rolled = entry.suffix
+        rank = self:VisibleSlotRank(entry)
+        if not rank and level >= (entry.minLevel or 1) and level <= (entry.maxLevel or level) then
+            rank = entry.curatedRank
+        end
+    end
+    if rank then
+        local text
+        if suffix and rolled and rolled:lower() ~= suffix:lower() then
+            text = string.format(L["%s: Rank #%d for your level (%s)"], label, rank, L[rolled] or rolled)
+        else
+            text = string.format(L["%s: Rank #%d for your level"], label, rank)
+        end
+        return "|cffd9bf73" .. text .. "|r"
+    end
+    local near = data.NearestRankedEntry and data:NearestRankedEntry(link, itemId, suffix)
+    local phrase = near and data.OffLevelRankPhrase and data:OffLevelRankPhrase(near, suffix)
+    if phrase then
+        return "|cffd9bf73" .. string.format(L["%s: %s"], label, phrase) .. "|r"
     end
     return "|cff9d9d9d" .. string.format(L["%s: Not ranked for your level"], label) .. "|r"
 end
@@ -19629,28 +19912,37 @@ function GQ.Log:OtherSpecRankLines(link, baseEntry)
         if hasRow then
             classRanks = true
         end
-        local rank, rolled
+        local rank, rolled, phrase
         if hasRow then
-            rank = self:WithSpecProbe(spec, function()
+            local probed = self:WithSpecProbe(spec, function()
                 local entry
                 if suffix then
                     entry = self:SuffixEntryForSpec(itemId, suffix) or self:SuffixEntryForSpec(itemId, nil)
                 else
                     entry = data:EntryForItemLink(link)
                 end
-                if not entry then
-                    return nil
+                if entry then
+                    rolled = entry.suffix
+                    local visible = self:VisibleSlotRank(entry)
+                    if visible then
+                        return visible
+                    end
+                    if level >= (entry.minLevel or 1) and level <= (entry.maxLevel or level) and entry.curatedRank then
+                        return entry.curatedRank
+                    end
                 end
-                rolled = entry.suffix
-                local visible = self:VisibleSlotRank(entry)
-                if visible then
-                    return visible
-                end
-                if level >= (entry.minLevel or 1) and level <= (entry.maxLevel or level) then
-                    return entry.curatedRank
+                local near = data.NearestRankedEntry and data:NearestRankedEntry(link, itemId, suffix)
+                local off = near and data.OffLevelRankPhrase and data:OffLevelRankPhrase(near, suffix)
+                if off then
+                    return off
                 end
                 return nil
             end)
+            if type(probed) == "number" then
+                rank = probed
+            elseif type(probed) == "string" then
+                phrase = probed
+            end
         end
         if rank then
             if suffix and rolled and rolled:lower() ~= suffix:lower() then
@@ -19658,6 +19950,8 @@ function GQ.Log:OtherSpecRankLines(link, baseEntry)
             else
                 lines[#lines + 1] = string.format(L["%s: Rank #%d for your level"], label, rank)
             end
+        elseif phrase then
+            lines[#lines + 1] = "|cffd9bf73" .. string.format(L["%s: %s"], label, phrase) .. "|r"
         elseif spec ~= current and spec ~= currentRule then
             lines[#lines + 1] = "|cff9d9d9d" .. string.format(L["%s: Not ranked for your level"], label) .. "|r"
         end

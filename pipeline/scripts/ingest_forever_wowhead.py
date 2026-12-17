@@ -13,6 +13,12 @@ addon, with GQ_NO_GUIDES=1):
 
   python pipeline/scripts/rescore_hunter_shaman.py SHAMAN
 
+Which Forever tooltip line becomes which stat key, and which lines stay
+unscored on purpose, is the table in docs/DATA_RULES.md ("Forever tooltip
+lines and the stat they become"). "Your spells pierce N Magical Resistances"
+is spellPen. A new wording goes into PATS here and into ParseTooltipStatLine
+in GearQuest/Compare.lua in the same change.
+
 If a new item is wearable gear on an enchantable slot, `GearQuest/Enchant.lua`
 must already cover that slot at the item's level. After ingest and rescore run
 `python scripts/ci/check_enchants.py` before you commit.
@@ -92,6 +98,8 @@ PATS = [
     # Both halves. Healers score the healing; damage casters score the damage.
     # Do not collapse this sentence into spell power alone.
     (r"Increases damage and healing done by magical spells and effects by up to (\d+)", "both"),
+    # Royal Seal of Eldre'Thalas. The demon bonus after it is not scored.
+    (r"Increases spell damage and healing by up to (\d+)", "both"),
     (r"Increases healing done by up to (\d+) and damage done by up to (\d+) for all magical spells", "heal_sp"),
     (r"Increases attack power by (\d+) in Cat, Bear, Dire Bear, and Moonkin forms only", "feralAp"),
     (r"Increases melee and ranged attack power by (\d+)", "ap"),
@@ -102,17 +110,25 @@ PATS = [
     (r"^\+(\d+) Attack Power in Cat, Bear,? (?:and )?Dire Bear(?:,? and Moonkin)? forms only", "feralAp"),
     # Rune of the Guard Captain: "Equip: +14 Attack Power. This effect is tripled ..."
     (r"^\+(\d+) Attack Power\b(?! against| in )", "ap"),
-    (r"Restores (\d+) mana per 5 sec", "mp5"),
+    # Enriched Seal prints "Mana". The first number is the base regen; the
+    # second sentence is only in some areas.
+    (r"Restores (\d+) [Mm]ana per 5 sec", "mp5"),
     (r"Increases damage done by (Shadow|Fire|Frost|Nature|Arcane|Holy) spells and effects by up to (\d+)", "spSchoolNamed"),
     (r"Increases the block value of your shield by (\d+)", "blockValue"),
     (r"Your attacks ignore (\d+) of your opponent's armor", "armorPen"),
     (r"Increases your spell penetration by (\d+)", "spellPen"),
-    (r"Restores (\d+) health per 5 sec", "hp5"),
+    (r"Your spells pierce (\d+) Magical Resistances?", "spellPen"),
+    (r"Decreases the magical resistances of your spell targets by (\d+)", "spellPen"),
+    (r"Restores (\d+) [Hh]ealth per 5 sec", "hp5"),
     (r"Increas(?:es|ed) Feral Combat \+(\d+)", "feralCombat"),
     (r"Increased Defense \+(\d+)", "defense"),
     (r"Increases (?:your )?defense(?: skill)? by (\d+)", "defense"),
 ]
 PATS = [(re.compile(p), k) for p, k in PATS]
+RESIST_KEYS = {
+    "Arcane": "resArcane", "Fire": "resFire", "Frost": "resFrost",
+    "Nature": "resNature", "Shadow": "resShadow",
+}
 rx_tag = re.compile(r"<[^>]+>")
 SKIP_NAME = re.compile(r"\(DNT\)|\AHidden |\AMonster ", re.I)
 # Not hunt gear. The chisel is a Jewelcrafting tool. The shield is a creature model.
@@ -157,11 +173,18 @@ def parse_tooltip(t):
     if m:
         o["tipClass"], o["tipSub"] = int(m.group(1)), int(m.group(2))
 
-    for sid, val in re.findall(r"<!--stat(\d+)-->\+?(-?\d+)", t):
+    # The item-set block lists "(N) Set" bonuses. Those are not this piece.
+    # Stat comments and Equip spans after the set link used to land on the item.
+    cut = re.search(r'<a href="/[^"]*item-set=(\d+)', t)
+    if cut:
+        o["itemset"] = int(cut.group(1))
+    gear = t[:cut.start()] if cut else t
+
+    for sid, val in re.findall(r"<!--stat(\d+)-->\+?(-?\d+)", gear):
         k = MOD.get(int(sid))
         if k:
             add(k, int(val))
-    for sid, val in re.findall(r"<!--rtg(\d+)-->\+?(-?\d+)", t):
+    for sid, val in re.findall(r"<!--rtg(\d+)-->\+?(-?\d+)", gear):
         sid = int(sid)
         k = MOD.get(sid)
         if k:
@@ -170,16 +193,27 @@ def parse_tooltip(t):
             UNKNOWN_RTG[sid] = UNKNOWN_RTG.get(sid, 0) + 1
 
     # Newer Forever tooltips write <span id="useText1" class="q2">Equip:.
-    for m in re.finditer(r'<span[^>]*\bclass="q2"[^>]*>Equip:(.*?)</span>', t, re.S):
+    for m in re.finditer(r'<span[^>]*\bclass="q2"[^>]*>Equip:(.*?)</span>', gear, re.S):
         raw = m.group(1)
         # Forever prints "by 1%". The rtg comment is the old rating (14 = 1%
         # crit, 10 = 1% hit, 12 = 1% dodge). The percent is the stored stat.
         visible = plain(raw)
-        # Girdle of Living Granite: "... while in Mountainous areas." works
-        # only in that terrain. "This effect is doubled in Forest areas" keeps
-        # the first sentence, which is always on.
-        if re.search(r"\bwhile in\b[^.]*\bareas?\b", visible, re.I):
+        # Girdle of Living Granite: "... while in Mountainous areas." and
+        # Sporebloom Bracers: "Restores 30 Health per 5 sec in Swamp areas."
+        # work only in that terrain. Enriched Seal keeps its first sentence,
+        # which is always on, and drops "an additional 10 ... in Forest areas".
+        sentences = [s for s in re.split(r"(?<=\.)\s+", visible.strip()) if s]
+        always = [s for s in sentences if not re.search(r"\bin\b[^.]*\bareas?\b", s, re.I)]
+        if not always:
             o["flags"].append("unscored:" + visible.strip()[:70])
+            continue
+        if len(always) < len(sentences):
+            visible = " ".join(always)
+            if "<!--rtg" not in raw:
+                raw = visible
+        # "for 9 sec" is a proc. Sang'thraze's parry rating was stored as
+        # a permanent parry and ranked first on every protection list.
+        if re.search(r"\bfor \d+\s*sec\b", visible, re.I):
             continue
         percent_key = None
         percent_value = None
@@ -256,12 +290,8 @@ def parse_tooltip(t):
 
     # Forever green stats: Spell Power (both), Damage Done (spell dmg only),
     # Healing Done (heal only). Rating comments are preferred; text is fallback.
-    # The item-set block lists the set bonuses ("(4) Set : +24 Attack Power.").
-    # Those are not this piece's stats.
-    cut = re.search(r'<a href="/[^"]*item-set=(\d+)', t)
-    if cut:
-        o["itemset"] = int(cut.group(1))
-    text = plain(t[:cut.start()] if cut else t)
+    # gear already stops at the item-set link.
+    text = plain(gear)
     for amt in re.findall(r"\+(\d+) Spell Power", text):
         if "sp" not in o["stats"]:
             add("sp", int(amt))
@@ -287,9 +317,16 @@ def parse_tooltip(t):
     for amt in re.findall(r"\+(\d+) Attack Power against [A-Za-z]+", text):
         if "apVs" not in o["stats"]:
             add("apVs", int(amt))
-    for amt in re.findall(r"\+(\d+) (?:Arcane|Fire|Frost|Nature|Shadow) Resistance", text):
-        if "resist" not in o["stats"]:
-            add("resist", int(amt))
+    # Each school is its own stat, the same five Pawn prices. "+5 All
+    # Resistances" is five points in each school.
+    if not any(k in o["stats"] for k in RESIST_KEYS.values()):
+        for amt, school in re.findall(r"\+(\d+) (Arcane|Fire|Frost|Nature|Shadow) Resistance", text):
+            add(RESIST_KEYS[school], int(amt))
+        all_resist = (re.findall(r"\+(\d+) (?:to )?All Resistances", text)
+                      or re.findall(r"Increases all Resistances by (\d+)", text))
+        for amt in all_resist:
+            for key in RESIST_KEYS.values():
+                add(key, int(amt))
     for prof, rank in re.findall(
         r"Requires (Alchemy|Blacksmithing|Engineering|Enchanting|Tailoring|Leatherworking) \((\d+)\)",
         text,
@@ -299,7 +336,7 @@ def parse_tooltip(t):
     eff = []
     for m in re.finditer(
         r'<span[^>]*class="q2"[^>]*>((?:Equip|Use|Chance on hit):.*?)</span>',
-        t,
+        gear,
         re.S,
     ):
         line = plain(m.group(1)).strip()
@@ -309,6 +346,15 @@ def parse_tooltip(t):
         o["effects"] = eff
     proclike = re.compile(r"Chance on hit|^Use:|chance to|Equip: Chance|Proc chance", re.I)
     o["procs"] = [e for e in eff if proclike.search(e)]
+    # A timed parry or dodge proc carries a rating comment. That rating is
+    # not a permanent stat. Sang'thraze stored parry 20 from "2% for 9 sec".
+    effect_blob = " ".join(o.get("effects") or []).lower()
+    proc_blob = " ".join(o.get("procs") or []).lower()
+    for stat, word in (("parry", "parry"), ("dodge", "dodge")):
+        timed_rx = rf"chance to {word} (?:an attack|attacks) by [\d.]+% for \d+ sec"
+        perm_rx = rf"equip: increases your chance to {word} an attack by [\d.]+%(?!\s+for)"
+        if re.search(timed_rx, proc_blob) and not re.search(perm_rx, effect_blob):
+            o["stats"].pop(stat, None)
     o["_effectDriven"] = bool(o["procs"]) and sum(
         v for k, v in o["stats"].items() if k not in ("armor", "block")
     ) <= 40
@@ -867,6 +913,8 @@ def merge_places(old, new):
 
 
 def main():
+    from hunt_revisions import lock as revision_lock
+
     if not os.path.exists(INDEX):
         sys.exit(f"missing {INDEX} — run node scripts/scrape-forever-wowhead-items.mjs --index")
     if not os.path.exists(TIPS):
@@ -943,6 +991,9 @@ def main():
             sources[key] = merge_places(old_src, new_src)
             moved_sources += 1
             coord_ids.append(iid)
+        pinned_text = revision_lock(int(iid)).get("instructions")
+        if pinned_text and sources.get(key) is not None:
+            sources[key]["instructions"] = pinned_text
         if iid not in pool_set:
             pool.append(iid)
             pool_set.add(iid)

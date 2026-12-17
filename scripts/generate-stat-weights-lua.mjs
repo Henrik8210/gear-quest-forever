@@ -242,6 +242,7 @@ const SCORING_LABELS = {
   crit: "Critical strike",
   haste: "Haste",
   expertise: "Expertise",
+  spellPen: "Spell piercing",
   armor: "Armor",
   health: "Health",
   hp5: "Health per 5",
@@ -252,7 +253,11 @@ const SCORING_LABELS = {
   parry: "Parry",
   blockRating: "Block",
   blockValue: "Block value",
-  resist: "Resistance",
+  resFire: "Fire resistance",
+  resNature: "Nature resistance",
+  resFrost: "Frost resistance",
+  resShadow: "Shadow resistance",
+  resArcane: "Arcane resistance",
 };
 
 const pipelineWeightsPath = path.join(root, "pipeline", "data", "weights.json");

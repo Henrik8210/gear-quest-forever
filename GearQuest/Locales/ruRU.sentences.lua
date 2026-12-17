@@ -541,4 +541,5 @@ for k, v in pairs({
     ["The last quest, 'The Journey Has Just Begun', teaches the Onyxia Scale Cloak recipe to leatherworkers."] = "Последнее задание, «Все еще только начинается!», обучает кожевников выкройке плаща из чешуи Ониксии.",
     ["Alliance: Marshal Maxwell in the Burning Steppes sends you to slay General Drakkisath in Blackrock Spire."] = "Альянс: маршал Максвелл в Пылающих степях отправляет вас убить генерала Драккисата на Вершине Черной горы.",
     ["Horde: Thrall in Orgrimmar sends you to slay Warchief Rend Blackhand in Blackrock Spire and bring back his head."] = "Орда: Тралл в Оргриммаре отправляет вас убить вождя Ренда Чернорука на Вершине Черной горы и принести его голову.",
+    ["This effect is tripled in Forest and Grassland areas."] = "Этот эффект утраивается в лесах и на лугах.",
 }) do sentences[k] = v end

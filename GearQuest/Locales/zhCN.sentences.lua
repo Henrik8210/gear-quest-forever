@@ -541,4 +541,5 @@ for k, v in pairs({
     ["The last quest, 'The Journey Has Just Begun', teaches the Onyxia Scale Cloak recipe to leatherworkers."] = "最后一个任务“一切才刚刚开始”会教给制皮师奥妮克希亚鳞片披风的图样。",
     ["Alliance: Marshal Maxwell in the Burning Steppes sends you to slay General Drakkisath in Blackrock Spire."] = "联盟：燃烧平原的麦克斯韦尔元帅派你去黑石塔杀死达基萨斯将军。",
     ["Horde: Thrall in Orgrimmar sends you to slay Warchief Rend Blackhand in Blackrock Spire and bring back his head."] = "部落：奥格瑞玛的萨尔派你去黑石塔杀死大酋长雷德·黑手，并带回他的头颅。",
+    ["This effect is tripled in Forest and Grassland areas."] = "此效果在森林和草原地区变为三倍。",
 }) do sentences[k] = v end

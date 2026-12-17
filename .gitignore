@@ -11,7 +11,7 @@ Desktop.ini
 .cursor/mcp.json
 # Google Sheets OAuth (GearQuest stat-weight sync)
 scripts/.google/client_secret.json
-scripts/.google/authorized_user.json
+scripts/.google/authorized_user*.json
 .vscode/
 node_modules/
 scripts/output/

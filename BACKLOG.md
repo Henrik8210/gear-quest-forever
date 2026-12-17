@@ -28,9 +28,49 @@ The custom spec editor has Import stat weights from Pawn. The button stays hidde
 
 Still later: copy the current spec's weights back out, and a Forever Leveling BiS string in either direction.
 
-## Hit cap
+## Stat caps
 
-Reported in the shaman channel. Every class should be able to stop valuing hit once that spec's hit cap is reached. Not in this pass.
+Reported in the shaman channel, then by Svježi (who opened a #feature-ideas thread for it) and Marius in December 2026. A stat stops being worth anything once that spec reaches its cap, and the scorer keeps paying for it. Hit at 8% for melee and the spell hit cap for casters are the first cases. Svježi and Marius both see hit recommended past 8%. Every class should be able to stop valuing a capped stat. The hunt rank is scored without the character's gear, so a cap needs the worn total as well as the weight. Not in this pass.
+
+## Named boss drops stored as unobtainable
+
+Reported by Hannah (hannah_gbs) on 16 Dec 2026 in #missing-or-wrong-items. Obsidian Bauble (18316) says "GearQuest is not scoring this item" for a warlock. It drops from Pusillin in Dire Maul East. The live tooltip is +9 Intellect, 0.5% crit, and up to 15 damage and healing, Requires Level 53. The stored row is the old 7 intellect and 19 spell power.
+
+The cause is `sources.json`. Six boss drops with a named dungeon boss are `obtainable: false` with `excludedBecause` "no obtain path found in the world database", so the scorer never sees them:
+
+- Obsidian Bauble (18316) and Demonheart Spaulders (18320), Pusillin, Dire Maul.
+- Rockfist (11743), Phalanx, Blackrock Depths.
+- Incendic Bracers (11768), Lord Incendius, Blackrock Depths.
+- Heart of the Scale (13164), Overlord Wyrmthalak, Blackrock Spire.
+- Mutilator (12469), Dustwraith, Zul'Farrak.
+
+Each one needs its Wowhead Forever page read (one page at a time, 12 seconds apart), the live tooltip written, the source, zone, and dungeon entrance pin filled, a `hunt_revisions.json` row (Hannah for 18316, Henrik for the rest), then a rescore of every class that can wear it. Not in v1.5.0, because it needs a rescore of most classes.
+
+## Melee hunter spec
+
+Ven posted wowsims weights for a melee hunter in December 2026 and suggests expertise around 5.15. _GodFroa asked why Felstriker ranks low for a hunter. Every hunter spec prices melee weapon DPS at 0.05 and strength at 0 except Survival, so a melee build has no list of its own. A fourth hunter spec, the way Shockadin is a fourth paladin spec, would need its own row in `weights.json`, a sheet tab column, a weapon style, and a rescore. Later.
+
+## Weapon pairings that respect removed hunts
+
+Pifto (pifto), 16 Dec 2026, #feature-ideas thread "Filter item pairings to respect removed items". A caster's one-hander is ranked with the best off hand in the band. When the player removes that off hand (Shockadin removing a spell power shield), the pairing should be scored again without it, which could put a two-hander back at rank 1. Today the pairing is fixed when the band is scored, and removing a hunt only hides the row. Later.
+
+## Extra-attack procs
+
+Thrayne thinks Thrash Blade is the best Protection warrior weapon until 60. Its only bonus is a chance on hit for an extra attack, and the scorer leaves extra-attack procs unscored, so it ranks on DPS alone. Scoring it needs a proc rate and a weight that fits beside the weapon DPS weight. Later.
+
+## "Only show the top 5 item slots"
+
+PUG asked for this in December 2026. It is not clear whether that means five hunts per slot (Hunts per gear slot already goes from 3 to 10) or only the five slots with the biggest upgrades. Ask before building it.
+
+## Unscored Forever stat lines
+
+Some Forever tooltip lines are stored as `unscored:` flags and have no weight, so an item that carries one ranks without it. Henrik chose to leave them out in December 2026, during the spell piercing pass, and pick them up later:
+
+- Weapon skill, such as `Increased Axes +5` (rating ids 90 to 103). It is worth the most to a melee spec below its weapon skill cap and needs a weight per weapon type.
+- `+N Weapon Damage` (rating id 83). It adds to each swing, so it is worth more on a slow weapon.
+- Spell damage against a creature type, such as `Increases damage done to Undead by magical spells and effects by up to N` (rating ids 133 to 139). Attack power against a creature type is already scored at a third of attack power (`apVs`). This would be the caster half of that.
+
+Each one is a new key in `weights.json`, a row on every class tab of the sheet, a pattern in `parse_tooltip` and in `ParseTooltipStatLine`, a label in every locale, and a rescore. The table in `docs/DATA_RULES.md` ("Forever tooltip lines and the stat they become") lists them as unscored until then.
 
 ## Tooltip specs the player chooses
 

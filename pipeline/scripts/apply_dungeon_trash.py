@@ -56,6 +56,7 @@ TRASH = {
     "Ironbark Protector",
     "Obsidian Nullifier",
     "Petrified Treant",
+    "Primeval Elemental",
     "Phase Lasher",
     "Rage Talon Dragonspawn",
     "Rage Talon Fire Tongue",

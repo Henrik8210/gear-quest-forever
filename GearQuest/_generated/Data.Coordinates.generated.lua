@@ -8964,4 +8964,6 @@ GQ.Data.coordinates = {
     [279250]={note="entrance to dungeon or raid",more=true,spots={{map="Mount Hyjal",mapId=2482,x=70.0,y=62.0},{map="Winterspring",mapId=1452,x=49.8,y=47.2},{map="Mount Hyjal",mapId=2482,x=85.0,y=33.0}}},
     [279263]={note="entrance to dungeon or raid",more=true,spots={{map="Mount Hyjal",mapId=2482,x=70.0,y=62.0},{map="Winterspring",mapId=1452,x=49.8,y=47.2},{map="Mount Hyjal",mapId=2482,x=85.0,y=33.0}}},
     [279264]={note="entrance to dungeon or raid",more=true,spots={{map="Mount Hyjal",mapId=2482,x=70.0,y=62.0},{map="Winterspring",mapId=1452,x=49.8,y=47.2},{map="Mount Hyjal",mapId=2482,x=85.0,y=33.0}}},
+    [274612]={note="entrance to dungeon or raid",spots={{map="Stranglethorn Vale",mapId=1434,x=21.0,y=27.7}}},
+    [274615]={note="entrance to dungeon or raid",spots={{map="Stranglethorn Vale",mapId=1434,x=21.0,y=27.7}}},
 }

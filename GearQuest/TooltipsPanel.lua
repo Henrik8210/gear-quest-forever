@@ -1714,7 +1714,9 @@ function GQ.Log:RefreshTooltipsPanelPreview()
                 end
             end
         end
-        rlines[#rlines + 1] = "|cff9d9d9d" .. string.format(L["%s: Not ranked for your level"], specName) .. "|r"
+        if settings.showGearScore ~= false then
+            rlines[#rlines + 1] = "|cff9d9d9d" .. string.format(L["%s: Not ranked for your level"], specName) .. "|r"
+        end
         if settings.showOtherSpecRanks ~= false then
             if paint.other then
                 for i = 1, #paint.other do

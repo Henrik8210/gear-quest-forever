@@ -276,6 +276,27 @@ def lua(v):
         s=s.replace(a,b)
     return '"'+s+'"'
 
+# Same key as score.hunt_name_key. A dungeon-set quest piece and its Forever
+# spec copy share a name. When the stats differ, both ship (Beastmaster's Cap
+# 22013 and 226887). Identical stats still collapse (the belt).
+DUNGEON_SET_QUESTS = {
+    "An Earnest Proposition",
+    "Just Compensation",
+    "Anthion's Parting Words",
+    "Saving the Best for Last",
+}
+
+def pick_name_key(p):
+    name = p.get("name")
+    it = items.get(str(p.get("id"))) or {}
+    if not it.get("itemset"):
+        return name
+    s = srcs.get(str(p.get("id"))) or {}
+    if (s.get("questName") or "") not in DUNGEON_SET_QUESTS:
+        return name
+    st = it.get("stats") or {}
+    return (name, tuple(sorted((k, st[k]) for k in st)))
+
 def unique_picks(picks, n=3):
     seen=set(); out=[]
     for p in picks:
@@ -285,6 +306,7 @@ def unique_picks(picks, n=3):
         lname=(name or "").lower()
         if "test copy" in lname or "animation as" in lname:
             continue
+        name=pick_name_key(p)
         if name in seen:
             continue
         seen.add(name)
@@ -334,8 +356,23 @@ def build_facts(used):
                 for row in reps
             ) + "}")
         if LORE.get(str(iid)): kv.append(f'lore={lua(LORE[str(iid)])}')
-        pr=(it.get("procs") or [])
-        if pr: kv.append(f'proc={lua(pr[0][:180])}')
+        pr = []
+        seen_proc = set()
+        for line in (it.get("procs") or []):
+            if line and line not in seen_proc:
+                pr.append(line)
+                seen_proc.add(line)
+        # A damage-and-healing Equip line is scored, and it is not a proc.
+        # The parchment's "Why it's good" line is the proc text, so the
+        # sentence has to ride along. Cleansed Vilebranch Icon is the case.
+        for line in (it.get("effects") or []):
+            if not line or line in seen_proc:
+                continue
+            if "damage and healing" in line.lower():
+                pr.append(line)
+                seen_proc.add(line)
+        if pr:
+            kv.append(f'proc={lua(" ".join(pr)[:400])}')
         extra=[]
         if it.get("quality") is not None: extra.append(f'quality={int(it["quality"])}')
         if it.get("ilvl"): extra.append(f'ilvl={int(it["ilvl"])}')
@@ -363,7 +400,7 @@ for sp,blob in gen.items():
         primary=pool if b.get("guideList") else unique_picks(pool, 3)
         band_picks=primary
         seen_ids={p["id"] for p in band_picks}
-        seen_names={p.get("name") for p in band_picks}
+        seen_names={pick_name_key(p) for p in band_picks}
         for p in b["picks"]:
             if season1_epic_pick(p) or pvp_pick_side(p) not in (None, b.get("faction")):
                 continue
@@ -371,9 +408,9 @@ for sp,blob in gen.items():
             # Cap is both 22005 and 226829. The page id still ships.
             if p["id"] in FOREVER_MISSING or p["id"] in seen_ids:
                 continue
-            if p.get("name") in seen_names and not p.get("guidePlace"):
+            if pick_name_key(p) in seen_names and not p.get("guidePlace"):
                 continue
-            seen_ids.add(p["id"]); seen_names.add(p.get("name"))
+            seen_ids.add(p["id"]); seen_names.add(pick_name_key(p))
             band_picks.append(p)
         for p in band_picks:
             allused.add(p["id"])

@@ -9,6 +9,7 @@ GQ.Data.dropFaction = {
     [5624] = "Horde",
     [279507] = "Alliance",
     [282710] = "Horde",
+    [284403] = "Horde",
     [285346] = "Horde",
     [285347] = "Horde",
     [285348] = "Horde",

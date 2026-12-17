@@ -28,8 +28,9 @@ NAME_RX=[
  (r"^\+(\d+) mana every 5 sec\.$","mp5"),
  (r"^\+(\d+) health every 5 sec\.$","hp5"),
  (r"^\+(\d+) Damage$","wpnDmg"),
- (r"^\+(\d+) (?:Arcane|Shadow|Fire|Frost|Nature) Resistance$","resist"),
- (r"^\+(\d+) Resist Shadow$","resist"),
+ (r"^\+(\d+) Arcane Resistance$","resArcane"), (r"^\+(\d+) Shadow Resistance$","resShadow"),
+ (r"^\+(\d+) Fire Resistance$","resFire"), (r"^\+(\d+) Frost Resistance$","resFrost"),
+ (r"^\+(\d+) Nature Resistance$","resNature"), (r"^\+(\d+) Resist Shadow$","resShadow"),
  (r"^\+(\d+) (?:Two-Handed )?(?:Sword|Mace|Axe|Ase|Dagger|Gun|Bow) Skill$","wpnSkill"),
  (r"^\+(\d+) Beast Slaying$","beastSlaying"),
 ]
@@ -72,7 +73,9 @@ def resolve(eid,alloc,factor):
                 elif "Healing" in nm:            key="heal"
                 elif "Mana Per 5" in nm:         key="mp5"
                 elif "Health per 5" in nm:       key="hp5"
-                elif "Resistance" in nm:         key="resist"
+                elif "Resistance" in nm:
+                    school=re.search(r"(Arcane|Fire|Nature|Frost|Shadow) Resistance",nm)
+                    key=("res"+school.group(1)) if school else None
                 elif "Intellect" in nm:          key="int"
                 elif "Armor" in nm:              key="armor"
                 if key and val: out[key]=out.get(key,0)+val

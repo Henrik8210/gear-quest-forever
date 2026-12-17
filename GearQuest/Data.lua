@@ -2528,21 +2528,15 @@ function GQ.Data:QuestTitleKey(name)
     return name
 end
 
-function GQ.Data:CompletedQuestMarks()
-    if self._doneQuestTitles and self._doneQuestIds then
-        return self._doneQuestIds, self._doneQuestTitles
-    end
+-- Titles are looked up a few dozen at a time. The id set is ready on the
+-- first call. A turn-in must not ask the client for every completed title
+-- on the same frame as the quest window.
+local COMPLETED_TITLE_BATCH = 40
+
+function GQ.Data:BeginCompletedQuestMarks()
     local ids = {}
-    local titles = {}
-    local resolved = 0
+    local list = {}
     local count = 0
-    local function addTitle(title)
-        local key = self:QuestTitleKey(title)
-        if key then
-            titles[key] = true
-            resolved = resolved + 1
-        end
-    end
     local function addId(id)
         id = tonumber(id)
         if not id or ids[id] then
@@ -2550,20 +2544,15 @@ function GQ.Data:CompletedQuestMarks()
         end
         ids[id] = true
         count = count + 1
-        if C_QuestLog and C_QuestLog.GetTitleForQuestID then
-            local ok, title = pcall(C_QuestLog.GetTitleForQuestID, id)
-            if ok then
-                addTitle(title)
-            end
-        end
+        list[count] = id
     end
     local listed = false
     if C_QuestLog and C_QuestLog.GetAllCompletedQuestIDs then
-        local ok, list = pcall(C_QuestLog.GetAllCompletedQuestIDs)
-        if ok and type(list) == "table" and #list > 0 then
+        local ok, listedIds = pcall(C_QuestLog.GetAllCompletedQuestIDs)
+        if ok and type(listedIds) == "table" and #listedIds > 0 then
             listed = true
-            for i = 1, #list do
-                addId(list[i])
+            for i = 1, #listedIds do
+                addId(listedIds[i])
             end
         end
     end
@@ -2578,10 +2567,81 @@ function GQ.Data:CompletedQuestMarks()
         end
     end
     self._doneQuestIds = ids
-    self._doneQuestTitles = titles
+    self._doneQuestTitles = {}
     self._doneQuestCount = count
-    self._doneQuestTitlesWeak = (count > 0 and resolved == 0) or nil
-    return ids, titles
+    self._doneQuestTitlesWeak = nil
+    self._doneQuestBuild = { list = list, index = 1, resolved = 0 }
+    self:ScheduleCompletedQuestTitles()
+end
+
+function GQ.Data:ScheduleCompletedQuestTitles()
+    if self._doneQuestTitleStep then
+        return
+    end
+    local build = self._doneQuestBuild
+    if not build then
+        return
+    end
+    self._doneQuestTitleStep = true
+    local function step()
+        self._doneQuestTitleStep = nil
+        local current = self._doneQuestBuild
+        if not current or current ~= build then
+            return
+        end
+        local titles = self._doneQuestTitles
+        if not titles then
+            self._doneQuestBuild = nil
+            return
+        end
+        local pending = current.list
+        local i = current.index
+        local n = 0
+        while i <= #pending and n < COMPLETED_TITLE_BATCH do
+            local id = pending[i]
+            i = i + 1
+            n = n + 1
+            if C_QuestLog and C_QuestLog.GetTitleForQuestID then
+                local ok, title = pcall(C_QuestLog.GetTitleForQuestID, id)
+                if ok and title then
+                    local key = self:QuestTitleKey(title)
+                    if key then
+                        titles[key] = true
+                        current.resolved = current.resolved + 1
+                    end
+                end
+            end
+        end
+        current.index = i
+        if i <= #pending then
+            self:ScheduleCompletedQuestTitles()
+            return
+        end
+        self._doneQuestBuild = nil
+        local count = self._doneQuestCount or 0
+        self._doneQuestTitlesWeak = (count > 0 and current.resolved == 0) or nil
+        -- Rows painted while the titles were loading read a quest matched by
+        -- name as still open. Paint once more now that the titles are known.
+        local log = GQ.Log
+        if current.resolved > 0 and log and log.frame and log.frame:IsShown() and log.ScheduleListRefresh then
+            log:ScheduleListRefresh(true)
+        end
+    end
+    if C_Timer and C_Timer.After then
+        C_Timer.After(0, step)
+    else
+        step()
+    end
+end
+
+function GQ.Data:CompletedQuestMarks()
+    if self._doneQuestTitles and self._doneQuestIds and not self._doneQuestBuild then
+        return self._doneQuestIds, self._doneQuestTitles
+    end
+    if not self._doneQuestBuild then
+        self:BeginCompletedQuestMarks()
+    end
+    return self._doneQuestIds, self._doneQuestTitles
 end
 
 function GQ.Data:QuestTitleDone(name, titles)
@@ -2671,10 +2731,24 @@ function GQ.Data:NoteCompletedQuestChange(log)
     end
     self._doneQuestIds = nil
     self._doneQuestTitles = nil
-    if log and log.frame and log.frame:IsShown() and log.Refresh and not log._questRefresh then
+    self._doneQuestBuild = nil
+    -- The list rebuild and the completed-quest titles wait for later frames.
+    -- A turn-in already shares the frame with the quest window.
+    if log and log.frame and log.frame:IsShown() and not log._questRefresh then
         log._questRefresh = true
-        log:Refresh()
-        log._questRefresh = nil
+        local function release()
+            log._questRefresh = nil
+        end
+        if log.ScheduleListRefresh then
+            log:ScheduleListRefresh(true)
+        elseif log.Refresh then
+            log:Refresh()
+        end
+        if C_Timer and C_Timer.After then
+            C_Timer.After(0.2, release)
+        else
+            release()
+        end
     end
 end
 
@@ -3836,6 +3910,7 @@ function GQ.Data:RefreshPendingTooltip(tooltip, entry, forceFallback)
     tooltip.gqItemInfoRefreshing = true
     tooltip.gqSkipScoreHook = true
     tooltip.gqScoreLineAdded = nil
+    tooltip.gqSpecRankItem = nil
     tooltip.gqEnchantAdded = nil
     if forceFallback then
         if entry.itemId then
@@ -4243,6 +4318,7 @@ function GQ.Data:ShowEntryItemTooltip(tooltip, owner, entry, anchor, ...)
 
     tooltip.gqSkipScoreHook = true
     tooltip.gqScoreLineAdded = nil
+    tooltip.gqSpecRankItem = nil
     tooltip.gqEnchantAdded = nil
     tooltip:SetOwner(owner, anchor or "ANCHOR_RIGHT", ...)
     self:PopulateEntryItemTooltip(tooltip, entry)
@@ -6511,7 +6587,7 @@ function GQ.Data:GearScoreTooltipLine(entry)
         if cached == false then
             return nil
         end
-        return cached.line, cached.note
+        return cached.line, cached.note, cached.rank
     end
     local visibleRank = GQ.Log and GQ.Log.VisibleSlotRank and GQ.Log:VisibleSlotRank(entry)
     local level = GQ.GetEffectiveLevel and GQ:GetEffectiveLevel() or 1
@@ -6522,7 +6598,7 @@ function GQ.Data:GearScoreTooltipLine(entry)
     elseif inBand and entry.curatedRank then
         rankText = string.format(L["Rank #%d for your level"], entry.curatedRank)
     else
-        rankText = nil
+        rankText = self:OffLevelRankPhrase(entry, entry.suffix)
     end
     local specName
     if GQ.Spec and GQ.GetEffectiveClass and GQ.GetEffectiveSpec then
@@ -6551,7 +6627,7 @@ function GQ.Data:GearScoreTooltipLine(entry)
     end
     local trail = (not simulating and ctx) and self:GearScoreTrail(entry, ctx) or ""
     local note
-    if entry.setPiece and entry.curatedRank == 1 and ctx and ctx.bestListScore
+    if inBand and entry.setPiece and entry.curatedRank == 1 and ctx and ctx.bestListScore
         and type(entry.pipelineScore) == "number"
         and entry.pipelineScore < ctx.bestListScore - 0.01 then
         note = "|cffd9bf73Rank 1 when you wear multiple pieces of this set.|r"
@@ -6567,10 +6643,11 @@ function GQ.Data:GearScoreTooltipLine(entry)
     else
         line = "|cffffd100" .. rankText .. "|r  " .. trail
     end
+    local hasRank = rankText ~= nil
     if ctx and ctx.lines and lineKey then
-        ctx.lines[lineKey] = line and { line = line, note = note } or false
+        ctx.lines[lineKey] = line and { line = line, note = note, rank = hasRank } or false
     end
-    return line, note
+    return line, note, hasRank
 end
 
 function GQ.Data:GearScoreTooltipEnabled()
@@ -6591,9 +6668,17 @@ function GQ.Data:AppendOtherSpecRanks(tooltip, link, entry)
     if not (link or entry) or not (GQ.Log and GQ.Log.OtherSpecRankLines) then
         return
     end
-    -- The spec on screen stays, including "Enhancement: Not ranked for your
-    -- level". The Tooltips page hides the specs that are not selected.
-    local currentLine = GQ.Log.CurrentSpecRankLine and GQ.Log:CurrentSpecRankLine(link, entry)
+    -- The spec on screen is named with its rank, or the grey line when it
+    -- has none. The score line above already says "<spec> (your selected
+    -- spec): Rank #N", so that spec is not repeated here when the score line
+    -- printed a rank for this item. GearQuest score on tooltips off hides
+    -- that line. The other checkbox hides the specs that are not selected.
+    local shownId = tooltip.gqSpecRankItem
+    local itemId = (entry and entry.itemId) or (link and self:ItemLinkToId(link))
+    local currentLine
+    if not (shownId and itemId and shownId == itemId) then
+        currentLine = GQ.Log.CurrentSpecRankLine and GQ.Log:CurrentSpecRankLine(link, entry)
+    end
     local lines
     if self:OtherSpecRanksEnabled() then
         local ok, result = pcall(GQ.Log.OtherSpecRankLines, GQ.Log, link, entry)
@@ -6645,9 +6730,9 @@ function GQ.Data:AppendGearScoreLine(tooltip, entry)
         return
     end
     local showScore = self:GearScoreTooltipEnabled()
-    local line, note
+    local line, note, hasRank
     if showScore then
-        line, note = self:GearScoreTooltipLine(entry)
+        line, note, hasRank = self:GearScoreTooltipLine(entry)
     end
     local enchant = GQ.Enchant and GQ.Enchant.Text and not tooltip.gqEnchantAdded and GQ.Enchant:Text(nil, entry)
     if not line and not enchant then
@@ -6668,7 +6753,105 @@ function GQ.Data:AppendGearScoreLine(tooltip, entry)
         if note then
             tooltip:AddLine(note, 1, 1, 1)
         end
+        if hasRank then
+            tooltip.gqSpecRankItem = entry.itemId
+        end
     end
+end
+
+-- The closest band for this class, spec, and faction when the current level
+-- is outside every band. Past the band, the level is the last one it was
+-- ranked. Before the band, the level is the first one it is ranked.
+function GQ.Data:NearestRankedEntry(link, itemId, forcedSuffix)
+    itemId = itemId or (link and self:ItemLinkToId(link))
+    if not itemId then
+        return nil
+    end
+    if forcedSuffix == "" then
+        forcedSuffix = nil
+    end
+    local level = GQ.GetEffectiveLevel and GQ:GetEffectiveLevel() or 1
+    local classFile = GQ.GetEffectiveClass and GQ:GetEffectiveClass()
+    local spec = GQ.GetEffectiveSpec and GQ:GetEffectiveSpec()
+    local faction = GQ.GetEffectiveFaction and GQ:GetEffectiveFaction()
+    local matched, plain, any = {}, {}, {}
+    for _, entry in ipairs(self:GetEntriesByItemId(itemId) or {}) do
+        if type(entry.pipelineScore) == "number" then
+            local classOk = not entry.classes or (classFile and entry.classes[classFile])
+            local specOk = not entry.specs or (spec and entry.specs[spec])
+            local sideOk = not entry.factions or (faction and entry.factions[faction])
+            if classOk and specOk and sideOk then
+                any[#any + 1] = entry
+                local rowSuffix = entry.suffix
+                local hasSuffix = rowSuffix and rowSuffix ~= ""
+                local suffixHit = false
+                if hasSuffix and forcedSuffix and rowSuffix:lower() == forcedSuffix:lower() then
+                    suffixHit = true
+                elseif hasSuffix and not forcedSuffix and link and self.EntrySuffixMatchesLink
+                    and self:EntrySuffixMatchesLink(entry, link) then
+                    suffixHit = true
+                end
+                if suffixHit then
+                    matched[#matched + 1] = entry
+                elseif not hasSuffix then
+                    plain[#plain + 1] = entry
+                end
+            end
+        end
+    end
+    local pool = #matched > 0 and matched or (#plain > 0 and plain or any)
+    local best, bestDist, bestRank
+    for i = 1, #pool do
+        local entry = pool[i]
+        local lo = entry.minLevel or 1
+        local hi = entry.maxLevel or lo
+        if level < lo or level > hi then
+            local dist = level > hi and (level - hi) or (lo - level)
+            local rank = entry.curatedRank or 99
+            if not best or dist < bestDist or (dist == bestDist and rank < bestRank) then
+                best = entry
+                bestDist = dist
+                bestRank = rank
+            end
+        end
+    end
+    return best
+end
+
+function GQ.Data:OffLevelRankPhrase(entry, wantSuffix)
+    if not entry then
+        return nil
+    end
+    if wantSuffix == "" then
+        wantSuffix = nil
+    end
+    local level = GQ.GetEffectiveLevel and GQ:GetEffectiveLevel() or 1
+    local lo = entry.minLevel or 1
+    local hi = entry.maxLevel or lo
+    if level >= lo and level <= hi then
+        return nil
+    end
+    local rank = entry.curatedRank
+    local rolled = entry.suffix
+    local other = rolled and rolled ~= ""
+        and (not wantSuffix or rolled:lower() ~= wantSuffix:lower())
+        and (L[rolled] or rolled)
+    if level > hi then
+        if rank and other then
+            return string.format(L["Rank #%d, last ranked at level %d (%s)"], rank, hi, other)
+        end
+        if rank then
+            return string.format(L["Rank #%d, last ranked at level %d"], rank, hi)
+        end
+        return string.format(L["Last ranked at level %d"], hi)
+    end
+    if rank and other then
+        return string.format(L["Rank #%d at level %d (%s)"], rank, lo, other)
+    end
+    if rank then
+        return string.format(L["Rank #%d at level %d"], rank, lo)
+    end
+    return string.format(L["Ranked at level %d"], lo)
 end
 
 function GQ.Data:EntryForItemLink(link)
@@ -6902,6 +7085,9 @@ function GQ.Data:AddGearScoreToItemTooltip(tooltip, explicitLink)
     end
     tooltip.gqScoreBusy = true
     local entry = self:EntryForItemLink(link)
+    if not entry then
+        entry = self:NearestRankedEntry(link)
+    end
     if not entry then
         local currentLine = GQ.Log and GQ.Log.CurrentSpecRankLine and GQ.Log:CurrentSpecRankLine(link, nil)
         local miss = not currentLine and self:GearScoreMissText(link)
@@ -7208,6 +7394,7 @@ function GQ.Data:NoteEquippedCompareTips(rows)
             -- are gone. Paint again when the GearQuest header is missing.
             if not self:TooltipShowsGearQuest(tip) then
                 tip.gqScoreLineAdded = nil
+                tip.gqSpecRankItem = nil
                 tip.gqGearQuestHeader = nil
                 tip.gqEnchantAdded = nil
                 tip.gqScoreBusy = nil
@@ -7258,6 +7445,7 @@ function GQ.Data:HookOneShoppingTip(tip)
     end)
     tip:HookScript("OnTooltipCleared", function(self)
         self.gqScoreLineAdded = nil
+        self.gqSpecRankItem = nil
         self.gqEnchantAdded = nil
         self.gqGearQuestHeader = nil
         self.gqCompareNoted = nil
@@ -7443,6 +7631,7 @@ function GQ.Data:HookItemScoreTooltips()
         tip.gqScoreClearHooked = true
         tip:HookScript("OnTooltipCleared", function(self)
             self.gqScoreLineAdded = nil
+            self.gqSpecRankItem = nil
             self.gqEnchantAdded = nil
             self.gqGearQuestHeader = nil
             self.gqCompareNoted = nil
@@ -8019,7 +8208,7 @@ end
 
 function GQ.Data:UsesTwoHandOnlyWeapons()
     local classFile = GQ.GetEffectiveClass and GQ:GetEffectiveClass()
-    local spec = GQ.GetEffectiveSpec and GQ:GetEffectiveSpec()
+    local spec = self:RuleSpec()
     return classFile == "SHAMAN" and spec == "enhancement"
 end
 
@@ -8083,7 +8272,7 @@ end
 
 function GQ.Data:UsesBothWeaponStyles()
     local classFile = GQ.GetEffectiveClass and GQ:GetEffectiveClass()
-    local spec = GQ.GetEffectiveSpec and GQ:GetEffectiveSpec()
+    local spec = self:RuleSpec()
     -- A staff or other two-hander and a one-hander are both worn, so the
     -- one-hander that pairs with the off-hand starts on beside the staff.
     if classFile == "SHAMAN" and (spec == "elemental" or spec == "restoration") then
@@ -8363,7 +8552,7 @@ end
 
 function GQ.Data:OffHandShowsShieldOrHeld()
     local classFile = GQ.GetEffectiveClass and GQ:GetEffectiveClass()
-    local spec = GQ.GetEffectiveSpec and GQ:GetEffectiveSpec()
+    local spec = self:RuleSpec()
     local shield = classFile and SHIELD_SPECS[classFile]
     if shield and spec and shield[spec] then
         return true

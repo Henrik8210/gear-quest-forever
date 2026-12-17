@@ -1,11 +1,20 @@
 /**
- * Scrape Wowhead Classic random-enchant tables for item IDs used in generated picks.
+ * Scrape Wowhead Classic random-enchant tables.
  * Cache: GearQuest/_generated/data/items_random.classic.json
+ *
+ * The default list is every item in generated picks with a suffix, plus one item
+ * per random-property group that no row in pipeline/data/items_random.json covers.
+ * Without the second half an item with no rows scores on its base stats, never
+ * reaches a list, and is never scraped.
+ *
+ * A 403 stops the pass. The cache keeps what was read.
  *
  * Usage:
  *   node scripts/scrape-classic-random-enchants.mjs
  *   node scripts/scrape-classic-random-enchants.mjs --ids 9640,6570
+ *   node scripts/scrape-classic-random-enchants.mjs --missing-only
  *   node scripts/scrape-classic-random-enchants.mjs --refresh
+ * Then: node scripts/convert-classic-random-to-pipeline.mjs --fill-missing
  */
 import fs from "fs";
 import path from "path";
@@ -18,20 +27,19 @@ const genDir = path.join(root, "GearQuest", "_generated");
 const cachePath = path.join(genDir, "data", "items_random.classic.json");
 
 const UA = "GearQuestForever-data/1.0";
-const DELAY_MS = Number(process.env.GQ_SCRAPE_DELAY_MS || 2000);
-const MAX_RETRIES = 4;
+const DELAY_MS = Number(process.env.GQ_SCRAPE_DELAY_MS || 12000);
+const pipelineDir = path.join(root, "pipeline", "data");
 
 function sleep(ms) {
   return new Promise((r) => setTimeout(r, ms));
 }
 
-async function fetchHtml(url, attempt = 0) {
+class Blocked extends Error {}
+
+async function fetchHtml(url) {
   const r = await fetch(url, { headers: { "User-Agent": UA } });
-  if (r.status === 403 && attempt < MAX_RETRIES) {
-    const wait = Math.min(60_000, DELAY_MS * (attempt + 2));
-    console.warn(`403 ${url} — retry ${attempt + 1}/${MAX_RETRIES} in ${wait}ms`);
-    await sleep(wait);
-    return fetchHtml(url, attempt + 1);
+  if (r.status === 403) {
+    throw new Blocked(`HTTP 403 for ${url}`);
   }
   if (!r.ok) {
     throw new Error(`HTTP ${r.status} for ${url}`);
@@ -50,6 +58,41 @@ function collectItemIdsFromGenerated() {
     }
   }
   return [...ids].sort((a, b) => a - b);
+}
+
+function readJson(p) {
+  return JSON.parse(fs.readFileSync(p, "utf8"));
+}
+
+// One item per random-property group that has no rows yet. Property tables
+// belong to the group, so one page covers every item in it. A group whose
+// member came back empty or without a Classic page tries the next member.
+function collectMissingGroupReps(cache) {
+  const items = readJson(path.join(pipelineDir, "items.json"));
+  const sources = readJson(path.join(pipelineDir, "sources.json"));
+  const rows = readJson(path.join(pipelineDir, "items_random.json"));
+  const pool = new Set(readJson(path.join(pipelineDir, "classic_item_ids.json")).map(Number));
+  const covered = new Set();
+  for (const [id, it] of Object.entries(items)) {
+    if (!it.randProp || it.randSuffix) continue;
+    if (rows[id]?.length || cache[id]?.enchants?.length) covered.add(it.randProp);
+  }
+  const reps = new Map();
+  const extra = [];
+  for (const [id, it] of Object.entries(items)) {
+    if (!it.randomEnchant || rows[id]?.length || cache[id]?.enchants?.length) continue;
+    if (!pool.has(Number(id)) || !sources[id]?.obtainable) continue;
+    const c = cache[id];
+    if (c?.empty || c?.noClassicPage) continue;
+    if (it.randProp && !it.randSuffix) {
+      if (covered.has(it.randProp)) continue;
+      const cur = reps.get(it.randProp);
+      if (cur == null || Number(id) < cur) reps.set(it.randProp, Number(id));
+    } else {
+      extra.push(Number(id));
+    }
+  }
+  return [...reps.values(), ...extra].sort((a, b) => a - b);
 }
 
 async function scrapeItem(id, era = "classic") {
@@ -81,6 +124,7 @@ const args = process.argv.slice(2);
 const refresh = args.includes("--refresh");
 const retry403 = args.includes("--retry-403");
 const reprobeEmpty = args.includes("--reprobe-empty");
+const missingOnly = args.includes("--missing-only");
 let idList = null;
 const idsArg = args.find((a) => a.startsWith("--ids="));
 if (idsArg) {
@@ -91,14 +135,20 @@ if (idsArg) {
     .filter(Boolean);
 }
 
-if (!idList) {
-  idList = collectItemIdsFromGenerated();
-}
-
 fs.mkdirSync(path.dirname(cachePath), { recursive: true });
 let cache = {};
 if (fs.existsSync(cachePath)) {
   cache = JSON.parse(fs.readFileSync(cachePath, "utf8"));
+}
+
+if (!idList) {
+  const missing = collectMissingGroupReps(cache);
+  console.log(`Groups and items with no suffix rows: ${missing.length}`);
+  idList = missingOnly ? missing : [...new Set([...collectItemIdsFromGenerated(), ...missing])].sort((a, b) => a - b);
+}
+if (args.includes("--list")) {
+  console.log(idList.join(","));
+  process.exit(0);
 }
 
 console.log(`Items to scrape (Classic): ${idList.length}; cache has ${Object.keys(cache).length}`);
@@ -145,6 +195,11 @@ for (let i = 0; i < idList.length; i++) {
       skip++;
     }
   } catch (e) {
+    if (e instanceof Blocked) {
+      fs.writeFileSync(cachePath, JSON.stringify(cache, null, 2));
+      console.error(`${e.message} - stopping. ok=${ok} skip=${skip} fail=${fail}`);
+      process.exit(2);
+    }
     console.error(`FAIL ${id}:`, e.message);
     const msg = String(e.message);
     if (!cache[key]?.enchants?.length) {

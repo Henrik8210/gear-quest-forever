@@ -68,7 +68,12 @@ LABEL = {
     "hp5": "Health per 5",
     "health": "Health",
     "mana": "Mana",
-    "resist": "Resistance",
+    "spellPen": "Spell Penetration",
+    "resFire": "Fire Resistance",
+    "resNature": "Nature Resistance",
+    "resFrost": "Frost Resistance",
+    "resShadow": "Shadow Resistance",
+    "resArcane": "Arcane Resistance",
     "sp_from_heal": "Healing as spell power",
 }
 

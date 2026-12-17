@@ -14,6 +14,7 @@ import argparse
 import json
 import re
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -142,7 +143,7 @@ def sync_class(ws, class_file: str, class_data: dict) -> list[str]:
         row = values[row_idx]
         while len(row) < col_max:
             row.append("")
-        if header_row <= row_idx + 1 < stat_end and len(row) > 1:
+        if header_row < row_idx + 1 <= stat_end and len(row) > 1:
             stat_key = row[1].strip()
             if stat_key:
                 for label, col in col_by_label.items():
@@ -180,6 +181,60 @@ def sync_class(ws, class_file: str, class_data: dict) -> list[str]:
     return updates
 
 
+RESIST_ROWS = [
+    ("Fire resistance", "resFire"),
+    ("Nature resistance", "resNature"),
+    ("Frost resistance", "resFrost"),
+    ("Shadow resistance", "resShadow"),
+    ("Arcane resistance", "resArcane"),
+]
+
+
+def live_stat_rows(ws) -> tuple[int, int, list[list[str]]]:
+    """(header row, last stat row, all values). Rows are 1-based."""
+    values = ws.get_all_values()
+    header_row, _ = find_live_header(ws)
+    stat_end = header_row
+    for i in range(header_row, len(values)):
+        row = values[i]
+        if not row or not row[0]:
+            break
+        stat_end = i + 1
+    return header_row, stat_end, values
+
+
+def ensure_stat_rows(ws) -> list[str]:
+    """Add the Pawn stats the live grid lacks. The single Resistance row
+    becomes Fire resistance, and the other four schools go under it.
+    Expertise goes after Haste and Spell piercing at the end."""
+    added: list[str] = []
+    header_row, stat_end, values = live_stat_rows(ws)
+    keys = {values[i][1].strip(): i + 1 for i in range(header_row, stat_end) if len(values[i]) > 1}
+
+    if "resFire" not in keys and "resist" in keys:
+        at = keys["resist"]
+        ws.update(values=[list(RESIST_ROWS[0])], range_name=f"A{at}:B{at}")
+        rest = [list(r) for r in RESIST_ROWS[1:]]
+        ws.insert_rows(rest, row=at + 1, inherit_from_before=True)
+        added += [r[1] for r in RESIST_ROWS]
+        header_row, stat_end, values = live_stat_rows(ws)
+        keys = {values[i][1].strip(): i + 1 for i in range(header_row, stat_end) if len(values[i]) > 1}
+
+    if "expertise" not in keys and "haste" in keys:
+        ws.insert_rows([["Expertise", "expertise"]], row=keys["haste"] + 1, inherit_from_before=True)
+        added.append("expertise")
+        header_row, stat_end, values = live_stat_rows(ws)
+        keys = {values[i][1].strip(): i + 1 for i in range(header_row, stat_end) if len(values[i]) > 1}
+
+    if "spellPen" not in keys:
+        ws.insert_rows([["Spell piercing", "spellPen"]], row=stat_end + 1, inherit_from_before=True)
+        added.append("spellPen")
+    elif values[keys["spellPen"] - 1][0].strip() != "Spell piercing":
+        ws.update(values=[["Spell piercing"]], range_name=f"A{keys['spellPen']}")
+        added.append("Spell piercing label")
+    return added
+
+
 def delete_stat_row(ws, stat_key: str) -> bool:
     """Drop one live-grid stat row. Hunters have no ranged attack power row."""
     values = ws.get_all_values()
@@ -188,6 +243,49 @@ def delete_stat_row(ws, stat_key: str) -> bool:
             ws.delete_rows(i + 1)
             return True
     return False
+
+
+# The sheet says what the addon does. Every sync writes these three cells, so a
+# tab cannot keep an old sentence about a level multiplier or a guide-only list.
+SHEET_INTRO = (
+    "These are the live stat weights the addon scores with. 1.00 is one point of that spec's main stat. "
+    "The addon scores the number in each cell at every level, including 60. Nothing is multiplied by level, "
+    "and no weight is changed behind this sheet. A 0 means the addon does not score that stat for that spec, "
+    "so Healing is 0 for every spec that is not a healer. "
+    "The cells above the suggestion box are locked. Add a row in the suggestion box if a weight should change. "
+    "A suggestion does not change the addon."
+)
+SHEET_INTRO_EXTRA = {
+    "SHAMAN": (
+        " Enhancement Tank: each point of agility also gives 2 armor, 1/20 of 1% dodge, and 1/20 of 1% crit. "
+        "The addon adds those at the Armor, Dodge, and Critical strike weights in that column."
+    ),
+}
+SHEET_GUIDE = (
+    "At level 60 the hunt list is scored with these same weights. A piece on this Wowhead Forever guide "
+    "is marked (Guide). The Only Guide Gear! play style shows only the guide pieces, in the guide's order."
+)
+SHEET_SUGGEST = (
+    "Anyone can add a row here. Pick the spec and the stat, write the weight you want, and say why. "
+    "Weber8210 reads these. The live weights above stay locked, and a suggestion does not change the addon by itself."
+)
+
+
+def write_sheet_notes(ws, class_file: str) -> int:
+    """Rewrite the intro, the level-60 guide note, and the suggestion note."""
+    want = {
+        "These are the live stat weights": SHEET_INTRO + SHEET_INTRO_EXTRA.get(class_file, ""),
+        "At level 60": SHEET_GUIDE,
+        "Anyone can add a row here.": SHEET_SUGGEST,
+    }
+    column = ws.col_values(1)
+    changed = 0
+    for i, cell in enumerate(column):
+        for prefix, text in want.items():
+            if cell.startswith(prefix) and cell != text:
+                ws.update(values=[[text]], range_name=f"A{i + 1}")
+                changed += 1
+    return changed
 
 
 def mark_suggestions_implemented(ws, name: str, rows: list[tuple[str, str]]) -> int:
@@ -258,11 +356,17 @@ def main() -> int:
             # fallback: title case of class name
             ws = sh.worksheet(title)
         block = weights[class_file]
+        added = ensure_stat_rows(ws)
+        if added:
+            print(f"  added rows: {', '.join(added)}")
         n = sync_class(ws, class_file, block)
         print(f"{class_file}: updated {len(n)} cells on tab {ws.title}")
         removed = delete_stat_row(ws, "rap")
         if removed:
             print("  removed the Ranged attack power row")
+        notes = write_sheet_notes(ws, class_file)
+        if notes:
+            print(f"  rewrote {notes} note cell(s)")
         marks = {
             "SHAMAN": [
                 ("Maximus", "Enhancement", "Agility"),
@@ -280,6 +384,9 @@ def main() -> int:
                 total += mark_suggestions_implemented(ws, row[0], [row[1:]])
             if total:
                 print(f"  marked {total} suggestion row(s) Implemented")
+        if len(classes) > 1:
+            # Google allows 60 reads a minute. One tab is about eight.
+            time.sleep(10)
 
     print("done")
     return 0

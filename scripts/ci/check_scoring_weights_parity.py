@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
 """Spec tooltip and hunt score both use the weights.json row. No level multiplier.
 
+A spec that is not a healer scores Healing and Healing as spell power at 0, so
+its weights.json row, and the Google Sheet written from it, must say 0.
+
 Usage: python scripts/ci/check_scoring_weights_parity.py
 """
 from __future__ import annotations
@@ -18,9 +21,10 @@ GEN = REPO / "GearQuest" / "_generated"
 SCORING_LABELS = {
     "agi", "str", "int", "sta", "spi", "ap", "rap", "feralAp", "feralCombat",
     "heal", "sp_from_heal", "sp", "spHoly", "spFire", "spFrost", "spNature",
-    "spArcane", "spShadow", "hit", "crit", "haste", "expertise",
+    "spArcane", "spShadow", "hit", "crit", "haste", "expertise", "spellPen",
     "armor", "health", "hp5", "mana", "mp5", "defense", "dodge", "parry",
-    "blockRating", "blockValue", "resist",
+    "blockRating", "blockValue",
+    "resFire", "resNature", "resFrost", "resShadow", "resArcane",
 }
 
 SHEET_STATS = (
@@ -39,7 +43,8 @@ STAT_KEYS_COMPARE = [
     "agi", "str", "int", "sta", "spi", "ap", "rap", "feralAp",
     "heal", "sp", "sp_from_heal", "hit", "crit", "haste", "expertise",
     "armorPen", "armor", "health", "hp5", "mana", "mp5", "defense",
-    "dodge", "parry", "blockRating", "blockValue", "resist",
+    "dodge", "parry", "blockRating", "blockValue", "spellPen",
+    "resFire", "resNature", "resFrost", "resShadow", "resArcane",
     "spShadow", "spFire", "spFrost", "spNature", "spArcane", "spHoly",
 ]
 
@@ -130,13 +135,13 @@ def main() -> int:
                 continue
             spec_count += 1
             if not spec_wants_heal(cls, spec):
+                # The scorer does not use healing on this spec, so the sheet
+                # has to say 0. A number here would be a weight the addon ignores.
                 for hk in ("heal", "sp_from_heal"):
                     if base.get(hk, 0):
-                        warnings.append(
-                            f"{cls}/{spec}: spec tooltip zeros {hk}; Compare GetStatWeight "
-                            f"still has the pipeline value for suffix reorder only"
+                        failures.append(
+                            f"{cls}/{spec} {hk}={base[hk]}: not a healer, the sheet must show 0"
                         )
-                        break
             d = display_effective(cls, spec, 30, base)
             for key, raw in base.items():
                 if not isinstance(raw, (int, float)):
@@ -213,24 +218,24 @@ def main() -> int:
             if spec.startswith("_") or not isinstance(cfg, dict):
                 continue
             pw = cfg.get("weights") or {}
-            raw = ship.get(spec) or {}
-            sw = raw.get("weights") if isinstance(raw, dict) and raw.get("weights") else raw
-            if not isinstance(sw, dict):
-                warnings.append(f"{cls}/{spec} missing in {path.name} (StatWeights / CustomSpec)")
+            raw = ship.get(spec)
+            if not isinstance(raw, dict) or not raw:
+                # Compare.lua prices every scored stat from ScoringWeights, so
+                # a spec with no row here still scores on the sheet number.
+                warnings.append(f"{cls}/{spec} has no row in {path.name}; it scores from ScoringWeights")
                 continue
+            sw = raw.get("weights") if raw.get("weights") else raw
+            # A shipped number that is not the sheet number is a failure. That
+            # file kept Protection warrior hit at 2.5 after the sheet said 25.
             for key in pick_keys:
-                pv = pw.get(key)
-                if pv is None or pv == 0:
-                    continue
+                pv = pw.get(key) or 0
                 sv = sw.get(key)
-                if sv is None:
-                    warnings.append(
-                        f"{cls}/{spec} {path.name} missing {key}={pv} "
-                        f"(StatWeights Compare path; hunt tooltips use ScoringWeights)"
-                    )
-                elif abs(float(sv) - float(pv)) > 1e-6:
-                    warnings.append(
-                        f"{cls}/{spec} {path.name} drift {key}: pipeline={pv} shipped={sv}"
+                if sv is None and pv == 0:
+                    continue
+                if sv is None or abs(float(sv) - float(pv)) > 1e-6:
+                    failures.append(
+                        f"{cls}/{spec} {path.name} {key}: shipped={sv} sheet={pv}. "
+                        f"Run python scripts/sync_shipped_weights.py"
                     )
 
     if failures:

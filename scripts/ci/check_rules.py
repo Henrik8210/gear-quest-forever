@@ -97,11 +97,71 @@ MEMORY_WIRING = [
     ("GearQuest/Guide.lua", "local function HideGuide(", "CollectGarbageSoon"),
 ]
 
+# v1.5.0. Each of these was a reported bug.
+# - A custom spec is its base spec for weapon styles and the shield list. A
+#   custom spec built on Shockadin started with Two-hand unchecked.
+# - The score line already names the selected spec's rank, so the spec list
+#   under it does not repeat that spec.
+# - The 14 MB item-stats addon loads only when a Stats box is off.
+# - The live tooltip score prices a stat from weights.json, the sheet. The
+#   older per-class table kept Protection hit at 2.5 after the sheet said 25.
+# - A quest turn-in spreads the reward arrows over frames. It froze rogues.
+# - An alt does not take another character's obtained list.
+# - The Shift hint stays off a unit already known to have nothing to show.
+# - Boss drop and trash flyouts head the rows Dungeons and Raids.
+RELEASE_WIRING = [
+    ("GearQuest/Data.lua", "function GQ.Data:UsesBothWeaponStyles()", "self:RuleSpec()"),
+    ("GearQuest/Data.lua", "function GQ.Data:UsesTwoHandOnlyWeapons()", "self:RuleSpec()"),
+    ("GearQuest/Data.lua", "function GQ.Data:OffHandShowsShieldOrHeld()", "self:RuleSpec()"),
+    ("GearQuest/Data.lua", "function GQ.Data:DefaultWeaponStyle()", "self:RuleSpec()"),
+    ("GearQuest/Data.lua", "function GQ.Data:CanDualWield()", "self:RuleSpec()"),
+    ("GearQuest/Data.lua", "function GQ.Data:AppendGearScoreLine(", "gqSpecRankItem"),
+    ("GearQuest/Data.lua", "function GQ.Data:AppendOtherSpecRanks(", "gqSpecRankItem"),
+    ("GearQuest/Log.lua", "function GQ.Log:StatsOnList(", "StatFilterAnyOff"),
+    ("GearQuest/Log.lua", "function GQ.Log:StatPassesFilter(", "StatFilterAnyOff"),
+    ("GearQuest/Log.lua", "function GQ.Log:StatFilterNarrowed(", "StatFilterAnyOff"),
+    ("GearQuest/Compare.lua", "function GQ.Compare:GetStatWeight(", "GQ.ScoringWeights"),
+    ("GearQuest/Indicator.lua", "function GQ.Indicator:Init(", "RefreshAllSpread"),
+    ("GearQuest/Log.lua", "local function CharProgress(", "claimChecked"),
+    ("GearQuest/MobDrop.lua", "function GQ.Data:AddUnitGearHint(", "HintKnownEmpty"),
+    ("GearQuest/MobDrop.lua", "function GQ.Data:AddUnitGearLines(", "HintKnownEmpty"),
+    ("GearQuest/Log.lua", "function GQ.Log:PopulateDungeonBranch(", "PlaceFlyoutHeadings"),
+    ("GearQuest/Log.lua", "function GQ.Log:PopulateTrashBranch(", "PlaceFlyoutHeadings"),
+]
+
+# GearQuestForever_ItemStats is 14 MB. These are the only places that load it.
+ITEM_STATS_CALLERS = {
+    "GearQuest/Log.lua": {"function GQ.Log:StatsOnList("},
+    "GearQuest/CustomSpec.lua": {"function GQ.Custom:"},
+}
+
+
+def check_item_stats_callers() -> int:
+    failures = 0
+    for path in sorted(ADDON.rglob("*.lua")):
+        if "_generated" in path.parts:
+            continue
+        rel = path.relative_to(REPO).as_posix()
+        code = strip_comments(path.read_text(encoding="utf-8-sig"))
+        for match in re.finditer(r"EnsureItemStats\s*\(", code):
+            before = code[: match.start()]
+            if re.search(r"function\s+GQ\.Data:\s*$", before):
+                continue
+            starts = list(re.finditer(r"(?m)^(?:local )?function [^\n]*", before))
+            owner = starts[-1].group(0) if starts else ""
+            allowed = ITEM_STATS_CALLERS.get(rel, set())
+            if not any(owner.startswith(sig) for sig in allowed):
+                line = code.count("\n", 0, match.start()) + 1
+                print(f"FAIL {rel}:{line}: {owner or 'file scope'} loads the 14 MB item-stats addon; "
+                      "only the Stats filter with a box off and the custom spec rescore may")
+                failures += 1
+    return failures
+
 
 def check_memory_wiring() -> int:
     failures = 0
     loaded: dict[str, str] = {}
-    for rel, signature, needle in MEMORY_WIRING:
+    for rel, signature, needle in MEMORY_WIRING + RELEASE_WIRING:
         if rel not in loaded:
             loaded[rel] = (REPO / rel).read_text(encoding="utf-8-sig")
         body = function_body(loaded[rel], signature)
@@ -127,6 +187,7 @@ def main() -> int:
                 failures += 1
 
     failures += check_memory_wiring()
+    failures += check_item_stats_callers()
 
     log_locals = file_scope_locals((ADDON / "Log.lua").read_text(encoding="utf-8-sig"))
     if log_locals > LOG_FILE_LOCALS:

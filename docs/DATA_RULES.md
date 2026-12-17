@@ -23,6 +23,18 @@ Rules for adding, importing, and maintaining gear quest entries in `GearQuest/Da
 
 **15 December 2026 index (v1.4.9).** The DungeonJournal addon listed the loot of the three open raids. Every id was then read from its Wowhead Forever item page, one page at a time, and the stats are the dataEnv 16 tooltip. 718 pieces entered the class lists. Onyxia's Lair, Hyjal Summit, and Barrow Deeps boss drops are `boss_drop` with the boss as the npc and the raid entrance as the pin. Raid trash is `raid_trash`. The nine Tier 1 sets (Grovekeeper, Wildstalker's, Manaflare, Justice, Conviction, Grimstitch, Spiritcaller, Demonheart, Glory) are `boss_drop` on the boss that drops the token: head Onyxia (The Eyes of the Spire), shoulders Kathris the Haunted (The Weight of the World), chest The Wild King (Heart of Flesh, Heart of Stone), feet Tracker Stillwind (The Path of Frost). Loren Ravenlock in Mount Hyjal takes the token. Hands and legs are filed in Barrow Deeps with no boss, because the boss is not confirmed, and the chain says the quest will be added later. The crafted tier copies are Aisarra Nightmeadow's recipes for Malleable Essence of Nature or a Seal of Armorcrafting. The Watchers signets are Nelanna Keeneye in Winterspring: Initiate's at Friendly, Tracker's at Honored, Watcher's at Revered, Warden's at Exalted. The Premier High Warlord's weapons are Sergeant Thunderhorn in Orgrimmar and the Premier Grand Marshal's weapons are Captain O'Neal in Stormwind, rank 14, honor and Marks of Honor. The rank-titled Premier epic armor (Warlord's, General's, Legionnaire's, Centurion's, Champion's, Field Marshal's, Marshal's, Knight-Captain's, Knight-Champion's, Lieutenant Commander's) has no seller on Wowhead Forever and stays Unsourced. Quel'Serrar starts from Nostro's Compendium of Dragon Slaying in Dire Maul. Bough of the World Tree is the Taldramir chain from Twisted Bough of the World Tree (Nythus the Dreambound), and an exact score tie ranks the higher quality first, so Taldramir is rank 1 above it. The December client refresh brought back the Onyxia drops, three Dire Maul drops from Isalien and Mor Grayhoof, four rares, and the three Malyfous Darkhammer quests. It also brought back twelve Forever spec copies of the dungeon sets that the old build did not have: Feralheart (226773, 226776, 226783, 226786, 226792, 226795, 226801, 226804) and Virtuous (226945, 226947, 226957, 226960). They are the same Saving the Best for Last chain as the rest of those families and stay. No id indexed that day is on a banned list, and none of the ids that left `forever_absent.json` belongs to a raid that is still closed. Hyjal Summit Trash Weapon (274560) is a quality-0 record and is not a hunt.
 
+**17 December 2026 (v1.5.0).** Built from player reports between 10 and 16 December. Every correction that a later scrape could undo has a row in `hunt_revisions.json` naming the reporter. The rules are in `.cursor/rules/forever-scoring.mdc` ("17 Dec 2026 (v1.5.0)") and `pipeline/docs/FOREVER-SCORING.md`. In short:
+
+- A set line (`(2) Set:`, `(6) Set:`) is not a stat on the piece. The ingest cuts the tooltip at the item-set link. Blessed Plate Helm (250593) has no `spHoly` and no resistance from its set.
+- A proc that lasts `for N sec` is not a passive stat. Sang'thraze the Deflector (9379) has no stored parry.
+- Resistance is five keys: `resFire`, `resNature`, `resFrost`, `resShadow`, `resArcane`. The single `resist` key is gone from items, random suffix rows, weights, and saved custom specs (`CarryOldResist`). `pipeline/scripts/split_resistances.py` split the stored rows once.
+- Spell piercing (`spellPen`) is read from `Your spells pierce N Magical Resistance`.
+- 1,061 random-enchant items gained suffix rows. The Forever-only rolls (Ebon Scimitar of Magic, Greater Scythe and Murphstar of the Sorcerer, Duskwoven Gloves of Shadow Wrath) come from player tooltips. See [SUFFIX-RANDOM-ENCHANT.md](SUFFIX-RANDOM-ENCHANT.md), "Filling the suffix tables", before running the converter.
+- A dungeon-set quest piece and its Forever spec copy are both listed when the stats differ (`hunt_name_key` in `score.py`, `pick_name_key` in `payload.py`).
+- The addon's live score reads its weights from `GQ.ScoringWeights`, the same table the hunt list was scored with. `scripts/sync_shipped_weights.py` copies `weights.json` into that table, and `scripts/ci/check_scoring_weights_parity.py` fails when they differ.
+- Faction and source rows: Shapeshifting Sentinel's Strides (284403) Horde in `drop_faction.json`, Furs of the Earthen Ring (271719) Horde in `quest_faction.json`, Waterlogged Burial Shroud (274612) and Heart of the Primeval (274615) `raid_trash` in The Drowned City, Shard of the Splithooves (10659) required level 50 from Petty Squabbles. Moonmist Mask (278929) is pinned in `client_item_overrides.json` to the in-game tooltip.
+- Six named boss drops are still `obtainable: false` with "no obtain path found in the world database" (18316, 18320, 11743, 11768, 13164, 12469). That is a data bug, not a closed raid. See `BACKLOG.md`.
+
 ## Data sources (read this first)
 
 GearQuest uses **two different pipelines**. Do not apply one pipeline’s rules to the other.
@@ -187,6 +199,43 @@ Classic ids that 404 are pruned from hunts at load (`GQ.Data:PruneMissingForever
 **Local WoW install:** after changing addon Lua or `_generated/`, always run `scripts/sync-addon.ps1` from repo root (see [README.md](../README.md)). That copies only to `C:\Program Files (x86)\World of Warcraft\_forever_\Interface\AddOns`. Editing only the git tree does not update `GearQuestForever` there.
 
 **Log — simulation banner:** when preview/simulation is on, the log header shows level, spec, class, and faction; when off, it tells the player they are viewing their character and can use the spec picker.
+
+### Forever tooltip lines and the stat they become
+
+Wowhead Forever words some stats differently from classic Wowhead and Pawn. A scrape reads the dataEnv 16 tooltip with `parse_tooltip` in `pipeline/scripts/ingest_forever_wowhead.py`. The game reads the client tooltip with `ParseTooltipStatLine` in `GearQuest/Compare.lua`. Both have to read the same line the same way. A new wording goes into both in the same change, with a test in `tests/pipeline/test_score.py`.
+
+A green line with a rating comment (`<!--rtgN-->`) is read from that number (`MOD` in the ingest script). A line without one is read from its words (`PATS`). The stat key is the key stored in `items.json`. The sheet row is the weight that prices it on the Google Sheet and in the spec hover. `damageDone` is priced by the Spell power row, and `apVs` by a third of the Attack power row (`CONDITIONAL_SHARE` in `score.py`), so neither has a row of its own.
+
+| Forever line | Stat key | Sheet row |
+|---|---|---|
+| `Equip: Your spells pierce 5 Magical Resistances.` | `spellPen` | Spell piercing |
+| `Increases your spell penetration by N` and `Decreases the magical resistances of your spell targets by N` (older wordings) | `spellPen` | Spell piercing |
+| `Increases damage and healing done by magical spells and effects by up to N` | `heal` N and `damageDone` N | Healing, Spell power |
+| `Increases spell damage and healing by up to N` (Royal Seal of Eldre'Thalas, Runic Leather) | `heal` N and `damageDone` N | Healing, Spell power |
+| `Increases healing done by up to X and damage done by up to Y` | `heal` X and `damageDone` Y | Healing, Spell power |
+| `+N Spell Power` (green) | `sp` | Spell power |
+| `Increases damage done by Shadow spells and effects by up to N` | `spShadow` (one key per school) | Shadow spell power |
+| `Improves your chance to hit by 1%`, critical strike, dodge, parry, block, attack and casting speed, `Reduces chance to be dodged or parried by N%` | `hit`, `crit`, `dodge`, `parry`, `blockRating`, `haste`, `expertise`, as the percent | the same names |
+| `Increases the block value of your shield by N` | `blockValue` | Block value |
+| `Restores N mana per 5 sec` (either capital) | `mp5` | Mana per 5 |
+| `Restores N health per 5 sec` (either capital) | `hp5` | Health per 5 |
+| `+N Attack Power against Beasts` and `Increases attack power by N when fighting Undead` | `apVs` | Attack power, at a third |
+| `+N Ranged Attack Power` | `rap` | Ranged attack power |
+| `+N Fire Resistance` | `resFire` (Nature, Frost, Shadow, Arcane the same) | Fire resistance |
+| `+N All Resistances`, `+N to All Resistances`, `Equip: Increases all Resistances by N` | N in each of the five schools, added to the green per-school lines | each resistance |
+
+A sentence that only works in a terrain (`in Swamp areas`, `while in Mountainous areas`, `an additional 7 ... in Forest and Grassland areas`) is dropped. The rest of that line is still read, so Enriched Seal is 5 mana per 5 and Rune of Duty is 13 in each school (10 green and 3 from the Equip line).
+
+These lines are left unscored on purpose. A scrape stores them as `unscored:` flags and does not invent a key:
+
+- A proc or a `for N sec` effect, a `Use:` effect, and a `Chance on hit`. Earthstrike's 280 attack power is a Use.
+- A `(N) Set:` bonus. Set bonuses are scored at rescore time from the set, not stored on each piece. Blessed Plate's Holy 29 is the six-piece bonus.
+- Weapon skill (`Increased Axes +5`, rating ids 90 to 103), `+N Weapon Damage` (rating id 83), and spell damage against a creature type (rating ids 133 to 139). They have no weight yet.
+- Holy resistance. It has no key and no sheet row.
+- Armor penetration (`Your attacks ignore N of your opponent's armor`) is stored as `armorPen` and weighted 0 on every spec.
+- A party aura, and a PvP-only line.
+
+`UNKNOWN_RTG` in the ingest script counts rating ids `MOD` does not know. A scrape that reports a new id has found a new line. Look it up before you map it.
 
 ## Curation workflow (primary)
 

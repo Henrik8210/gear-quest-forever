@@ -42,6 +42,8 @@ local FIELDS = {
     { key = "hit", label = "Hit" },
     { key = "crit", label = "Critical strike" },
     { key = "haste", label = "Haste" },
+    { key = "expertise", label = "Expertise" },
+    { key = "spellPen", label = "Spell piercing" },
     { key = "armor", label = "Armor" },
     { key = "health", label = "Health" },
     { key = "hp5", label = "Health per 5" },
@@ -52,7 +54,11 @@ local FIELDS = {
     { key = "parry", label = "Parry" },
     { key = "blockRating", label = "Block" },
     { key = "blockValue", label = "Block value" },
-    { key = "resist", label = "Resistance" },
+    { key = "resFire", label = "Fire resistance" },
+    { key = "resNature", label = "Nature resistance" },
+    { key = "resFrost", label = "Frost resistance" },
+    { key = "resShadow", label = "Shadow resistance" },
+    { key = "resArcane", label = "Arcane resistance" },
 }
 
 local EMBRACE = {
@@ -206,6 +212,24 @@ function GQ.Custom:Shipped(classFile, baseSpec)
     }
 end
 
+-- A spec saved before the five schools typed one Resistance number. It is
+-- each school's number until that school is typed.
+local RESIST_SCHOOLS = { "resFire", "resNature", "resFrost", "resShadow", "resArcane" }
+local function CarryOldResist(weights, overrides, typed)
+    local old = overrides.resist
+    weights.resist = nil
+    if type(old) ~= "number" then
+        return
+    end
+    for i = 1, #RESIST_SCHOOLS do
+        local key = RESIST_SCHOOLS[i]
+        if overrides[key] == nil then
+            weights[key] = old
+            typed[key] = true
+        end
+    end
+end
+
 function GQ.Custom:Weights(classFile, record, level)
     local shipped = self:Shipped(classFile, record.base)
     if not shipped then
@@ -232,6 +256,7 @@ function GQ.Custom:Weights(classFile, record, level)
             typed[key] = true
         end
     end
+    CarryOldResist(weights, overrides, typed)
     -- Enhancement tank: 1 agility is also 2 armor, plus 1% dodge and 1% crit
     -- per 20. A typed agility replaces that whole number. An empty box uses
     -- the armor, dodge, and crit already on the weights. The sheet number
@@ -281,6 +306,7 @@ function GQ.Custom:SheetWeights(classFile, record)
             typed[key] = true
         end
     end
+    CarryOldResist(weights, overrides, typed)
     local healers = HEALER_SPEC[classFile]
     if not (healers and healers[record.base]) then
         if not typed.heal then
@@ -382,8 +408,11 @@ local STAT_WORDS = {
     { "healing", "heal" },
     { "damage and healing done by magical spells and effects", "sp" },
     { "spell damage", "sp" },
-    { "fire resistance", "resist" },
-    { "shadow resistance", "resist" },
+    { "fire resistance", "resFire" },
+    { "nature resistance", "resNature" },
+    { "frost resistance", "resFrost" },
+    { "shadow resistance", "resShadow" },
+    { "arcane resistance", "resArcane" },
 }
 local CREATURE = {
     furbolg = true, furbolgs = true, beast = true, beasts = true,
@@ -948,7 +977,7 @@ end
 local function RotmenderPoints(weights, pieces)
     local points = 0
     if pieces >= 2 then
-        points = points + 5 * (weights.resist or 0)
+        points = points + 5 * (weights.resShadow or 0)
     end
     if pieces >= 3 then
         points = points + 10 * (weights.int or 0)
@@ -1883,6 +1912,18 @@ function GQ.Custom:ImportFromPawn()
         DefenseRating = "defense", DodgeRating = "dodge", ParryRating = "parry",
         Hit = "hit", Crit = "crit", Haste = "haste", Expertise = "expertise",
         AttackPower = "ap", RangedAttackPower = "rap",
+        Mp5 = "mp5", Hp5 = "hp5", BlockRating = "blockRating", BlockValue = "blockValue",
+        SpellPenetration = "spellPen",
+        HolySpellDamage = "spHoly", FireSpellDamage = "spFire", FrostSpellDamage = "spFrost",
+        NatureSpellDamage = "spNature", ArcaneSpellDamage = "spArcane", ShadowSpellDamage = "spShadow",
+        FireResist = "resFire", NatureResist = "resNature", FrostResist = "resFrost",
+        ShadowResist = "resShadow", ArcaneResist = "resArcane",
+    }
+    -- Pawn prices weapon damage per point of DPS, the same unit as ours. A
+    -- melee or ranged value wins over the plain Dps value for that hand.
+    local weaponMap = {
+        { "MeleeDps", "dpsWeight" }, { "Dps", "dpsWeight" },
+        { "RangedDps", "dpsWeightRanged" }, { "Dps", "dpsWeightRanged" },
     }
     local want = phrases[panel.baseId] or {}
     local className = classNames[panel.classFile]
@@ -1929,6 +1970,16 @@ function GQ.Custom:ImportFromPawn()
         local amount = tonumber(values[pawnKey])
         if amount then
             panel.overrides[statKey] = amount
+            wrote = wrote + 1
+        end
+    end
+    local weaponSet = {}
+    for i = 1, #weaponMap do
+        local pawnKey, statKey = weaponMap[i][1], weaponMap[i][2]
+        local amount = tonumber(values[pawnKey])
+        if amount and not weaponSet[statKey] then
+            panel.overrides[statKey] = amount
+            weaponSet[statKey] = true
             wrote = wrote + 1
         end
     end

@@ -9320,6 +9320,437 @@
           "Hyjal Summit"
         ]
       }
+    },
+    "9379": {
+      "name": "Sang'thraze the Deflector",
+      "reportedBy": "tinpppatin",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "Chance on hit: Increases your chance to Parry attacks by 2% for 9 sec. No permanent parry line. The proc rating was stored as parry 20.",
+      "kept": "No passive parry. The 9-second proc is scored as uptime.",
+      "lock": {}
+    },
+    "10328": {
+      "name": "Scarlet Chestpiece",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. resist 10 removed",
+      "lock": {}
+    },
+    "10329": {
+      "name": "Scarlet Belt",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. resist 10 removed",
+      "lock": {}
+    },
+    "10330": {
+      "name": "Scarlet Leggings",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. resist 10 removed",
+      "lock": {}
+    },
+    "10331": {
+      "name": "Scarlet Gauntlets",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. resist 10 removed",
+      "lock": {}
+    },
+    "10332": {
+      "name": "Scarlet Boots",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. resist 10 removed",
+      "lock": {}
+    },
+    "10333": {
+      "name": "Scarlet Wristguards",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. resist 10 removed",
+      "lock": {}
+    },
+    "10399": {
+      "name": "Blackened Defias Armor",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. resist 5 removed",
+      "lock": {}
+    },
+    "10400": {
+      "name": "Blackened Defias Leggings",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. resist 5 removed",
+      "lock": {}
+    },
+    "10401": {
+      "name": "Blackened Defias Gloves",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. resist 5 removed",
+      "lock": {}
+    },
+    "10402": {
+      "name": "Blackened Defias Boots",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. resist 5 removed",
+      "lock": {}
+    },
+    "10403": {
+      "name": "Blackened Defias Belt",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. resist 5 removed",
+      "lock": {}
+    },
+    "250586": {
+      "name": "Blessed Plate Pauldrons",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. spHoly 29 removed; spSchool 29 removed; resist 10 removed",
+      "lock": {}
+    },
+    "250587": {
+      "name": "Blessed Plate Boots",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. spHoly 29 removed; spSchool 29 removed; resist 10 removed",
+      "lock": {}
+    },
+    "250588": {
+      "name": "Blessed Plate Gauntlet",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. spHoly 29 removed; spSchool 29 removed; resist 10 removed",
+      "lock": {}
+    },
+    "250590": {
+      "name": "Blessed Plate Bracers",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. spHoly 29 removed; spSchool 29 removed; resist 10 removed",
+      "lock": {}
+    },
+    "250591": {
+      "name": "Blessed Plate Leggings",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. spHoly 29 removed; spSchool 29 removed; resist 10 removed",
+      "lock": {}
+    },
+    "250592": {
+      "name": "Blessed Plate Belt",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. spHoly 29 removed; spSchool 29 removed; resist 10 removed",
+      "lock": {}
+    },
+    "250593": {
+      "name": "Blessed Plate Helm",
+      "reportedBy": "alexjustdoit",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "The piece is Strength, Stamina, and healing. The (2) resistance and (6) Holy spell power belong to the set.",
+      "kept": "Set bonus stats removed. The piece keeps the stats on its own tooltip.",
+      "lock": {}
+    },
+    "250594": {
+      "name": "Blessed Plate Chest",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. spHoly 29 removed; spSchool 29 removed; resist 10 removed",
+      "lock": {}
+    },
+    "271207": {
+      "name": "Rotmender's Leggings",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. resist 5 removed",
+      "lock": {}
+    },
+    "271214": {
+      "name": "Rotmender's Treads",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. resist 5 removed",
+      "lock": {}
+    },
+    "286978": {
+      "name": "Rotmender's Garb",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. resist 5 removed",
+      "lock": {}
+    },
+    "286979": {
+      "name": "Rotmender's Gloves",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. resist 5 removed",
+      "lock": {}
+    },
+    "286980": {
+      "name": "Rotmender's Sash",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. resist 5 removed",
+      "lock": {}
+    },
+    "273051": {
+      "name": "Violet Sorcerer's Mantle",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. resist 5 removed",
+      "lock": {}
+    },
+    "286987": {
+      "name": "Violet Sorcerer's Sandals",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. resist 5 removed",
+      "lock": {}
+    },
+    "286988": {
+      "name": "Violet Sorcerer's Leggings",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. resist 5 removed",
+      "lock": {}
+    },
+    "286989": {
+      "name": "Violet Sorcerer's Wraps",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. resist 5 removed",
+      "lock": {}
+    },
+    "276741": {
+      "name": "Defias Enforcer's Shoulderpads",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. resist 10 removed",
+      "lock": {}
+    },
+    "287019": {
+      "name": "Defias Enforcer's Mask",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. resist 10 removed",
+      "lock": {}
+    },
+    "287020": {
+      "name": "Defias Enforcer's Chest",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. resist 10 removed",
+      "lock": {}
+    },
+    "287021": {
+      "name": "Defias Enforcer's Prowlers",
+      "reportedBy": "Henrik",
+      "date": "2026-12-16",
+      "where": "Discord paladin and bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "A (N) Set line, or a chance-on-hit buff that lasts for a few seconds, was stored as a stat on the piece.",
+      "kept": "Those stats removed. resist 10 removed",
+      "lock": {}
+    },
+    "284403": {
+      "name": "Shapeshifting Sentinel's Strides",
+      "reportedBy": "Lipek",
+      "date": "2026-12-16",
+      "where": "Discord",
+      "verifiedInGame": false,
+      "wowheadSays": "Drops from Sentinel Amarassan. No faction was stored, so Alliance saw the boots. She is a sentinel and friendly to the Alliance.",
+      "kept": "Horde only. Alliance cannot attack her.",
+      "lock": {}
+    },
+    "271719": {
+      "name": "Furs of the Earthen Ring",
+      "reportedBy": "DR. BRE",
+      "date": "2026-12-16",
+      "where": "Discord",
+      "verifiedInGame": false,
+      "wowheadSays": "Reward from Earthen Echo (98823). The quest record has no Side. The series is Elder Knowledge, then Earthen Echo. Both steps are Horde.",
+      "kept": "Horde only. The pin stays Elder Knowledge at the Excavation Site entrance in the Wetlands.",
+      "lock": {
+        "questFaction": "Horde"
+      }
+    },
+    "274612": {
+      "name": "Waterlogged Burial Shroud",
+      "reportedBy": "DR. BRE",
+      "date": "2026-12-16",
+      "where": "Discord",
+      "verifiedInGame": false,
+      "wowheadSays": "Filed as a world drop with no zone. It drops from Primeval Elemental.",
+      "kept": "Dungeon & Raid trash in The Drowned City. The pin is the dungeon entrance in Stranglethorn Vale.",
+      "lock": {
+        "sourceType": "raid_trash",
+        "zone": "The Drowned City"
+      }
+    },
+    "274615": {
+      "name": "Heart of the Primeval",
+      "reportedBy": "DR. BRE",
+      "date": "2026-12-16",
+      "where": "Discord",
+      "verifiedInGame": false,
+      "wowheadSays": "Filed as a world drop with no zone. It drops from the same Primeval Elemental as Waterlogged Burial Shroud.",
+      "kept": "Dungeon & Raid trash in The Drowned City. The pin is the dungeon entrance in Stranglethorn Vale.",
+      "lock": {
+        "sourceType": "raid_trash",
+        "zone": "The Drowned City"
+      }
+    },
+    "10659": {
+      "name": "Shard of the Splithooves",
+      "reportedBy": "agouha",
+      "date": "2026-12-16",
+      "where": "Discord",
+      "verifiedInGame": false,
+      "wowheadSays": "The reward step is Heroes of Old with Corporal Thund Splithoof in Swamp of Sorrows. The item tooltip states no Requires Level. Petty Squabbles is the first quest. Its Difficulty is 50, and that is the earliest the quest can be picked up.",
+      "kept": "The chain starts at Petty Squabbles in the Blasted Lands. The pin stays 67.4, 19.2. Required level is 50, the pickup on that first quest.",
+      "lock": {
+        "instructions": "Reward from the quest 'Heroes of Old'. The chain starts with Petty Squabbles in Blasted Lands. Objective: Open the chest and claim your reward.",
+        "rlvl": 50
+      }
+    },
+    "8196": {
+      "name": "Ebon Scimitar",
+      "reportedBy": "sevence",
+      "date": "2026-12-10",
+      "where": "Discord, ask-community, screenshot",
+      "verifiedInGame": true,
+      "wowheadSays": "The Forever item page only says <Random enchantment> and has no Random Enchantments tab. Classic lists 6 suffixes and no of Magic.",
+      "kept": "of Magic is +7 Intellect and Equip: Increases damage and healing done by magical spells and effects by up to 33, the roll on the player's tooltip. No chance is published. The 6 Classic suffixes keep the Classic chance.",
+      "lock": {}
+    },
+    "15234": {
+      "name": "Greater Scythe",
+      "reportedBy": "sevence",
+      "date": "2026-12-10",
+      "where": "Discord, ask-community, screenshot",
+      "verifiedInGame": true,
+      "wowheadSays": "The Forever item page only says <Random enchantment> and has no Random Enchantments tab. Classic lists 11 suffixes and no of the Sorcerer.",
+      "kept": "of the Sorcerer is +4 Stamina, +5 Intellect, and up to 33 damage and healing, the roll on the player's tooltip. No chance is published. The 11 Classic suffixes keep the Classic chance.",
+      "lock": {}
+    },
+    "1207": {
+      "name": "Murphstar",
+      "reportedBy": "sevence",
+      "date": "2026-12-10",
+      "where": "Discord, ask-community, screenshot",
+      "verifiedInGame": true,
+      "wowheadSays": "The Forever item page only says <Random enchantment> and has no Random Enchantments tab. Classic lists 10 suffixes and no of the Sorcerer.",
+      "kept": "of the Sorcerer is +4 Stamina, +5 Intellect, and up to 33 damage and healing, the roll on the player's tooltip. No chance is published. The 10 Classic suffixes keep the Classic chance.",
+      "lock": {}
+    },
+    "10062": {
+      "name": "Duskwoven Gloves",
+      "reportedBy": "clovie_owo",
+      "date": "2026-12-13",
+      "where": "Discord, missing-or-wrong-items, screenshot",
+      "verifiedInGame": true,
+      "wowheadSays": "The Forever item page only says <Random enchantment> and has no Random Enchantments tab. Classic group 719 lists 8 suffixes and no of Shadow Wrath.",
+      "kept": "of Shadow Wrath is up to 23 Shadow spell damage, the roll on the player's tooltip. No chance is published. The 8 Classic suffixes keep the Classic chance.",
+      "lock": {}
     }
   }
 }
