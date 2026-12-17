@@ -48,6 +48,8 @@ Each step is a script you can run locally after `pip install lupa`:
 | Log.lua guardrails | `python -m unittest discover -s tests/addon -v` | A doubled `GQ.Log.GQ.Log.` prefix or a missing `GQ.Log` helper export in `Log.lua` |
 | Lua 5.1 compile | `python scripts/ci/check_lua.py GearQuest .ci-stage` | A file that does not compile or is not UTF-8, in the source or the staged addons, or a toc entry that does not exist |
 
+CI checks out the repo only. `pipeline/data/forever_wowhead/` (the Wowhead Forever tooltip and page caches) is gitignored, so `score.TIP_HAND`, `TIP_CLASS_LOCK`, and every other table read from it are empty there. A test that needs one of those tooltip facts states it with `mock.patch.dict`. It does not read the cache. v1.5.0 failed CI once on `TooltipHand` for that reason. Before pushing a new test, run `python -m unittest discover -s tests/pipeline` with that folder renamed.
+
 A deliberate rescore that moves a known answer updates `scripts/ci/gear_expectations.json` in the same change. An entry with `knownIssue` is reported as a warning and fails once it passes, so the note gets removed.
 
 The lazy catalog comparison (`tests/lazy_catalog/run.py`, about 50 minutes) is not run on every push. Start it from **Actions → CI → Run workflow** with **catalog_suite** checked.
