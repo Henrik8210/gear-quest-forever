@@ -265,12 +265,14 @@ class EquipPercent(unittest.TestCase):
 class TooltipHand(unittest.TestCase):
     def test_tooltip_main_hand_beats_a_stored_one_hand(self):
         # Bloodrazor is stored One-Hand. Forever says Main Hand.
+        # The tooltip cache is not in the repo, so CI reads no TIP_HAND rows.
+        from unittest import mock
         it = {"id": 809, "slot": "OneHand", "inv": 13, "kind": "Sword1H"}
-        self.assertEqual(score.TIP_HAND.get(809), "Main Hand")
-        self.assertTrue(score.is_mainhand_only(it))
-        self.assertFalse(score.is_either_hand(it))
-        for cls, spec in (("ROGUE", "combat"), ("WARRIOR", "fury"), ("HUNTER", "survival"), ("WARRIOR", "arms")):
-            self.assertTrue(score.slot_rejects_item(it, "SecondaryHand", cls, spec, 50, 20, False))
+        with mock.patch.dict(score.TIP_HAND, {809: "Main Hand"}):
+            self.assertTrue(score.is_mainhand_only(it))
+            self.assertFalse(score.is_either_hand(it))
+            for cls, spec in (("ROGUE", "combat"), ("WARRIOR", "fury"), ("HUNTER", "survival"), ("WARRIOR", "arms")):
+                self.assertTrue(score.slot_rejects_item(it, "SecondaryHand", cls, spec, 50, 20, False))
 
 
 class ProcLines(unittest.TestCase):
