@@ -52,7 +52,7 @@ A piece you already have leaves the list on that character only. Another charact
 
 The portrait in the corner introduces the log the first time you open GearQuest on an account. Leave the window up for 5 seconds. He fades in, and he speaks. The title on the bubble is **The GearQuest Knight**. Logging in does not start him. Closing the window during the wait does not count. Once he has appeared, a reload does not play it again. Click the portrait any time to hear him from the first page. Hovering the portrait lights his face. The bubble has no border, and the world shows through the torn edge. The speaker shows one line at volume 1, two at 2, and three at 3.
 
-Page 1 has a **Yes!** button and no arrows. From page 2 the arrows and the counter run **2/12** through **12/12**. **X** dismisses him. The speaker mutes the voice. **−** and **+** are the three volumes, and 2 is the default. The page breaks where he pauses, and the words he points at are black. Page 3 and page 9 print the info icon in the sentence. A gold glow marks what that page is about. The Log, Lookup, Simulator, and Settings handles glow even while you are still on the Log. Page 4 also glows the arrow on the **Weapons** header. He walks the hunt list, the (i) and the slider, Filter and Play style, the parchment, Track and the map, the score bar and the spec picker, Lookup, the Simulator, and Settings. The last page glows the whole window. Making the log larger keeps his tail on the portrait.
+Page 1 has a **Yes!** button and no arrows. From page 2 the arrows and the counter run **2/12** through **12/12**. **X** dismisses him. The speaker mutes the voice. **−** and **+** are the three volumes, and 2 is the default. The page breaks where he pauses, and the words he points at are black. Page 3 and page 9 print the info icon in the sentence. A gold glow marks what that page is about. The Log, Lookup, Simulator, and Settings handles glow even while you are still on the Log. Page 4 also glows the arrow on the **Weapons** header. He walks the hunt list, the (i) and the slider, the Filter window, the parchment, Track and the map, the score bar and the spec picker, Lookup, the Simulator, and Settings. The last page glows the whole window. Making the log larger keeps his tail on the portrait.
 
 With a gamepad, the bubble takes the pad. A selects **Yes!**, the arrows, the volume, mute, and **X**. The bumpers change his page. B closes the bubble first.
 
@@ -98,7 +98,9 @@ Track a hunt and an arrow can point the way. On another continent it points at t
 
 ### Play your way
 
-*Screenshot 4 — the eight play-style cards.*
+*Screenshot 4 — the Filter window, with the Playstyles row at the bottom.*
+
+Playstyles are the bottom row of the **Filter** window: six cards at a time between two arrows. Use the arrows or the mouse wheel to see the rest. A card that is on is in color with a gold check. At level 60, **Only Guide Gear!** is the first card.
 
 **No Dungeons** hides dungeon and raid hunts, including a quest that steps inside one. A world drop stays.
 
@@ -112,19 +114,25 @@ Track a hunt and an arrow can point the way. On another continent it points at t
 
 **Buy it** keeps vendor pieces and gear that is not bind on pickup.
 
-**Focus Zone** keeps a hunt only when the zone you are standing in is that hunt's zone or one of its spots. Quests, vendors, crafts, world drops, and dungeon drops all follow. A hunt with no place stays hidden. Walk into another zone and the list changes. The card sits under Manageable Dungeons.
+**Focus Zone** keeps a hunt only when the zone you are standing in is that hunt's zone or one of its spots. Quests, vendors, crafts, world drops, and dungeon drops all follow. A hunt with no place stays hidden. Walk into another zone and the list changes.
 
-**Their Cities** hides hunts filed in a dungeon inside the other faction's capital. Alliance hides Ragefire Chasm and Ruins of Lordaeron. Horde hides Hall of Thanes and The Stockade. The card sits under Manageable Quests, beside Focus Zone. It can be on with either dungeon card.
+**Their Cities** hides hunts filed in a dungeon inside the other faction's capital. Alliance hides Ragefire Chasm and Ruins of Lordaeron. Horde hides Hall of Thanes and The Stockade. It can be on with either dungeon card.
 
-The two dungeon cards turn each other off. The other six can be on with either. The button reads **Play style*** while one is on.
+**No Zephras!** hides hunts you can only get on Zephras Isle. **No crafted BoP!** hides a bind-on-pickup craft until you have the profession and the skill to make it.
+
+The two dungeon cards turn each other off. The others can be on with either.
 
 ---
 
 ### Filter
 
-*Screenshot 5 — the filter menu, with a dungeon flyout open.*
+*Screenshot 5 — the Filter window, with Boss drop selected and its dungeons on the right.*
 
-Hide a source, a profession, or one dungeon. Boss drop and Dungeon & Raid trash are separate lists. Quest reward opens Regular quest and Dungeon quest. A dungeon quest is one that sends you into an instance. Unchecking Quest reward hides both. A regular quest keeps the yellow exclamation. A dungeon quest uses the same icon the quest log uses for a dungeon quest, on the hunt, in front of the parchment title, in that flyout, and on the map. Each flyout has **Select all** and **Deselect all** for the boxes on that list. The button on the main filter still changes every source at once. The rank number does not change because a filter is on. Hall of Thanes, The Stockade, Ragefire Chasm, and Ruins of Lordaeron are on both faction lists. **Their Cities** hides the other faction's city dungeons. Alliance hides Ragefire Chasm and Ruins of Lordaeron. Horde hides Hall of Thanes and The Stockade.
+**Filter** is the one button on the hunt list header. Its window has three sections: **Basic filters**, **Stat filters**, and **Playstyles**. Nothing changes until you press **Apply filters**. **Exit**, the X, or Escape throws the changes away, and **Reset** puts everything back to the default. The button reads **Filter*** while anything in it narrows your list.
+
+**Basic filters.** Hide a source, a profession, or one dungeon. The sources are on the left. A source with an arrow has its own boxes and a count of how many are on. Click it and it turns gold, and its boxes open on the right. Hover any row and click **Only** to keep just that one. Each list has one **All** box at the top. Boss drop and Dungeon & Raid trash are separate lists, each with a **Dungeons** heading and a **Raids** heading. Quest reward opens Regular quest and Dungeon quest. A dungeon quest is one that sends you into an instance. Unchecking Quest reward hides both. A regular quest keeps the yellow exclamation. A dungeon quest uses the same icon the quest log uses for a dungeon quest, on the hunt, in front of the parchment title, in that list, and on the map. The rank number does not change because a filter is on. Hall of Thanes, The Stockade, Ragefire Chasm, and Ruins of Lordaeron are on both faction lists. **Their Cities** hides the other faction's city dungeons. Alliance hides Ragefire Chasm and Ruins of Lordaeron. Horde hides Hall of Thanes and The Stockade.
+
+**Stat filters.** Uncheck a stat to hide the hunts that have it. The box after a stat is a cap. Type 8 after Hit, and once you reach 8% hit, hunts with hit hide on their own. Drop below it, by swapping gear or losing a buff, and they come back. The number is the one on your **Character Stats** panel: gear, set bonuses, your active talents, and buffs. A stat turns gold when it has a cap and orange once you reach it. Caps are saved per character and spec.
 
 ---
 
@@ -132,7 +140,7 @@ Hide a source, a profession, or one dungeon. Boss drop and Dungeon & Raid trash 
 
 *Screenshot — the Tooltips window with live previews.*
 
-**Play style** sits beside **Filter**. Footer **Tooltips** keeps the spot Play style used to occupy. The window shows a sample mob tooltip on the left and a sample gear tooltip on the right. The previews update as you change the settings.
+Footer **Tooltips** opens this window. It shows a sample mob tooltip on the left and a sample gear tooltip on the right. The previews update as you change the settings.
 
 **Hide unit gear tips** removes BiS lines on creatures, vendors, trainers, and quest givers, and it drops a world-drop list that was already built. Otherwise hold **Shift** to see them, or turn on **Always show unit gear tips**. **Show drop chance** adds a grey **%** when GearQuest knows it. Named mob drops use Wowhead rates. Generic world drops use an averaged outdoor sample. A slider can hide lines below a minimum **%**. When that slider hides every line, the grey sentence names the Tooltips page and **Minimum drop chance on unit gear**. **Unit gear sources** filters which kinds of drop can appear.
 
@@ -243,7 +251,10 @@ That line is for a piece the faction you are viewing cannot get. If the Simulato
 The hunt is the best suffix that green can roll. Shimmering Gloves of Arcane Wrath is not Shimmering Gloves of Healing. The tooltip says how rare the jackpot roll is.
 
 **How do I hide dungeons, or only chase what I can get today?**
-Play style. Screenshot 4. **Focus Zone** keeps hunts in the zone you are standing in. **Show on map** is still per hunt.
+**Filter**, then the Playstyles row at the bottom. Screenshot 4. **Focus Zone** keeps hunts in the zone you are standing in.
+
+**I am hit capped and it still shows hit gear.**
+**Filter**, then **Stat filters**. Type your cap in the box after Hit. Once your Character Stats panel reaches it, hunts with hit hide. They come back if you drop under it. **Show on map** is still per hunt.
 
 **How do I look at another level or another class?**
 Simulator. Screenshot 9. The item tooltip will not score your gear until you turn simulation off.
@@ -252,7 +263,7 @@ Simulator. Screenshot 9. The item tooltip will not score your gear until you tur
 Open the log, the gear icon, **General**, **Hide minimap icon**. Drag the button around the minimap before you hide it.
 
 **The log is too small.**
-**General → Window size.** 100% is the normal window. 150% is half again as tall and wide. Each step is one percent. Let go of the slider and the log, the filter, and the spec menu grow together. The tracker, the guide arrow, and item tooltips stay the normal size.
+**General → Window size.** 100% is the normal window. 150% is half again as tall and wide. Each step is one percent. Let go of the slider and the log, its menus, and the spec menu grow together. The tracker, the guide arrow, and item tooltips stay the normal size.
 
 **The vendor says I have not met the faction.**
 Update to **v0.6.0-beta** and `/reload`. Neutral still counts. **Ratchet Wristwraps** says **Your standing is Neutral** in red until you are Friendly. **You have not met this faction yet** is only when that faction is missing from this character's reputation list.
@@ -308,8 +319,8 @@ Take them on a character around level 20–30 so the log is full but not a raid 
 | 1 | The log with one slot expanded. Show the item icon, the grey #N, one **- Recommended**, and one **- Rank #1 BiS acquired** if you have one. | The first thing people need to read. |
 | 2 | One parchment. A quest reward is best, so the pickup level and Source are both visible. Include Track, Show on map, and Remove. | Stops "where do I get this?" |
 | 3 | The world map with one pin, and a second crop of the guide arrow on the tracker. Two images under one caption is fine. | Stops "put it on the map." |
-| 4 | Play style open, all eight cards, names under the pictures, Focus Zone under Manageable Dungeons and Their Cities under Manageable Quests. | The filter people cannot find. |
-| 5 | The filter menu with the boss-drop or trash dungeon flyout open. | Shows that dungeons are a list, not one checkbox. |
+| 4 | The Filter window with two or three playstyles on, so the gold checks show on the bottom row. | Play styles live in the same window now. |
+| 5 | The Filter window with Boss drop selected, its Dungeons and Raids on the right, and a cap typed after Hit. | Shows that dungeons are a list and that a stat can be capped. |
 | 6 | A bag or character-panel tooltip with the GearQuest score and a green or red arrow. | "Is this an upgrade?" |
 | 7 | The log header score bar, not simulating. | Separate from the tooltip score. |
 | 8 | The spec weight tooltip. Holy paladin is the one people argue about. Enhancement is the other. | "Why did this win?" |

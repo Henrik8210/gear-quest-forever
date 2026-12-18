@@ -1134,7 +1134,7 @@ After the active spec is warm, the other specs' rank lists are built one spec an
 
 A quest turn-in used to freeze a rogue past level 25 (DeyBos, December 2026). The quest window, the completed-quest list, and every reward arrow all ran on the frame of the turn-in. `QUEST_DETAIL`, `QUEST_PROGRESS`, `QUEST_COMPLETE`, and `QUEST_FINISHED` now call `GQ.Indicator:RefreshAllSpread`, which paints loot, group loot, quest offer, quest log, trade skill, craft, and merchant one per frame. A `QUEST_LOG_UPDATE` inside the turn-in window (`GQ.Data._questCountArmedUntil`) does the same. An ordinary objective tick only schedules one repaint for the next frame. `ScheduleCompletedQuestTitles` reads the completed quest titles a few dozen at a time and repaints the open list once when they are known. Do not move any of those back onto the event's own frame.
 
-`GearQuestForever_ItemStats` is a 14 MB load-on-demand addon with every item's stats. Only the Stats filter reads it, and only when a stat box is off for this class and spec (`GQ.Log:StatFilterAnyOff`). Painting the Stats button, opening the log, and hovering an item do not load it. Opening the Stats menu loads it once (`StatsOnList(true)`), and a custom spec rescore loads it. `scripts/ci/check_rules.py` fails when another function calls `EnsureItemStats`.
+`GearQuestForever_ItemStats` is a 14 MB load-on-demand addon with every item's stats. Only the stat filter reads it, and only when a stat box is off or a cap is set for this class and spec (`GQ.Log:StatFilterAnyOff`, `GQ.Log:StatCapAny`). Opening the log and hovering an item do not load it. Opening the Filter window loads it once (`StatsOnList(true)` in `CopyStatDraft`), and a custom spec rescore loads it. `scripts/ci/check_rules.py` fails when another function calls `EnsureItemStats`.
 
 The unit tooltip's grey **Hold Shift to see BiS items from this NPC** is a guess from the drop index, so it can name a creature whose drops are all downgrades. `HintKnownEmpty` in `MobDrop.lua` turns it off when an answer is already in memory: the per-level hint memo found nothing to hunt (`UnitHintAnswer` false), or a finished scan for this band and this worn gear kept no upgrade (`cache.lines` empty, no retry pending). It reads only what is stored. It does not call `UnitGearCache`, read the worn gear, walk hunt rows, or start a scan. A changed band, changed gear, or a dirty worn signature is unknown and keeps the hint. The first hover of a creature at a level can still show it once.
 
@@ -1196,16 +1196,20 @@ The account tables in `GearQuestForeverDB` are the old shared list from before o
 
 - **Armor types** sits on the hunt list footer, to the right of Hunts per gear slot. The button is a quarter of the list width, the hunts bar takes the rest, and the button's right edge lines up with the hunt list. An (i) sits at the left of that bar. Hovering it names Hunts per gear slot and says the list updates when you let go. The words are not painted on the bar. Mage, warlock, and priest wear cloth only, so those classes keep the full bar and no button. A simulated class follows the class on screen, and the footer updates when that class changes. The menu lists Cloth, Leather, Mail, and Plate, and only a type on the current hunt list after the source filter, the play style, and Hunts per gear slot. Unchecking a type hides those pieces on Head, Shoulder, Chest, Wrist, Hands, Waist, Legs, and Feet. The checkbox stays. Weapons, shields, cloaks, jewelry, relics, and ranged stay. Rank numbers and the (i) list stay the unfiltered order. The paper doll and the score bar do not follow this filter. The choice is remembered per class and spec, and a filter set while simulating is remembered only for that simulated spec. The button reads Armor types* while any listed type is off. An armor slot with nothing left is not listed.
 
-**Stats** sits on the hunt list header, after Filter and before Play style. The menu lists the stats that are on the current hunt list after the source filter and the play style, including the jackpot line of a random suffix. Unchecking a stat hides the hunts that have it. Rank numbers and the (i) list stay the unfiltered order. The paper doll and the score bar do not follow this filter. A chance-on-hit proc is not the Hit stat. "+Hit" and "chance to hit" are. The button reads Stats* while any listed stat is off. The choice is remembered per class and spec, and a filter set while simulating is remembered only for that simulated spec.
+**Filter window (v1.5.2).** The hunt list header has one **Filter** button. It opens `GearQuest/FilterWindow.lua`, a 680 by 536 window with three sections: Basic filters, Stat filters, and Playstyles. The old Stats and Play style buttons are hidden; their menus are those sections. Weapons and Armor types stay where they are. Every change is a draft until **Apply filters**, which runs the same setters the old menus used and drops the cached hunt rows once (`ApplyUnifiedFilters`, then `CommitSourceFilter`). Exit, the X, and Escape drop the draft. **Reset** puts every source, box, stat, cap, and play style back to the default in the draft. Apply filters stays grey until something changed. Each section header has the hunt list's (i) icon (`Interface\FriendsFrame\InformationIcon`).
+
+Basic filters lists the sources on the left, under one tri-state **All** box. Boss drop, Dungeon & Raid trash, Profession, Quest reward, and Vendor have an arrow and an on/total count, grey when all are on, orange when some, red when none. Clicking one of those rows selects it: the row turns gold, gets a gold bar, and joins the box panel on the right like a tab. That panel holds the selected source's boxes, with its own tri-state All at the top. The checkbox on the row turns the source on or off. A source with no boxes toggles on a row click. Hovering a row, or a box, shows **Only**, which keeps just that one. A box under a source that is off turns that source back on. There is one All per list, not a Select all and Deselect all pair. Boss drop and Dungeon & Raid trash keep the yellow **Dungeons** and **Raids** headings, and Raids is only there when the band has a raid.
+
+Stat filters list the stats on the current hunt list after the source filter and the play style, including the jackpot line of a random suffix, four a row: box, name, cap. Unchecking a stat hides the hunts that have it. A chance-on-hit proc is not the Hit stat. "+Hit" and "chance to hit" are. A number in the cap box hides every hunt with that stat once the character stats reach it. An empty box is no cap. Caps are saved per character and spec in `GearQuestForeverDB.settings.statCaps`, including a custom spec and a simulated spec. Hit, crit, haste, expertise, dodge, parry, and block show a % after the box. The character stats are the Character Stats panel (`GQ.Log:AbsorbCharacterStats`): gear, set bonuses, the active spec's talents, and buffs. Hit is `GetHitModifier` (talents only on this client) plus `GetCombatRatingBonus` of the hit rating, ranged for a hunter and melee otherwise; a spec that pairs a one-hander with an off-hand reads spell hit. A hunter with 2% from talents and 4.6% from gear reads 6.6%. Crit and haste are ranged for a hunter, spell for those casters, melee otherwise. Mana per 5, health per 5, expertise, block value, feral attack power, and resistance are not on the panel, so they come from the worn gear lines, and a `(N) Set:` line the pieces do not have yet is not counted. A name is gold with a cap and orange once it is reached. Hovering a cap box says what the character stats show now. A gear, buff, or talent change that crosses a cap in either direction drops the cached hunt rows half a second after the last change (`ScheduleStatCapCheck`, `StatCapSignature`). A change that crosses nothing keeps them. Rank numbers and the (i) list stay the unfiltered order. The paper doll and the score bar do not follow this filter. The choice is remembered per class and spec, and a filter set while simulating is remembered only for that simulated spec.
+
+Playstyles are one row of six cards between two arrows, spaced evenly. A card that is on is in color with a gold border and a check. The arrows and the mouse wheel move the row: wheel down moves it left, wheel up moves it right. At level 60 Only Guide Gear! is the first card. Below 60 it is not shown, and Reset leaves its saved check. The **Filter** button reads **Filter*** while a source, a stat, a cap, or a play style narrows the list.
 
 Boss drop and Dungeon & Raid trash list the dungeons in the current band first. Raids sit at the bottom, in this order: UBRS (10), Barrow Deeps (10), Hyjal Summit (20), Onyxia's Lair (40). Blackrock Spire is that UBRS row from level 60, and below 60 it stays with the dungeons under its own name. A raid row is there only when the current band has that instance. A yellow **Dungeons** heading (`GameFontNormal`, color 1, 0.82, 0) sits over the first dungeon row, and a yellow **Raids** heading over the first raid row (`GQ.Log:PlaceFlyoutHeadings`). There is no separator line and no Coming soon block; the headings are enough. A flyout with no raid has no Raids heading, and a flyout with only raids has no Dungeons heading. `GQ.Log.RAID_FLYOUT` holds the order and the labels, and `OTHER_RAIDS` puts a closed raid that is somehow in the band under the Raids heading. Onyxia's Lair, Hyjal Summit, and Barrow Deeps are open. The other raids stay in `absentRaids`. Obtained hunts stay on the character. A character below the required level of the old account list does not inherit it, so an alt does not complete hunts another character already received.
 
-The source **Filter** closes on a click outside the menu. The Profession
-  flyout closes when the cursor leaves both the row and the flyout. Boss drop
-  has the same flyout, but only for dungeons that have a boss-drop hunt in
-  the current level window, including ranks below the top 3. Dungeon & Raid
-  trash has the same flyout for trash hunts in that window, and those boxes
-  are separate from Boss drop. Hall of Thanes and The Stockade are inside
+In the Filter window, Boss drop lists only the dungeons that have a
+  boss-drop hunt in the current level window, including ranks below the top 3.
+  Dungeon & Raid trash lists the dungeons with trash hunts in that window, and
+  those boxes are separate from Boss drop. Hall of Thanes and The Stockade are inside
   Alliance cities. Ragefire Chasm and Ruins of Lordaeron are inside Horde
   cities. Those hunts are on both faction lists. **Their Cities** hides the
   other faction's city dungeons. Alliance hides Ragefire Chasm and Ruins of
@@ -1214,22 +1218,22 @@ The source **Filter** closes on a click outside the menu. The Profession
   piece filed in another dungeon stays. Rank numbers stay the unfiltered
   order. The flyout still lists a dungeon that has a hunt in the band.
   Excavation Site stays on both. Other is bosses
-  that are not in an instance. The flyouts do not scroll. A cleared box
-  stays cleared. Select all / Deselect all on the filter menu covers the source
-  list and the profession, boss, trash, vendor, and quest sub-filters. Quest reward
+  that are not in an instance. The box panel scrolls when a list is long. A
+  cleared box stays cleared. The All box on the source list covers the sources;
+  Reset covers the sources and every box under them. Quest reward
   opens Regular quest, Dungeon quest, Quest chain, and Single quest. A dungeon
   quest is one that sends you into an instance, the same test as No Dungeons.
   A chain is a stored list of at least two steps. A single quest is the number 1,
   a quest that was checked and has no earlier step. A missing value, or 0, is
   neither, so it stays when only one of those two boxes is off. Unchecking Quest
   reward hides every quest reward. Unchecking one box hides only that kind.
-  The two pairs apply together. Each of those
-  flyouts has the same button, and it covers only the boxes on that flyout. Menu text uses the Filter button's font.
-  Each main-list row draws the source icon after the checkbox and before
-  the name, 18px, the same art as the world-map pin. The Quest reward flyout
+  The two pairs apply together. Each box panel has its own All box, and it
+  covers only the boxes on that panel.
+  Each source row draws the source icon after the checkbox and before
+  the name, the same art as the world-map pin. The Quest reward panel
   shows the yellow exclamation on Regular quest and the client's dungeon-quest
   icon on Dungeon quest. Quest chain and Single quest use the quest-reward icon.
-  The four labels are drawn with `GQ.TX` when the flyout opens. Profession rows use that profession's picture
+  The four labels are drawn with `GQ.TX` when the panel opens. Profession rows use that profession's picture
   (Alchemy, Blacksmithing, Enchanting, Engineering, Fishing, Leatherworking,
   Tailoring, and the rest of the profession icon table in `Pins.lua`).
   The row's hit width includes the icon.
@@ -1243,19 +1247,15 @@ The source **Filter** closes on a click outside the menu. The Profession
   one exists, otherwise the main filter icon. A click still selects
   the hunt, and the mouse wheel still scrolls the list. Unsourced (source id `unsourced`) is
   `GearQuest/Art/GQ-Unsourced.png`, the orange circle.
-  Checking Profession, Boss drop, Dungeon & Raid trash, Vendor, or Quest reward opens that flyout
-  on the click. You do not have to leave the row and come back.
-- **Play style** is the button beside **Filter**, on the hunt list
-  (`GQ.Log:PlacePlayStyleButton`). The **Tooltips** button keeps the footer
-  spot Play style used to occupy. The onboarding sentence says "the button
-  beside Filter". `Guide-08.mp3` was recorded before that phrase, so the
-  spoken line is a little ahead of those words. The choice is saved in
-  `GearQuestForeverDB.ui`. While any of them is on, the button reads
-  **Play style***. A page holds nine cards, names under the pictures, three then three,
-  then **Focus Zone** under **Manageable Dungeons**, **Their Cities** under
-  **Manageable Quests**, and **No Zephras!** under **Buy it**. Page 2 starts
-  with **No crafted BoP!** in the first place. Two arrows and `Page N / M`
-  sit just above Close. The arrows wrap, and the panel opens on page 1.
+- **Playstyles** are the bottom section of the Filter window. The old
+  **Play style** and **Stats** buttons beside Filter are hidden. The
+  **Tooltips** button keeps the
+  footer spot. The onboarding page says Play Styles are at the bottom of the
+  Filter window. `Guide-08.mp3` was recorded for the older wording, so the
+  spoken line names the button beside Filter. The choice is saved in
+  `GearQuestForeverDB.ui`. While any of them is on, the Filter button reads
+  **Filter***. The row shows six cards at a time, in the order Only Guide Gear!
+  (level 60 only), then the cards as before, ending with **No crafted BoP!**.
   **Get it now!** can be on
   with either dungeon card, and with **Manageable Dungeons**, **Manageable Quests**, **Buy it**, **Focus Zone**, **Their Cities**, **No Zephras!**, and **No crafted BoP!**.
   **No Dungeons!** and **Dungeon Enjoyer** turn each other off. A play

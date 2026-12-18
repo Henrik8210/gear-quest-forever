@@ -5881,6 +5881,319 @@ function GQ.Log:StatChecked(key)
     return rec[key] and true or false
 end
 
+-- A cap is a number for this character and spec. The on/off boxes stay in
+-- statFilter. A number in that table would be read as a box.
+function GQ.Log:StatCapRecordKey()
+    local classFile = (GQ.GetEffectiveClass and GQ:GetEffectiveClass()) or "?"
+    local spec = (GQ.GetEffectiveSpec and GQ:GetEffectiveSpec()) or "?"
+    local simulating = GQ.IsPreviewEnabled and GQ:IsPreviewEnabled()
+    local who = (UnitName and UnitName("player")) or "?"
+    local realm = (GetRealmName and GetRealmName()) or ""
+    return who .. "-" .. realm .. "|" .. (simulating and "sim:" or "play:") .. classFile .. ":" .. spec
+end
+
+function GQ.Log:StatCapMap(create)
+    if not GearQuestForeverDB then
+        return nil
+    end
+    GearQuestForeverDB.settings = GearQuestForeverDB.settings or {}
+    GearQuestForeverDB.settings.statCaps = GearQuestForeverDB.settings.statCaps or {}
+    local store = GearQuestForeverDB.settings.statCaps
+    local key = self:StatCapRecordKey()
+    local map = store[key]
+    if not map and create then
+        map = {}
+        store[key] = map
+    end
+    return map
+end
+
+function GQ.Log:StatCap(key)
+    local map = self:StatCapMap()
+    local n = map and tonumber(map[key])
+    if n and n >= 0 then
+        return n
+    end
+    return nil
+end
+
+function GQ.Log:StatCapAny()
+    local map = self:StatCapMap()
+    if not map then
+        return false
+    end
+    for _, n in pairs(map) do
+        if tonumber(n) then
+            return true
+        end
+    end
+    return false
+end
+
+GQ.Log.StatCapPercent = {
+    hit = true, crit = true, haste = true, expertise = true,
+    dodge = true, parry = true, blockRating = true,
+}
+
+function GQ.Log:AbsorbWornStatLine(text, totals)
+    if type(text) ~= "string" or text == "" then
+        return
+    end
+    local lower = text:lower()
+    if lower:find(" for %d+ sec") or lower:find("chance on hit", 1, true) then
+        return
+    end
+    -- "(3) Set:" is a bonus the worn pieces do not have yet.
+    if lower:match("^%(%d+%) set:") then
+        return
+    end
+    local pct = lower:match("([%d%.]+)%%")
+    if pct then
+        local percentKey = {
+            { "chance to hit", "hit" },
+            { "critical strike", "crit" },
+            { "chance to dodge", "dodge" },
+            { "chance to parry", "parry" },
+            { "chance to block", "blockRating" },
+            { "attack speed", "haste" },
+            { "dodged or parried", "expertise" },
+        }
+        for i = 1, #percentKey do
+            if lower:find(percentKey[i][1], 1, true) then
+                local key = percentKey[i][2]
+                totals[key] = (totals[key] or 0) + (tonumber(pct) or 0)
+                return
+            end
+        end
+    end
+    if lower:find("resistance", 1, true) then
+        local amount = lower:match("%+(%d+)") or lower:match("by (%d+)") or lower:match("(%d+)")
+        if amount then
+            totals.resist = (totals.resist or 0) + (tonumber(amount) or 0)
+        end
+        return
+    end
+    local phrases = GQ.Log.StatFilterPhrases
+    for i = 1, #phrases do
+        local phrase, key = phrases[i][1], phrases[i][2]
+        if lower:find(phrase, 1, true) then
+            local amount = lower:match("%+(%d+)") or lower:match("by up to (%d+)") or lower:match("by (%d+)") or lower:match("(%d+)")
+            if amount then
+                totals[key] = (totals[key] or 0) + (tonumber(amount) or 0)
+            end
+            return
+        end
+    end
+    local words = GQ.Log.StatFilterWords
+    for amount, word in lower:gmatch("%+(%d+)%s+([%a]+)") do
+        local key = words[word]
+        if key then
+            totals[key] = (totals[key] or 0) + (tonumber(amount) or 0)
+        end
+    end
+    local armor = lower:match("^(%d+) armor")
+    if armor then
+        totals.armor = (totals.armor or 0) + (tonumber(armor) or 0)
+    end
+end
+
+function GQ.Log:WornStatTotals()
+    if self._wornStatTotals then
+        return self._wornStatTotals
+    end
+    local totals = {}
+    for key, value in pairs(self:GearStatTotals()) do
+        totals[key] = value
+    end
+    self:AbsorbCharacterStats(totals)
+    self._wornStatTotals = totals
+    return totals
+end
+
+-- The worn gear lines. Scanned again only when the equipment changes.
+function GQ.Log:GearStatTotals()
+    if self._gearStatTotals then
+        return self._gearStatTotals
+    end
+    local totals = {}
+    local scanner = GQ.Data and GQ.Data.GetTooltipScanner and GQ.Data:GetTooltipScanner()
+    if scanner and GetInventoryItemLink then
+        for slot = 1, 18 do
+            if slot ~= 4 then
+                local link = GetInventoryItemLink("player", slot)
+                if link then
+                    scanner:SetOwner(UIParent, "ANCHOR_NONE")
+                    scanner:ClearLines()
+                    scanner:SetHyperlink(link)
+                    local scannerName = scanner:GetName()
+                    for i = 1, scanner:NumLines() do
+                        local line = _G[scannerName .. "TextLeft" .. i]
+                        local text = line and line.GetText and line:GetText()
+                        if text and GQ.PublicText then
+                            text = GQ.PublicText(text)
+                        end
+                        self:AbsorbWornStatLine(text, totals)
+                    end
+                end
+            end
+        end
+    end
+    self._gearStatTotals = totals
+    return totals
+end
+
+function GQ.Log.LiveNumber(fn, ...)
+    if type(fn) ~= "function" then
+        return nil
+    end
+    local ok, a, b, c, d = pcall(fn, ...)
+    if not ok or type(a) ~= "number" then
+        return nil
+    end
+    if issecretvalue and issecretvalue(a) then
+        return nil
+    end
+    return a, b, c, d
+end
+
+-- A cap compares to the number on the Character Stats panel: gear, set
+-- bonuses, the active spec's talents, and buffs. A talent in the spec that is
+-- not active is not on that panel. Stats the panel does not show (mana per 5,
+-- health per 5, expertise, block value, feral attack power, resistance) stay
+-- the sum of the worn gear lines.
+GQ.Log.SPELL_SCHOOL = { spHoly = 2, spFire = 3, spNature = 4, spFrost = 5, spShadow = 6, spArcane = 7 }
+
+function GQ.Log:AbsorbCharacterStats(totals)
+    local LiveNumber = GQ.Log.LiveNumber
+    local SPELL_SCHOOL = GQ.Log.SPELL_SCHOOL
+    local classFile = select(2, UnitClass("player"))
+    local caster = GQ.Data and GQ.Data.PairsWeaponWithOffHand and GQ.Data:PairsWeaponWithOffHand()
+    local ranged = classFile == "HUNTER"
+    local function put(key, value)
+        if type(value) == "number" then
+            totals[key] = value
+        end
+    end
+    local primary = { "str", "agi", "sta", "int", "spi" }
+    for i = 1, #primary do
+        local _, effective = LiveNumber(UnitStat, "player", i)
+        put(primary[i], effective)
+    end
+    local apBase, apPos, apNeg = LiveNumber(UnitAttackPower, "player")
+    if apBase then
+        put("ap", apBase + (apPos or 0) + (apNeg or 0))
+    end
+    local rapBase, rapPos, rapNeg = LiveNumber(UnitRangedAttackPower, "player")
+    if rapBase then
+        put("rap", rapBase + (rapPos or 0) + (rapNeg or 0))
+    end
+    local _, armor = LiveNumber(UnitArmor, "player")
+    put("armor", armor)
+    local defBase, defMod = LiveNumber(UnitDefense, "player")
+    if defBase then
+        put("defense", defBase + (defMod or 0))
+    end
+    put("health", LiveNumber(UnitHealthMax, "player"))
+    if classFile ~= "WARRIOR" and classFile ~= "ROGUE" then
+        put("mana", LiveNumber(UnitPowerMax, "player", 0))
+    end
+    local best = nil
+    for key, school in pairs(SPELL_SCHOOL) do
+        local value = LiveNumber(GetSpellBonusDamage, school)
+        put(key, value)
+        if value and (not best or value > best) then
+            best = value
+        end
+    end
+    put("sp", best)
+    put("heal", LiveNumber(GetSpellBonusHealing))
+
+    -- The hit modifier is talents only on this client. Gear hit is a combat
+    -- rating, and the panel adds its bonus: 2% talent and 4.6% gear read 6.6%.
+    local hitMod, hitRating
+    if caster then
+        hitMod = LiveNumber(GetSpellHitModifier)
+        hitRating = CR_HIT_SPELL or 8
+    elseif ranged then
+        hitMod = LiveNumber(GetHitModifier)
+        hitRating = CR_HIT_RANGED or 7
+    else
+        hitMod = LiveNumber(GetHitModifier)
+        hitRating = CR_HIT_MELEE or 6
+    end
+    local hitGear = LiveNumber(GetCombatRatingBonus, hitRating)
+    if hitMod or hitGear then
+        put("hit", (hitMod or 0) + (hitGear or 0))
+    end
+    if ranged then
+        put("crit", LiveNumber(GetRangedCritChance))
+        put("haste", LiveNumber(GetRangedHaste))
+    elseif caster then
+        local crit = nil
+        for _, school in pairs(SPELL_SCHOOL) do
+            local value = LiveNumber(GetSpellCritChance, school)
+            if value and (not crit or value > crit) then
+                crit = value
+            end
+        end
+        put("crit", crit)
+        put("haste", LiveNumber(UnitSpellHaste, "player") or LiveNumber(GetHaste))
+    else
+        put("crit", LiveNumber(GetCritChance))
+        put("haste", LiveNumber(GetMeleeHaste) or LiveNumber(GetHaste))
+    end
+    put("dodge", LiveNumber(GetDodgeChance))
+    put("parry", LiveNumber(GetParryChance))
+    put("blockRating", LiveNumber(GetBlockChance))
+end
+
+-- Buffs, talents, and gear all move the panel. One check half a second after
+-- the last change rebuilds the list only when a cap was crossed.
+function GQ.Log:ScheduleStatCapCheck()
+    if self._statCapCheckPending or not self:StatCapAny() then
+        return
+    end
+    self._statCapCheckPending = true
+    local log = self
+    C_Timer.After(0.5, function()
+        log._statCapCheckPending = nil
+        log._wornStatTotals = nil
+        if not log:StatCapAny() then
+            return
+        end
+        local sig = log:StatCapSignature()
+        if sig ~= log._statCapSig then
+            log._statCapSig = sig
+            log:CommitSourceFilter()
+        end
+    end)
+end
+
+function GQ.Log:StatCapReached(key)
+    local cap = self:StatCap(key)
+    if not cap then
+        return false
+    end
+    local worn = self:WornStatTotals()
+    return (worn[key] or 0) >= cap - 1e-6
+end
+
+-- The caps that are reached right now, as one string.
+function GQ.Log:StatCapSignature()
+    local map = self:StatCapMap()
+    if not map then
+        return ""
+    end
+    local reached = {}
+    for key, n in pairs(map) do
+        if tonumber(n) and self:StatCapReached(key) then
+            reached[#reached + 1] = key
+        end
+    end
+    table.sort(reached)
+    return table.concat(reached, ",")
+end
+
 -- True when this class and spec has a stat box turned off. With every box on,
 -- the filter hides nothing, so the list is not read for stats and the 14 MB
 -- item-stats addon stays unloaded until the Stats menu is opened.
@@ -5968,7 +6281,7 @@ function GQ.Log:StatsOnList(force)
     -- addon, which a normal spec does not load. Load it before the menu
     -- decides the list has no stats, and when a stat box is off, because the
     -- filter needs the numbers. Painting the Stats button does not load it.
-    if (force or self:StatFilterAnyOff())
+    if (force or self:StatFilterAnyOff() or self:StatCapAny())
         and GQ.Data and GQ.Data.EnsureItemStats and not GQ.Data.itemStats then
         GQ.Data:EnsureItemStats()
         self._entryStatCache = nil
@@ -6058,6 +6371,14 @@ function GQ.Log:StatsOnList(force)
 end
 
 function GQ.Log:StatFilterNarrowed()
+    local caps = self:StatCapMap()
+    if caps then
+        for key, n in pairs(caps) do
+            if tonumber(n) and self:StatCapReached(key) then
+                return true
+            end
+        end
+    end
     if not self:StatFilterAnyOff() then
         return false
     end
@@ -6071,15 +6392,28 @@ function GQ.Log:StatFilterNarrowed()
 end
 
 function GQ.Log:StatPassesFilter(entry)
-    if self._collectingStats or not entry or not self:StatFilterAnyOff() then
+    if self._collectingStats or not entry then
         return true
+    end
+    local narrowed = self:StatFilterAnyOff()
+    local capped = self:StatCapAny()
+    if not narrowed and not capped then
+        return true
+    end
+    -- The numbers live in the item-stats addon. A cap needs them the same
+    -- way a box that is off does. StatsOnList is the one load path.
+    if GQ.Data and GQ.Data.EnsureItemStats and not GQ.Data.itemStats then
+        self:StatsOnList(true)
     end
     local stats = self:EntryStatSet(entry)
     if not stats then
         return true
     end
     for key in pairs(stats) do
-        if not self:StatChecked(key) then
+        if narrowed and not self:StatChecked(key) then
+            return false
+        end
+        if capped and self:StatCapReached(key) then
             return false
         end
     end
@@ -8235,6 +8569,12 @@ function GQ.Log:EnsureTrackerEvents()
             if GQ.Data then
                 GQ.Data._gearScoreCache = nil
             end
+            log._wornStatTotals = nil
+            log._gearStatTotals = nil
+            -- The hunt rows are cached on a key that has no character stats
+            -- in it. Crossing a cap either way has to drop them, the same as
+            -- applying a filter. A swap that crosses nothing keeps them.
+            log:ScheduleStatCapCheck()
             log._wornRankFloor = nil
             log._weaponFiltered = nil
             log._heldOffHand = nil
@@ -10673,7 +11013,7 @@ function GQ.Log:EnsureStatFilter(frame)
     btn:SetScript("OnClick", function(self)
         local log = _G.GearQuest and _G.GearQuest.Log
         if log then
-            log:ToggleStatMenu(self)
+            log:ToggleFilterWindow()
         end
     end)
     btn:SetScript("OnEnter", function(self)
@@ -10689,6 +11029,7 @@ function GQ.Log:EnsureStatFilter(frame)
     btn:RegisterForClicks("AnyUp")
     btn:EnableMouse(true)
     frame.statFilterBtn = btn
+    btn:Hide()
     self:UpdateStatFilterButton()
 end
 
@@ -10754,12 +11095,13 @@ function GQ.Log:EnsurePlayStyle(frame)
         local log = _G.GearQuest and _G.GearQuest.Log
         if log then
             log:DismissPlayStyleIntro()
-            log:TogglePlayStylePanel()
+            log:ToggleFilterWindow()
         end
     end)
     local windowLevel = (frame.gqOuterBorder and frame.gqOuterBorder.GetFrameLevel and frame.gqOuterBorder:GetFrameLevel() or (frame:GetFrameLevel() or 1)) + 3
     btn:SetFrameLevel(windowLevel)
     frame.playStyleBtn = btn
+    btn:Hide()
     self:UpdatePlayStyleButton()
 
     local panel = CreateFrame("Frame", "GearQuestPlayStylePanel", frame, "BackdropTemplate")
@@ -11608,26 +11950,20 @@ function GQ.Log:ApplyPageTab()
     end
 
     if self.frame.playStyleBtn then
-        if page == "log" then
-            self.frame.playStyleBtn:Show()
-        else
-            self.frame.playStyleBtn:Hide()
-            if self.frame.playStylePanel then
-                self.frame.playStylePanel:Hide()
-            end
+        self.frame.playStyleBtn:Hide()
+        if page ~= "log" and self.frame.playStylePanel then
+            self.frame.playStylePanel:Hide()
         end
     end
     if self.frame.statFilterBtn then
-        if page == "log" then
-            self.frame.statFilterBtn:Show()
-            self:UpdateStatFilterButton()
-        else
-            self.frame.statFilterBtn:Hide()
-            if self.statMenu then
-                self.statMenu:Hide()
-            end
+        self.frame.statFilterBtn:Hide()
+        if page ~= "log" and self.statMenu then
+            self.statMenu:Hide()
         end
         self:PlacePlayStyleButton(self.frame)
+    end
+    if page ~= "log" and self.frame.filterWindow then
+        self.frame.filterWindow:Hide()
     end
     if self.frame.tooltipsBtn then
         if page == "log" then
@@ -11854,7 +12190,7 @@ function GQ.Log:UpdateSourceFilterButton()
     if not btn then
         return
     end
-    if self:SourceFilterActive() then
+    if self:SourceFilterActive() or self:StatFilterNarrowed() or self:PlayStyleActive() then
         btn:SetText(L["Filter*"])
     else
         btn:SetText(L["Filter"])
@@ -11874,7 +12210,7 @@ function GQ.Log:EnsureSourceFilter(frame)
         btn:SetScript("OnClick", function()
             local log = _G.GearQuest and _G.GearQuest.Log
             if log then
-                log:ToggleSourceFilterMenu()
+                log:ToggleFilterWindow()
             end
         end)
         frame.sourceFilterBtn = btn

@@ -28,9 +28,9 @@ The custom spec editor has Import stat weights from Pawn. The button stays hidde
 
 Still later: copy the current spec's weights back out, and a Forever Leveling BiS string in either direction.
 
-## Stat caps
+## Stat caps in the score
 
-Reported in the shaman channel, then by Svježi (who opened a #feature-ideas thread for it) and Marius in December 2026. A stat stops being worth anything once that spec reaches its cap, and the scorer keeps paying for it. Hit at 8% for melee and the spell hit cap for casters are the first cases. Svježi and Marius both see hit recommended past 8%. Every class should be able to stop valuing a capped stat. The hunt rank is scored without the character's gear, so a cap needs the worn total as well as the weight. Not in this pass.
+The hide half of this request shipped in v1.5.2 (see Resolved in v1.5.2, below). A player types a cap after a stat in the Filter window, and hunts with that stat hide once the Character Stats panel reaches it. What is still open: the score itself still pays for hit past the cap, so the rank number, the (i) list, the tooltip index, and the green arrow still count it. Scoring a capped stat at 0 needs the live total at score time, and the stored ranks are built without the character's gear. Later.
 
 ## Named boss drops stored as unobtainable
 
@@ -94,12 +94,6 @@ Reported by tropik2908 on 28 Nov 2026 in #bug-report. Bottle of Powderfuse Port 
 
 Status: later.
 
-## One filter for Play style
-
-Reported by cowboybenalman and cookiesshorts on 27 Nov 2026 in #feature-ideas. Filter and Play style both hide hunts, and the combinations are hard to predict. v1.4.3 moves Play style beside Filter. It does not merge them. A later pass can make each play style a view of the same boxes a player can set by hand. CookiesShorts also asked for Current zone only as its own heading, with Quests, Crafts, and Bosses under it. Focus Zone already does the zone part.
-
-Status: later.
-
 ## Other Sunken Temple class quests
 
 A Better Ingredient gives Forest's Embrace, Grizzled Pelt, and Moonshadow Stave together, and finishing it marks all three obtained. The other class quests in Sunken Temple still print a choice on Wowhead. Do not mark those obtained together until each quest is checked.
@@ -132,3 +126,8 @@ Status: later. The in-game vendor hunts are in the current catalogs. The sixteen
 The specialization needs the same check. When the recipe requires one, print it on its own line directly under the skill line. Green when the character has that specialization, red when they do not. Dragonscale Leatherworking, Tribal Leatherworking, Elemental Leatherworking, and the other profession specializations use that same line. A craft with no specialization does not get the line.
 
 Status: later.
+
+## Resolved in v1.5.2
+
+- **One filter for Play style.** cowboybenalman and cookiesshorts, 27 Nov 2026, #feature-ideas. Filter, Stats, and Play style are one Filter window with one Apply filters button, so the combination is set and seen in one place. CookiesShorts' current-zone view stays the Focus Zone play style.
+- **Stat caps (hide).** The shaman channel, Svježi (#feature-ideas thread), and Marius, December 2026. Each stat in the Filter window has a cap box. Once the Character Stats panel reaches the number, hunts with that stat hide, and they come back when the character drops under it. The score still counts the stat; that part is Stat caps in the score, above.

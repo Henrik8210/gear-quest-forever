@@ -2,63 +2,75 @@
 
 Forked from [GearQuest](https://github.com/Henrik8210/gear-quest) `v0.1.1-beta.3-bcc` for **World of Warcraft: Forever**.
 
-## v1.5.1
+## v1.5.2
 
-The log header reads **GearQuest Forever v1.5.1**. `/reload` after the update.
+The log header reads **GearQuest Forever v1.5.2**. `/reload` after the update.
 
-This is a hotfix for v1.5.0. It brings the weapon lists back for tanks and the other specs that wear a shield, fixes the score on a custom spec, and gives the epic Premier PvP armor its real source: the seal upgrade from your faction's PvP quartermaster. All nine classes were scored again, for both factions and every level.
+This release is about filters. **Filter**, **Stats**, and **Play style** are now one **Filter** window, built to be quick to read and quick to click. Every stat can also have a **cap**: once your character reaches the number you type, hunts with that stat hide on their own. The hunt lists and the scores are the same as v1.5.1. Only what you choose to hide has changed.
 
-### Weapon lists are full again
+### One Filter window
 
-**Who:** Protection warrior most of all, at levels 40 to 59. Every class and spec that also has shields or held items in its off hand: Protection and Holy paladin, Shockadin, Elemental, Restoration, and Enhancement Tank shaman, Fury and Arms warrior, and the casters.
+**Who:** Every class and spec, at every level, both factions.
 
-**What you see:** In v1.5.0 a shield's tooltip line, Off Hand, made GearQuest count every shield as an off-hand weapon. The Weapons list keeps the 30 best weapons, and for Protection warrior the shields took almost all of those places. At level 47 the Weapons header counted 2, and the (i) list showed only Bloodrazor and Protective Pavise (reported by Cowboy).
+**What you see:** The hunt list header has one **Filter** button. The separate **Stats** and **Play style** buttons are gone. They are now the middle and bottom sections of the Filter window. **Weapons** and **Armor types** stay where they were.
 
-Shields and held items are no longer weapons. At 47 Protection warrior has about 30 weapons again: Bloodrazor, The Hand of Antu'sul, the Enchanted Azsharite Felbane Sword and Dagger, Vilerend Slicer, and the rest. Shields stay in the off-hand shield section, where **Wall of the Dead** and **Stoneshell Guard** are still listed. Fury's off hand lists weapons only, and Arms lists no shield.
+- **Nothing changes until you press Apply filters.** Click around as much as you like. The button stays grey until you have changed something.
+- **Exit**, the **X**, and **Escape** close the window and throw your changes away.
+- **Reset** puts every source, box, stat, cap, and play style back to the default. Press Apply filters to keep it.
+- The button reads **Filter*** while anything in the window narrows your list. **Stats*** and **Play style*** are gone with their buttons.
+- Each section has the same **(i)** icon as the hunt list. Hover it for a short explanation.
 
-### Custom specs: the score and the name
+### Basic filters: always clear what you are editing
 
-**Who:** Everyone who plays with a custom spec, on every class.
+**Who:** Everyone who uses the source filter.
 
-**What you see:**
+**What you see:** The sources are on the left. The boxes of the source you picked are on the right, one source at a time, instead of flyouts that open on hover.
 
-- **Rank #1 reads as the best piece again.** A piece you were wearing could score above the slot's rank #1. The hunt list was ranked with your custom weights, but the score of a worn piece that is not on the list, such as a random-suffix green like Soldier's Armor of Stamina, used the shipped weights of the base spec. Both now use your custom weights, so the 0-100 score, the green and red arrows, and the score bar agree with your list (reported by Determined Bun).
-- **Your custom spec is named.** The item tooltip used to name the base spec on your score line and leave that spec out of the list below. It now says the name of your custom spec, followed by (your selected spec). The three normal specs of your class are all listed under it with their own ranks, including the one your custom spec is built on.
+- **Boss drop**, **Dungeon & Raid trash**, **Profession**, **Quest reward**, and **Vendor** have an arrow and a count, such as **12/14**. The count is grey when every box is on, orange when some are off, and red when none are on.
+- **Click one of those rows** and it turns gold, with a gold bar on the left, and joins the box panel on the right like a tab. You always see which source's boxes you are looking at.
+- **The checkbox on a row** turns the whole source on or off. A source without boxes, such as **World drop**, turns on or off with a click anywhere on the row.
+- **Only.** Hover any source or any box and click **Only** to keep just that one. Showing only Deadmines boss drops is now two clicks.
+- **One All box per list.** The source list has a single **All** box at the top, and so does each box panel. It shows a faded check while only some are on. The two pairs of Select all and Deselect all buttons are gone.
+- A box under a source that is off turns that source back on when you click it.
+- **Dungeons and Raids stay apart.** Boss drop and Dungeon & Raid trash still list the dungeons under a yellow **Dungeons** heading and the raids under a yellow **Raids** heading: UBRS, Barrow Deeps, Hyjal Summit, and Onyxia's Lair, when your level band has them.
 
-### Epic Premier PvP armor: the seal upgrade
+### Stat caps
 
-**Who:** Every class at level 60, both factions. 240 pieces: the rank-titled Premier epic armor for each class, such as **Premier Warlord's Chain Helmet** and **Premier Field Marshal's Chain Helm**.
+**Who:** Every class and spec. Asked for in the shaman channel, then by Svježi and Marius, who saw hit recommended past the 8% cap.
 
-**What you see:** These pieces used to sit on the Unsourced filter, which starts hidden. Each one is now a hunt on the **Vendor** filter, under **Honor (PvP)**, and shows the way you actually get it:
+**What you see:** In **Stat filters**, each stat has a small box after its name. Type a number and that stat is capped.
 
-1. Buy the blue Premier piece of that slot, such as **Premier Chain Headguard**. It is its own hunt.
-2. Reach the PvP rank the seal needs, then buy that slot's **Premier Emboldened Seal** for honor.
-3. Right-click the seal while you have the blue piece, and the blue piece becomes the epic.
+- **The cap follows your Character Stats panel**, the numbers Blizzard shows on your character sheet. Gear, set bonuses, the talents of the spec you are in, and your buffs all count. A talent in your other spec does not. A hunter with 2% hit from talents and 4.6% from gear reads **6.6%**, the same as the panel.
+- **Once you reach the cap**, every hunt that has that stat hides. Type **8** after Hit on a melee character, and hit gear leaves the list the moment you reach 8% hit.
+- **Drop below it and they come back.** Take off a hit ring, lose a buff, or change spec, and the hunt list rebuilds on its own about half a second later. You do not have to open the window or `/reload`.
+- Hit, crit, haste, expertise, dodge, parry, and block show a **%** after the box. Crit and haste are ranged for a hunter, spell for a caster, and melee for everyone else.
+- Mana per 5, health per 5, expertise, block value, feral attack power, and resistances are not on the Character Stats panel, so those caps count your worn gear. A set bonus you have not unlocked yet does not count.
+- A stat name turns **gold** when it has a cap and **orange** once you reached it. Hover the box to see what your character stats show right now.
+- Caps are saved per character and per spec, including a custom spec and a spec you are simulating. An empty box means no cap.
+- Unchecking a stat still hides every hunt that has it, the same as the old Stats menu.
 
-The Horde buys both from **Lady Palanseer** in Orgrimmar, and the Alliance from **Captain Dirgehammer** in Stormwind. The pin is on that quartermaster. Each piece is only on its own faction's list.
+The rank numbers, the (i) list, and the 0-100 score still count the stat. A cap hides those hunts. It does not change how they are scored.
 
-| Slot | Rank needed | Seal cost |
-|------|-------------|-----------|
-| Head | Rank 13 (Field Marshal / Warlord) | 2650 Honor |
-| Chest | Rank 13 (Field Marshal / Warlord) | 2650 Honor |
-| Shoulder | Rank 12 (Marshal / General) | 2250 Honor |
-| Legs | Rank 12 (Marshal / General) | 2650 Honor |
-| Hands | Rank 10 (Lieutenant Commander / Champion) | 2250 Honor |
-| Feet | Rank 9 (Knight-Champion / Centurion) | 1500 Honor |
-| Waist | Rank 8 (Knight-Captain / Legionnaire) | 1500 Honor |
-| Wrist | Rank 8 (Knight-Captain / Legionnaire) | 1200 Honor |
+### Playstyles
 
-The parchment shows:
+**Who:** Everyone who uses play styles.
 
-- **The rank you need** for your faction's title, next to your current PvP rank. It is green when you have that rank and red when you do not.
-- **Seal costs**, followed by the seal's honor. That is the price you pay for the epic.
-- **The required item.** The blue piece sits on the dark strip that crafted hunts use for their recipe, with its icon and its quality color. Hover it to see the blue piece's tooltip. A line under it says whether you have it in your bags, your bank, or equipped.
+**What you see:** The play styles are one row of six cards at the bottom of the Filter window, spaced evenly between two arrows.
 
-The descriptions and the new lines are translated into every language GearQuest ships, including the seal names.
+- Use the arrows or your **mouse wheel** to see the rest of the cards. Wheel down moves the row left, and wheel up moves it right. The (i) says so.
+- A card that is on is in color, with a gold border and a check.
+- At level 60, **Only Guide Gear!** is the first card. Below 60 it is not shown.
+- Every play style works the same as in v1.5.1: No Dungeons!, Dungeon Enjoyer, Get it now!, Manageable Dungeons, Manageable Quests, Buy it, Focus Zone, Their Cities, No Zephras!, and No crafted BoP!.
 
-### Smaller fixes
+### Smaller changes
 
-- The release checks now fail when a main-hand list from level 20 has fewer than ten weapons, when an epic Premier piece has no source, or when a seal upgrade loses its rank or its required item. The same mistakes cannot ship again unnoticed.
+- The knight's guide page about filters says Play Styles are at the bottom of the Filter window. The voice line was recorded earlier and still says "the button beside Filter".
+- Every new line in the Filter window is translated into all eight languages GearQuest ships.
+- The first time you open the Filter window, GearQuest loads its item stats, as the old Stats menu did. It can take a moment once.
+
+### v1.5.1
+
+A hotfix for v1.5.0. Shields and held items no longer count as weapons, so Protection warrior and the other shield specs have full Weapons lists again, about 30 at level 47. A custom spec scores a worn piece and every tooltip with its own weights, and the tooltip names it as your selected spec. The 240 rank-titled Premier epic armor pieces are seal upgrades on the Vendor filter under Honor (PvP): buy the blue Premier piece and that slot's Premier Emboldened Seal from Lady Palanseer in Orgrimmar or Captain Dirgehammer in Stormwind, then right-click the seal. All nine classes were scored again.
 
 ### v1.5.0
 
