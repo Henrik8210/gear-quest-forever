@@ -102,10 +102,10 @@ class JackpotRoll(unittest.TestCase):
 class HunterWeaponRoute(unittest.TestCase):
     def test_dual_wield_pair_uses_off_hand_list(self):
         """After Dual Wield, hunter one-handers live on SecondaryHand only."""
-        mh_only_2h = [(20.0, {"id": 1, "inv": 17})]
+        mh_only_2h = [(20.0, {"id": 1, "cls": 2, "inv": 17})]
         oh_swords = [
-            (12.0, {"id": 2, "inv": 13}),
-            (11.0, {"id": 3, "inv": 13}),
+            (12.0, {"id": 2, "cls": 2, "inv": 13}),
+            (11.0, {"id": 3, "cls": 2, "inv": 13}),
         ]
         per = {
             ("Alliance", 30, "MainHand"): mh_only_2h,
@@ -267,12 +267,24 @@ class TooltipHand(unittest.TestCase):
         # Bloodrazor is stored One-Hand. Forever says Main Hand.
         # The tooltip cache is not in the repo, so CI reads no TIP_HAND rows.
         from unittest import mock
-        it = {"id": 809, "slot": "OneHand", "inv": 13, "kind": "Sword1H"}
+        it = {"id": 809, "cls": 2, "slot": "OneHand", "inv": 13, "kind": "Sword1H"}
         with mock.patch.dict(score.TIP_HAND, {809: "Main Hand"}):
             self.assertTrue(score.is_mainhand_only(it))
             self.assertFalse(score.is_either_hand(it))
             for cls, spec in (("ROGUE", "combat"), ("WARRIOR", "fury"), ("HUNTER", "survival"), ("WARRIOR", "arms")):
                 self.assertTrue(score.slot_rejects_item(it, "SecondaryHand", cls, spec, 50, 20, False))
+
+    def test_a_shield_is_not_an_off_hand_weapon(self):
+        # A shield tooltip says Off Hand. As a weapon it filled the 30-weapon
+        # cap and left Protection warrior one main-hand weapon at 41-59.
+        from unittest import mock
+        shield = {"id": 1979, "cls": 4, "slot": "OffHand", "inv": 14, "kind": "Shield"}
+        with mock.patch.dict(score.TIP_HAND, {1979: "Off Hand"}):
+            self.assertFalse(score.is_offhand_only(shield))
+            self.assertIsNone(score.weapon_hand(shield, "SecondaryHand"))
+            self.assertFalse(score.pick_is_ranked_weapon("SecondaryHand", {"hand": score.weapon_hand(shield, "SecondaryHand")}))
+            self.assertTrue(score.slot_rejects_item(shield, "SecondaryHand", "WARRIOR", "fury", 30, 20, False)
+                            or not (score.is_either_hand(shield) or score.is_offhand_only(shield)))
 
 
 class ProcLines(unittest.TestCase):
@@ -414,6 +426,37 @@ class ForeverStatLines(unittest.TestCase):
         stats = self.parse("+<!--rtg131-->9 Attack Power against Beasts.")["stats"]
         self.assertEqual(stats.get("apVs"), 9)
         self.assertNotIn("ap", stats)
+
+
+class PvpSealUpgrades(unittest.TestCase):
+    """The epic is the blue piece of the same material, slot, and faction, plus the seal."""
+
+    def setUp(self):
+        import apply_pvp_seal_upgrades as seal
+        self.seal = seal
+        self.vendors = {
+            "Alliance": {"npc": "Captain Dirgehammer", "zone": "Stormwind City"},
+            "Horde": {"npc": "Lady Palanseer", "zone": "Orgrimmar"},
+        }
+
+    def test_knight_champion_is_not_the_horde_champion(self):
+        self.assertEqual(self.seal.epic_title("Premier Knight-Champion's Chain Boots"), ("Alliance", "Knight-Champion's"))
+        self.assertEqual(self.seal.epic_title("Premier Champion's Magus Handguards"), ("Horde", "Champion's"))
+
+    def test_pairs_on_material_slot_and_faction(self):
+        items = {
+            "1": {"name": "Premier Chain Headguard", "quality": 3, "cls": 4, "slot": "Head"},
+            "2": {"name": "Premier Chain Headguard", "quality": 3, "cls": 4, "slot": "Head"},
+            "3": {"name": "Premier Warlord's Chain Helmet", "quality": 4, "cls": 4, "slot": "Head"},
+            "4": {"name": "Premier Field Marshal's Chain Helm", "quality": 4, "cls": 4, "slot": "Head"},
+            "5": {"name": "Premier High Warlord's Shield Wall", "quality": 4, "cls": 4, "slot": "Shield"},
+        }
+        sources = {"1": {"npc": "Lady Palanseer"}, "2": {"npc": "Captain Dirgehammer"}}
+        pairs, problems = self.seal.pair_all(items, sources, {"Head"}, self.vendors)
+        self.assertEqual(pairs["3"]["blue"], 1)
+        self.assertEqual(pairs["4"]["blue"], 2)
+        self.assertNotIn("5", pairs)
+        self.assertEqual(problems, [])
 
 
 if __name__ == "__main__":

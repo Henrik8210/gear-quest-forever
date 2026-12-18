@@ -52,6 +52,8 @@ GQ.AddPhraseRules({
     bought_either = "Vendido por {1} [{2}] ou {3} [{4}].",
     bought_tokens = "Vendido por {1}, por fichas ou reputação.",
     bought_honor = "Vendido por {1}. Custa pontos de honra e fichas (Insígnias de Honra).",
+    seal_upgrade = "Clique com o botão direito em {1} enquanto tiver {2} para obter esta peça.",
+    sold_by_both = "Ambos são vendidos por {1}.",
     bought_vendor = "Vendido por um vendedor.",
     bought_from = "Vendido por {1}.",
     crafted_skill = "Fabricado com {1} (requer perícia {2}).",

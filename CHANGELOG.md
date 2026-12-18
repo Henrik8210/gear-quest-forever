@@ -2,128 +2,67 @@
 
 Forked from [GearQuest](https://github.com/Henrik8210/gear-quest) `v0.1.1-beta.3-bcc` for **World of Warcraft: Forever**.
 
-## v1.5.0
+## v1.5.1
 
-The log header reads **GearQuest Forever v1.5.0**. `/reload` after the update.
+The log header reads **GearQuest Forever v1.5.1**. `/reload` after the update.
 
-This version is built from your reports in Discord between 10 and 16 December. More than a thousand random-enchant greens are scored for the first time. Set bonuses and short procs no longer push a piece to rank 1 on their own. The item tooltip names your own spec again and gives the rank at another level. Resistances count per school, and the score on an item you are wearing reads the same lines the hunt list does. All nine classes were scored again, for both factions and every level. Thank you to everyone who posted a screenshot.
+This is a hotfix for v1.5.0. It brings the weapon lists back for tanks and the other specs that wear a shield, fixes the score on a custom spec, and gives the epic Premier PvP armor its real source: the seal upgrade from your faction's PvP quartermaster. All nine classes were scored again, for both factions and every level.
 
-### Random-enchant greens are scored
+### Weapon lists are full again
 
-**Who:** Every class and spec, mostly levels 15 to 55.
+**Who:** Protection warrior most of all, at levels 40 to 59. Every class and spec that also has shields or held items in its off hand: Protection and Holy paladin, Shockadin, Elemental, Restoration, and Enhancement Tank shaman, Fury and Arms warrior, and the casters.
 
-**What you see:** 1,061 random-enchant items had no suffix table, so GearQuest scored them on their base stats and the tooltip said it was not scoring the item. Each of them now ranks on the best suffix it can roll, like the other greens. **Abjurer's Cloak of Shadow Wrath** is one of them (reported by Phil).
+**What you see:** In v1.5.0 a shield's tooltip line, Off Hand, made GearQuest count every shield as an off-hand weapon. The Weapons list keeps the 30 best weapons, and for Protection warrior the shields took almost all of those places. At level 47 the Weapons header counted 2, and the (i) list showed only Bloodrazor and Protective Pavise (reported by Cowboy).
 
-Some rolls only exist in Forever. They are added from tooltips players posted, and each one is ranked on that roll:
+Shields and held items are no longer weapons. At 47 Protection warrior has about 30 weapons again: Bloodrazor, The Hand of Antu'sul, the Enchanted Azsharite Felbane Sword and Dagger, Vilerend Slicer, and the rest. Shields stay in the off-hand shield section, where **Wall of the Dead** and **Stoneshell Guard** are still listed. Fury's off hand lists weapons only, and Arms lists no shield.
 
-- **Ebon Scimitar of Magic:** +7 Intellect and up to 33 damage and healing (reported by Adam G).
-- **Greater Scythe of the Sorcerer** and **Murphstar of the Sorcerer:** +4 Stamina, +5 Intellect, and up to 33 damage and healing (reported by Adam G).
-- **Duskwoven Gloves of Shadow Wrath:** up to 23 Shadow spell damage (reported by Clovie).
+### Custom specs: the score and the name
 
-Wowhead does not publish a drop chance for those four rolls, so the tooltip does not show one. If you find another Forever-only roll, post the tooltip and it will be added.
-
-The suffix range under a hunt reads in words. It used to print internal names such as spShadow. It now reads +23 Shadow Spell Power, or +33 Healing, +33 Spell Damage, +7 Intellect.
-
-### A set bonus is not a stat on one piece
-
-**Who:** Every class that wears a dungeon or quest set, at the levels those sets cover.
-
-**What you see:** A piece is scored on the stats printed on that piece. The (2) and (6) set lines no longer count when you look at one piece by itself. **Blessed Plate Helm** keeps its 463 armor, 11 Strength, 7 Stamina, and 23 healing and spell damage, and loses the Shadow Resistance and Holy spell power from the set. For **Shockadin**, **Stalwart Helm** is now rank 1 from level 56 through 60. Blessed Plate Helm is still rank 1 at 55, before Stalwart Helm can be worn (reported by alexjustdoit).
-
-The same correction applies to the rest of **Blessed Plate**, the **Scarlet Crusade** set, **Blackened Defias**, **Defias Enforcer**, **Rotmender's Raiment**, and **Violet Sorcerer's**. Sets that are scored together when you can wear enough pieces, such as Rotmender's Raiment and Embrace of the Viper, still count that bonus.
-
-### A short proc is not a permanent stat
-
-**Who:** Protection paladin and warrior, and every melee spec that can use the weapons below.
-
-**What you see:** **Sang'thraze the Deflector** was rank 1 for Protection at nearly every level, because its "+2% parry for 9 sec" proc was stored as permanent parry. It is now rank 20 to 29, and Dune Hacker is rank 1 at 45 (reported by tinpppatin). A line that only lasts a few seconds after a hit is no longer read as a permanent stat.
-
-**The Hand of Antu'sul**, **Frostguard**, and **Riftmaker** now score the attack-speed slow from their thunder clap. The Hand of Antu'sul is on the Protection lists (reported by Mlac).
-
-### Dungeon sets show the piece you actually loot
-
-**Who:** Every class with a dungeon set 2 upgrade, at level 60. Hunters are the example.
-
-**What you see:** Forever has two copies of some dungeon-set pieces with different stats. Only one copy used to be on the list. When the stats differ, both are on the list now. For **Beast Mastery** at 60, **Beastmaster's Cap** (22013, 22/21/12) is rank 8 next to the spec copy at rank 4, **Beastmaster's Pants** are rank 13, and the **Mantle** is rank 33 (reported by Claw). A copy with the same stats is still listed once.
-
-### Wrong faction or source
-
-**Who:** The classes that wear each piece.
+**Who:** Everyone who plays with a custom spec, on every class.
 
 **What you see:**
 
-- **Shapeshifting Sentinel's Strides** are Horde only, because Sentinel Amarassan is friendly to the Alliance. Feral feet rank 1 at 24 for Horde (reported by Lipek).
-- **Furs of the Earthen Ring** are Horde only. The chain is Elder Knowledge, then Earthen Echo, and the pin is the Excavation Site entrance in the Wetlands (reported by DR. BRE).
-- **Waterlogged Burial Shroud** and **Heart of the Primeval** drop from Primeval Elemental inside The Drowned City. They are now under Dungeon & Raid trash, pinned at the dungeon entrance in Stranglethorn Vale (reported by DR. BRE).
-- **Shard of the Splithooves** starts at Petty Squabbles in the Blasted Lands and can be worn from level 50. The parchment no longer sends you to Swamp of Sorrows (reported by agouha).
-- **Cleansed Vilebranch Icon** shows its "up to 8 damage and healing" line on the parchment and says the effect is tripled in Forest and Grassland. The score already counted it (reported by agouha).
+- **Rank #1 reads as the best piece again.** A piece you were wearing could score above the slot's rank #1. The hunt list was ranked with your custom weights, but the score of a worn piece that is not on the list, such as a random-suffix green like Soldier's Armor of Stamina, used the shipped weights of the base spec. Both now use your custom weights, so the 0-100 score, the green and red arrows, and the score bar agree with your list (reported by Determined Bun).
+- **Your custom spec is named.** The item tooltip used to name the base spec on your score line and leave that spec out of the list below. It now says the name of your custom spec, followed by (your selected spec). The three normal specs of your class are all listed under it with their own ranks, including the one your custom spec is built on.
 
-### Healer staves and Moonmist Mask
+### Epic Premier PvP armor: the seal upgrade
 
-**Who:** Restoration shaman, and the druids, priests, mages, and warlocks who use the same staves.
+**Who:** Every class at level 60, both factions. 240 pieces: the rank-titled Premier epic armor for each class, such as **Premier Warlord's Chain Helmet** and **Premier Field Marshal's Chain Helm**.
 
-**What you see:** **Redemption** from Stratholme was left off every list. Its name was read as the paladin Redemption set. Restoration shaman now has it at rank 2 from 56 through 59 and rank 12 at 60, on both factions. **Moonmist Mask** uses the stats the game shows: 19 Intellect, 27 Spirit, 29 healing, and 10 spell damage (reported by Lentash).
+**What you see:** These pieces used to sit on the Unsourced filter, which starts hidden. Each one is now a hunt on the **Vendor** filter, under **Honor (PvP)**, and shows the way you actually get it:
 
-### Item tooltip: your own spec and other levels
+1. Buy the blue Premier piece of that slot, such as **Premier Chain Headguard**. It is its own hunt.
+2. Reach the PvP rank the seal needs, then buy that slot's **Premier Emboldened Seal** for honor.
+3. Right-click the seal while you have the blue piece, and the blue piece becomes the epic.
 
-**Who:** Everyone.
+The Horde buys both from **Lady Palanseer** in Orgrimmar, and the Alliance from **Captain Dirgehammer** in Stormwind. The pin is on that quartermaster. Each piece is only on its own faction's list.
 
-**What you see:**
+| Slot | Rank needed | Seal cost |
+|------|-------------|-----------|
+| Head | Rank 13 (Field Marshal / Warlord) | 2650 Honor |
+| Chest | Rank 13 (Field Marshal / Warlord) | 2650 Honor |
+| Shoulder | Rank 12 (Marshal / General) | 2250 Honor |
+| Legs | Rank 12 (Marshal / General) | 2650 Honor |
+| Hands | Rank 10 (Lieutenant Commander / Champion) | 2250 Honor |
+| Feet | Rank 9 (Knight-Champion / Centurion) | 1500 Honor |
+| Waist | Rank 8 (Knight-Captain / Legionnaire) | 1500 Honor |
+| Wrist | Rank 8 (Knight-Captain / Legionnaire) | 1200 Honor |
 
-- **Your own spec is named again.** A Shadow priest used to see only Discipline and Holy, and a Protection warrior only Arms and Fury. The tooltip now names the spec you are playing or simulating, with its rank, and does not repeat that spec on a second line (reported by djc391 and small_will_i_am).
-- **The rank at another level.** An item that is not ranked at your level used to say only Not ranked. It now names the nearest level where it ranks, such as **Rank #4 at level 22**, or **Rank #4, last ranked at level 22** once you have passed that level. The up or down arrow against your worn gear stays, so items you saved on the Auction House for later levels can be compared (reported by Cowboy, vexis58, and Adam G).
-- **GearQuest score on tooltips** off now also hides the Not ranked lines. **Ranks for your other specs** off hides only the other specs (reported by Benno and Robn).
-- When you hover a mob or an NPC, the grey **Hold Shift to see BiS items from this NPC** line only shows when Shift would list something.
+The parchment shows:
 
-### Score on gear you are wearing
+- **The rank you need** for your faction's title, next to your current PvP rank. It is green when you have that rank and red when you do not.
+- **Seal costs**, followed by the seal's honor. That is the price you pay for the epic.
+- **The required item.** The blue piece sits on the dark strip that crafted hunts use for their recipe, with its icon and its quality color. Hover it to see the blue piece's tooltip. A line under it says whether you have it in your bags, your bank, or equipped.
 
-**Who:** Everyone. This affects the green and red arrows on item tooltips, the score bar, and the upgrade lines on unit tooltips.
-
-**What you see:** The score of a piece you are wearing used to skip some Equip lines. It now reads chance to hit, crit, dodge, parry, and block as percentages, plus mana per 5, health per 5, defense, and each resistance. It uses the same weights as the hunt list, so the arrow and the rank agree (reported by agouha).
-
-### Resistances, spell piercing, and Pawn
-
-**Who:** Everyone. Custom specs and Pawn users most of all.
-
-**What you see:**
-
-- **Five resistances.** Fire, Nature, Frost, Shadow, and Arcane resistance are separate stats. The old single Resistance stat only kept the first school printed on the tooltip. All Resistances counts toward all five. 87 items had a resistance that was not read before and now score it, including Elemental Raiment, the Thorium and Radiant sets, and Runic Plate. The **Stats** filter lists the five schools.
-- **Spell piercing.** The Forever line "Your spells pierce N Magical Resistance" is scored. In Forever it pushes a target's resistance below 0 and adds extra damage, so it also helps against normal mobs. The weight is 0.8 for Frost, Fire, and Arcane mage, Destruction warlock, Shadow priest, Elemental shaman, and Balance druid. It is 0.75 for Affliction, 0.7 for Demonology and the Battle Mage specs, 0.5 for mage, warlock, and priest at levels 1 to 9, 0.3 for druid and shaman at levels 1 to 9, and 0.15 for Enhancement. Healers, tanks, paladins, warriors, rogues, and hunters do not score it.
-- **Custom specs.** The editor has **Expertise** and **Spell piercing** boxes. A custom spec saved with the old single Resistance value carries that value to all five schools.
-- **Import stat weights from Pawn** now also fills mana and health per 5, block, spell penetration, the six school spell damages, the five resistances, and melee and ranged weapon DPS (reported by Determined Bun).
-- The [class stat weights sheet](https://docs.google.com/spreadsheets/d/1jMC89KgzHpPZHYgcjOq6ef7lENhh8OGgypG2rC2m0Ok/edit) shows the new rows on all nine tabs.
-
-### Custom spec weapon filter
-
-**Who:** Anyone with a custom spec based on another spec, for example a custom Shockadin.
-
-**What you see:** The Weapons filter starts the way the base spec does. A custom Shockadin starts with Two-hand and Main Hand both checked, the same as Shockadin (reported by Judgemental and SlimyGrimer).
-
-### Alts keep their own hunts
-
-**Who:** Anyone with more than one character.
-
-**What you see:** An alt no longer takes over the obtained hunts that GearQuest kept on the account before hunts belonged to a character. A new alt no longer gets an upgrade alert for gear your main already looted (reported by PepsiZero).
-
-### Smoother quest turn-ins
-
-**Who:** Everyone, most noticeable above level 25.
-
-**What you see:** Turning in a quest no longer freezes the game for a moment. The completed-quest check and the hunt-list rebuild are spread over several frames, the same way a level-up is (reported by DeyBos).
-
-### Boss drop and trash filters
-
-**Who:** Level 60, every class.
-
-**What you see:** The Boss drop and Dungeon & Raid trash menus have a yellow **Dungeons** heading at the top and a **Raids** heading at the bottom, with the raids listed under it. The grey Coming soon block is gone.
+The descriptions and the new lines are translated into every language GearQuest ships, including the seal names.
 
 ### Smaller fixes
 
-- The Russian world-drop line on a mob tooltip no longer prints the item suffix twice (reported by spec1al1st).
-- A weapon whose tooltip says Main Hand stays out of the off-hand list.
-- About 700 items were refreshed from their Wowhead Forever tooltips before the rescore.
-- Item stats load the first time something needs them, not at login.
-- New labels and filter names are translated into every language GearQuest ships.
+- The release checks now fail when a main-hand list from level 20 has fewer than ten weapons, when an epic Premier piece has no source, or when a seal upgrade loses its rank or its required item. The same mistakes cannot ship again unnoticed.
+
+### v1.5.0
+
+Built from your Discord reports between 10 and 16 December. 1,061 random-enchant greens are scored on the best suffix they can roll, including Forever-only rolls such as Ebon Scimitar of Magic. A (2) or (6) set line and a short proc no longer count as stats on one piece, so Stalwart Helm is Shockadin rank 1 from 56 and Sang'thraze the Deflector left the top of the Protection lists. Both copies of a dungeon-set piece are listed when their stats differ. Shapeshifting Sentinel's Strides and Furs of the Earthen Ring are Horde only, and Redemption is back for Restoration shaman. The item tooltip names your own spec and gives the rank at another level. Resistances count per school, spell piercing is scored, and a worn piece is scored on the same lines as the hunt list. Custom specs got Expertise and Spell piercing boxes and a fuller Pawn import. Alts keep their own hunts, quest turn-ins no longer freeze, and the Boss drop and trash menus have Dungeons and Raids headings.
 
 ### v1.4.9
 

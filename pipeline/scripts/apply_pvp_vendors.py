@@ -346,9 +346,20 @@ def zone_name(zone_id: int, cache: dict) -> str | None:
     return name
 
 
+def seal_upgrade_ids() -> set[str]:
+    """Rank-titled Premier epics are a seal upgrade. apply_pvp_seal_upgrades.py owns those rows."""
+    path = Path(DATA) / "pvp_seal_upgrades.json"
+    if not path.exists():
+        return set()
+    return set((json.loads(path.read_text(encoding="utf-8")).get("pairs") or {}).keys())
+
+
 def candidates(items: dict, sources: dict) -> list[int]:
     out = []
+    skip = seal_upgrade_ids()
     for key, it in items.items():
+        if key in skip:
+            continue
         name = it.get("name") or ""
         src = sources.get(key) or {}
         inst = src.get("instructions") or ""

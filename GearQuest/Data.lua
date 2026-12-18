@@ -2099,7 +2099,9 @@ function GQ.Data:VendorCostLine(entry)
         segments[#segments + 1] = icon
         hover = true
     end
-    addText("Costs ")
+    -- A seal upgrade's price is the seal. The blue piece is its own hunt.
+    local sealUpgrade = self.sealUpgrade and self.sealUpgrade[entry.itemId]
+    addText(sealUpgrade and L["Seal costs "] or L["Costs "])
     local coins = self:CoinIcons(copper)
     if coins then
         addText(coins)
@@ -6601,16 +6603,13 @@ function GQ.Data:GearScoreTooltipLine(entry)
         rankText = self:OffLevelRankPhrase(entry, entry.suffix)
     end
     local specName
-    if GQ.Spec and GQ.GetEffectiveClass and GQ.GetEffectiveSpec then
+    if GQ.Spec and GQ.Spec.GetSpecLabel and GQ.GetEffectiveClass and GQ.GetEffectiveSpec then
         local classFile = GQ:GetEffectiveClass()
         local spec = GQ:GetEffectiveSpec()
-        if classFile and GQ.Spec.GetOptions then
-            for _, opt in ipairs(GQ.Spec:GetOptions(classFile) or {}) do
-                if opt.id == spec then
-                    specName = L[opt.label] or opt.label
-                    break
-                end
-            end
+        -- A custom spec is named with its own name, not its base spec.
+        local label = classFile and spec and GQ.Spec:GetSpecLabel(spec, classFile)
+        if label then
+            specName = L[label] or label
         end
     end
     if rankText and specName and specName ~= "" then

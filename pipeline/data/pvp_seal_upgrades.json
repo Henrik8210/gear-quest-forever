@@ -1,0 +1,2225 @@
+{
+ "about": "Season 1 rank-titled Premier epic armor is not sold. The player buys the blue Premier piece of that slot from the armor quartermaster, then buys that slot's Premier Emboldened Seal (Honor only, binds when picked up, refundable) and right-clicks it while holding the blue piece, which becomes the epic. The seal requires the PvP rank in pvpRank. Item ids, rank, and Honor are the Wowhead Forever seal pages (patch 1.60.1) and the client ItemSparse rows of build 1.60.1.70862. Blazik Fireclaw in City of Dalaran also lists the seals; no live stock is recorded there, so the hunt names the city quartermaster. apply_pvp_seal_upgrades.py writes the rows and the pairs. apply_pvp_vendors.py and fetch_pvp_costs.py skip every id in pairs.",
+ "vendors": {
+  "Alliance": {
+   "npc": "Captain Dirgehammer",
+   "zone": "Stormwind City"
+  },
+  "Horde": {
+   "npc": "Lady Palanseer",
+   "zone": "Orgrimmar"
+  }
+ },
+ "seals": {
+  "Head": {
+   "id": 275241,
+   "name": "Premier Emboldened Head Seal",
+   "honor": 2650,
+   "pvpRank": "Field Marshal / Warlord (Rank 13)"
+  },
+  "Shoulder": {
+   "id": 275229,
+   "name": "Premier Emboldened Shoulder Seal",
+   "honor": 2250,
+   "pvpRank": "Marshal / General (Rank 12)"
+  },
+  "Chest": {
+   "id": 275238,
+   "name": "Premier Emboldened Chest Seal",
+   "honor": 2650,
+   "pvpRank": "Field Marshal / Warlord (Rank 13)"
+  },
+  "Wrist": {
+   "id": 275240,
+   "name": "Premier Emboldened Wrist Seal",
+   "honor": 1200,
+   "pvpRank": "Knight-Captain / Legionnaire (Rank 8)"
+  },
+  "Hands": {
+   "id": 275239,
+   "name": "Premier Emboldened Hands Seal",
+   "honor": 2250,
+   "pvpRank": "Lieutenant Commander / Champion (Rank 10)"
+  },
+  "Waist": {
+   "id": 275244,
+   "name": "Premier Emboldened Belt Seal",
+   "honor": 1500,
+   "pvpRank": "Knight-Captain / Legionnaire (Rank 8)"
+  },
+  "Legs": {
+   "id": 275242,
+   "name": "Premier Emboldened Legs Seal",
+   "honor": 2650,
+   "pvpRank": "Marshal / General (Rank 12)"
+  },
+  "Feet": {
+   "id": 275243,
+   "name": "Premier Emboldened Feet Seal",
+   "honor": 1500,
+   "pvpRank": "Knight-Champion / Centurion (Rank 9)"
+  }
+ },
+ "pairs": {
+  "272498": {
+   "name": "Premier Warlord's Magus Cowl",
+   "blue": 272457,
+   "slot": "Head",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Magus Hood",
+   "seal": 275241
+  },
+  "272499": {
+   "name": "Premier General's Magus Trousers",
+   "blue": 272458,
+   "slot": "Legs",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Magus Pants",
+   "seal": 275242
+  },
+  "272500": {
+   "name": "Premier Warlord's Magus Raiment",
+   "blue": 272459,
+   "slot": "Chest",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Magus Robes",
+   "seal": 275238
+  },
+  "272501": {
+   "name": "Premier General's Magus Amice",
+   "blue": 272680,
+   "slot": "Shoulder",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Magus Mantle",
+   "seal": 275229
+  },
+  "272502": {
+   "name": "Premier Legionnaire's Magus Sash",
+   "blue": 272456,
+   "slot": "Waist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Magus Belt",
+   "seal": 275244
+  },
+  "272503": {
+   "name": "Premier Legionnaire's Magus Cuffs",
+   "blue": 272454,
+   "slot": "Wrist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Magus Cuffs",
+   "seal": 275240
+  },
+  "272504": {
+   "name": "Premier Centurion's Magus Boots",
+   "blue": 272453,
+   "slot": "Feet",
+   "faction": "Horde",
+   "title": "Centurion's",
+   "blueName": "Premier Magus Footwraps",
+   "seal": 275243
+  },
+  "272505": {
+   "name": "Premier Champion's Magus Handguards",
+   "blue": 272455,
+   "slot": "Hands",
+   "faction": "Horde",
+   "title": "Champion's",
+   "blueName": "Premier Magus Gloves",
+   "seal": 275239
+  },
+  "272506": {
+   "name": "Premier Warlord's Mortarplate Armor",
+   "blue": 272479,
+   "slot": "Chest",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Mortarplate Armor",
+   "seal": 275238
+  },
+  "272507": {
+   "name": "Premier Warlord's Mortarplate Headpiece",
+   "blue": 272480,
+   "slot": "Head",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Mortarplate Headguard",
+   "seal": 275241
+  },
+  "272508": {
+   "name": "Premier General's Mortarplate Leggings",
+   "blue": 272481,
+   "slot": "Legs",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Mortarplate Legguards",
+   "seal": 275242
+  },
+  "272509": {
+   "name": "Premier General's Mortarplate Shoulders",
+   "blue": 272637,
+   "slot": "Shoulder",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Mortarplate Shoulders",
+   "seal": 275229
+  },
+  "272510": {
+   "name": "Premier Centurion's Mortarplate Boots",
+   "blue": 272477,
+   "slot": "Feet",
+   "faction": "Horde",
+   "title": "Centurion's",
+   "blueName": "Premier Mortarplate Boots",
+   "seal": 275243
+  },
+  "272511": {
+   "name": "Premier Legionnaire's Mortarplate Armguards",
+   "blue": 272579,
+   "slot": "Wrist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Mortarplate Bracers",
+   "seal": 275240
+  },
+  "272512": {
+   "name": "Premier Legionnaire's Mortarplate Girdle",
+   "blue": 273324,
+   "slot": "Waist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Mortarplate Girdle",
+   "seal": 275244
+  },
+  "272513": {
+   "name": "Premier Champion's Mortarplate Gauntlets",
+   "blue": 272478,
+   "slot": "Hands",
+   "faction": "Horde",
+   "title": "Champion's",
+   "blueName": "Premier Mortarplate Gloves",
+   "seal": 275239
+  },
+  "272514": {
+   "name": "Premier Warlord's Dragonhide Hauberk",
+   "blue": 272472,
+   "slot": "Chest",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Dragonhide Breastplate",
+   "seal": 275238
+  },
+  "272515": {
+   "name": "Premier Warlord's Dragonhide Helmet",
+   "blue": 272471,
+   "slot": "Head",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Dragonhide Helm",
+   "seal": 275241
+  },
+  "272516": {
+   "name": "Premier General's Dragonhide Epaulets",
+   "blue": 272469,
+   "slot": "Shoulder",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Dragonhide Spaulders",
+   "seal": 275229
+  },
+  "272517": {
+   "name": "Premier General's Dragonhide Leggings",
+   "blue": 272470,
+   "slot": "Legs",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Dragonhide Trousers",
+   "seal": 275242
+  },
+  "272518": {
+   "name": "Premier Legionnaire's Dragonhide Bracers",
+   "blue": 272582,
+   "slot": "Wrist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Dragonhide Armguards",
+   "seal": 275240
+  },
+  "272519": {
+   "name": "Premier Centurion's Dragonhide Boots",
+   "blue": 272462,
+   "slot": "Feet",
+   "faction": "Horde",
+   "title": "Centurion's",
+   "blueName": "Premier Dragonhide Boots",
+   "seal": 275243
+  },
+  "272520": {
+   "name": "Premier Champion's Dragonhide Gloves",
+   "blue": 272614,
+   "slot": "Hands",
+   "faction": "Horde",
+   "title": "Champion's",
+   "blueName": "Premier Dragonhide Grips",
+   "seal": 275239
+  },
+  "272521": {
+   "name": "Premier Legionnaire's Dragonhide Belt",
+   "blue": 272463,
+   "slot": "Waist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Dragonhide Waistband",
+   "seal": 275244
+  },
+  "272522": {
+   "name": "Premier Legionnaire's Shadowhide Girdle",
+   "blue": 272468,
+   "slot": "Waist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Shadowhide Girdle",
+   "seal": 275244
+  },
+  "272523": {
+   "name": "Premier Centurion's Shadowhide Treads",
+   "blue": 272608,
+   "slot": "Feet",
+   "faction": "Horde",
+   "title": "Centurion's",
+   "blueName": "Premier Shadowhide Walkers",
+   "seal": 275243
+  },
+  "272524": {
+   "name": "Premier Legionnaire's Shadowhide Armsplints",
+   "blue": 272465,
+   "slot": "Wrist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Shadowhide Armguards",
+   "seal": 275240
+  },
+  "272525": {
+   "name": "Premier Champion's Shadowhide Mitts",
+   "blue": 272467,
+   "slot": "Hands",
+   "faction": "Horde",
+   "title": "Champion's",
+   "blueName": "Premier Shadowhide Vices",
+   "seal": 275239
+  },
+  "272526": {
+   "name": "Premier Warlord's Shadowhide Helm",
+   "blue": 272474,
+   "slot": "Head",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Shadowhide Headguard",
+   "seal": 275241
+  },
+  "272527": {
+   "name": "Premier General's Shadowhide Spaulders",
+   "blue": 272475,
+   "slot": "Shoulder",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Shadowhide Mantle",
+   "seal": 275229
+  },
+  "272528": {
+   "name": "Premier Warlord's Shadowhide Breastplate",
+   "blue": 272473,
+   "slot": "Chest",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Shadowhide Hauberk",
+   "seal": 275238
+  },
+  "272529": {
+   "name": "Premier General's Shadowhide Legguards",
+   "blue": 272476,
+   "slot": "Legs",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Shadowhide Leggings",
+   "seal": 275242
+  },
+  "272530": {
+   "name": "Premier Warlord's Chain Chestpiece",
+   "blue": 272490,
+   "slot": "Chest",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Chain Breastplate",
+   "seal": 275238
+  },
+  "272531": {
+   "name": "Premier Warlord's Chain Helmet",
+   "blue": 272491,
+   "slot": "Head",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Chain Headguard",
+   "seal": 275241
+  },
+  "272532": {
+   "name": "Premier General's Chain Legguards",
+   "blue": 272492,
+   "slot": "Legs",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Chain Leggings",
+   "seal": 275242
+  },
+  "272533": {
+   "name": "Premier General's Chain Shoulders",
+   "blue": 272640,
+   "slot": "Shoulder",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Chain Shoulders",
+   "seal": 275229
+  },
+  "272534": {
+   "name": "Premier Centurion's Chain Sabatons",
+   "blue": 272496,
+   "slot": "Feet",
+   "faction": "Horde",
+   "title": "Centurion's",
+   "blueName": "Premier Chain Boots",
+   "seal": 275243
+  },
+  "272535": {
+   "name": "Premier Legionnaire's Chain Wristguards",
+   "blue": 272483,
+   "slot": "Wrist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Chain Bracers",
+   "seal": 275240
+  },
+  "272536": {
+   "name": "Premier Champion's Chain Gloves",
+   "blue": 272495,
+   "slot": "Hands",
+   "faction": "Horde",
+   "title": "Champion's",
+   "blueName": "Premier Chain Gauntlets",
+   "seal": 275239
+  },
+  "272537": {
+   "name": "Premier Legionnaire's Chain Girdle",
+   "blue": 272494,
+   "slot": "Waist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Chain Girdle",
+   "seal": 275244
+  },
+  "272538": {
+   "name": "Premier Centurion's Linked Boots",
+   "blue": 272609,
+   "slot": "Feet",
+   "faction": "Horde",
+   "title": "Centurion's",
+   "blueName": "Premier Linked Greaves",
+   "seal": 275243
+  },
+  "272539": {
+   "name": "Premier Champion's Linked Gauntlets",
+   "blue": 272485,
+   "slot": "Hands",
+   "faction": "Horde",
+   "title": "Champion's",
+   "blueName": "Premier Linked Grips",
+   "seal": 275239
+  },
+  "272540": {
+   "name": "Premier Legionnaire's Linked Waistband",
+   "blue": 273352,
+   "slot": "Waist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Linked Girdle",
+   "seal": 275244
+  },
+  "272541": {
+   "name": "Premier Legionnaire's Linked Bracers",
+   "blue": 272497,
+   "slot": "Wrist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Linked Wristguards",
+   "seal": 275240
+  },
+  "272542": {
+   "name": "Premier Warlord's Linked Armor",
+   "blue": 272625,
+   "slot": "Chest",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Linked Hauberk",
+   "seal": 275238
+  },
+  "272543": {
+   "name": "Premier Warlord's Linked Helm",
+   "blue": 272647,
+   "slot": "Head",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Linked Headguard",
+   "seal": 275241
+  },
+  "272544": {
+   "name": "Premier General's Linked Leggings",
+   "blue": 272488,
+   "slot": "Legs",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Linked Leggings",
+   "seal": 275242
+  },
+  "272545": {
+   "name": "Premier General's Linked Spaulders",
+   "blue": 272489,
+   "slot": "Shoulder",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Linked Shoulders",
+   "seal": 275229
+  },
+  "272554": {
+   "name": "Premier Centurion's Felweave Boots",
+   "blue": 272552,
+   "slot": "Feet",
+   "faction": "Horde",
+   "title": "Centurion's",
+   "blueName": "Premier Felweave Boots",
+   "seal": 275243
+  },
+  "272555": {
+   "name": "Premier Legionnaire's Felweave Bracers",
+   "blue": 272551,
+   "slot": "Wrist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Felweave Bracers",
+   "seal": 275240
+  },
+  "272556": {
+   "name": "Premier Champion's Felweave Gloves",
+   "blue": 272553,
+   "slot": "Hands",
+   "faction": "Horde",
+   "title": "Champion's",
+   "blueName": "Premier Felweave Gloves",
+   "seal": 275239
+  },
+  "272557": {
+   "name": "Premier Legionnaire's Felweave Belt",
+   "blue": 272550,
+   "slot": "Waist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Felweave Belt",
+   "seal": 275244
+  },
+  "272558": {
+   "name": "Premier General's Felweave Mantle",
+   "blue": 272549,
+   "slot": "Shoulder",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Felweave Shoulders",
+   "seal": 275229
+  },
+  "272559": {
+   "name": "Premier Warlord's Felweave Hood",
+   "blue": 272643,
+   "slot": "Head",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Felweave Cowl",
+   "seal": 275241
+  },
+  "272560": {
+   "name": "Premier Warlord's Felweave Robe",
+   "blue": 272548,
+   "slot": "Chest",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Felweave Robe",
+   "seal": 275238
+  },
+  "272561": {
+   "name": "Premier General's Felweave Pants",
+   "blue": 272630,
+   "slot": "Legs",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Felweave Legguards",
+   "seal": 275242
+  },
+  "272570": {
+   "name": "Premier Centurion's Satin Boots",
+   "blue": 272568,
+   "slot": "Feet",
+   "faction": "Horde",
+   "title": "Centurion's",
+   "blueName": "Premier Satin Boots",
+   "seal": 275243
+  },
+  "272571": {
+   "name": "Premier Legionnaire's Satin Bracers",
+   "blue": 272567,
+   "slot": "Wrist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Satin Cuffs",
+   "seal": 275240
+  },
+  "272572": {
+   "name": "Premier Champion's Satin Gloves",
+   "blue": 272569,
+   "slot": "Hands",
+   "faction": "Horde",
+   "title": "Champion's",
+   "blueName": "Premier Satin Gloves",
+   "seal": 275239
+  },
+  "272573": {
+   "name": "Premier Legionnaire's Satin Cinch",
+   "blue": 272566,
+   "slot": "Waist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Satin Sash",
+   "seal": 275244
+  },
+  "272574": {
+   "name": "Premier General's Satin Mantle",
+   "blue": 272565,
+   "slot": "Shoulder",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Satin Shoulderpads",
+   "seal": 275229
+  },
+  "272575": {
+   "name": "Premier Warlord's Satin Cowl",
+   "blue": 272562,
+   "slot": "Head",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Satin Cowl",
+   "seal": 275241
+  },
+  "272576": {
+   "name": "Premier Warlord's Satin Robes",
+   "blue": 272564,
+   "slot": "Chest",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Satin Vestments",
+   "seal": 275238
+  },
+  "272577": {
+   "name": "Premier General's Satin Leggings",
+   "blue": 272563,
+   "slot": "Legs",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Satin Trousers",
+   "seal": 275242
+  },
+  "272746": {
+   "name": "Premier Knight-Champion's Silk Footwraps",
+   "blue": 272701,
+   "slot": "Feet",
+   "faction": "Alliance",
+   "title": "Knight-Champion's",
+   "blueName": "Premier Silk Boots",
+   "seal": 275243
+  },
+  "272747": {
+   "name": "Premier Knight-Captain's Silk Bracers",
+   "blue": 272702,
+   "slot": "Wrist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Silk Cuffs",
+   "seal": 275240
+  },
+  "272748": {
+   "name": "Premier Knight-Captain's Silk Sash",
+   "blue": 272700,
+   "slot": "Waist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Silk Sash",
+   "seal": 275244
+  },
+  "272749": {
+   "name": "Premier Lieutenant Commander's Silk Gloves",
+   "blue": 272703,
+   "slot": "Hands",
+   "faction": "Alliance",
+   "title": "Lieutenant Commander's",
+   "blueName": "Premier Silk Gloves",
+   "seal": 275239
+  },
+  "272750": {
+   "name": "Premier Field Marshal's Silk Coronet",
+   "blue": 272725,
+   "slot": "Head",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Silk Crown",
+   "seal": 275241
+  },
+  "272751": {
+   "name": "Premier Marshal's Silk Leggings",
+   "blue": 272723,
+   "slot": "Legs",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Silk Leggings",
+   "seal": 275242
+  },
+  "272752": {
+   "name": "Premier Field Marshal's Silk Vestments",
+   "blue": 272722,
+   "slot": "Chest",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Silk Raiment",
+   "seal": 275238
+  },
+  "272753": {
+   "name": "Premier Marshal's Silk Spaulders",
+   "blue": 272724,
+   "slot": "Shoulder",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Silk Spaulders",
+   "seal": 275229
+  },
+  "272754": {
+   "name": "Premier Knight-Captain's Beasthide Bracers",
+   "blue": 272707,
+   "slot": "Wrist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Beasthide Armsplints",
+   "seal": 275240
+  },
+  "272755": {
+   "name": "Premier Knight-Champion's Leather Footguards",
+   "blue": 272704,
+   "slot": "Feet",
+   "faction": "Alliance",
+   "title": "Knight-Champion's",
+   "blueName": "Premier Leather Boots",
+   "seal": 275243
+  },
+  "272756": {
+   "name": "Premier Knight-Captain's Beasthide Waistguard",
+   "blue": 272711,
+   "slot": "Waist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Beasthide Girdle",
+   "seal": 275244
+  },
+  "272757": {
+   "name": "Premier Lieutenant Commander's Beasthide Gauntlets",
+   "blue": 272709,
+   "slot": "Hands",
+   "faction": "Alliance",
+   "title": "Lieutenant Commander's",
+   "blueName": "Premier Beasthide Gloves",
+   "seal": 275239
+  },
+  "272758": {
+   "name": "Premier Marshal's Beasthide Spaulders",
+   "blue": 272732,
+   "slot": "Shoulder",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Beasthide Epaulets",
+   "seal": 275229
+  },
+  "272759": {
+   "name": "Premier Marshal's Beasthide Legguards",
+   "blue": 272731,
+   "slot": "Legs",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Beasthide Leggings",
+   "seal": 275242
+  },
+  "272760": {
+   "name": "Premier Field Marshal's Beasthide Helmet",
+   "blue": 272733,
+   "slot": "Head",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Beasthide Shroud",
+   "seal": 275241
+  },
+  "272761": {
+   "name": "Premier Field Marshal's Beasthide Breastplate",
+   "blue": 272730,
+   "slot": "Chest",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Beasthide Tunic",
+   "seal": 275238
+  },
+  "272762": {
+   "name": "Premier Field Marshal's Leather Chestpiece",
+   "blue": 272726,
+   "slot": "Chest",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Leather Armor",
+   "seal": 275238
+  },
+  "272763": {
+   "name": "Premier Lieutenant Commander's Leather Handgrips",
+   "blue": 272708,
+   "slot": "Hands",
+   "faction": "Alliance",
+   "title": "Lieutenant Commander's",
+   "blueName": "Premier Leather Gauntlets",
+   "seal": 275239
+  },
+  "272764": {
+   "name": "Premier Field Marshal's Leather Mask",
+   "blue": 272727,
+   "slot": "Head",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Leather Veil",
+   "seal": 275241
+  },
+  "272765": {
+   "name": "Premier Marshal's Leather Leggings",
+   "blue": 272728,
+   "slot": "Legs",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Leather Legguards",
+   "seal": 275242
+  },
+  "272766": {
+   "name": "Premier Marshal's Leather Epaulets",
+   "blue": 272729,
+   "slot": "Shoulder",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Leather Spaulders",
+   "seal": 275229
+  },
+  "272767": {
+   "name": "Premier Knight-Captain's Leather Cinch",
+   "blue": 272710,
+   "slot": "Waist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Leather Belt",
+   "seal": 275244
+  },
+  "272768": {
+   "name": "Premier Knight-Champion's Beasthide Boots",
+   "blue": 272705,
+   "slot": "Feet",
+   "faction": "Alliance",
+   "title": "Knight-Champion's",
+   "blueName": "Premier Beasthide Footwraps",
+   "seal": 275243
+  },
+  "272769": {
+   "name": "Premier Knight-Captain's Leather Armsplints",
+   "blue": 272706,
+   "slot": "Wrist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Leather Bracers",
+   "seal": 275240
+  },
+  "272770": {
+   "name": "Premier Knight-Captain's Chainmail Bracers",
+   "blue": 272830,
+   "slot": "Wrist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Chainmail Armguards",
+   "seal": 275240
+  },
+  "272771": {
+   "name": "Premier Knight-Champion's Chainmail Boots",
+   "blue": 272713,
+   "slot": "Feet",
+   "faction": "Alliance",
+   "title": "Knight-Champion's",
+   "blueName": "Premier Chainmail Boots",
+   "seal": 275243
+  },
+  "272772": {
+   "name": "Premier Lieutenant Commander's Chainmail Grips",
+   "blue": 272715,
+   "slot": "Hands",
+   "faction": "Alliance",
+   "title": "Lieutenant Commander's",
+   "blueName": "Premier Chainmail Gauntlets",
+   "seal": 275239
+  },
+  "272773": {
+   "name": "Premier Knight-Captain's Chainmail Girdle",
+   "blue": 272712,
+   "slot": "Waist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Chainmail Girdle",
+   "seal": 275244
+  },
+  "272774": {
+   "name": "Premier Field Marshal's Chainmail Helm",
+   "blue": 272737,
+   "slot": "Head",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Chainmail Helmet",
+   "seal": 275241
+  },
+  "272775": {
+   "name": "Premier Field Marshal's Chainmail Breastplate",
+   "blue": 272734,
+   "slot": "Chest",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Chainmail Hauberk",
+   "seal": 275238
+  },
+  "272776": {
+   "name": "Premier Marshal's Chainmail Legguards",
+   "blue": 272735,
+   "slot": "Legs",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Chainmail Leggings",
+   "seal": 275242
+  },
+  "272777": {
+   "name": "Premier Marshal's Chainmail Spaulders",
+   "blue": 272736,
+   "slot": "Shoulder",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Chainmail Pauldrons",
+   "seal": 275229
+  },
+  "272778": {
+   "name": "Premier Knight-Captain's Chevalier Armguards",
+   "blue": 272721,
+   "slot": "Wrist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Chevalier Armsplints",
+   "seal": 275240
+  },
+  "272779": {
+   "name": "Premier Knight-Captain's Chevalier Belt",
+   "blue": 272720,
+   "slot": "Waist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Chevalier Cinch",
+   "seal": 275244
+  },
+  "272780": {
+   "name": "Premier Lieutenant Commander's Chevalier Gloves",
+   "blue": 272719,
+   "slot": "Hands",
+   "faction": "Alliance",
+   "title": "Lieutenant Commander's",
+   "blueName": "Premier Chevalier Gauntlets",
+   "seal": 275239
+  },
+  "272781": {
+   "name": "Premier Knight-Champion's Chevalier Boots",
+   "blue": 272718,
+   "slot": "Feet",
+   "faction": "Alliance",
+   "title": "Knight-Champion's",
+   "blueName": "Premier Chevalier Sabatons",
+   "seal": 275243
+  },
+  "272782": {
+   "name": "Premier Field Marshal's Chevalier Chestplate",
+   "blue": 272742,
+   "slot": "Chest",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Chevalier Breastplate",
+   "seal": 275238
+  },
+  "272783": {
+   "name": "Premier Field Marshal's Chevalier Faceguard",
+   "blue": 272743,
+   "slot": "Head",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Chevalier Headguard",
+   "seal": 275241
+  },
+  "272784": {
+   "name": "Premier Marshal's Chevalier Legplates",
+   "blue": 272744,
+   "slot": "Legs",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Chevalier Leggings",
+   "seal": 275242
+  },
+  "272785": {
+   "name": "Premier Marshal's Chevalier Pauldrons",
+   "blue": 272745,
+   "slot": "Shoulder",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Chevalier Shoulders",
+   "seal": 275229
+  },
+  "272786": {
+   "name": "Premier Field Marshal's Plate Armor",
+   "blue": 272739,
+   "slot": "Chest",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Plate Chestguard",
+   "seal": 275238
+  },
+  "272787": {
+   "name": "Premier Field Marshal's Plate Helm",
+   "blue": 272738,
+   "slot": "Head",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Plate Helm",
+   "seal": 275241
+  },
+  "272788": {
+   "name": "Premier Marshal's Plate Legguards",
+   "blue": 272740,
+   "slot": "Legs",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Plate Leggings",
+   "seal": 275242
+  },
+  "272789": {
+   "name": "Premier Marshal's Plate Shoulderguards",
+   "blue": 272741,
+   "slot": "Shoulder",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Plate Pauldrons",
+   "seal": 275229
+  },
+  "272790": {
+   "name": "Premier Knight-Captain's Plate Bracers",
+   "blue": 272828,
+   "slot": "Wrist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Plate Wristguards",
+   "seal": 275240
+  },
+  "272791": {
+   "name": "Premier Knight-Captain's Plate Girdle",
+   "blue": 273325,
+   "slot": "Waist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Plate Girdle",
+   "seal": 275244
+  },
+  "272792": {
+   "name": "Premier Knight-Champion's Plate Boots",
+   "blue": 272716,
+   "slot": "Feet",
+   "faction": "Alliance",
+   "title": "Knight-Champion's",
+   "blueName": "Premier Plate Boots",
+   "seal": 275243
+  },
+  "272793": {
+   "name": "Premier Lieutenant Commander's Plate Gauntlets",
+   "blue": 272717,
+   "slot": "Hands",
+   "faction": "Alliance",
+   "title": "Lieutenant Commander's",
+   "blueName": "Premier Plate Gauntlets",
+   "seal": 275239
+  },
+  "272802": {
+   "name": "Premier Field Marshal's Dreadweave Coronal",
+   "blue": 272671,
+   "slot": "Head",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Dreadweave Cowl",
+   "seal": 275241
+  },
+  "272803": {
+   "name": "Premier Marshal's Dreadweave Leggings",
+   "blue": 272657,
+   "slot": "Legs",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Dreadweave Legguards",
+   "seal": 275242
+  },
+  "272804": {
+   "name": "Premier Marshal's Dreadweave Shoulders",
+   "blue": 272801,
+   "slot": "Shoulder",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Dreadweave Mantle",
+   "seal": 275229
+  },
+  "272805": {
+   "name": "Premier Field Marshal's Dreadweave Robe",
+   "blue": 272800,
+   "slot": "Chest",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Dreadweave Robe",
+   "seal": 275238
+  },
+  "272806": {
+   "name": "Premier Knight-Captain's Dreadweave Cuffs",
+   "blue": 272795,
+   "slot": "Wrist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Dreadweave Bracers",
+   "seal": 275240
+  },
+  "272807": {
+   "name": "Premier Knight-Champion's Dreadweave Boots",
+   "blue": 272794,
+   "slot": "Feet",
+   "faction": "Alliance",
+   "title": "Knight-Champion's",
+   "blueName": "Premier Dreadweave Boots",
+   "seal": 275243
+  },
+  "272808": {
+   "name": "Premier Lieutenant Commander's Dreadweave Gloves",
+   "blue": 272796,
+   "slot": "Hands",
+   "faction": "Alliance",
+   "title": "Lieutenant Commander's",
+   "blueName": "Premier Dreadweave Gloves",
+   "seal": 275239
+  },
+  "272809": {
+   "name": "Premier Knight-Captain's Dreadweave Sash",
+   "blue": 272797,
+   "slot": "Waist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Dreadweave Belt",
+   "seal": 275244
+  },
+  "272818": {
+   "name": "Premier Field Marshal's Voidcloth Headdress",
+   "blue": 272814,
+   "slot": "Head",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Voidcloth Diadem",
+   "seal": 275241
+  },
+  "272819": {
+   "name": "Premier Marshal's Voidcloth Pants",
+   "blue": 272815,
+   "slot": "Legs",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Voidcloth Leggings",
+   "seal": 275242
+  },
+  "272820": {
+   "name": "Premier Marshal's Voidcloth Mantle",
+   "blue": 272817,
+   "slot": "Shoulder",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Voidcloth Amice",
+   "seal": 275229
+  },
+  "272821": {
+   "name": "Premier Field Marshal's Voidcloth Vestments",
+   "blue": 272816,
+   "slot": "Chest",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Voidcloth Robes",
+   "seal": 275238
+  },
+  "272822": {
+   "name": "Premier Knight-Captain's Voidcloth Bracers",
+   "blue": 272811,
+   "slot": "Wrist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Voidcloth Cuffs",
+   "seal": 275240
+  },
+  "272823": {
+   "name": "Premier Knight-Champion's Voidcloth Sandals",
+   "blue": 272810,
+   "slot": "Feet",
+   "faction": "Alliance",
+   "title": "Knight-Champion's",
+   "blueName": "Premier Voidcloth Boots",
+   "seal": 275243
+  },
+  "272824": {
+   "name": "Premier Lieutenant Commander's Voidcloth Gloves",
+   "blue": 272812,
+   "slot": "Hands",
+   "faction": "Alliance",
+   "title": "Lieutenant Commander's",
+   "blueName": "Premier Voidcloth Gloves",
+   "seal": 275239
+  },
+  "272825": {
+   "name": "Premier Knight-Captain's Voidcloth Sash",
+   "blue": 272813,
+   "slot": "Waist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Voidcloth Cord",
+   "seal": 275244
+  },
+  "273327": {
+   "name": "Premier Knight-Captain's Luminous Armguards",
+   "blue": 273364,
+   "slot": "Wrist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Luminous Armsplints",
+   "seal": 275240
+  },
+  "273328": {
+   "name": "Premier Knight-Captain's Luminous Belt",
+   "blue": 273366,
+   "slot": "Waist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Luminous Cinch",
+   "seal": 275244
+  },
+  "273329": {
+   "name": "Premier Lieutenant Commander's Luminous Gloves",
+   "blue": 273363,
+   "slot": "Hands",
+   "faction": "Alliance",
+   "title": "Lieutenant Commander's",
+   "blueName": "Premier Luminous Gauntlets",
+   "seal": 275239
+  },
+  "273330": {
+   "name": "Premier Knight-Champion's Luminous Boots",
+   "blue": 273365,
+   "slot": "Feet",
+   "faction": "Alliance",
+   "title": "Knight-Champion's",
+   "blueName": "Premier Luminous Sabatons",
+   "seal": 275243
+  },
+  "273331": {
+   "name": "Premier Field Marshal's Luminous Chestplate",
+   "blue": 272852,
+   "slot": "Chest",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Luminous Breastplate",
+   "seal": 275238
+  },
+  "273332": {
+   "name": "Premier Field Marshal's Luminous Faceguard",
+   "blue": 272854,
+   "slot": "Head",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Luminous Headguard",
+   "seal": 275241
+  },
+  "273333": {
+   "name": "Premier Marshal's Luminous Legplates",
+   "blue": 272853,
+   "slot": "Legs",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Luminous Leggings",
+   "seal": 275242
+  },
+  "273334": {
+   "name": "Premier Marshal's Luminous Pauldrons",
+   "blue": 272855,
+   "slot": "Shoulder",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Luminous Shoulders",
+   "seal": 275229
+  },
+  "273336": {
+   "name": "Premier Centurion's Mail Boots",
+   "blue": 272484,
+   "slot": "Feet",
+   "faction": "Horde",
+   "title": "Centurion's",
+   "blueName": "Premier Mail Walkers",
+   "seal": 275243
+  },
+  "273337": {
+   "name": "Premier Champion's Mail Gauntlets",
+   "blue": 272617,
+   "slot": "Hands",
+   "faction": "Horde",
+   "title": "Champion's",
+   "blueName": "Premier Mail Vices",
+   "seal": 275239
+  },
+  "273338": {
+   "name": "Premier Legionnaire's Mail Waistband",
+   "blue": 273372,
+   "slot": "Waist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Mail Girdle",
+   "seal": 275244
+  },
+  "273339": {
+   "name": "Premier Legionnaire's Mail Bracers",
+   "blue": 273353,
+   "slot": "Wrist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Mail Wristguards",
+   "seal": 275240
+  },
+  "273340": {
+   "name": "Premier Warlord's Mail Armor",
+   "blue": 272487,
+   "slot": "Chest",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Mail Chestpiece",
+   "seal": 275238
+  },
+  "273341": {
+   "name": "Premier Warlord's Mail Helm",
+   "blue": 272486,
+   "slot": "Head",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Mail Helm",
+   "seal": 275241
+  },
+  "273342": {
+   "name": "Premier General's Mail Leggings",
+   "blue": 272636,
+   "slot": "Legs",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Mail Legguards",
+   "seal": 275242
+  },
+  "273343": {
+   "name": "Premier General's Mail Spaulders",
+   "blue": 272648,
+   "slot": "Shoulder",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Mail Pauldrons",
+   "seal": 275229
+  },
+  "273344": {
+   "name": "Premier Centurion's Ringmail Boots",
+   "blue": 273355,
+   "slot": "Feet",
+   "faction": "Horde",
+   "title": "Centurion's",
+   "blueName": "Premier Ringmail Walkers",
+   "seal": 275243
+  },
+  "273345": {
+   "name": "Premier Champion's Ringmail Gauntlets",
+   "blue": 273358,
+   "slot": "Hands",
+   "faction": "Horde",
+   "title": "Champion's",
+   "blueName": "Premier Ringmail Vices",
+   "seal": 275239
+  },
+  "273346": {
+   "name": "Premier Legionnaire's Ringmail Waistband",
+   "blue": 273362,
+   "slot": "Waist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Ringmail Girdle",
+   "seal": 275244
+  },
+  "273347": {
+   "name": "Premier Legionnaire's Ringmail Bracers",
+   "blue": 273361,
+   "slot": "Wrist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Ringmail Wristguards",
+   "seal": 275240
+  },
+  "273348": {
+   "name": "Premier Warlord's Ringmail Armor",
+   "blue": 273357,
+   "slot": "Chest",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Ringmail Chestpiece",
+   "seal": 275238
+  },
+  "273349": {
+   "name": "Premier Warlord's Ringmail Helm",
+   "blue": 273356,
+   "slot": "Head",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Ringmail Helm",
+   "seal": 275241
+  },
+  "273350": {
+   "name": "Premier General's Ringmail Leggings",
+   "blue": 273359,
+   "slot": "Legs",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Ringmail Legguards",
+   "seal": 275242
+  },
+  "273351": {
+   "name": "Premier General's Ringmail Spaulders",
+   "blue": 273360,
+   "slot": "Shoulder",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Ringmail Pauldrons",
+   "seal": 275229
+  },
+  "273389": {
+   "name": "Premier Knight-Captain's Lunarhide Bracers",
+   "blue": 272835,
+   "slot": "Wrist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Lunarhide Armsplints",
+   "seal": 275240
+  },
+  "273390": {
+   "name": "Premier Knight-Captain's Lunarhide Waistguard",
+   "blue": 273369,
+   "slot": "Waist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Lunarhide Girdle",
+   "seal": 275244
+  },
+  "273391": {
+   "name": "Premier Lieutenant Commander's Lunarhide Gauntlets",
+   "blue": 273368,
+   "slot": "Hands",
+   "faction": "Alliance",
+   "title": "Lieutenant Commander's",
+   "blueName": "Premier Lunarhide Gloves",
+   "seal": 275239
+  },
+  "273392": {
+   "name": "Premier Marshal's Lunarhide Spaulders",
+   "blue": 272670,
+   "slot": "Shoulder",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Lunarhide Shoulders",
+   "seal": 275229
+  },
+  "273393": {
+   "name": "Premier Marshal's Lunarhide Legguards",
+   "blue": 272656,
+   "slot": "Legs",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Lunarhide Leggings",
+   "seal": 275242
+  },
+  "273394": {
+   "name": "Premier Field Marshal's Lunarhide Helmet",
+   "blue": 272669,
+   "slot": "Head",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Lunarhide Headguard",
+   "seal": 275241
+  },
+  "273395": {
+   "name": "Premier Field Marshal's Lunarhide Breastplate",
+   "blue": 273371,
+   "slot": "Chest",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Lunarhide Tunic",
+   "seal": 275238
+  },
+  "273396": {
+   "name": "Premier Knight-Champion's Lunarhide Boots",
+   "blue": 273370,
+   "slot": "Feet",
+   "faction": "Alliance",
+   "title": "Knight-Champion's",
+   "blueName": "Premier Lunarhide Footwraps",
+   "seal": 275243
+  },
+  "273397": {
+   "name": "Premier Knight-Captain's Dreamhide Bracers",
+   "blue": 272834,
+   "slot": "Wrist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Dreamhide Armsplints",
+   "seal": 275240
+  },
+  "273398": {
+   "name": "Premier Knight-Captain's Dreamhide Waistguard",
+   "blue": 273378,
+   "slot": "Waist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Dreamhide Girdle",
+   "seal": 275244
+  },
+  "273399": {
+   "name": "Premier Lieutenant Commander's Dreamhide Gauntlets",
+   "blue": 273377,
+   "slot": "Hands",
+   "faction": "Alliance",
+   "title": "Lieutenant Commander's",
+   "blueName": "Premier Dreamhide Gloves",
+   "seal": 275239
+  },
+  "273400": {
+   "name": "Premier Marshal's Dreamhide Spaulders",
+   "blue": 273375,
+   "slot": "Shoulder",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Dreamhide Shoulders",
+   "seal": 275229
+  },
+  "273401": {
+   "name": "Premier Marshal's Dreamhide Legguards",
+   "blue": 273373,
+   "slot": "Legs",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Dreamhide Leggings",
+   "seal": 275242
+  },
+  "273402": {
+   "name": "Premier Field Marshal's Dreamhide Helmet",
+   "blue": 273374,
+   "slot": "Head",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Dreamhide Headguard",
+   "seal": 275241
+  },
+  "273403": {
+   "name": "Premier Field Marshal's Dreamhide Breastplate",
+   "blue": 273380,
+   "slot": "Chest",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Dreamhide Tunic",
+   "seal": 275238
+  },
+  "273404": {
+   "name": "Premier Knight-Champion's Dreamhide Boots",
+   "blue": 273379,
+   "slot": "Feet",
+   "faction": "Alliance",
+   "title": "Knight-Champion's",
+   "blueName": "Premier Dreamhide Footwraps",
+   "seal": 275243
+  },
+  "273405": {
+   "name": "Premier Warlord's Wyrmhide Hauberk",
+   "blue": 273384,
+   "slot": "Chest",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Wyrmhide Chestpiece",
+   "seal": 275238
+  },
+  "273406": {
+   "name": "Premier Warlord's Wyrmhide Helmet",
+   "blue": 273386,
+   "slot": "Head",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Wyrmhide Headguard",
+   "seal": 275241
+  },
+  "273407": {
+   "name": "Premier General's Wyrmhide Epaulets",
+   "blue": 273387,
+   "slot": "Shoulder",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Wyrmhide Shoulders",
+   "seal": 275229
+  },
+  "273408": {
+   "name": "Premier General's Wyrmhide Leggings",
+   "blue": 273385,
+   "slot": "Legs",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Wyrmhide Leggings",
+   "seal": 275242
+  },
+  "273409": {
+   "name": "Premier Legionnaire's Wyrmhide Bracers",
+   "blue": 273381,
+   "slot": "Wrist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Wyrmhide Armguards",
+   "seal": 275240
+  },
+  "273410": {
+   "name": "Premier Centurion's Wyrmhide Boots",
+   "blue": 273383,
+   "slot": "Feet",
+   "faction": "Horde",
+   "title": "Centurion's",
+   "blueName": "Premier Wyrmhide Treads",
+   "seal": 275243
+  },
+  "273411": {
+   "name": "Premier Champion's Wyrmhide Gloves",
+   "blue": 273382,
+   "slot": "Hands",
+   "faction": "Horde",
+   "title": "Champion's",
+   "blueName": "Premier Wyrmhide Gauntlets",
+   "seal": 275239
+  },
+  "273412": {
+   "name": "Premier Legionnaire's Wyrmhide Belt",
+   "blue": 273388,
+   "slot": "Waist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Wyrmhide Waistband",
+   "seal": 275244
+  },
+  "273413": {
+   "name": "Premier Warlord's Kodohide Hauberk",
+   "blue": 272626,
+   "slot": "Chest",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Kodohide Chestpiece",
+   "seal": 275238
+  },
+  "273414": {
+   "name": "Premier Warlord's Kodohide Helmet",
+   "blue": 272641,
+   "slot": "Head",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Kodohide Headguard",
+   "seal": 275241
+  },
+  "273415": {
+   "name": "Premier General's Kodohide Epaulets",
+   "blue": 272642,
+   "slot": "Shoulder",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Kodohide Shoulders",
+   "seal": 275229
+  },
+  "273416": {
+   "name": "Premier General's Kodohide Leggings",
+   "blue": 272627,
+   "slot": "Legs",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Kodohide Leggings",
+   "seal": 275242
+  },
+  "273417": {
+   "name": "Premier Legionnaire's Kodohide Bracers",
+   "blue": 272461,
+   "slot": "Wrist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Kodohide Armguards",
+   "seal": 275240
+  },
+  "273418": {
+   "name": "Premier Centurion's Kodohide Boots",
+   "blue": 272606,
+   "slot": "Feet",
+   "faction": "Horde",
+   "title": "Centurion's",
+   "blueName": "Premier Kodohide Treads",
+   "seal": 275243
+  },
+  "273419": {
+   "name": "Premier Champion's Kodohide Gloves",
+   "blue": 272464,
+   "slot": "Hands",
+   "faction": "Horde",
+   "title": "Champion's",
+   "blueName": "Premier Kodohide Gauntlets",
+   "seal": 275239
+  },
+  "273420": {
+   "name": "Premier Legionnaire's Kodohide Belt",
+   "blue": 273367,
+   "slot": "Waist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Kodohide Waistband",
+   "seal": 275244
+  },
+  "273421": {
+   "name": "Premier Field Marshal's Mooncloth Headdress",
+   "blue": 272677,
+   "slot": "Head",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Mooncloth Hood",
+   "seal": 275241
+  },
+  "273422": {
+   "name": "Premier Marshal's Mooncloth Pants",
+   "blue": 273447,
+   "slot": "Legs",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Mooncloth Leggings",
+   "seal": 275242
+  },
+  "273423": {
+   "name": "Premier Marshal's Mooncloth Mantle",
+   "blue": 272678,
+   "slot": "Shoulder",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Mooncloth Mantle",
+   "seal": 275229
+  },
+  "273424": {
+   "name": "Premier Field Marshal's Mooncloth Vestments",
+   "blue": 273448,
+   "slot": "Chest",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Mooncloth Robes",
+   "seal": 275238
+  },
+  "273425": {
+   "name": "Premier Knight-Captain's Mooncloth Bracers",
+   "blue": 273444,
+   "slot": "Wrist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Mooncloth Cuffs",
+   "seal": 275240
+  },
+  "273426": {
+   "name": "Premier Knight-Champion's Mooncloth Sandals",
+   "blue": 273443,
+   "slot": "Feet",
+   "faction": "Alliance",
+   "title": "Knight-Champion's",
+   "blueName": "Premier Mooncloth Boots",
+   "seal": 275243
+  },
+  "273427": {
+   "name": "Premier Lieutenant Commander's Mooncloth Gloves",
+   "blue": 273445,
+   "slot": "Hands",
+   "faction": "Alliance",
+   "title": "Lieutenant Commander's",
+   "blueName": "Premier Mooncloth Gloves",
+   "seal": 275239
+  },
+  "273428": {
+   "name": "Premier Knight-Captain's Mooncloth Sash",
+   "blue": 273449,
+   "slot": "Waist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Mooncloth Cord",
+   "seal": 275244
+  },
+  "273429": {
+   "name": "Premier Centurion's Silken Boots",
+   "blue": 272611,
+   "slot": "Feet",
+   "faction": "Horde",
+   "title": "Centurion's",
+   "blueName": "Premier Silken Walkers",
+   "seal": 275243
+  },
+  "273430": {
+   "name": "Premier Legionnaire's Silken Bracers",
+   "blue": 273450,
+   "slot": "Wrist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Silken Cuffs",
+   "seal": 275240
+  },
+  "273431": {
+   "name": "Premier Champion's Silken Gloves",
+   "blue": 272619,
+   "slot": "Hands",
+   "faction": "Horde",
+   "title": "Champion's",
+   "blueName": "Premier Silken Handwraps",
+   "seal": 275239
+  },
+  "273432": {
+   "name": "Premier Legionnaire's Silken Cinch",
+   "blue": 275437,
+   "slot": "Waist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Silken Sash",
+   "seal": 275244
+  },
+  "273433": {
+   "name": "Premier General's Silken Mantle",
+   "blue": 272650,
+   "slot": "Shoulder",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Silken Mantle",
+   "seal": 275229
+  },
+  "273434": {
+   "name": "Premier Warlord's Silken Cowl",
+   "blue": 272649,
+   "slot": "Head",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Silken Hood",
+   "seal": 275241
+  },
+  "273435": {
+   "name": "Premier Warlord's Silken Robes",
+   "blue": 272634,
+   "slot": "Chest",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Silken Tunic",
+   "seal": 275238
+  },
+  "273436": {
+   "name": "Premier General's Silken Leggings",
+   "blue": 272663,
+   "slot": "Legs",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Silken Legguards",
+   "seal": 275242
+  },
+  "274183": {
+   "name": "Premier Knight-Champion's Flatmail Boots",
+   "blue": 274192,
+   "slot": "Feet",
+   "faction": "Alliance",
+   "title": "Knight-Champion's",
+   "blueName": "Premier Flatmail Greaves",
+   "seal": 275243
+  },
+  "274184": {
+   "name": "Premier Lieutenant Commander's Flatmail Gauntlets",
+   "blue": 274177,
+   "slot": "Hands",
+   "faction": "Alliance",
+   "title": "Lieutenant Commander's",
+   "blueName": "Premier Flatmail Grips",
+   "seal": 275239
+  },
+  "274185": {
+   "name": "Premier Knight-Captain's Flatmail Waistband",
+   "blue": 274214,
+   "slot": "Waist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Flatmail Girdle",
+   "seal": 275244
+  },
+  "274186": {
+   "name": "Premier Knight-Captain's Flatmail Bracers",
+   "blue": 274182,
+   "slot": "Wrist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Flatmail Wristguards",
+   "seal": 275240
+  },
+  "274187": {
+   "name": "Premier Field Marshal's Flatmail Armor",
+   "blue": 274194,
+   "slot": "Chest",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Flatmail Hauberk",
+   "seal": 275238
+  },
+  "274188": {
+   "name": "Premier Field Marshal's Flatmail Helm",
+   "blue": 274196,
+   "slot": "Head",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Flatmail Headguard",
+   "seal": 275241
+  },
+  "274189": {
+   "name": "Premier Marshal's Flatmail Leggings",
+   "blue": 274180,
+   "slot": "Legs",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Flatmail Leggings",
+   "seal": 275242
+  },
+  "274190": {
+   "name": "Premier Marshal's Flatmail Spaulders",
+   "blue": 274181,
+   "slot": "Shoulder",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Flatmail Shoulders",
+   "seal": 275229
+  },
+  "274198": {
+   "name": "Premier Knight-Champion's Scalemail Boots",
+   "blue": 274176,
+   "slot": "Feet",
+   "faction": "Alliance",
+   "title": "Knight-Champion's",
+   "blueName": "Premier Scalemail Walkers",
+   "seal": 275243
+  },
+  "274199": {
+   "name": "Premier Lieutenant Commander's Scalemail Gauntlets",
+   "blue": 274193,
+   "slot": "Hands",
+   "faction": "Alliance",
+   "title": "Lieutenant Commander's",
+   "blueName": "Premier Scalemail Vices",
+   "seal": 275239
+  },
+  "274200": {
+   "name": "Premier Knight-Captain's Scalemail Waistband",
+   "blue": 274225,
+   "slot": "Waist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Scalemail Girdle",
+   "seal": 275244
+  },
+  "274201": {
+   "name": "Premier Knight-Captain's Scalemail Bracers",
+   "blue": 274215,
+   "slot": "Wrist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Scalemail Wristguards",
+   "seal": 275240
+  },
+  "274202": {
+   "name": "Premier Field Marshal's Scalemail Armor",
+   "blue": 274179,
+   "slot": "Chest",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Scalemail Chestpiece",
+   "seal": 275238
+  },
+  "274203": {
+   "name": "Premier Field Marshal's Scalemail Helm",
+   "blue": 274178,
+   "slot": "Head",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Scalemail Helm",
+   "seal": 275241
+  },
+  "274204": {
+   "name": "Premier Marshal's Scalemail Leggings",
+   "blue": 274195,
+   "slot": "Legs",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Scalemail Legguards",
+   "seal": 275242
+  },
+  "274205": {
+   "name": "Premier Marshal's Scalemail Spaulders",
+   "blue": 274197,
+   "slot": "Shoulder",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Scalemail Pauldrons",
+   "seal": 275229
+  },
+  "274206": {
+   "name": "Premier Knight-Champion's Linkmail Boots",
+   "blue": 274217,
+   "slot": "Feet",
+   "faction": "Alliance",
+   "title": "Knight-Champion's",
+   "blueName": "Premier Linkmail Walkers",
+   "seal": 275243
+  },
+  "274207": {
+   "name": "Premier Lieutenant Commander's Linkmail Gauntlets",
+   "blue": 274220,
+   "slot": "Hands",
+   "faction": "Alliance",
+   "title": "Lieutenant Commander's",
+   "blueName": "Premier Linkmail Vices",
+   "seal": 275239
+  },
+  "274208": {
+   "name": "Premier Knight-Captain's Linkmail Waistband",
+   "blue": 274224,
+   "slot": "Waist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Linkmail Girdle",
+   "seal": 275244
+  },
+  "274209": {
+   "name": "Premier Knight-Captain's Linkmail Bracers",
+   "blue": 274223,
+   "slot": "Wrist",
+   "faction": "Alliance",
+   "title": "Knight-Captain's",
+   "blueName": "Premier Linkmail Wristguards",
+   "seal": 275240
+  },
+  "274210": {
+   "name": "Premier Field Marshal's Linkmail Armor",
+   "blue": 274219,
+   "slot": "Chest",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Linkmail Chestpiece",
+   "seal": 275238
+  },
+  "274211": {
+   "name": "Premier Field Marshal's Linkmail Helm",
+   "blue": 274218,
+   "slot": "Head",
+   "faction": "Alliance",
+   "title": "Field Marshal's",
+   "blueName": "Premier Linkmail Helm",
+   "seal": 275241
+  },
+  "274212": {
+   "name": "Premier Marshal's Linkmail Leggings",
+   "blue": 274221,
+   "slot": "Legs",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Linkmail Legguards",
+   "seal": 275242
+  },
+  "274213": {
+   "name": "Premier Marshal's Linkmail Spaulders",
+   "blue": 274222,
+   "slot": "Shoulder",
+   "faction": "Alliance",
+   "title": "Marshal's",
+   "blueName": "Premier Linkmail Pauldrons",
+   "seal": 275229
+  },
+  "274234": {
+   "name": "Premier Legionnaire's Scaled Armguards",
+   "blue": 274229,
+   "slot": "Wrist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Scaled Armsplints",
+   "seal": 275240
+  },
+  "274235": {
+   "name": "Premier Legionnaire's Scaled Belt",
+   "blue": 274228,
+   "slot": "Waist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Scaled Cinch",
+   "seal": 275244
+  },
+  "274236": {
+   "name": "Premier Champion's Scaled Gloves",
+   "blue": 274227,
+   "slot": "Hands",
+   "faction": "Horde",
+   "title": "Champion's",
+   "blueName": "Premier Scaled Gauntlets",
+   "seal": 275239
+  },
+  "274237": {
+   "name": "Premier Centurion's Scaled Boots",
+   "blue": 274226,
+   "slot": "Feet",
+   "faction": "Horde",
+   "title": "Centurion's",
+   "blueName": "Premier Scaled Sabatons",
+   "seal": 275243
+  },
+  "274238": {
+   "name": "Premier Warlord's Scaled Chestplate",
+   "blue": 274230,
+   "slot": "Chest",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Scaled Breastplate",
+   "seal": 275238
+  },
+  "274239": {
+   "name": "Premier Warlord's Scaled Faceguard",
+   "blue": 274231,
+   "slot": "Head",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Scaled Headguard",
+   "seal": 275241
+  },
+  "274240": {
+   "name": "Premier General's Scaled Legplates",
+   "blue": 274232,
+   "slot": "Legs",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Scaled Leggings",
+   "seal": 275242
+  },
+  "274241": {
+   "name": "Premier General's Scaled Pauldrons",
+   "blue": 274233,
+   "slot": "Shoulder",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Scaled Shoulders",
+   "seal": 275229
+  },
+  "274248": {
+   "name": "Premier Legionnaire's Lamellar Armguards",
+   "blue": 274257,
+   "slot": "Wrist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Lamellar Armsplints",
+   "seal": 275240
+  },
+  "274249": {
+   "name": "Premier Legionnaire's Lamellar Belt",
+   "blue": 274259,
+   "slot": "Waist",
+   "faction": "Horde",
+   "title": "Legionnaire's",
+   "blueName": "Premier Lamellar Cinch",
+   "seal": 275244
+  },
+  "274250": {
+   "name": "Premier Champion's Lamellar Gloves",
+   "blue": 274256,
+   "slot": "Hands",
+   "faction": "Horde",
+   "title": "Champion's",
+   "blueName": "Premier Lamellar Gauntlets",
+   "seal": 275239
+  },
+  "274251": {
+   "name": "Premier Centurion's Lamellar Boots",
+   "blue": 274258,
+   "slot": "Feet",
+   "faction": "Horde",
+   "title": "Centurion's",
+   "blueName": "Premier Lamellar Sabatons",
+   "seal": 275243
+  },
+  "274252": {
+   "name": "Premier Warlord's Lamellar Chestplate",
+   "blue": 274244,
+   "slot": "Chest",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Lamellar Breastplate",
+   "seal": 275238
+  },
+  "274253": {
+   "name": "Premier Warlord's Lamellar Faceguard",
+   "blue": 274246,
+   "slot": "Head",
+   "faction": "Horde",
+   "title": "Warlord's",
+   "blueName": "Premier Lamellar Headguard",
+   "seal": 275241
+  },
+  "274254": {
+   "name": "Premier General's Lamellar Legplates",
+   "blue": 274245,
+   "slot": "Legs",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Lamellar Leggings",
+   "seal": 275242
+  },
+  "274255": {
+   "name": "Premier General's Lamellar Pauldrons",
+   "blue": 274247,
+   "slot": "Shoulder",
+   "faction": "Horde",
+   "title": "General's",
+   "blueName": "Premier Lamellar Shoulders",
+   "seal": 275229
+  }
+ }
+}

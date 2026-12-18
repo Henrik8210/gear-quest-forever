@@ -192,6 +192,12 @@ end)
 add("^Bought from (.+)%. Costs Honor Points and tokens %(Marks of Honor%)%.$", function(who)
     return "Vendu par " .. NpcAt(who) .. ". Coûte des points d'honneur et des jetons (marques d'honneur)."
 end)
+add("^Right%-click an? (.+) while you have (.+) to get this piece%.$", function(seal, item)
+    return "Faites un clic droit sur " .. Thing(seal) .. " en ayant " .. Thing(item) .. " pour obtenir cette pièce."
+end)
+add("^Both are sold by (.+)%.$", function(who)
+    return "Les deux sont vendus par " .. NpcAt(who) .. "."
+end)
 add("^Bought from (.+)%.$", function(who)
     if who == "a vendor" then
         return "Vendu par un marchand."

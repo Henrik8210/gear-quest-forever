@@ -153,6 +153,24 @@ local function GetStatWeightProfile(classFile, playerLevel, specId)
     return classWeights.default
 end
 
+-- A custom spec ranks its hunt list with GQ.Custom:Weights. A worn link
+-- scored with any other row lands on another scale than that list, and the
+-- worn piece can read above rank #1.
+local customWeightCache = {}
+local function CustomSpecWeights(classFile, specId, level)
+    local custom = GQ.Custom and classFile and specId and GQ.Custom.Get and GQ.Custom:Get(classFile, specId)
+    if not custom or not GQ.Custom.Weights then
+        return nil, nil
+    end
+    local now = GetTime and GetTime() or 0
+    local cache = customWeightCache
+    if cache.record ~= custom or cache.level ~= level or cache.at ~= now then
+        cache.record, cache.level, cache.at = custom, level, now
+        cache.weights = GQ.Custom:Weights(classFile, custom, level)
+    end
+    return cache.weights, custom
+end
+
 local function ResolveStatWeightKey(statName)
     local key = STAT_NAME_TO_KEY[statName]
     if key then
@@ -225,7 +243,10 @@ local function GetArmorClassMultiplier(itemId)
     end
 
     local specTable
-    if specId and classTable[specId] then
+    local custom = GQ.Custom and specId and GQ.Custom.Get and GQ.Custom:Get(classFile, specId)
+    if custom then
+        specTable = classTable[custom.base] or classTable.default
+    elseif specId and classTable[specId] then
         specTable = classTable[specId]
     elseif playerLevel <= 9 and classTable.levelling_1_9 then
         specTable = classTable.levelling_1_9
@@ -267,6 +288,10 @@ function GQ.Compare:GetStatWeight(statName)
     local classFile = GQ.GetEffectiveClass and GQ:GetEffectiveClass() or "WARRIOR"
     local playerLevel = GQ.GetEffectiveLevel and GQ:GetEffectiveLevel() or 1
     local specId = GQ.GetEffectiveSpec and GQ:GetEffectiveSpec() or nil
+    local customWeights, custom = CustomSpecWeights(classFile, specId, playerLevel)
+    if custom then
+        specId = custom.base
+    end
 
     local profile = GetStatWeightProfile(classFile, playerLevel, specId)
     local key = ResolveStatWeightKey(statName)
@@ -285,9 +310,12 @@ function GQ.Compare:GetStatWeight(statName)
     -- stat it leaves out is 0 for that spec. WARRIOR.weights.json still had
     -- Protection hit at 2.5 and crit at 3.5 after the sheet said 25 and 42.
     if key then
-        local scoring = GQ.ScoringWeights and GQ.ScoringWeights[classFile]
-        local specRow = scoring and specId and scoring[specId]
-        local weights = specRow and specRow.weights
+        local weights = customWeights
+        if not weights then
+            local scoring = GQ.ScoringWeights and GQ.ScoringWeights[classFile]
+            local specRow = scoring and specId and scoring[specId]
+            weights = specRow and specRow.weights
+        end
         if weights then
             if weights[key] ~= nil then
                 return weights[key]

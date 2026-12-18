@@ -65,6 +65,12 @@ At **runtime**, a generated hunt with `curatedRank` keeps that pipeline order. `
 
 **Faction gating (pipeline):** wrong-faction rows are stripped at emit time using vendor stock analysis (`npc_faction.json`), PvP prefix rules (`pvp_prefix_faction.json`), reputation exclusivity (mirror pairs + hand-verified names like Tranquillien), and quest/class locks on adjacent rows — **not** sub-zone lists alone (shared camps can host both factions’ vendors).
 
+**18 Dec 2026 (v1.5.1) — do not undo these.** `scripts/ci/check_gear.py`, `scripts/ci/check_rules.py`, and `tests/pipeline/test_score.py` fail when one comes back.
+
+- A shield or a held item is not an off-hand weapon. Only item class 2 goes through the hand tests in `score.py` (`is_weapon_item`). Shields had filled the 30-weapon cap, and Protection warrior kept one main-hand weapon at 41-59. From level 20 every main-hand band lists at least ten weapons.
+- Rank-titled Premier epic armor is a vendor hunt. It is the blue Premier piece of the same material, slot, and faction, plus that slot's Premier Emboldened Seal. Right-click the seal while you have the blue piece. Lady Palanseer (Orgrimmar) sells both to the Horde, and Captain Dirgehammer (Stormwind) to the Alliance. The rank is the seal's: head and chest 13, shoulder and legs 12, hands 10, feet 9, wrist and waist 8. The price is the seal's honor, and the parchment names the blue piece as the required item. The pairs are `pipeline/data/pvp_seal_upgrades.json`, written by `apply_pvp_seal_upgrades.py`, and the rows are locked in `hunt_revisions.json`. `apply_pvp_vendors.py` and `fetch_pvp_costs.py` skip those ids. The seals themselves are not hunts.
+- A custom spec scores tooltips and worn pieces with its own weights and is named with its own name.
+
 **29 Nov 2026 (v1.4.4) — do not undo these.** A rescore that puts any of these back on a hunt list is wrong. `scripts/ci/check_gear.py` fails the build.
 
 - Placeholder and test gear is never a hunt. Invisible Dagger (280304), QATest +1000 Spell Dmg Ring (24358), the 2200 Test swords (19503, 19504), and Stillwind String (254679) stay out. Stillwind String is a datamined placeholder, quality 0, with no source. So does a name that is UNUSED, (DNT), [DNT], or Placeholder, or that starts with Test, QA, QATest, DNT, or Restored. DNT HEAD (276719), DNT CHEST (276721), DNT LEGS (276725), and the Restored cloth, leather, mail, and plate sets (281685-281733) are that case. The filter is `hidden_spell_item()` in `score.py`. Do not score them as unsourced hunts.

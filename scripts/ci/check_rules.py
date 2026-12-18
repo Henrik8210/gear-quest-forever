@@ -121,12 +121,23 @@ RELEASE_WIRING = [
     ("GearQuest/Log.lua", "function GQ.Log:StatPassesFilter(", "StatFilterAnyOff"),
     ("GearQuest/Log.lua", "function GQ.Log:StatFilterNarrowed(", "StatFilterAnyOff"),
     ("GearQuest/Compare.lua", "function GQ.Compare:GetStatWeight(", "GQ.ScoringWeights"),
+    ("GearQuest/Compare.lua", "function GQ.Compare:GetStatWeight(", "CustomSpecWeights"),
+    ("GearQuest/Compare.lua", "local function GetArmorClassMultiplier(", "GQ.Custom:Get"),
     ("GearQuest/Indicator.lua", "function GQ.Indicator:Init(", "RefreshAllSpread"),
     ("GearQuest/Log.lua", "local function CharProgress(", "claimChecked"),
     ("GearQuest/MobDrop.lua", "function GQ.Data:AddUnitGearHint(", "HintKnownEmpty"),
     ("GearQuest/MobDrop.lua", "function GQ.Data:AddUnitGearLines(", "HintKnownEmpty"),
     ("GearQuest/Log.lua", "function GQ.Log:PopulateDungeonBranch(", "PlaceFlyoutHeadings"),
     ("GearQuest/Log.lua", "function GQ.Log:PopulateTrashBranch(", "PlaceFlyoutHeadings"),
+    # v1.5.1. A custom spec is named with its own name on the score line and
+    # the spec rank line, and its live tooltip score uses its own weights
+    # (the Compare.lua rows above). A seal upgrade is priced at the seal and
+    # names the blue piece it upgrades as the required item.
+    ("GearQuest/Data.lua", "function GQ.Data:GearScoreTooltipLine(", "GetSpecLabel"),
+    ("GearQuest/Log.lua", "function GQ.Log:CurrentSpecRankLine(", "GetSpecLabel"),
+    ("GearQuest/Data.lua", "function GQ.Data:VendorCostLine(", "Seal costs "),
+    ("GearQuest/Log.lua", "function GQ.Log:BuildDetailLines(", "sealUpgrade"),
+    ("GearQuest/Log.lua", "function GQ.Log:BuildDetailLines(", "RequiredItemHaveLine"),
 ]
 
 # GearQuestForever_ItemStats is 14 MB. These are the only places that load it.

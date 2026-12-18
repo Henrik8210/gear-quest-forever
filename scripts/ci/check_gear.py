@@ -31,12 +31,19 @@ Tooltips (the Wowhead Forever tip in Data.ForeverAudit)
 - A main-hand row has DPS, and never says Off Hand or Held In Off-hand.
 - A main-hand-only weapon stored on an off-hand list is a warning, because
   EntryIsMainHandOnly hides it in game.
+Weapon depth
+- From level 20 every main-hand band lists at least ten weapons. A shield or
+  a held item is not a weapon and does not take one of the 30 weapon places.
 Faction locks
 - An item in quest_faction.json, vendor_side.json or drop_faction.json is only
   on that faction's list.
 Class locks
 - A Wowhead Forever tooltip that says Classes: is only a hunt for those
   classes. The line ends at a newline, the same way score.py reads it.
+PvP seal upgrades
+- A Premier epic on a list has a source. Rank-titled Premier armor (the 240
+  pairs in pvp_seal_upgrades.json) is a vendor hunt with that slot's seal
+  rank, and Data.SealUpgrades.generated.lua names its blue piece.
 Known answers
 - gear_expectations.json: ranks and facts the rules state. A deliberate
   rescore that moves one updates that file in the same change. An entry with
@@ -167,7 +174,7 @@ function(t)
     local out = {}
     for id, f in pairs(t) do
         out[id] = { f.name or false, f.sourceType or false, f.setPiece and true or false,
-                    f.reqLevel or false, f.quality or false, f.npc or false }
+                    f.reqLevel or false, f.quality or false, f.npc or false, f.pvpRank or false }
     end
     return out
 end
@@ -347,6 +354,26 @@ def check_tooltips(cat: Catalog, fail, warn) -> None:
              f"({sorted(items)[:8]})")
 
 
+MIN_MAIN_HAND_WEAPONS = 10
+
+
+def check_weapon_depth(cat: Catalog, fail) -> None:
+    """From level 20 a main-hand band lists at least ten weapons.
+
+    v1.5.0 counted shields and held items as off-hand weapons. They filled the
+    30-weapon cap, and Protection warrior kept one main-hand weapon at 41-59.
+    """
+    for cls in CLASSES:
+        counts: dict[tuple, int] = defaultdict(int)
+        for item, slot, lo, hi, rank, spec, faction, *_ in cat.rows[cls]:
+            if slot == "MainHand" and lo >= 20:
+                counts[(spec, faction, lo, hi)] += 1
+        for (spec, faction, lo, hi), n in sorted(counts.items()):
+            if n < MIN_MAIN_HAND_WEAPONS:
+                fail(f"{cls} {spec} {faction} MainHand {lo}-{hi}: {n} weapons, expected at least "
+                     f"{MIN_MAIN_HAND_WEAPONS}. A shield or a held item may be taking weapon places")
+
+
 def classes_named_on_tip(tip: str) -> set[str] | None:
     """The Classes: line, matching pipeline/scripts/score.py. A class at the
     end of the line is followed by a newline and still counts."""
@@ -408,6 +435,35 @@ def check_factions(cat: Catalog, fail) -> None:
                 reported.add((item, faction))
                 name = (cat.item[cls].get(item) or (None,))[0]
                 fail(f"{cls}: {item} {name} is {lock[0]} only ({lock[1]}) and is on the {faction} list")
+
+
+def check_seal_upgrades(cat: Catalog, fail) -> None:
+    """Rank-titled Premier epic armor is the blue piece of that slot plus its seal.
+
+    Every epic Premier hunt has a source. A seal piece is a vendor hunt with the
+    seal's rank, and the parchment row that names the blue piece ships with it.
+    """
+    spec = json.loads((DATA / "pvp_seal_upgrades.json").read_text(encoding="utf-8"))
+    pairs, seals = spec.get("pairs") or {}, spec.get("seals") or {}
+    lua = (GENERATED / "Data.SealUpgrades.generated.lua").read_text(encoding="utf-8")
+    shipped = {int(m) for m in re.findall(r"^\s+\[(\d+)\] = \{", lua, re.M)}
+    if len(pairs) < 240:
+        fail(f"pvp_seal_upgrades.json pairs {len(pairs)} rank-titled Premier pieces, not 240")
+    for cls in CLASSES:
+        for item, fact in cat.item[cls].items():
+            name, source, quality, rank = fact[0] or "", fact[1], fact[4], fact[6]
+            if not name.startswith("Premier ") or quality != 4:
+                continue
+            pair = pairs.get(str(item))
+            if not pair:
+                if source in (None, "unsourced", "unknown"):
+                    fail(f"{cls}: {item} {name} is a Premier epic with no source")
+                continue
+            want = seals[pair["slot"]]["pvpRank"]
+            if source != "vendor" or rank != want:
+                fail(f"{cls}: {item} {name} is {source} with rank {rank!r}, not the seal upgrade ({want})")
+            if item not in shipped:
+                fail(f"{cls}: {item} {name} has no row in Data.SealUpgrades.generated.lua")
 
 
 def rank_at(cat: Catalog, cls: str, spec: str, faction: str, slot: str, level: int, item: int):
@@ -541,7 +597,9 @@ def main() -> int:
         check_structure(cat, failures.append)
         check_forever_guides(cat, failures.append)
         check_tooltips(cat, failures.append, warnings.append)
+        check_weapon_depth(cat, failures.append)
         check_factions(cat, failures.append)
+        check_seal_upgrades(cat, failures.append)
         check_expectations(cat, failures.append, warnings.append)
     for line in failures[:200]:
         print(f"FAIL {line}")

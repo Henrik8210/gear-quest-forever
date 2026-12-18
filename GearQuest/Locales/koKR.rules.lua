@@ -54,6 +54,8 @@ GQ.AddPhraseRules({
     bought_either = "판매: {1} [{2}] 또는 {3} [{4}].",
     bought_tokens = "판매: {1} (휘장 또는 평판).",
     bought_honor = "판매: {1}. 명예 점수와 휘장(명예 휘장)이 필요합니다.",
+    seal_upgrade = "{2} 보유 시 {1} 우클릭으로 이 아이템을 얻습니다.",
+    sold_by_both = "둘 다 판매: {1}.",
     bought_vendor = "상인이 판매합니다.",
     bought_from = "판매: {1}.",
     crafted_skill = "제작: {1} (숙련도 {2} 필요).",

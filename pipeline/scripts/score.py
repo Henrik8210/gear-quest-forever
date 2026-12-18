@@ -1716,9 +1716,13 @@ TWO_HAND_KINDS = {"Staff", "Polearm", "Mace2H", "Sword2H", "Axe2H", "FishingPole
 def is_two_hand_item(it):
     return it.get("inv") == 17 or it.get("slot") == "TwoHand" or it.get("kind") in TWO_HAND_KINDS
 
+def is_weapon_item(it):
+    """Item class 2. A shield or a held item says Off Hand too and is not a weapon."""
+    return it.get("cls") == 2
+
 def is_mainhand_only(it):
     """Tooltip says Main Hand. One-handed, and it cannot go in the off hand."""
-    if is_two_hand_item(it):
+    if not is_weapon_item(it) or is_two_hand_item(it):
         return False
     hand = TIP_HAND.get(it.get("id"))
     if hand:
@@ -1727,7 +1731,7 @@ def is_mainhand_only(it):
 
 def is_either_hand(it):
     """Tooltip says One-Hand. It can be equipped in either hand."""
-    if is_two_hand_item(it) or is_mainhand_only(it):
+    if not is_weapon_item(it) or is_two_hand_item(it) or is_mainhand_only(it):
         return False
     hand = TIP_HAND.get(it.get("id"))
     if hand:
@@ -1736,7 +1740,7 @@ def is_either_hand(it):
 
 def is_offhand_only(it):
     """Tooltip says Off Hand. It cannot go in the main hand."""
-    if is_two_hand_item(it) or is_mainhand_only(it) or is_either_hand(it):
+    if not is_weapon_item(it) or is_two_hand_item(it) or is_mainhand_only(it) or is_either_hand(it):
         return False
     hand = TIP_HAND.get(it.get("id"))
     if hand in ("Off Hand", "One-Hand", "Main Hand"):

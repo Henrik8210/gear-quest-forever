@@ -54,6 +54,8 @@ GQ.AddPhraseRules({
     bought_either = "由{1}[{2}]或{3}[{4}]販售。",
     bought_tokens = "由{1}販售，需要代幣或聲望。",
     bought_honor = "由{1}販售。需要榮譽點數和代幣（榮譽印記）。",
+    seal_upgrade = "持有{2}時右鍵點擊{1}，即可獲得此裝備。",
+    sold_by_both = "兩者皆由{1}販售。",
     bought_vendor = "由商人販售。",
     bought_from = "由{1}販售。",
     crafted_skill = "透過{1}製作（需要技能 {2}）。",

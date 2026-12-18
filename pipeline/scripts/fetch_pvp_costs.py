@@ -208,10 +208,19 @@ def npc_ids(sources: dict) -> list[int]:
     return sorted(found)
 
 
+def seal_upgrade_ids() -> set[int]:
+    """The seal's price is written by apply_pvp_seal_upgrades.py. Leave those rows."""
+    path = DATA / "pvp_seal_upgrades.json"
+    if not path.exists():
+        return set()
+    return {int(k) for k in (json.loads(path.read_text(encoding="utf-8")).get("pairs") or {})}
+
+
 def honor_vendor_ids(sources: dict) -> set[int]:
     ids = set()
+    skip = seal_upgrade_ids()
     for key, src in sources.items():
-        if not isinstance(src, dict):
+        if not isinstance(src, dict) or int(key) in skip:
             continue
         if src.get("sourceType") != "vendor":
             continue
@@ -312,7 +321,10 @@ def write_lua(costs: dict[int, dict], icons: dict[str, str]) -> int:
         else:
             others.append(line)
     written = 0
+    skip = seal_upgrade_ids()
     for item_id, cost in costs.items():
+        if item_id in skip:
+            continue
         marks = []
         for token_id, count in cost.get("marks") or []:
             icon = icons.get(str(token_id)) or ""

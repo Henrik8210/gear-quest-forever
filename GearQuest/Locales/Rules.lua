@@ -163,6 +163,8 @@ function GQ.AddPhraseRules(P)
     add("bought_either", "^Bought from (.+) %((%a+)%) or (.+) %((%a+)%)%.$", function(a, fa, b, fb) return NpcAt(a), L[fa], NpcAt(b), L[fb] end)
     add("bought_tokens", "^Bought from (.+) %- costs tokens or reputation%.$", function(w) return NpcAt(w) end)
     add("bought_honor", "^Bought from (.+)%. Costs Honor Points and tokens %(Marks of Honor%)%.$", function(w) return NpcAt(w) end)
+    add("seal_upgrade", "^Right%-click an? (.+) while you have (.+) to get this piece%.$", function(seal, item) return Thing(seal), Thing(item) end)
+    add("sold_by_both", "^Both are sold by (.+)%.$", function(w) return NpcAt(w) end)
     if P.bought_vendor then
         rules[#rules + 1] = { "^Bought from a vendor%.$", function() return P.bought_vendor end }
     end

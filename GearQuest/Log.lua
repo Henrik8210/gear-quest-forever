@@ -4157,6 +4157,29 @@ function GQ.Log:PvpRankRequirementLine(label)
     return string.format(L["\nRequires %s. %sYour current rank is %s.|r"], needText, color, haveText)
 end
 
+-- Bags, bank, or worn. Simulation names the item and says nothing about it.
+function GQ.Log:RequiredItemHaveLine(itemId)
+    if GQ.IsPreviewEnabled and GQ:IsPreviewEnabled() then
+        return nil
+    end
+    local count = 0
+    local getCount = (C_Item and C_Item.GetItemCount) or GetItemCount
+    if getCount then
+        local ok, n = pcall(getCount, itemId, true)
+        count = ok and tonumber(n) or 0
+    end
+    if count <= 0 and IsEquippedItem then
+        local ok, worn = pcall(IsEquippedItem, itemId)
+        if ok and worn then
+            count = 1
+        end
+    end
+    if count > 0 then
+        return "|cff0c4a1c" .. L["You have this item."] .. "|r"
+    end
+    return "|cff6e1212" .. L["You do not have this item yet."] .. "|r"
+end
+
 function GQ.Log:ReadFactionStandings()
     -- This character's reputation panel only. Nothing here is saved or shared.
     local ranks = {}
@@ -19354,6 +19377,20 @@ function GQ.Log:BuildDetailLines(entry)
         table.insert(lines, "\n" .. combine)
     end
 
+    -- A rank-titled Premier epic is the blue piece of that slot plus a seal.
+    -- The blue piece is the required item, on the same row a recipe uses.
+    local upgrade = not recipe and entry.itemId and GQ.Data and GQ.Data.sealUpgrade
+        and GQ.Data.sealUpgrade[entry.itemId]
+    if upgrade then
+        table.insert(lines, L["\nRequired item, upgraded with the seal:"])
+        lines.recipeAt = #lines + 1
+        lines.recipe = { upgrade[1], upgrade[2], nil, 3 }
+        local have = self:RequiredItemHaveLine(upgrade[1])
+        if have then
+            table.insert(lines, have)
+        end
+    end
+
     local craftProf, craftSkill = patternProf, patternSkill
     if entry and entry.sourceType == "profession" and GQ.Data.ProfessionCraftRequirement then
         craftProf, craftSkill = GQ.Data:ProfessionCraftRequirement(entry)
@@ -19807,16 +19844,14 @@ function GQ.Log:CurrentSpecRankLine(link, baseEntry)
     if not classFile or not spec then
         return nil
     end
-    local label
-    local anySpec = false
+    local anySpec = self:ItemHasSpecRow(itemId, classFile, spec)
     for _, opt in ipairs(GQ.Spec:GetOptions(classFile) or {}) do
         if self:ItemHasSpecRow(itemId, classFile, opt.id) then
             anySpec = true
         end
-        if opt.id == spec then
-            label = L[opt.label] or opt.label
-        end
     end
+    local label = GQ.Spec.GetSpecLabel and GQ.Spec:GetSpecLabel(spec, classFile)
+    label = label and (L[label] or label)
     if not anySpec or not label or label == "" then
         return nil
     end
@@ -19900,15 +19935,14 @@ function GQ.Log:OtherSpecRankLines(link, baseEntry)
         return hit or nil
     end
     local current = GQ:GetEffectiveSpec()
-    local currentRule = GQ.Spec.GetRuleSpec and GQ.Spec:GetRuleSpec(current) or current
     local level = GQ:GetEffectiveLevel() or 1
     local lines = {}
     local classRanks = self:ItemHasSpecRow(itemId, classFile, current)
-        or (currentRule ~= current and self:ItemHasSpecRow(itemId, classFile, currentRule))
+    -- A custom spec is not its base spec. The base spec keeps its own line.
     for i = 1, #options do
         local spec = options[i].id
         local label = L[options[i].label] or options[i].label
-        local hasRow = spec ~= current and spec ~= currentRule and self:ItemHasSpecRow(itemId, classFile, spec)
+        local hasRow = spec ~= current and self:ItemHasSpecRow(itemId, classFile, spec)
         if hasRow then
             classRanks = true
         end
@@ -19952,7 +19986,7 @@ function GQ.Log:OtherSpecRankLines(link, baseEntry)
             end
         elseif phrase then
             lines[#lines + 1] = "|cffd9bf73" .. string.format(L["%s: %s"], label, phrase) .. "|r"
-        elseif spec ~= current and spec ~= currentRule then
+        elseif spec ~= current then
             lines[#lines + 1] = "|cff9d9d9d" .. string.format(L["%s: Not ranked for your level"], label) .. "|r"
         end
     end
@@ -19991,7 +20025,6 @@ function GQ.Log:WarmOtherSpecRanksAsync()
         return false
     end
     local current = GQ:GetEffectiveSpec()
-    local currentRule = GQ.Spec.GetRuleSpec and GQ.Spec:GetRuleSpec(current) or current
     local slots = {}
     for _, slotName in ipairs(data.BASE_SLOTS) do
         slots[#slots + 1] = data:NormalizeSlotName(slotName)
@@ -20002,7 +20035,7 @@ function GQ.Log:WarmOtherSpecRanksAsync()
     local jobs = {}
     for i = 1, #options do
         local spec = options[i].id
-        if spec ~= current and spec ~= currentRule then
+        if spec ~= current then
             if hasRows("MainHand", spec) or hasRows("SecondaryHand", spec) then
                 jobs[#jobs + 1] = { spec = spec, weapons = true }
             end
@@ -22024,6 +22057,12 @@ function GQ.Log:ApplyEntryDetail(entry)
         afterCurrency = joinLines(lines, currencyAt, previousEnd)
     elseif currencyAt and lines.currency and lines.currency.segments then
         -- Honor, marks, and Tarnished Undermine Real are buttons on the cost row.
+        -- After a recipe or required-item row, the cost row sits under the text
+        -- that came before it, not under the Source line.
+        if recipeAt and not matsAt and currencyAt > recipeAt and currencyAt <= last then
+            afterCurrency = joinLines(lines, currencyAt, last)
+            last = currencyAt - 1
+        end
     elseif currencyAt and lines.currency and lines.currency.lead then
         -- A craft row already splits the body. Keep the price in that text.
         local currency = lines.currency
@@ -22052,7 +22091,7 @@ function GQ.Log:ApplyEntryDetail(entry)
         rest = joinLines(lines, matsAt, last)
     end
     self.frame.detailBody:SetText(joinLines(lines, 1, bodyEnd))
-    self:LayoutDetailRecipe(recipeAt and entry.itemId and GQ.CraftRecipes[entry.itemId], mid)
+    self:LayoutDetailRecipe(recipeAt and (lines.recipe or entry.itemId and GQ.CraftRecipes[entry.itemId]), mid)
     if lines.auctionCopper then
         self:LayoutDetailMats(lines.matsCost, nil)
         self:LayoutDetailAuction(lines.auctionCopper, rest)
