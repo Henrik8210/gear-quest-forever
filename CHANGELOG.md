@@ -2,71 +2,64 @@
 
 Forked from [GearQuest](https://github.com/Henrik8210/gear-quest) `v0.1.1-beta.3-bcc` for **World of Warcraft: Forever**.
 
-## v1.5.2
+## v1.5.3
 
-The log header reads **GearQuest Forever v1.5.2**. `/reload` after the update.
+The log header reads **GearQuest Forever v1.5.3**. `/reload` after the update.
 
-This release is about filters. **Filter**, **Stats**, and **Play style** are now one **Filter** window, built to be quick to read and quick to click. Every stat can also have a **cap**: once your character reaches the number you type, hunts with that stat hide on their own. The hunt lists and the scores are the same as v1.5.1. Only what you choose to hide has changed.
+This release brings back three pieces of Eskhandar's set that were wrongly held back, and fixes the quest chain on Cleansed Vilebranch Medallion. All nine classes were scored again. No weights changed. Where a new piece enters a level-60 list, the pieces below it move down one rank, and their scores stay the same.
 
-### One Filter window
+### Eskhandar's Pelt is a hunt again
 
-**Who:** Every class and spec, at every level, both factions.
+**Who:** Every class that can use it, at level 60, both factions.
 
-**What you see:** The hunt list header has one **Filter** button. The separate **Stats** and **Play style** buttons are gone. They are now the middle and bottom sections of the Filter window. **Weapons** and **Armor types** stay where they were.
+**What was wrong:** GearQuest still had the old source, Lord Kazzak, a world boss that is not in Forever. So the pelt was on no hunt list. Wearing it gave a strange result: the score bar gave it a number (89 on a Marksmanship hunter), while its tooltip said **GearQuest is not scoring this item for your class**.
 
-- **Nothing changes until you press Apply filters.** Click around as much as you like. The button stays grey until you have changed something.
-- **Exit**, the **X**, and **Escape** close the window and throw your changes away.
-- **Reset** puts every source, box, stat, cap, and play style back to the default. Press Apply filters to keep it.
-- The button reads **Filter*** while anything in the window narrows your list. **Stats*** and **Play style*** are gone with their buttons.
-- Each section has the same **(i)** icon as the hunt list. Hover it for a short explanation.
+**What you see now:**
 
-### Basic filters: always clear what you are editing
+- The pelt drops from **Chillhowl** in **Barrow Deeps**, about 5% of kills on Wowhead Forever. The hunt says Drops from Chillhowl, and the map pins both Barrow Deeps entrances, in Mount Hyjal and in Winterspring.
+- The stats are the live Forever tooltip: 50 armor, +10 Stamina, 1% hit, 1% crit, +16 Attack Power, and +15 Attack Power against Humanoids. Requires level 60. It is part of Spirit of Eskhandar.
+- **Back rank 1 at 60:** Arms, Fury, and Protection warrior, Assassination and Subtlety rogue, Retribution paladin, and Enhancement shaman.
+- **Back rank 2 at 60:** Beast Mastery, Marksmanship, and Survival hunter (behind Omenfur Pelt), Combat rogue, and Feral and Bear druid.
+- Casters and the other tanks list it lower, for example Destruction warlock at rank 5, Fire Battle Mage at rank 6, and Elemental shaman at rank 7.
+- The bar and the tooltip agree now. On a Marksmanship hunter the pelt reads about 95 out of 100, because it is scored against that slot's list.
 
-**Who:** Everyone who uses the source filter.
+### Eskhandar's Left Claw and Right Claw
 
-**What you see:** The sources are on the left. The boxes of the source you picked are on the right, one source at a time, instead of flyouts that open on hover.
+**Who:** Rogues and Fury warriors at level 60, both factions.
 
-- **Boss drop**, **Dungeon & Raid trash**, **Profession**, **Quest reward**, and **Vendor** have an arrow and a count, such as **12/14**. The count is grey when every box is on, orange when some are off, and red when none are on.
-- **Click one of those rows** and it turns gold, with a gold bar on the left, and joins the box panel on the right like a tab. You always see which source's boxes you are looking at.
-- **The checkbox on a row** turns the whole source on or off. A source without boxes, such as **World drop**, turns on or off with a click anywhere on the row.
-- **Only.** Hover any source or any box and click **Only** to keep just that one. Showing only Deadmines boss drops is now two clicks.
-- **One All box per list.** The source list has a single **All** box at the top, and so does each box panel. It shows a faded check while only some are on. The two pairs of Select all and Deselect all buttons are gone.
-- A box under a source that is off turns that source back on when you click it.
-- **Dungeons and Raids stay apart.** Boss drop and Dungeon & Raid trash still list the dungeons under a yellow **Dungeons** heading and the raids under a yellow **Raids** heading: UBRS, Barrow Deeps, Hyjal Summit, and Onyxia's Lair, when your level band has them.
+**What was wrong:** The claws were stored on Azuregos and Magmadar, a world boss and a Molten Core boss, so they stayed off the lists. Wowhead Forever lists a boss in Hyjal Summit for each.
 
-### Stat caps
+**What you see now:**
 
-**Who:** Every class and spec. Asked for in the shaman channel, then by Svježi and Marius, who saw hit recommended past the 8% cap.
+- **Eskhandar's Left Claw** drops from **Bandalar, Summit Guardian** in Hyjal Summit. It is an Off Hand fist weapon, 51.7 DPS, +7 Strength and +9 Agility, and a chance on hit to slow the target and make it bleed. It is **off-hand rank 1 at 60** for Fury warrior and for Combat and Subtlety rogue.
+- **Eskhandar's Right Claw** drops from **Sylvestris Dusksong** in Hyjal Summit. It is a Main Hand fist weapon, 51.7 DPS, with a chance on hit for 10% attack speed for 6 seconds. The Forever tooltip has no Agility, so it ranks on its damage and its proc: **main-hand rank 7 at 60** for Combat and Subtlety rogue. Fury warrior's main-hand list at 60 is already full of stronger weapons, so the right claw is not on it.
+- Assassination lists daggers only, and hunters cannot use fist weapons, so neither claw is on those lists.
+- The map pins the Hyjal Summit entrance in Mount Hyjal.
+- The old stories about Kazzak, Azuregos, and Magmadar are gone from all three pieces.
+- **Eskhandar's Collar** still drops from Onyxia and was already a hunt. Nothing about it changed.
 
-**What you see:** In **Stat filters**, each stat has a small box after its name. Type a number and that stat is capped.
+### Cleansed Vilebranch Medallion shows its whole quest chain
 
-- **The cap follows your Character Stats panel**, the numbers Blizzard shows on your character sheet. Gear, set bonuses, the talents of the spec you are in, and your buffs all count. A talent in your other spec does not. A hunter with 2% hit from talents and 4.6% from gear reads **6.6%**, the same as the panel.
-- **Once you reach the cap**, every hunt that has that stat hides. Type **8** after Hit on a melee character, and hit gear leaves the list the moment you reach 8% hit.
-- **Drop below it and they come back.** Take off a hit ring, lose a buff, or change spec, and the hunt list rebuilds on its own about half a second later. You do not have to open the window or `/reload`.
-- Hit, crit, haste, expertise, dodge, parry, and block show a **%** after the box. Crit and haste are ranged for a hunter, spell for a caster, and melee for everyone else.
-- Mana per 5, health per 5, expertise, block value, feral attack power, and resistances are not on the Character Stats panel, so those caps count your worn gear. A set bonus you have not unlocked yet does not count.
-- A stat name turns **gold** when it has a cap and **orange** once you reached it. Hover the box to see what your character stats show right now.
-- Caps are saved per character and per spec, including a custom spec and a spec you are simulating. An empty box means no cap.
-- Unchecking a stat still hides every hunt that has it, the same as the old Stats menu.
+**Who:** Alliance, every class that lists the trinket, from level 46. Reported by **Dreamer**.
 
-The rank numbers, the (i) list, and the 0-100 score still count the stat. A cap hides those hunts. It does not change how they are scored.
+**What was wrong:** The parchment called it a single quest reward from Saving Sharpbeak, with no chain, no place to start, and no map pin. Its sibling reward, Cleansed Vilebranch Icon, already had all of that.
 
-### Playstyles
+**What you see now:**
 
-**Who:** Everyone who uses play styles.
-
-**What you see:** The play styles are one row of six cards at the bottom of the Filter window, spaced evenly between two arrows.
-
-- Use the arrows or your **mouse wheel** to see the rest of the cards. Wheel down moves the row left, and wheel up moves it right. The (i) says so.
-- A card that is on is in color, with a gold border and a check.
-- At level 60, **Only Guide Gear!** is the first card. Below 60 it is not shown.
-- Every play style works the same as in v1.5.1: No Dungeons!, Dungeon Enjoyer, Get it now!, Manageable Dungeons, Manageable Quests, Buy it, Focus Zone, Their Cities, No Zephras!, and No crafted BoP!.
+- The chain lists all seven steps: Witherbark Cages, The Altar of Zul, Thadius Grimshade, Nekrum's Medallion, The Divination, Return to the Hinterlands, and Saving Sharpbeak. Each one says completed or not completed yet.
+- Nekrum's Medallion sends you into Zul'Farrak, so the Medallion is a **dungeon quest**. It has the dungeon quest icon, and **No Dungeons!** hides it.
+- The pin is **Gryphon Master Talonaxe** in The Hinterlands (9.8, 44.4), where the chain starts. The description and the quest story match the Icon.
+- It stays **Alliance only**. Horde lists never show it.
+- Its ranks did not change. For example, it is trinket rank 1 for Beast Mastery and Marksmanship hunters at 46 to 53, and it reaches rank 1 for Arms and Fury warriors too.
 
 ### Smaller changes
 
-- The knight's guide page about filters says Play Styles are at the bottom of the Filter window. The voice line was recorded earlier and still says "the button beside Filter".
-- Every new line in the Filter window is translated into all eight languages GearQuest ships.
-- The first time you open the Filter window, GearQuest loads its item stats, as the old Stats menu did. It can take a moment once.
+- These four fixes are saved as corrections, so a later Wowhead refresh or a rescore keeps them.
+- We checked again the 647 pieces Wowhead Forever did not list. 52 of them have a Forever page again, mostly classic dungeon boss drops from Uldaman, Sunken Temple, Blackrock Depths, Blackrock Spire, Scholomance, and Dire Maul. They are not on the lists yet. Each one will be checked before it comes back.
+
+### v1.5.2
+
+One **Filter** window replaces the Filter, Stats, and Play style buttons, and nothing changes until you press **Apply filters**. Basic filters show one source's boxes at a time, with an on/total count, an **Only** button on hover, and one **All** box per list. Every stat can have a **cap**: once your Character Stats panel reaches it, hunts with that stat hide, and they come back when you drop below. The play styles are one row of cards you move with the arrows or the mouse wheel. Hunt lists and scores were the same as v1.5.1.
 
 ### v1.5.1
 

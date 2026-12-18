@@ -76,7 +76,13 @@
   {"name": "Orb of Soran'ruk", "class": "Warlock", "specs": ["affliction"], "slot": "SecondaryHand", "levels": [22], "item": 6898, "rank": 1,
    "why": "The Orb of Soran'ruk is Side Both, so the Barrens pin does not make it Horde only"},
   {"name": "Inferno Cloak", "class": "Warrior", "specs": "*", "factions": ["Alliance"], "slot": "Back", "levels": [25], "item": 4790, "absent": true,
-   "why": "Halija Whitestrider at the Crossroads is a Horde vendor"}
+   "why": "Halija Whitestrider at the Crossroads is a Horde vendor"},
+  {"name": "Eskhandar's Pelt", "class": "Hunter", "specs": ["marksmanship"], "slot": "Back", "levels": [60], "item": 18204, "maxRank": 3,
+   "why": "drops from Chillhowl in Barrow Deeps, which is open. Lord Kazzak is not the source, and the Eskhandar name is not a ban"},
+  {"name": "Eskhandar's Left Claw", "class": "Rogue", "specs": ["combat"], "slot": "SecondaryHand", "levels": [60], "item": 18202, "maxRank": 3,
+   "why": "drops from Bandalar, Summit Guardian in Hyjal Summit, which is open. Azuregos is not the source"},
+  {"name": "Cleansed Vilebranch Medallion", "class": "Hunter", "specs": "*", "factions": ["Horde"], "slot": "Trinket", "levels": [46, 50, 60], "item": 270275, "absent": true,
+   "why": "Saving Sharpbeak is an Alliance quest (Dreamer, 8 Dec 2026)"}
  ],
  "facts": [
   {"name": "Talbar Mantle", "item": 10657, "quality": 2, "why": "uncommon on dataEnv 16"},
@@ -101,6 +107,8 @@
   {"name": "Master Dragonslayer's Orb", "item": 19366, "absent": true, "why": "The Lord of Blackrock turns in a Nefarian head, and the raid is not open"},
   {"name": "Quel'Serrar", "item": 18348, "absent": true, "why": "Quel'Serrar needs Onyxia's breath, and Onyxia is not open"},
   {"name": "Ring of the Unliving", "item": 20624, "absent": true, "why": "Emeriss is not in the game yet"},
-  {"name": "Cloudkeeper Legplates", "item": 14554, "why": "world drop from elites around level 55-63, on the warrior and paladin lists"}
+  {"name": "Cloudkeeper Legplates", "item": 14554, "why": "world drop from elites around level 55-63, on the warrior and paladin lists"},
+  {"name": "Eskhandar's Right Claw", "item": 18203, "reqLevel": 60, "why": "drops from Sylvestris Dusksong in Hyjal Summit, which is open. Magmadar is not the source"},
+  {"name": "Cleansed Vilebranch Medallion", "item": 270275, "reqLevel": 46, "why": "Saving Sharpbeak can be picked up at 46"}
  ]
 }

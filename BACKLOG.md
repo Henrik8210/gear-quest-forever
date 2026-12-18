@@ -127,6 +127,76 @@ The specialization needs the same check. When the recipe requires one, print it 
 
 Status: later.
 
+## Own spec still missing from the item tooltip
+
+Reported by small_will_i_am (will_i_am_small) on 16 Dec 2026 in #ask-community, again on 18 Dec 2026 after updating. A Beast Mastery hunter's item tooltips list Marksmanship and Survival ranks and not Beast Mastery. The bot answered that v1.5.0 fixed it, and on 18 Dec he wrote that the latest version still does it. He checked without other tooltip addons (Mastercraft). Nobody has answered the 18 Dec message. Find out which version he is on and what he sees before calling it fixed again.
+
+Status: open bug.
+
+## Stockade shield leaves a custom spec's list at 31
+
+Reported by GODBANE (godbane) on 18 Dec 2026 in #general. Protection paladin with his own custom weights. The shield from The Stockade is his best shield at 30. At 31 it is gone from the hunt list, and its tooltip still reads #1, last ranked at level 30, and still scores as his best shield. Weber asked him to repost it in #missing-or-wrong-items in the report format. He has not yet.
+
+Status: open bug. Wait for the report, or reproduce it with a Protection-based custom spec at 30 and 31.
+
+## Custom specs rank only the base spec's pieces
+
+GODBANE (godbane), 18 Dec 2026, #general. He levels a Protection paladin built for Holy Strike burst damage. Zealot Blade (13033, a blue one-hand sword, Requires 29, 22.1 DPS, 5 Intellect, 6 Spirit) is likely his best weapon at 30, and it never shows for his custom spec. That is today's rule: a custom spec only reorders the pieces its base spec already hunts. He asks that a custom spec rank any gear the class can equip, so an off-meta build gets its own list. Later.
+
+## Score weapons on max damage
+
+GODBANE (godbane), 18 Dec 2026, #general. A burst build wants a weight for a weapon's top damage, not its DPS. Pawn has that option, and GearQuest's custom spec editor does not. He thinks it would help PvP burst builds too. Weber said he would add it here. It would be a new key in `weights.json`, a box in the custom spec editor, a label in every locale, and the scorer reading the weapon's top damage. Later.
+
+## Import a custom Pawn scale
+
+GODBANE (godbane), 18 Dec 2026, #general. Import stat weights from Pawn only matches the class and spec to Pawn's default scale. A scale the player built in Pawn, such as his max damage scale, cannot be imported. A picker for which Pawn scale to read would cover it. Later.
+
+## Score Use effects
+
+Lentash (lentash), 17 Dec 2026, #missing-or-wrong-items. She asked again for an item with a Use effect to be scored for her Restoration shaman. Her screenshot shows which one. The effect also reaches party members. Weber answered that Use effects are hard to score, that a party effect raises the question of how to count the others, and that it is really important because some items would rank much higher. He asked for a site that simulates these effects. Today `procs.py` prices only some Use lines, and a Use line that says by up to N is not read at all (Blessed Prayer Beads scores 0). Later.
+
+## Gear and enchant window beside the character panel
+
+Dreamer, 8 and 12 Dec 2026, Discord chat with Weber. He keeps Forever Leveling BiS installed only for its window beside the equipment panel. It scores with other weights, so on his level 47 hunter it marks 1 BiS piece where GearQuest shows 4. He asks for that window inside GearQuest, one row per slot:
+
+- the worn item, whether it is BiS, and its GearQuest score if possible;
+- whether the slot can be enchanted, and whether it already has an enchant;
+- the recommended enchant GearQuest already picks.
+
+Weber answered on 12 Dec that the native window makes the most sense, because the recommended enchants already exist. Today GearQuest has the recommended enchant on the item tooltip (off by default), the paper-doll upgrade arrows, and the Index Score bar in the log header. It does not read whether a worn item is enchanted. Dreamer will test it. Later.
+
+## Recommended enchants overhaul
+
+Weber, 12 Dec 2026. The recommended enchantment was built early, and newer Forever enchants are probably missing from `Enchant.lua`. Read the Wowhead Forever enchanting formulas, armor kits, and scopes, and compare them with the table before the gear and enchant window uses it. `scripts/ci/check_enchants.py` only checks that every enchantable hunt has a formula, not that it is the best one. Later.
+
+## Search the auction house from a hunt
+
+Dreamer, 12 and 16 Dec 2026, Discord chat with Weber. While the auction house is open, one click on a piece that can be bought (in the gear and enchant window, the tooltip, or the hunt list) puts its name in the auction house search and runs it. Filling the box without searching would already help. Today the hunt row's right-click menu has Copy name, built because Weber thought an addon could not do this. Dreamer points to Crafter's Journal (https://www.curseforge.com/wow/addons/crafters-journal), whose route button does it on Forever. The client usually allows the search when a click starts it. Test that in game before building. Later.
+
+## Classic ids on the open raid loot tables
+
+18 Dec 2026. The Barrow Deeps and Hyjal Summit ingest of 15 Dec read only ids from 200000. Chillhowl, Bandalar, Summit Guardian, and Sylvestris Dusksong also drop the classic Eskhandar pieces, and those were missed until v1.5.3. Other bosses in Onyxia's Lair, Hyjal Summit, and Barrow Deeps may drop a classic id that is still stored on a closed raid or a world boss. Read each boss page on Wowhead Forever, one page every 12 seconds in the browser, and retarget only the ids whose page names that open boss. Log each one in `hunt_revisions.json`, then rescore. Later.
+
+## 52 audit items have a Forever tooltip again
+
+18 Dec 2026. The 647 items the audit marks `http 404` were asked again on dataEnv 16. 52 now return a tooltip. Three are the Eskhandar pieces, fixed in v1.5.3. The other 49 are still off the lists, and nothing was ingested. Their stored source is an open dungeon or a world drop:
+
+- Uldaman: Revelosh's Boots (9387), Revelosh's Armguards (9388), Ironaya's Bracers (9409), Cragfists (9410), Archaedic Stone (11118).
+- Gnomeregan: Emissary Cuffs (9455). Razorfen Downs: Arachnid Gloves (10777).
+- Sunken Temple: Atal'ai Spaulders, Breastplate, Leggings, Boots, Gloves, and Girdle (10783 through 10788), Drakeclaw Band (10795), Drakestone (10796), Darkwater Bracers (10800), Dire Nail (10828).
+- Blackrock Depths: Flameweave Cuffs (11766), Emberplate Armguards (11767), Emperor's Seal (11934).
+- Blackrock Spire: Flaming Band (12926), Dragoneye Coif (12953), Tribal War Feathers (12960), Slaghide Gauntlets (13258), Dragonskin Cowl (22225), and Lord Valthalak's Staff of Command, Draconian Aegis of the Legion, Shroud of Domination, Rune Band of Wizardry, Pendant of Celerity, Leggings of Torment, and Handguards of Savagery (22335 through 22343).
+- Stratholme: Archivist Cape (13386). Scholomance: Dimly Opalescent Ring (18684), Amalgam's Band (22326), Band of the Steadfast Hero (22331), Hammer of Divine Might (22333).
+- Dire Maul: Phasing Boots (18295), Fervent Helm (18319), Huntsman's Harpoon (22314), Tome of Divine Right (22319), Belt of the Trickster (22325), Totem of Tides (22345), Libram of Hope (22401).
+- World drops and containers: Runed Ring (862), Unearthed Bands (9428), Ribsplitter (12527), Elemental Plate Girdle (18529), Scepter of Interminable Focus (22329).
+
+Each one needs `refresh_forever_tips.py --ids`, a check that the Forever page still names that source, the audit emitted again, and a rescore of the classes that can wear it. The Lord Valthalak pieces need the Valthalak summoning quest checked first. Henrik decides. Later.
+
+## Resolved in v1.5.3
+
+- **Cleansed Vilebranch Medallion has no quest chain.** Dreamer, 8 Dec 2026, Discord chat with Weber. The Medallion (270275) lists the seven Saving Sharpbeak steps from Witherbark Cages, with Nekrum's Medallion in Zul'Farrak, so it is a dungeon quest. It is Alliance only and pinned at Gryphon Master Talonaxe in The Hinterlands (9.8, 44.4). Logged in `hunt_revisions.json` with Dreamer as the reporter.
+- **Eskhandar's Pelt scores 89 on the bar and is not scored on the tooltip.** Henrik, 18 Dec 2026, in game. The pelt was stored on Lord Kazzak and was on no list, so the tooltip said it was not scored while the bar scored the worn link. It drops from Chillhowl in Barrow Deeps and is a hunt for every class that wears a cloak. Eskhandar's Left Claw (Bandalar, Summit Guardian) and Right Claw (Sylvestris Dusksong) in Hyjal Summit came with it.
+
 ## Resolved in v1.5.2
 
 - **One filter for Play style.** cowboybenalman and cookiesshorts, 27 Nov 2026, #feature-ideas. Filter, Stats, and Play style are one Filter window with one Apply filters button, so the combination is set and seen in one place. CookiesShorts' current-zone view stays the Focus Zone play style. Still open: CookiesShorts also asked that every play style be something you can build from the plain boxes. The play styles are still their own cards in that window.

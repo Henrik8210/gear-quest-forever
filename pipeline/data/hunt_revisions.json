@@ -13831,6 +13831,70 @@
         "pvpRank": "Marshal / General (Rank 12)",
         "pin": "Lady Palanseer"
       }
+    },
+    "18202": {
+      "name": "Eskhandar's Left Claw",
+      "reportedBy": "Henrik",
+      "date": "2026-12-18",
+      "where": "Wowhead Forever item page, while fixing Eskhandar's Pelt",
+      "verifiedInGame": false,
+      "wowheadSays": "Off Hand fist, item level 70, Requires Level 60. +7 Strength, +9 Agility, 54-101 damage, 1.50 speed. Chance on hit: slows and bleeds. Dropped by Bandalar, Summit Guardian in Hyjal Summit, 6%, marked New. Azuregos is also listed, marked Unchanged. Azuregos is a world boss and is not the source.",
+      "kept": "Boss drop from Bandalar, Summit Guardian in Hyjal Summit. The pin is the Hyjal Summit entrance in Mount Hyjal.",
+      "lock": {
+        "sourceType": "boss_drop",
+        "npc": "Bandalar, Summit Guardian",
+        "zone": "Hyjal Summit",
+        "instructions": "Drops from Bandalar, Summit Guardian.",
+        "pin": "Hyjal Summit entrance, Mount Hyjal 85.0, 33.0"
+      }
+    },
+    "18203": {
+      "name": "Eskhandar's Right Claw",
+      "reportedBy": "Henrik",
+      "date": "2026-12-18",
+      "where": "Wowhead Forever item page, while fixing Eskhandar's Pelt",
+      "verifiedInGame": false,
+      "wowheadSays": "Main Hand fist, item level 70, Requires Level 60. 54-101 damage, 1.50 speed. No agility. Chance on hit: increases attack speed by 10% for 6 sec. Dropped by Sylvestris Dusksong in Hyjal Summit, 6%, marked New. Magmadar in Molten Core is also listed, marked Unchanged. Molten Core is not open and is not the source.",
+      "kept": "Boss drop from Sylvestris Dusksong in Hyjal Summit. The pin is the Hyjal Summit entrance in Mount Hyjal.",
+      "lock": {
+        "sourceType": "boss_drop",
+        "npc": "Sylvestris Dusksong",
+        "zone": "Hyjal Summit",
+        "instructions": "Drops from Sylvestris Dusksong.",
+        "pin": "Hyjal Summit entrance, Mount Hyjal 85.0, 33.0"
+      }
+    },
+    "18204": {
+      "name": "Eskhandar's Pelt",
+      "reportedBy": "Henrik",
+      "date": "2026-12-18",
+      "where": "in game",
+      "verifiedInGame": true,
+      "wowheadSays": "Back, item level 65, Requires Level 60, quality 4, Spirit of Eskhandar. 50 Armor, +10 Stamina, 1% hit, 1% crit, +16 Attack Power, +15 Attack Power against Humanoids. Dropped by Chillhowl in The Barrow Deeps, 5%, marked New. Lord Kazzak is also listed, marked Unchanged. Lord Kazzak is a world boss and is not the source.",
+      "kept": "Boss drop from Chillhowl in Barrow Deeps, with the live stats. The pins are the Barrow Deeps entrances.",
+      "lock": {
+        "sourceType": "boss_drop",
+        "npc": "Chillhowl",
+        "zone": "Barrow Deeps",
+        "instructions": "Drops from Chillhowl.",
+        "pin": "Barrow Deeps entrances, Mount Hyjal 70.0, 62.0 and Winterspring 49.8, 47.2"
+      }
+    },
+    "270275": {
+      "name": "Cleansed Vilebranch Medallion",
+      "reportedBy": "Dreamer",
+      "date": "2026-12-08",
+      "where": "Discord chat with Weber",
+      "verifiedInGame": false,
+      "wowheadSays": "Reward from Saving Sharpbeak (2994), Side Alliance, Requires level 40, quest level 51. The last of seven steps, starting at Witherbark Cages (2988) with Gryphon Master Talonaxe in Aerie Peak. A fixed reward together with Cleansed Vilebranch Icon (270276).",
+      "kept": "Alliance quest reward in The Hinterlands with the seven-step chain and the pin on Gryphon Master Talonaxe.",
+      "lock": {
+        "questFaction": "Alliance",
+        "sourceType": "quest_reward",
+        "zone": "The Hinterlands",
+        "instructions": "Reward from the quest 'Saving Sharpbeak'. Starts with Gryphon Master Talonaxe in The Hinterlands. Objective: Fight to the top of Jintha'Alor, kill Vile Priestess Hexx for the key to Sharpbeak's cage, and save Sharpbeak.",
+        "pin": "Gryphon Master Talonaxe, The Hinterlands 9.8, 44.4, Alliance"
+      }
     }
   }
 }

@@ -94,6 +94,31 @@ in `score.py`). They had filled the 30-weapon cap, and Protection warrior
 kept one main-hand weapon at 41-59. A custom spec scores tooltips with its
 own weights and is named with its own name.
 
+18 December 2026 (v1.5.3). Obtainability is the source, never the name.
+Eskhandar's Pelt (18204), Left Claw (18202), and Right Claw (18203) were
+stored on Lord Kazzak, Azuregos, and Magmadar, so `apply_forever_absent.py`
+kept them unobtainable. Wowhead Forever lists a second dropper for each, in
+a raid that is open: Chillhowl in Barrow Deeps for the pelt, Bandalar,
+Summit Guardian in Hyjal Summit for the left claw, and Sylvestris Dusksong in
+Hyjal Summit for the right claw. The source, zone, and instructions were
+copied from a sibling drop of that boss (278607, 278210, 278219), and the
+closed dropper is gone from `npc` and the alternates. The entrance pins are
+the ones those siblings use. The stories in `lore.json` are keyed by item id
+and still described the old bosses, so those three keys were removed. A
+source that moves drops its lore in the same change. Eskhandar's Collar
+(18205) is Onyxia and was already a hunt. The live right claw has no
+agility, so its stats are empty and it ranks on DPS and its proc. The
+Barrow Deeps and Hyjal Summit ingest of 15 December read only ids from
+200000, so a classic id on those loot tables was missed. Read the boss
+pages for classic ids before the next raid opens. Cleansed Vilebranch
+Medallion (270275) now has the seven Saving Sharpbeak steps of its sibling,
+Cleansed Vilebranch Icon (270276), and the Alliance pin at Gryphon Master
+Talonaxe (Dreamer). All four rows are in `hunt_revisions.json` with a lock,
+and `gear_expectations.json` keeps the pelt, the left claw, and the
+Medallion's faction. The 647 audit ids marked `http 404` were asked again
+on dataEnv 16. 52 return a tooltip now, most of them classic dungeon boss
+drops. None were ingested. They are listed in `BACKLOG.md`.
+
 ## Philosophy: damage, then survive, then endure
 
 Leveling BiS is not a raid spreadsheet. The model answers “what should I hunt

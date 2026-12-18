@@ -3238,6 +3238,7 @@ GQ.Data.questChain[12752] = { {5047, "Pip Quickwit, At Your Service!"}, {5063, "
 GQ.Data.questChain[12756] = { {5047, "Pip Quickwit, At Your Service!"}, {5067, "Leggings of Arcana"} }
 GQ.Data.questChain[12757] = { {5047, "Pip Quickwit, At Your Service!"}, {5068, "Breastplate of Bloodthirst"} }
 GQ.Data.questChain[270225] = 1
+GQ.Data.questChain[270275] = { {2988, "Witherbark Cages"}, {2989, "The Altar of Zul"}, {2990, "Thadius Grimshade"}, {2991, "Nekrum's Medallion"}, {2992, "The Divination"}, {2993, "Return to the Hinterlands"}, {2994, "Saving Sharpbeak"} }
 GQ.Data.questChain[270276] = { {2988, "Witherbark Cages"}, {2989, "The Altar of Zul"}, {2990, "Thadius Grimshade"}, {2991, "Nekrum's Medallion"}, {2992, "The Divination"}, {2993, "Return to the Hinterlands"}, {2994, "Saving Sharpbeak"} }
 
 
