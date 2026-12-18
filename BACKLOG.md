@@ -129,5 +129,5 @@ Status: later.
 
 ## Resolved in v1.5.2
 
-- **One filter for Play style.** cowboybenalman and cookiesshorts, 27 Nov 2026, #feature-ideas. Filter, Stats, and Play style are one Filter window with one Apply filters button, so the combination is set and seen in one place. CookiesShorts' current-zone view stays the Focus Zone play style.
+- **One filter for Play style.** cowboybenalman and cookiesshorts, 27 Nov 2026, #feature-ideas. Filter, Stats, and Play style are one Filter window with one Apply filters button, so the combination is set and seen in one place. CookiesShorts' current-zone view stays the Focus Zone play style. Still open: CookiesShorts also asked that every play style be something you can build from the plain boxes. The play styles are still their own cards in that window.
 - **Stat caps (hide).** The shaman channel, Svježi (#feature-ideas thread), and Marius, December 2026. Each stat in the Filter window has a cap box. Once the Character Stats panel reaches the number, hunts with that stat hide, and they come back when the character drops under it. The score still counts the stat; that part is Stat caps in the score, above.
