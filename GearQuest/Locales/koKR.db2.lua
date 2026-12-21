@@ -6350,6 +6350,8 @@ for k, v in pairs({
     ["Earthen Ring"] = "대지 고리회",
     ["Kirin Tor"] = "키린 토",
     ["Timbermaw Hold"] = "나무구렁 요새",
+    ["Azeroth Commerce Authority"] = "아제로스 상업 관리국",
+    ["Durotar Supply and Logistics"] = "듀로타 보급 및 병참국",
 }) do names.faction[k] = v end
 
 for k, v in pairs({

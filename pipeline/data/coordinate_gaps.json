@@ -1,9 +1,9 @@
 {
   "summary": {
     "boss_drop": {
-      "ok": 1243,
-      "gap": 9,
-      "gap:not indexed since the source changed": 8,
+      "ok": 1365,
+      "gap": 8,
+      "gap:not indexed since the source changed": 7,
       "gap:not indexed yet": 1
     },
     "container": {
@@ -25,17 +25,17 @@
       "gap:not indexed since the source changed": 2
     },
     "profession": {
-      "ok": 274,
-      "gap": 410,
-      "gap:not indexed yet": 138,
+      "ok": 244,
+      "gap": 412,
+      "gap:not indexed yet": 140,
       "gap:not indexed since the source changed": 270,
       "gap:recipe trainer is not listed on the Wowhead page we can fetch": 2
     },
     "quest_reward": {
-      "ok": 1676,
-      "gap": 312,
+      "ok": 1703,
+      "gap": 311,
       "gap:not indexed yet": 112,
-      "gap:not indexed since the source changed": 159,
+      "gap:not indexed since the source changed": 158,
       "gap:quest starter has no map pin": 15,
       "gap:Wowhead page not cached yet": 26
     },
@@ -43,31 +43,31 @@
       "ok": 230
     },
     "rare_npc": {
-      "ok": 302,
+      "ok": 303,
       "gap": 37,
       "gap:not indexed yet": 21,
       "gap:Wowhead page not cached yet": 7,
       "gap:not indexed since the source changed": 9
     },
     "unsourced": {
-      "gap": 199,
+      "gap": 196,
       "gap:not indexed since the source changed": 96,
-      "gap:not indexed yet": 100,
+      "gap:not indexed yet": 97,
       "gap:source not listed yet": 3
     },
     "vendor": {
-      "gap": 165,
-      "gap:vendor has no map pin": 108,
-      "ok": 1235,
-      "gap:not indexed yet": 25,
+      "gap": 162,
+      "gap:vendor has no map pin": 107,
+      "ok": 1515,
+      "gap:not indexed yet": 23,
       "gap:not indexed since the source changed": 19,
       "gap:vendor is not named": 10,
       "gap:Wowhead page not cached yet": 3
     },
     "world_drop": {
-      "ok": 2182,
-      "gap": 785,
-      "gap:not indexed yet": 657,
+      "ok": 2205,
+      "gap": 1161,
+      "gap:not indexed yet": 1033,
       "gap:Wowhead page not cached yet": 21,
       "gap:drop creature has no map pin": 21,
       "gap:world drop names no creature": 53,
@@ -706,15 +706,6 @@
       "questName": null
     },
     {
-      "id": 2530,
-      "name": "Francisca",
-      "sourceType": "vendor",
-      "reason": "not indexed yet",
-      "zone": "Kargath",
-      "npc": "Sranda",
-      "questName": null
-    },
-    {
       "id": 2570,
       "name": "Linen Cloak",
       "sourceType": "profession",
@@ -766,15 +757,6 @@
       "reason": "not indexed yet",
       "zone": "Orgrimmar",
       "npc": "Tor'phan",
-      "questName": null
-    },
-    {
-      "id": 2623,
-      "name": "Holy Diadem",
-      "sourceType": "world_drop",
-      "reason": "not indexed yet",
-      "zone": "Stromgarde Keep",
-      "npc": "Caretaker Nevlin",
       "questName": null
     },
     {
@@ -886,17 +868,17 @@
       "questName": null
     },
     {
-      "id": 2955,
-      "name": "First Mate Hat",
+      "id": 3056,
+      "name": "Forest Leather Pants",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
-      "npc": "Bloodsail Elder Magus",
+      "npc": null,
       "questName": null
     },
     {
-      "id": 3056,
-      "name": "Forest Leather Pants",
+      "id": 3206,
+      "name": "Cavalier Two-hander",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -1642,15 +1624,6 @@
       "questName": null
     },
     {
-      "id": 4722,
-      "name": "Insignia Cloak",
-      "sourceType": "world_drop",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
       "id": 4725,
       "name": "Chief Brigadier Pauldrons",
       "sourceType": "world_drop",
@@ -2020,6 +1993,42 @@
       "questName": null
     },
     {
+      "id": 6536,
+      "name": "Willow Vest",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 6538,
+      "name": "Willow Robe",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 6567,
+      "name": "Shimmering Armor",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 6569,
+      "name": "Shimmering Robe",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 6584,
       "name": "Scouting Tunic",
       "sourceType": "world_drop",
@@ -2076,6 +2085,33 @@
     {
       "id": 6607,
       "name": "Dervish Leggings",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 6609,
+      "name": "Sage's Cloth",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 6610,
+      "name": "Sage's Robe",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 6612,
+      "name": "Sage's Boots",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -2389,6 +2425,15 @@
       "questName": null
     },
     {
+      "id": 7332,
+      "name": "Regal Armor",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 7348,
       "name": "Fletcher's Gloves",
       "sourceType": "profession",
@@ -2416,6 +2461,33 @@
       "questName": null
     },
     {
+      "id": 7353,
+      "name": "Elder's Padded Armor",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 7354,
+      "name": "Elder's Boots",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 7356,
+      "name": "Elder's Cloak",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 7358,
       "name": "Pilferer's Gloves",
       "sourceType": "profession",
@@ -2429,6 +2501,33 @@
       "name": "Heavy Earthen Gloves",
       "sourceType": "profession",
       "reason": "not indexed since the source changed",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 7367,
+      "name": "Elder's Mantle",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 7369,
+      "name": "Elder's Robe",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 7370,
+      "name": "Elder's Sash",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
       "zone": null,
       "npc": null,
       "questName": null
@@ -2542,8 +2641,53 @@
       "questName": null
     },
     {
+      "id": 7429,
+      "name": "Twilight Armor",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 7430,
+      "name": "Twilight Robe",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 7432,
+      "name": "Twilight Cowl",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 7434,
       "name": "Twilight Boots",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 7435,
+      "name": "Twilight Mantle",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 7437,
+      "name": "Twilight Cuffs",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -2589,6 +2733,42 @@
     {
       "id": 7458,
       "name": "Knight's Boots",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 7468,
+      "name": "Regal Robe",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 7469,
+      "name": "Regal Leggings",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 7472,
+      "name": "Regal Boots",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 7473,
+      "name": "Regal Mantle",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -2677,6 +2857,87 @@
       "questName": null
     },
     {
+      "id": 7518,
+      "name": "Gossamer Robe",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 7519,
+      "name": "Gossamer Pants",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 7520,
+      "name": "Gossamer Headpiece",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 7521,
+      "name": "Gossamer Gloves",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 7522,
+      "name": "Gossamer Boots",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 7523,
+      "name": "Gossamer Shoulderpads",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 7524,
+      "name": "Gossamer Cape",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 7525,
+      "name": "Gossamer Bracers",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 7526,
+      "name": "Gossamer Belt",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 7529,
       "name": "Cabalist Helm",
       "sourceType": "world_drop",
@@ -2706,6 +2967,15 @@
     {
       "id": 7532,
       "name": "Cabalist Spaulders",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 7533,
+      "name": "Cabalist Cloak",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -2760,6 +3030,15 @@
     {
       "id": 7543,
       "name": "Champion's Pauldrons",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 7544,
+      "name": "Champion's Cape",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -2876,7 +3155,7 @@
     },
     {
       "id": 7920,
-      "name": "Mithril Scale Pants",
+      "name": "Mithril Plate Pants",
       "sourceType": "profession",
       "reason": "not indexed yet",
       "zone": null,
@@ -3136,6 +3415,15 @@
       "questName": null
     },
     {
+      "id": 8196,
+      "name": "Ebon Scimitar",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 8199,
       "name": "Battlefield Destroyer",
       "sourceType": "world_drop",
@@ -3318,24 +3606,6 @@
     {
       "id": 8267,
       "name": "Ebonhold Gauntlets",
-      "sourceType": "world_drop",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 8286,
-      "name": "Arcane Cloak",
-      "sourceType": "world_drop",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 8297,
-      "name": "Traveler's Cloak",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -3712,8 +3982,89 @@
       "questName": null
     },
     {
+      "id": 9767,
+      "name": "Greenweave Sandals",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9771,
+      "name": "Greenweave Gloves",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9773,
+      "name": "Greenweave Robe",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9774,
+      "name": "Greenweave Vest",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 9782,
       "name": "Bandit Jerkin",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9791,
+      "name": "Ivycloth Tunic",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9792,
+      "name": "Ivycloth Boots",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9793,
+      "name": "Ivycloth Bracelets",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9798,
+      "name": "Ivycloth Robe",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9799,
+      "name": "Ivycloth Sash",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -3759,6 +4110,60 @@
     {
       "id": 9809,
       "name": "Superior Tunic",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9819,
+      "name": "Durable Tunic",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9820,
+      "name": "Durable Boots",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9822,
+      "name": "Durable Cape",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9824,
+      "name": "Durable Shoulders",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9825,
+      "name": "Durable Pants",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9826,
+      "name": "Durable Robe",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -3838,6 +4243,69 @@
       "questName": null
     },
     {
+      "id": 9844,
+      "name": "Conjurer's Vest",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9845,
+      "name": "Conjurer's Shoes",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9846,
+      "name": "Conjurer's Bracers",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9847,
+      "name": "Conjurer's Cloak",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9848,
+      "name": "Conjurer's Gloves",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9850,
+      "name": "Conjurer's Mantle",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9852,
+      "name": "Conjurer's Robe",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 9854,
       "name": "Archer's Jerkin",
       "sourceType": "world_drop",
@@ -3901,6 +4369,78 @@
       "questName": null
     },
     {
+      "id": 9874,
+      "name": "Sorcerer Drape",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9876,
+      "name": "Sorcerer Slippers",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9877,
+      "name": "Sorcerer Cloak",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9878,
+      "name": "Sorcerer Hat",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9879,
+      "name": "Sorcerer Bracelets",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9880,
+      "name": "Sorcerer Gloves",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9881,
+      "name": "Sorcerer Mantle",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9884,
+      "name": "Sorcerer Robe",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 9895,
       "name": "Jazeraint Boots",
       "sourceType": "world_drop",
@@ -3955,8 +4495,89 @@
       "questName": null
     },
     {
+      "id": 9905,
+      "name": "Royal Blouse",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9906,
+      "name": "Royal Sash",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9907,
+      "name": "Royal Boots",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9908,
+      "name": "Royal Cape",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9909,
+      "name": "Royal Bands",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9910,
+      "name": "Royal Gloves",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9912,
+      "name": "Royal Amice",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9913,
+      "name": "Royal Gown",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 9917,
       "name": "Tracker's Boots",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9919,
+      "name": "Tracker's Cloak",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -4018,6 +4639,15 @@
       "questName": null
     },
     {
+      "id": 9929,
+      "name": "Brigade Cloak",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 9933,
       "name": "Brigade Leggings",
       "sourceType": "world_drop",
@@ -4029,6 +4659,96 @@
     {
       "id": 9934,
       "name": "Brigade Pauldrons",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9936,
+      "name": "Abjurer's Boots",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9937,
+      "name": "Abjurer's Bands",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9938,
+      "name": "Abjurer's Cloak",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9939,
+      "name": "Abjurer's Gloves",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9940,
+      "name": "Abjurer's Hood",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9941,
+      "name": "Abjurer's Mantle",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9942,
+      "name": "Abjurer's Pants",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9943,
+      "name": "Abjurer's Robe",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9945,
+      "name": "Abjurer's Sash",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9946,
+      "name": "Abjurer's Tunic",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -4065,6 +4785,15 @@
     {
       "id": 9950,
       "name": "Chieftain's Breastplate",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 9951,
+      "name": "Chieftain's Cloak",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -4270,6 +4999,15 @@
       "questName": null
     },
     {
+      "id": 10040,
+      "name": "White Wedding Dress",
+      "sourceType": "profession",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 10045,
       "name": "Simple Linen Pants",
       "sourceType": "profession",
@@ -4283,6 +5021,87 @@
       "name": "Colorful Kilt",
       "sourceType": "profession",
       "reason": "not indexed since the source changed",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10057,
+      "name": "Duskwoven Tunic",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10058,
+      "name": "Duskwoven Sandals",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10059,
+      "name": "Duskwoven Bracers",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10061,
+      "name": "Duskwoven Turban",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10062,
+      "name": "Duskwoven Gloves",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10063,
+      "name": "Duskwoven Amice",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10064,
+      "name": "Duskwoven Pants",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10065,
+      "name": "Duskwoven Robe",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10066,
+      "name": "Duskwoven Sash",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
       "zone": null,
       "npc": null,
       "questName": null
@@ -4423,8 +5242,71 @@
       "questName": null
     },
     {
+      "id": 10095,
+      "name": "Councillor's Boots",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10097,
+      "name": "Councillor's Circlet",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 10099,
       "name": "Councillor's Gloves",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10100,
+      "name": "Councillor's Shoulders",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10101,
+      "name": "Councillor's Pants",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10102,
+      "name": "Councillor's Robes",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10103,
+      "name": "Councillor's Sash",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10104,
+      "name": "Councillor's Tunic",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -4443,6 +5325,15 @@
     {
       "id": 10106,
       "name": "Wanderer's Boots",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10108,
+      "name": "Wanderer's Cloak",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -4567,6 +5458,33 @@
       "questName": null
     },
     {
+      "id": 10135,
+      "name": "High Councillor's Tunic",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10136,
+      "name": "High Councillor's Bracers",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10139,
+      "name": "High Councillor's Circlet",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 10140,
       "name": "High Councillor's Gloves",
       "sourceType": "world_drop",
@@ -4580,6 +5498,24 @@
       "name": "High Councillor's Pants",
       "sourceType": "world_drop",
       "reason": "Wowhead page not cached yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10142,
+      "name": "High Councillor's Mantle",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10143,
+      "name": "High Councillor's Robe",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
       "zone": null,
       "npc": null,
       "questName": null
@@ -4621,6 +5557,15 @@
       "questName": null
     },
     {
+      "id": 10150,
+      "name": "Mighty Helmet",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 10151,
       "name": "Mighty Tunic",
       "sourceType": "world_drop",
@@ -4641,6 +5586,15 @@
     {
       "id": 10153,
       "name": "Mighty Spaulders",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10154,
+      "name": "Mercurial Girdle",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -4774,6 +5728,78 @@
       "questName": null
     },
     {
+      "id": 10172,
+      "name": "Mystical Mantle",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10175,
+      "name": "Mystical Headwrap",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10176,
+      "name": "Mystical Gloves",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10177,
+      "name": "Mystical Leggings",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10178,
+      "name": "Mystical Robe",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10179,
+      "name": "Mystical Boots",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10180,
+      "name": "Mystical Belt",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10181,
+      "name": "Mystical Armor",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 10182,
       "name": "Swashbuckler's Breastplate",
       "sourceType": "world_drop",
@@ -4794,6 +5820,15 @@
     {
       "id": 10184,
       "name": "Swashbuckler's Bracers",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10185,
+      "name": "Swashbuckler's Cape",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -4927,8 +5962,62 @@
       "questName": null
     },
     {
+      "id": 10211,
+      "name": "Elegant Boots",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10213,
+      "name": "Elegant Bracers",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 10214,
       "name": "Elegant Gloves",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10215,
+      "name": "Elegant Robes",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10217,
+      "name": "Elegant Leggings",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10218,
+      "name": "Elegant Tunic",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10219,
+      "name": "Elegant Circlet",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -5008,6 +6097,15 @@
       "questName": null
     },
     {
+      "id": 10231,
+      "name": "Engraved Cape",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 10232,
       "name": "Engraved Gauntlets",
       "sourceType": "world_drop",
@@ -5071,10 +6169,64 @@
       "questName": null
     },
     {
+      "id": 10246,
+      "name": "Master's Vest",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10249,
+      "name": "Master's Cloak",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10250,
+      "name": "Master's Hat",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 10251,
       "name": "Master's Gloves",
       "sourceType": "world_drop",
       "reason": "Wowhead page not cached yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10252,
+      "name": "Master's Leggings",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10253,
+      "name": "Master's Mantle",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10254,
+      "name": "Master's Robe",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
       "zone": null,
       "npc": null,
       "questName": null
@@ -5107,6 +6259,15 @@
       "questName": null
     },
     {
+      "id": 10258,
+      "name": "Adventurer's Cape",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 10259,
       "name": "Adventurer's Belt",
       "sourceType": "world_drop",
@@ -5125,6 +6286,15 @@
       "questName": null
     },
     {
+      "id": 10261,
+      "name": "Adventurer's Bandana",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 10262,
       "name": "Adventurer's Legguards",
       "sourceType": "world_drop",
@@ -5136,6 +6306,15 @@
     {
       "id": 10263,
       "name": "Adventurer's Shoulders",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10264,
+      "name": "Adventurer's Tunic",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -5467,6 +6646,15 @@
       "questName": null
     },
     {
+      "id": 10404,
+      "name": "Durable Belt",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 10421,
       "name": "Rough Copper Vest",
       "sourceType": "profession",
@@ -5597,6 +6785,15 @@
       "name": "Quillward Harness",
       "sourceType": "world_drop",
       "reason": "world drop names no creature",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 10588,
+      "name": "Goblin Rocket Helmet",
+      "sourceType": "profession",
+      "reason": "not indexed yet",
       "zone": null,
       "npc": null,
       "questName": null
@@ -5863,6 +7060,375 @@
       "questName": "The Love Potion"
     },
     {
+      "id": 11965,
+      "name": "Quartz Ring",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 11982,
+      "name": "Viridian Band",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 11983,
+      "name": "Chrome Ring",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 11984,
+      "name": "Cobalt Ring",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 11985,
+      "name": "Cerulean Ring",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 11986,
+      "name": "Thallium Hoop",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 11987,
+      "name": "Iridium Circle",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 11988,
+      "name": "Tellurium Band",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 11989,
+      "name": "Vanadium Loop",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 11990,
+      "name": "Selenium Loop",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 11991,
+      "name": "Quicksilver Ring",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 11992,
+      "name": "Vermilion Band",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 11996,
+      "name": "Basalt Ring",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 11997,
+      "name": "Greenstone Circle",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 11998,
+      "name": "Jet Loop",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 11999,
+      "name": "Lodestone Hoop",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12001,
+      "name": "Onyx Ring",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12002,
+      "name": "Marble Circle",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12004,
+      "name": "Obsidian Band",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12005,
+      "name": "Granite Ring",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12009,
+      "name": "Tundra Ring",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12010,
+      "name": "Fen Ring",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12011,
+      "name": "Forest Hoop",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12012,
+      "name": "Marsh Ring",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12013,
+      "name": "Desert Ring",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12014,
+      "name": "Arctic Ring",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12015,
+      "name": "Swamp Ring",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12016,
+      "name": "Jungle Ring",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12017,
+      "name": "Prismatic Band",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12023,
+      "name": "Tellurium Necklace",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12024,
+      "name": "Vanadium Talisman",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12025,
+      "name": "Selenium Chain",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12027,
+      "name": "Vermilion Necklace",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12028,
+      "name": "Basalt Necklace",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12029,
+      "name": "Greenstone Talisman",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12030,
+      "name": "Jet Chain",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12031,
+      "name": "Lodestone Necklace",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12032,
+      "name": "Onyx Choker",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12034,
+      "name": "Marble Necklace",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12035,
+      "name": "Obsidian Pendant",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12036,
+      "name": "Granite Necklace",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 12038,
       "name": "Lagrave's Seal",
       "sourceType": "quest_reward",
@@ -5870,6 +7436,69 @@
       "zone": "Blackrock Depths",
       "npc": null,
       "questName": "The Last Element"
+    },
+    {
+      "id": 12039,
+      "name": "Tundra Necklace",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12042,
+      "name": "Marsh Chain",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12043,
+      "name": "Desert Choker",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12044,
+      "name": "Arctic Pendant",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12045,
+      "name": "Swamp Pendant",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12046,
+      "name": "Jungle Necklace",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 12048,
+      "name": "Prismatic Pendant",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
     },
     {
       "id": 12059,
@@ -6349,15 +7978,6 @@
       "questName": null
     },
     {
-      "id": 12773,
-      "name": "Ornate Thorium Handaxe",
-      "sourceType": "vendor",
-      "reason": "vendor has no map pin",
-      "zone": "Western Plaguelands",
-      "npc": "Magnus Frostwake",
-      "questName": null
-    },
-    {
       "id": 12774,
       "name": "Dawn's Edge",
       "sourceType": "profession",
@@ -6407,15 +8027,6 @@
       "name": "Corruption",
       "sourceType": "profession",
       "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 12792,
-      "name": "Volcanic Hammer",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
       "zone": null,
       "npc": null,
       "questName": null
@@ -6727,6 +8338,15 @@
       "questName": null
     },
     {
+      "id": 14096,
+      "name": "Native Vest",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 14100,
       "name": "Brightcloth Robe",
       "sourceType": "profession",
@@ -6772,6 +8392,15 @@
       "questName": null
     },
     {
+      "id": 14109,
+      "name": "Native Robe",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 14111,
       "name": "Felcloth Hood",
       "sourceType": "profession",
@@ -6790,9 +8419,63 @@
       "questName": null
     },
     {
+      "id": 14120,
+      "name": "Aboriginal Robe",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14121,
+      "name": "Aboriginal Vest",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14124,
+      "name": "Ritual Gloves",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14125,
+      "name": "Ritual Leggings",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14127,
+      "name": "Ritual Shroud",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 14132,
       "name": "Wizardweave Leggings",
       "sourceType": "profession",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14133,
+      "name": "Ritual Tunic",
+      "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
       "npc": null,
@@ -6871,8 +8554,1196 @@
       "questName": null
     },
     {
+      "id": 14158,
+      "name": "Pagan Vest",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14159,
+      "name": "Pagan Shoes",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14163,
+      "name": "Pagan Wraps",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14168,
+      "name": "Buccaneer's Gloves",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14171,
+      "name": "Buccaneer's Pants",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14172,
+      "name": "Buccaneer's Robes",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14175,
+      "name": "Buccaneer's Vest",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14176,
+      "name": "Watcher's Boots",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14177,
+      "name": "Watcher's Cuffs",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14179,
+      "name": "Watcher's Cape",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14180,
+      "name": "Watcher's Jerkin",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14183,
+      "name": "Watcher's Leggings",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14184,
+      "name": "Watcher's Robes",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14185,
+      "name": "Watcher's Cinch",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14189,
+      "name": "Raincaller Cap",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14190,
+      "name": "Raincaller Vest",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14192,
+      "name": "Raincaller Robes",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14195,
+      "name": "Raincaller Boots",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14196,
+      "name": "Thistlefur Sandals",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14199,
+      "name": "Thistlefur Gloves",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14201,
+      "name": "Thistlefur Mantle",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14202,
+      "name": "Thistlefur Jerkin",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14203,
+      "name": "Thistlefur Pants",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14204,
+      "name": "Thistlefur Robe",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14205,
+      "name": "Thistlefur Belt",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14209,
+      "name": "Vital Sash",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14210,
+      "name": "Vital Cape",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14212,
+      "name": "Vital Shoulders",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14213,
+      "name": "Vital Raiment",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14214,
+      "name": "Vital Boots",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14215,
+      "name": "Vital Tunic",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14216,
+      "name": "Geomancer's Jerkin",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14217,
+      "name": "Geomancer's Cord",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14218,
+      "name": "Geomancer's Boots",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14220,
+      "name": "Geomancer's Cap",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14221,
+      "name": "Geomancer's Bracers",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14222,
+      "name": "Geomancer's Gloves",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14223,
+      "name": "Geomancer's Spaulders",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14224,
+      "name": "Geomancer's Trousers",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14225,
+      "name": "Geomancer's Wraps",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14226,
+      "name": "Embersilk Bracelets",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14228,
+      "name": "Embersilk Coronet",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14230,
+      "name": "Embersilk Tunic",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14231,
+      "name": "Embersilk Mitts",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14232,
+      "name": "Embersilk Mantle",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14234,
+      "name": "Embersilk Robes",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14235,
+      "name": "Embersilk Cord",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14236,
+      "name": "Embersilk Boots",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14237,
+      "name": "Darkmist Armor",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14238,
+      "name": "Darkmist Boots",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14240,
+      "name": "Darkmist Bands",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14242,
+      "name": "Darkmist Pants",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14243,
+      "name": "Darkmist Mantle",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14244,
+      "name": "Darkmist Wraps",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14245,
+      "name": "Darkmist Girdle",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14247,
+      "name": "Lunar Mantle",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14248,
+      "name": "Lunar Bindings",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14249,
+      "name": "Lunar Vest",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14250,
+      "name": "Lunar Slippers",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14251,
+      "name": "Lunar Cloak",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14252,
+      "name": "Lunar Coronet",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14253,
+      "name": "Lunar Handwraps",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14254,
+      "name": "Lunar Raiment",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14258,
+      "name": "Bloodwoven Cord",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14259,
+      "name": "Bloodwoven Boots",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14260,
+      "name": "Bloodwoven Bracers",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14261,
+      "name": "Bloodwoven Cloak",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14262,
+      "name": "Bloodwoven Mitts",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14263,
+      "name": "Bloodwoven Mask",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14266,
+      "name": "Bloodwoven Pads",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14267,
+      "name": "Bloodwoven Jerkin",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14268,
+      "name": "Gaea's Cuffs",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14269,
+      "name": "Gaea's Slippers",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14270,
+      "name": "Gaea's Cloak",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14271,
+      "name": "Gaea's Circlet",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14272,
+      "name": "Gaea's Handwraps",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14273,
+      "name": "Gaea's Amice",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14274,
+      "name": "Gaea's Leggings",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14275,
+      "name": "Gaea's Raiment",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14276,
+      "name": "Gaea's Belt",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14277,
+      "name": "Gaea's Tunic",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14278,
+      "name": "Opulent Mantle",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14279,
+      "name": "Opulent Bracers",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14280,
+      "name": "Opulent Cape",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14281,
+      "name": "Opulent Crown",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14282,
+      "name": "Opulent Gloves",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14283,
+      "name": "Opulent Leggings",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14284,
+      "name": "Opulent Robes",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14285,
+      "name": "Opulent Boots",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14287,
+      "name": "Opulent Tunic",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14288,
+      "name": "Arachnidian Armor",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14289,
+      "name": "Arachnidian Girdle",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14290,
+      "name": "Arachnidian Footpads",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14291,
+      "name": "Arachnidian Bracelets",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14292,
+      "name": "Arachnidian Cape",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14293,
+      "name": "Arachnidian Circlet",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14294,
+      "name": "Arachnidian Gloves",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14295,
+      "name": "Arachnidian Legguards",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14296,
+      "name": "Arachnidian Pauldrons",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14297,
+      "name": "Arachnidian Robes",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14298,
+      "name": "Bonecaster's Spaulders",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14299,
+      "name": "Bonecaster's Boots",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14300,
+      "name": "Bonecaster's Cape",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14301,
+      "name": "Bonecaster's Bindings",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14302,
+      "name": "Bonecaster's Gloves",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14303,
+      "name": "Bonecaster's Shroud",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14304,
+      "name": "Bonecaster's Belt",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14305,
+      "name": "Bonecaster's Sarong",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14306,
+      "name": "Bonecaster's Vest",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14307,
+      "name": "Bonecaster's Crown",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14308,
+      "name": "Celestial Tunic",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14309,
+      "name": "Celestial Belt",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14310,
+      "name": "Celestial Slippers",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14311,
+      "name": "Celestial Bindings",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14312,
+      "name": "Celestial Crown",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14316,
+      "name": "Celestial Pauldrons",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14317,
+      "name": "Celestial Silk Robes",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14318,
+      "name": "Resplendent Tunic",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14319,
+      "name": "Resplendent Boots",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14320,
+      "name": "Resplendent Bracelets",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14322,
+      "name": "Resplendent Circlet",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14323,
+      "name": "Resplendent Gauntlets",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14325,
+      "name": "Resplendent Epaulets",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14326,
+      "name": "Resplendent Robes",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14327,
+      "name": "Resplendent Belt",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14328,
+      "name": "Eternal Chestguard",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14330,
+      "name": "Eternal Bindings",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 14332,
       "name": "Eternal Crown",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14333,
+      "name": "Eternal Gloves",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14334,
+      "name": "Eternal Sarong",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14335,
+      "name": "Eternal Spaulders",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14336,
+      "name": "Eternal Wraps",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14337,
+      "name": "Eternal Cord",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -6943,15 +9814,6 @@
       "questName": null
     },
     {
-      "id": 14419,
-      "name": "Silksand Bracers",
-      "sourceType": "world_drop",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
       "id": 14420,
       "name": "Silksand Cape",
       "sourceType": "world_drop",
@@ -6963,15 +9825,6 @@
     {
       "id": 14426,
       "name": "Silksand Girdle",
-      "sourceType": "world_drop",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 14427,
-      "name": "Windchaser Wraps",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -6997,35 +9850,8 @@
       "questName": null
     },
     {
-      "id": 14434,
-      "name": "Windchaser Robes",
-      "sourceType": "world_drop",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
       "id": 14440,
       "name": "Venomshroud Cape",
-      "sourceType": "world_drop",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 14456,
-      "name": "Elunarian Vest",
-      "sourceType": "world_drop",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 14457,
-      "name": "Elunarian Cuffs",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -7044,15 +9870,6 @@
     {
       "id": 14459,
       "name": "Elunarian Cloak",
-      "sourceType": "world_drop",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 14464,
-      "name": "Elunarian Silk Robes",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -8122,6 +10939,15 @@
       "questName": null
     },
     {
+      "id": 15124,
+      "name": "Robust Cloak",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 15125,
       "name": "Robust Gloves",
       "sourceType": "world_drop",
@@ -8239,6 +11065,15 @@
       "questName": null
     },
     {
+      "id": 15153,
+      "name": "Nocturnal Cloak",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 15159,
       "name": "Nocturnal Tunic",
       "sourceType": "world_drop",
@@ -8286,6 +11121,15 @@
     {
       "id": 15164,
       "name": "Imposing Vest",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15165,
+      "name": "Imposing Cape",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -8349,6 +11193,15 @@
     {
       "id": 15172,
       "name": "Potent Bands",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15173,
+      "name": "Potent Cape",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -8428,6 +11281,24 @@
       "questName": null
     },
     {
+      "id": 15182,
+      "name": "Praetorian Wristbands",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15183,
+      "name": "Praetorian Cloak",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 15184,
       "name": "Praetorian Gloves",
       "sourceType": "world_drop",
@@ -8482,8 +11353,26 @@
       "questName": null
     },
     {
+      "id": 15191,
+      "name": "Grand Belt",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 15192,
       "name": "Grand Gauntlets",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15193,
+      "name": "Grand Crown",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -8509,6 +11398,24 @@
       "questName": null
     },
     {
+      "id": 15214,
+      "name": "Nobles Brand",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15230,
+      "name": "Ridge Cleaver",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 15231,
       "name": "Splitting Hatchet",
       "sourceType": "world_drop",
@@ -8520,6 +11427,51 @@
     {
       "id": 15232,
       "name": "Hacking Cleaver",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15235,
+      "name": "Crescent Edge",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15237,
+      "name": "Corpse Harvester",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15238,
+      "name": "Warlord's Axe",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15239,
+      "name": "Felstone Reaver",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15240,
+      "name": "Demon's Claw",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -8556,6 +11508,33 @@
     {
       "id": 15255,
       "name": "Gallant Flamberge",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15256,
+      "name": "Massacre Sword",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15257,
+      "name": "Shin Blade",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15258,
+      "name": "Divine Warblade",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -8617,6 +11596,15 @@
       "questName": null
     },
     {
+      "id": 15340,
+      "name": "Pathfinder Cloak",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 15345,
       "name": "Pathfinder Shoulder Pads",
       "sourceType": "world_drop",
@@ -8664,6 +11652,15 @@
     {
       "id": 15353,
       "name": "Headhunter's Headdress",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15354,
+      "name": "Headhunter's Cloak",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -8725,6 +11722,15 @@
       "questName": null
     },
     {
+      "id": 15364,
+      "name": "Trickster's Cloak",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 15366,
       "name": "Trickster's Leggings",
       "sourceType": "world_drop",
@@ -8754,6 +11760,15 @@
     {
       "id": 15370,
       "name": "Wolf Rider's Boots",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15371,
+      "name": "Wolf Rider's Cloak",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -8833,6 +11848,15 @@
       "questName": null
     },
     {
+      "id": 15382,
+      "name": "Rageclaw Cloak",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 15384,
       "name": "Rageclaw Helm",
       "sourceType": "world_drop",
@@ -8844,6 +11868,15 @@
     {
       "id": 15386,
       "name": "Rageclaw Shoulder Pads",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15387,
+      "name": "Jadefire Bracelets",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -8887,6 +11920,15 @@
       "questName": null
     },
     {
+      "id": 15392,
+      "name": "Jadefire Cloak",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 15393,
       "name": "Jadefire Gloves",
       "sourceType": "world_drop",
@@ -8916,6 +11958,24 @@
     {
       "id": 15426,
       "name": "Peerless Boots",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15427,
+      "name": "Peerless Cloak",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15428,
+      "name": "Peerless Belt",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -8959,6 +12019,15 @@
       "questName": null
     },
     {
+      "id": 15434,
+      "name": "Supreme Sash",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 15435,
       "name": "Supreme Shoes",
       "sourceType": "world_drop",
@@ -8977,8 +12046,26 @@
       "questName": null
     },
     {
+      "id": 15437,
+      "name": "Supreme Cape",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 15438,
       "name": "Supreme Gloves",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15439,
+      "name": "Supreme Crown",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -8997,6 +12084,15 @@
     {
       "id": 15441,
       "name": "Supreme Shoulders",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15442,
+      "name": "Supreme Breastplate",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -9049,6 +12145,15 @@
       "questName": null
     },
     {
+      "id": 15537,
+      "name": "Wicked Chain Cloak",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 15542,
       "name": "Wicked Chain Shoulder Pads",
       "sourceType": "world_drop",
@@ -9087,6 +12192,15 @@
     {
       "id": 15546,
       "name": "Thick Scale Breastplate",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15547,
+      "name": "Thick Scale Cloak",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -9148,6 +12262,15 @@
       "questName": null
     },
     {
+      "id": 15568,
+      "name": "Marauder's Cloak",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 15570,
       "name": "Marauder's Gauntlets",
       "sourceType": "world_drop",
@@ -9177,6 +12300,15 @@
     {
       "id": 15578,
       "name": "Sparkleshell Breastplate",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15579,
+      "name": "Sparkleshell Cloak",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -9292,6 +12424,15 @@
       "questName": null
     },
     {
+      "id": 15603,
+      "name": "Ancient Cloak",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 15605,
       "name": "Ancient Gauntlets",
       "sourceType": "world_drop",
@@ -9337,6 +12478,15 @@
       "questName": null
     },
     {
+      "id": 15611,
+      "name": "Bonelink Cape",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 15617,
       "name": "Bonelink Epaulets",
       "sourceType": "world_drop",
@@ -9366,6 +12516,15 @@
     {
       "id": 15623,
       "name": "Gryphon Mail Crown",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15624,
+      "name": "Gryphon Cloak",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -9427,6 +12586,15 @@
       "questName": null
     },
     {
+      "id": 15632,
+      "name": "Formidable Cape",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 15634,
       "name": "Formidable Circlet",
       "sourceType": "world_drop",
@@ -9474,6 +12642,15 @@
     {
       "id": 15642,
       "name": "Ironhide Greaves",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15643,
+      "name": "Ironhide Cloak",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -9537,6 +12714,15 @@
     {
       "id": 15651,
       "name": "Merciless Crown",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15652,
+      "name": "Merciless Cloak",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -9661,6 +12847,15 @@
       "questName": null
     },
     {
+      "id": 15671,
+      "name": "Magnificent Cloak",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 15672,
       "name": "Magnificent Gauntlets",
       "sourceType": "world_drop",
@@ -9724,8 +12919,35 @@
       "questName": null
     },
     {
+      "id": 15680,
+      "name": "Triumphant Chestpiece",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15681,
+      "name": "Triumphant Cloak",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 15682,
       "name": "Triumphant Gauntlets",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15683,
+      "name": "Triumphant Girdle",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -9805,17 +13027,152 @@
       "questName": "Dawn's Gambit"
     },
     {
-      "id": 15858,
-      "name": "Freewind Gloves",
-      "sourceType": "quest_reward",
-      "reason": "not indexed yet",
-      "zone": "Blackrock Spire",
-      "npc": null,
-      "questName": "Bijou's Reconnaissance Report"
-    },
-    {
       "id": 15887,
       "name": "Heroic Guard",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15932,
+      "name": "Disciple's Stein",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15936,
+      "name": "Duskwoven Branch",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15938,
+      "name": "Mystical Orb",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15939,
+      "name": "Councillor's Scepter",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15941,
+      "name": "High Councillor's Scepter",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15942,
+      "name": "Master's Rod",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15969,
+      "name": "Beaded Orb",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15976,
+      "name": "Thistlefur Branch",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15979,
+      "name": "Embersilk Stave",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15982,
+      "name": "Bloodwoven Rod",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15984,
+      "name": "Opulent Scepter",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15985,
+      "name": "Arachnidian Branch",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15986,
+      "name": "Bonecaster's Star",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15987,
+      "name": "Astral Orb",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15988,
+      "name": "Resplendent Orb",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 15989,
+      "name": "Eternal Rod",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -9854,6 +13211,15 @@
       "name": "Flawless Arcanite Rifle",
       "sourceType": "profession",
       "reason": "not indexed since the source changed",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 16008,
+      "name": "Master Engineer's Goggles",
+      "sourceType": "profession",
+      "reason": "not indexed yet",
       "zone": null,
       "npc": null,
       "questName": null
@@ -10073,6 +13439,15 @@
       "zone": "Dire Maul",
       "npc": null,
       "questName": "The Emerald Dream..."
+    },
+    {
+      "id": 18471,
+      "name": "Royal Seal of Eldre'Thalas",
+      "sourceType": "quest_reward",
+      "reason": "not indexed yet",
+      "zone": "Dire Maul",
+      "npc": null,
+      "questName": "Frost Shock and You"
     },
     {
       "id": 18472,
@@ -10549,15 +13924,6 @@
       "reason": "recipe trainer is not listed on the Wowhead page we can fetch",
       "zone": null,
       "npc": null,
-      "questName": null
-    },
-    {
-      "id": 19104,
-      "name": "Stormstrike Hammer",
-      "sourceType": "vendor",
-      "reason": "not indexed yet",
-      "zone": "Alterac Valley",
-      "npc": "Gaelden Hammersmith",
       "questName": null
     },
     {
@@ -11092,15 +14458,6 @@
       "questName": null
     },
     {
-      "id": 23198,
-      "name": "Idol of Brutality",
-      "sourceType": "boss_drop",
-      "reason": "not indexed since the source changed",
-      "zone": "Stratholme",
-      "npc": "Magistrate Barthilas",
-      "questName": null
-    },
-    {
       "id": 205218,
       "name": "Libram of Discovery",
       "sourceType": "unsourced",
@@ -11375,15 +14732,6 @@
       "name": "[TMP] Furbolg Ritual Stave",
       "sourceType": "unsourced",
       "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 236760,
-      "name": "[TMP] Satyrbane",
-      "sourceType": "unsourced",
-      "reason": "not indexed yet",
       "zone": null,
       "npc": null,
       "questName": null
@@ -13072,15 +16420,6 @@
       "questName": null
     },
     {
-      "id": 266152,
-      "name": "Bough of the World Tree",
-      "sourceType": "unsourced",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
       "id": 267090,
       "name": "Semblance of Twilight",
       "sourceType": "quest_reward",
@@ -13250,15 +16589,6 @@
       "zone": null,
       "npc": null,
       "questName": "An Ambassador of Evil"
-    },
-    {
-      "id": 270092,
-      "name": "Blackwater Scimitar",
-      "sourceType": "quest_reward",
-      "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": "The Bloodsail Buccaneers"
     },
     {
       "id": 270093,
@@ -13517,7 +16847,7 @@
       "name": "Cleansed Vilebranch Medallion",
       "sourceType": "quest_reward",
       "reason": "Wowhead page not cached yet",
-      "zone": null,
+      "zone": "The Hinterlands",
       "npc": null,
       "questName": "Saving Sharpbeak"
     },
@@ -13808,15 +17138,6 @@
       "zone": null,
       "npc": null,
       "questName": "Willix the Importer"
-    },
-    {
-      "id": 274265,
-      "name": "Brush Cutter",
-      "sourceType": "quest_reward",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": "Celastrus the Bitter"
     },
     {
       "id": 274270,
@@ -14692,6 +18013,15 @@
       "questName": "Drum Up Trouble"
     },
     {
+      "id": 275700,
+      "name": "Glaive Thrower Muffler",
+      "sourceType": "quest_reward",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": "Drum Up Trouble"
+    },
+    {
       "id": 275701,
       "name": "Copper Plated Pipe",
       "sourceType": "quest_reward",
@@ -14714,15 +18044,6 @@
       "name": "Rocketeer Leggings",
       "sourceType": "quest_reward",
       "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": "Contents Under Pressure"
-    },
-    {
-      "id": 275729,
-      "name": "Rusty Propeller Blade",
-      "sourceType": "quest_reward",
-      "reason": "not indexed yet",
       "zone": null,
       "npc": null,
       "questName": "Contents Under Pressure"
@@ -15889,6 +19210,15 @@
       "questName": null
     },
     {
+      "id": 277559,
+      "name": "Shen'dralar Relic",
+      "sourceType": "quest_reward",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": "Maul or Nothing!"
+    },
+    {
       "id": 277672,
       "name": "Rough Copper Chain Boots",
       "sourceType": "profession",
@@ -16870,6 +20200,15 @@
       "questName": null
     },
     {
+      "id": 282778,
+      "name": "Mark of the Red Flight",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": "Narillasanz",
+      "questName": null
+    },
+    {
       "id": 283253,
       "name": "Denmother's Hide",
       "sourceType": "world_drop",
@@ -16928,15 +20267,6 @@
       "name": "Rusted Family Memento",
       "sourceType": "unsourced",
       "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 284072,
-      "name": "Scarlet Judge's Mace",
-      "sourceType": "unsourced",
-      "reason": "not indexed yet",
       "zone": null,
       "npc": null,
       "questName": null

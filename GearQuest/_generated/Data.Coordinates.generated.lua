@@ -9207,4 +9207,5 @@ GQ.Data.coordinates = {
     [274253]={note="vendor that sells this",spots={{map="Orgrimmar",mapId=1454,x=37,y=65.6,npc="Lady Palanseer"}}},
     [274254]={note="vendor that sells this",spots={{map="Orgrimmar",mapId=1454,x=37,y=65.6,npc="Lady Palanseer"}}},
     [274255]={note="vendor that sells this",spots={{map="Orgrimmar",mapId=1454,x=37,y=65.6,npc="Lady Palanseer"}}},
+    [23198]={note="entrance to dungeon or raid",more=true,spots={{map="Eastern Plaguelands",x=31.3,y=15.7},{map="Eastern Plaguelands",x=47.9,y=24.0}}},
 }

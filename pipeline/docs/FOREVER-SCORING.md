@@ -850,7 +850,7 @@ make worn gear, so those recipes are not hunt text.
 
 `camp_profession()` returns None. A crafted name is not a seller. Forever's profession row has to name the vendor. Matching "Veteran's", or any name on the old OUTPUTS / SET_PREFIX catalog, pinned the Redridge and Barrens stalls onto plans those NPCs do not sell. The finished piece stays `profession`, so both factions keep it and a worn piece still has a score. The plan page's seller or dropper is the next sentence. Do not set `zone` to The Barrens or `npc` to one stall when the other faction sells the same pattern: that Horde zone removed the hunt from Alliance and the worn piece scored 0. Do not put Veteran's Chain Helm (250498), the silvered set, Edge of Winter (17704), Iron Morningstar (250606), or Enriched Thorium Helm (250597) back on Stondry or Gor'mak unless someone standing at that stall confirms that exact plan. The pieces Pawani and Daniel Stitchsong both sell, including Brawler's Leather Hood, name both camps and store no zone. A recipe whose Forever row names a trainer stays `Crafted with {Profession}.` Eighteen belts and slippers name a trainer and have no stored pin. Do not invent those coordinates. A city-trainer pin is only for a recipe whose `src` has `trainer` and no named `fv` (`generic_trainer_allowed` in `enrich_coordinates.py`). Green Iron Helm (3836) still points at Stormwind and Orgrimmar. `held_unsourced_ids()` keeps Idol of the Heckler (213594) and, when the file exists, every id in `pipeline/data/forever_wowhead/held_unsourced_crafts.json`. The camp vendor table above is the old catalog. It is not a source.
 
-27 Nov 2026. The paragraph above is an unread pattern page. Once the Forever page names a seller or a dropper, the hunt uses that source. A pattern both camps sell is a vendor hunt. `sourceType` is `vendor`, `profession` is set, and `zone` and `npc` stay empty so The Barrens does not hide Alliance. The sentence names both stalls. Reputation comes from that pattern's Forever tooltip and is stored as `reqRep` on the crafted item. Do not copy one recipe's standing onto the rest of a vendor. A pattern that drops keeps the drop (`raid_trash`, `boss_drop`, or `world_drop`) and sets `profession`. The instruction starts with `Drops from `, and the log says the profession pattern drops from that creature. Living Crown (252561) is Leatherworking 300. Pattern 252891 drops from Warpwood Treant in Dire Maul. Black Dragonscale Helm (252605) is Leatherworking 300. Pattern 252939 drops from Blackhand Assassin in Blackrock Spire, 123 of 1290, hostile to both factions. The pin is the Blackrock Spire entrance. A recipe that needs Zandalar Tribe, or a seller in the Temple of Ahn'Qiraj, stays unobtainable. That is Rin'wosho's fourteen pieces, plus Obsidian Mail Tunic (22191) and Jagged Obsidian Shield (22198).
+27 Nov 2026. The paragraph above is an unread pattern page. Once the Forever page names a seller or a dropper, the hunt uses that source. A pattern both camps sell is a vendor hunt. `sourceType` is `vendor`, `profession` is set, and `zone` and `npc` stay empty so The Barrens does not hide Alliance. The sentence names both stalls. Reputation comes from that pattern's Forever tooltip and is stored as `reqRep` on the crafted item. Do not copy one recipe's standing onto the rest of a vendor. Formula: Idol of the Dream says `Requires Honored with this faction` and does not name the faction. Alynsia is Azeroth Commerce Authority and Beneris is Durotar Supply and Logistics. The crafted idol stores both Honored rows, and `hunt_revisions.json` locks them, because a tooltip refresh would otherwise clear a standing the formula does not name. Each faction sees its own standing. A pattern that drops keeps the drop (`raid_trash`, `boss_drop`, or `world_drop`) and sets `profession`. The instruction starts with `Drops from `, and the log says the profession pattern drops from that creature. Living Crown (252561) is Leatherworking 300. Pattern 252891 drops from Warpwood Treant in Dire Maul. Black Dragonscale Helm (252605) is Leatherworking 300. Pattern 252939 drops from Blackhand Assassin in Blackrock Spire, 123 of 1290, hostile to both factions. The pin is the Blackrock Spire entrance. A recipe that needs Zandalar Tribe, or a seller in the Temple of Ahn'Qiraj, stays unobtainable. That is Rin'wosho's fourteen pieces, plus Obsidian Mail Tunic (22191) and Jagged Obsidian Shield (22198).
 
 The coordinate for a camp recipe Forever actually names is that vendor, not a capital-city trainer. Horde is The Barrens (map 1413), northwest of the Crossroads. Alliance is Redridge Mountains (map 1433), at Three Corners. The note is `(vendor that sells the recipe)`. One pin per faction. Trainer recipes (linen, mageweave, mithril, scorpid, and the rest) stay on the short profession line.
 
@@ -1086,7 +1086,7 @@ A hunt hover does not ask Auctionator to add vendor or auction lines. The item t
 
 ## Ranks for your other specs
 
-The item tooltip lists, under the rank line, the rank the item has at this level for the spec on screen and for each other spec of the class, for example `Shadow: Rank #2 for your level`. The spec on screen is named the same way, and when this level has no rank it names the nearest one (`Rank #4 at level 22`, or `Rank #4, last ranked at level 22` after the character has passed that band) and the score line keeps the up or down arrow against what is worn. It says it is not ranked only when no level ranks it. GearQuest score on tooltips off hides that line. The score line above already reads `Marksmanship (your selected spec): Rank #1 for your level`, so the list under it does not name that spec again when the score line printed a rank for this item (`GearScoreTooltipLine` returns that it did, `AppendGearScoreLine` sets `tooltip.gqSpecRankItem`, and `AppendOtherSpecRanks` skips the spec on screen for that item id). Every place that clears `gqScoreLineAdded` clears `gqSpecRankItem` too. The spec's own line still shows when the score line has no rank: the nearest level, or the grey not-ranked line. It works while simulating and needs no hunt. A spec that does not rank that item at any level gets a grey line, `Holy: Not ranked for your level`. A spec that ranks it at another level names that rank and level instead, for every class, so a missing rank does not look like a line that failed to load. Netherpearl Shoulders (Shadow damage only) reads Shadow #2 and Discipline and Holy not ranked at 47. When no spec of the class ranks the item at any level (plate on a mage, food), no line is added. A random-suffix hunt is matched on its suffix. Each spec ranks its own jackpot roll, so a spec that ranks a different roll shows that roll's rank and names it (`Marksmanship: Rank #1 for your level (of the Falcon)` on Fire Opal Necklace of Agility). **Tooltips, item column → Ranks for your other specs** (`settings.showOtherSpecRanks`) is on unless that setting is false. Off hides the specs that are not selected. The spec being played or simulated stays. When that spec has no rank at this level, the line is `Enhancement: Not ranked for your level`, and it stays when the others are hidden. `GQ.Log:WithSpecProbe` forces the spec through `GQ._ctx` and swaps in per-spec rank caches, so the active spec's hunt list and caches stay untouched. `InvalidateQueryCache` drops the probe caches.
+The item tooltip lists, under the rank line, the rank the item has at this level for the spec on screen and for each other spec of the class, for example `Shadow: Rank #2 for your level`. The spec on screen is named the same way. The rank comes from this level's rank list. When this level has no rank, the line is `Last ranked at level 22` after the character has passed that band, or `Ranked at level 22` before it, with no rank number from the other band. The score and the arrow use this level: the item link is scored with this spec's weights and compared with what is worn now. It says it is not ranked only when no level ranks it. GearQuest score on tooltips off hides that line. The score line above already reads `Marksmanship (your selected spec): Rank #1 for your level`, so the list under it does not name that spec again when the score line printed a rank for this item (`GearScoreTooltipLine` returns that it did, `AppendGearScoreLine` sets `tooltip.gqSpecRankItem`, and `AppendOtherSpecRanks` skips the spec on screen for that item id). Every place that clears `gqScoreLineAdded` clears `gqSpecRankItem` too. The spec's own line still shows when the score line has no rank: the nearest level, or the grey not-ranked line. It works while simulating and needs no hunt. A spec that does not rank that item at any level gets a grey line, `Holy: Not ranked for your level`. A spec that ranks it at another level names that rank and level instead, for every class, so a missing rank does not look like a line that failed to load. Netherpearl Shoulders (Shadow damage only) reads Shadow #2 and Discipline and Holy not ranked at 47. When no spec of the class ranks the item at any level (plate on a mage, food), no line is added. A random-suffix hunt is matched on its suffix. Each spec ranks its own jackpot roll, so a spec that ranks a different roll shows that roll's rank and names it (`Marksmanship: Rank #1 for your level (of the Falcon)` on Fire Opal Necklace of Agility). **Tooltips, item column → Ranks for your other specs** (`settings.showOtherSpecRanks`) is on unless that setting is false. Off hides the specs that are not selected. The spec being played or simulated stays. When that spec has no rank at this level, the line is `Enhancement: Not ranked for your level`, and it stays when the others are hidden. `GQ.Log:WithSpecProbe` forces the spec through `GQ._ctx` and swaps in per-spec rank caches, so the active spec's hunt list and caches stay untouched. `InvalidateQueryCache` drops the probe caches.
 
 ## Settings pages
 
@@ -1114,15 +1114,17 @@ The weapon filter does not move the bar. Only Guide Gear, a play style, and a so
 
 Level 60 uses the same sheet weights as levels 1–59. Nothing is multiplied because the character reached 60. The index does not flip to a different scale at 60.
 
-`EquippedPipelineScore` uses the current band first. If the worn piece has
-aged out, it uses the nearest same-spec, same-faction band: the highest
-`maxLevel` at or below the player, otherwise the soonest band above.
-**Slick Deviate Leggings** (6480) last score for Enhancement Horde at 21–23
-(7.11) still compare when worn at 27.
+`EquippedPipelineScore` uses the current band only. A worn piece that has
+left this level's list is scored from its item link with this level's
+weights, the same way the item tooltip scores a piece that is not ranked
+here. An older band's stored score stays out of that comparison.
+**Slick Deviate Leggings** (6480) worn at 27 still compare, from the link
+at level 27.
 
 `EntryForItemLink` prefers the suffix, then filters to the active band
-(exact min and max, not `LEVEL_GRACE`). A chat link then matches the hunt
-list. **Kodohide Legguards** (285338) stays on the Enhancement list: Alliance rank 5 at 25 and rank 6 at 27, Horde rank 6 at 25 and 27, and rank 8 at 28 for both factions. **Pathfinder Belt** (15347) is the unsuffixed base;
+(exact min and max, not `LEVEL_GRACE`). If that lookup misses, it uses the
+row on this level's rank list (`GQ.Log:RankListEntryForLink`). A chat link
+then matches the hunt list. **Kodohide Legguards** (285338) stays on the Enhancement list: Alliance rank 5 at 25 and rank 6 at 27, Horde rank 6 at 25 and 27, and rank 8 at 28 for both factions. **Pathfinder Belt** (15347) is the unsuffixed base;
 Enhancement ranks **Pathfinder Belt of the Falcon**.
 
 When the hovered piece is gear and it is not the ranked row, say why
@@ -1148,6 +1150,40 @@ individual piece. Enhancement chest at 26–27, both factions: **Armor of
 the Fang** (6473) rank 1, score 13.09; **Garb of Florid Feathers** rank 2,
 score 16.34. Fang stays rank 1. Do not change the set
 promotion or the weights to make those two numbers match.
+
+## Player tooltips (v1.5.4)
+
+Hovering another player who runs GearQuest adds one line,
+`GearQuest Index Score: 76 (Beast Mastery)`. The number is that player's
+own score bar average (`GQ.Data:GearScoreBarAverage()`), the 0–100 index,
+not a sum of item scores. The spec in parentheses is the spec that player
+is playing, not one they are simulating. A player without GearQuest gets no
+line. The hover never inspects gear. `GearQuest/PlayerScore.lua` asks once
+over the hidden addon channel (`C_ChatInfo.SendAddonMessage`, prefix
+`GQ_Score`, `WHISPER`), keeps the answer 90 seconds, and asks the same
+player at most every 8 seconds. Nothing is written to chat. The answer is
+`S{score}|{spec}`. The version number is not checked, but a copy older than
+v1.5.4 does not answer.
+
+The whisper target is the first name and the last name with a space
+(`GetUnitName(unit, true)`, then `UnitName` first and last). In Forever the
+second return of `UnitName` is the surname, not a realm. The tooltip line is
+never the target, because it carries the title, in front (`General Pvp Og`)
+or after (`… Of the Magram`), and whispering that printed
+`No player named '…' is currently playing.` A missing-player line for a name
+GearQuest asked in the last 10 seconds is filtered out of chat
+(`HideMissingPlayer`). **Tooltips → Target tooltips → Hide GearQuest score
+on player tooltips** (`settings.hidePlayerGearScore`) turns the line off.
+
+## Slot heading counts (v1.5.4)
+
+A slot heading reads `Wrist (6/35)`. The first number is how many hunt rows
+that heading shows when expanded: the source filter, play style, armor
+types, stat filters, obtained and removed pieces, Hide lower ranks, and
+Hunts per gear slot all apply. The second number is the (i) list. When the
+two match, one number shows, as in `Head (27)`. CookiesShorts reported that
+the first number used to count every (i) piece that passed the filters,
+ignoring Hunts per gear slot.
 
 ## Staying smooth
 
@@ -1211,7 +1247,7 @@ The account tables in `GearQuestForeverDB` are the old shared list from before o
   Tracked hunts stay tracked. Turning it off shows the tracker again. **Hide map pins** sits above Hide tracker (`settings.hideMapPins`, off when nil). It removes the square GearQuest icons from the world map. Show on map and the guide still set the Blizzard waypoint. **Hide guide arrow** removes the arrow
   that points at a hunt. It does not hide the tracker. `/gq log` toggles
   the window. There is no keybind for the log. **Hide chat messages** is on General settings
-  (`settings.hideChat`, off when nil). It stops every GearQuest line in chat,
+  (`settings.hideChat`, on when nil). It stops every GearQuest line in chat,
   including login, obtain notices, errors, and `/gq` replies. The log,
   tooltips, obtain popup, and score bar stay. The General settings page scrolls when
   the options run past the pane. The chat box reads the saved check whenever
@@ -1700,7 +1736,7 @@ Hunt-id probe (`pipeline/scripts/probe_forever_hunt_tooltips.py`) labels 200 vs 
 - **Ceremonial Mallet (279885) still says no prequests.** A Tale Spun Around the Fire (96078) is stored as chain 1 because Wowhead's series box is only that quest. The quest continues The Drowned City: Kin'weelay at Grom'gol after The Vile Reef and Locating the Lost City, then the etchings go to Master Gadrin in Sen'jin. The choices are Ceremonial Mallet, Sacrificial Sword (279886), and I'lalai Flayer (279887). The earlier quest ids were not stored. Do not leave the parchment on "No prequests" once those ids are known, and do not invent the ids.
 - **Knight pages.** `GQ.LocaleGuidePages` is 13 pages in deDE, frFR, esES (also esMX), ptBR, ruRU, koKR, zhCN, and zhTW. Bold words are the existing `L[]` button labels. The language pack loads on `ADDON_LOADED` when `settings.locale` is not the client locale, which is after `PortraitGuide.lua` has already run. `ApplyLocalePages` runs again from `Refresh`, or the parchment stays English while the title and the button are already translated. The voice files stay English. Guide-17 is the Tracked page and has `-v2` and `-v3` takes. The default loudness step is 2. A missing variant plays the quiet original.
 - **Log.lua locals.** A file-scope `local` at column 0 stays active until the end of the file. WoW's limit is 200. Crossing it fails the whole file with "main function has more than 200 local variables", and then `Minimap.lua` never loads, so the minimap button cannot open the log. The file is at 191. Do not add a file-scope local without removing one. New helpers go on `GQ.Log` as `function GQ.Log.Name(...)` — never `GQ.Log.GQ.Log.Name`. A replace-all that prefixes `GQ.Log.` on definitions caused the v1.2.5 open-log regression. CI: `check_rules.py`, `tests/addon/test_log_lua.py`.
-- **Version notice.** `GQ_Version` is one addon message to GUILD after login. A higher `X.Y.Z` prints once, even when Hide chat messages is on. It does not go through `GQ:Chat`.
+- **Version notice.** `GQ_Version` is one addon message to GUILD after login. A higher `X.Y.Z` prints once, even when Hide chat messages is on. It does not go through `GQ:Chat`. Since v1.5.4 Hide chat messages is on by default.
 - **TomTom.** `PlaceForeverPin` returns after `TomTom:AddWaypoint` and clears a Blizzard user waypoint. Each Show on map adds one TomTom pin and leaves the earlier ones.
 - **(i) list.** `ShowSlotRankTooltip` writes Equipped only on the full-slot list, matched by inventory id and suffix. Two rolls of one item share an entry id. `GetSlotRankList` and `BuildCollectWeaponPool` keep both, keyed by `RankListSeenKey` (the id plus the suffix). The worn roll is the row that says Equipped. The same row prints the raw `pipelineScore` in parentheses after the 0–100 index. Hunt rows and the parchment do not.
 - **New Forever pieces.** 37 gear ids were ingested and all nine classes re-scored. Named sources: Flightblade Throwing Axe (13173, War Master Voone), Blackmaw Reclamation rings 260216–260219, Plague Defiled Buckler (276456, Black Guard Swordsmith), Zarla's Snack Pouch and Beastbond Robe (276744, 276745, Blazeroar), Heartflame Gauntlets and Cinderedge Crescent (280028, 280029, Cinder), Horns of Varrox (280076), Furbolg Rib Protector (280084, Sabella No-Eyes). The rest of that batch stayed Unsourced. Do not invent a dropper. 8663 Mithril Insignia is a blacksmithing quest item and stayed out.
@@ -2184,6 +2220,12 @@ effect text, `score.py` fell back to `ilvl × 0.01`, which wrongly ranked e.g.
    up to N”, grounding-totem CD trims (low for elemental), and spec-specific
    rune unlocks. Re-score shaman (or `score_all.py`) after changing weights or
    patterns.
+   Feral idols score the live Forever line. Idol of Ferocity cuts Claw and Rake
+   energy, Idol of the Dream lengthens Rip, Idol of Brutality cuts Maul and
+   Swipe rage, Enraged Idol adds Enrage rage, and Idol of the Ursine Twins
+   resets Mangle (Bear) from Lacerate. A stale `unscored:` flag is used only
+   when the live effect is empty. `relic_ok` keeps a bear Mangle line off the
+   cat list. A relic with no scored line still falls back to item level × 0.01.
 
 Shaman **relic slot** is stored as pipeline slot **`Ranged`**; the log labels it
 **Totem** via `Data.lua`.
@@ -2237,7 +2279,7 @@ cell is 0 and stays off the tooltip. These are the v1.3.9 numbers.
 | Warrior | Levels 1–9 | 3.1 | 7.98 | 3.7 | 2.16 | 2.7 | 0.8 | 0.5 |
 | Warrior | Arms | 6.75 | 8.4 | 4 | 0.72 | 0.9 | 4.5 | 0.5 |
 | Warrior | Fury | 7.25 | 9.1 | 4.5 | 0.72 | 0.9 | 5 | 0.55 |
-| Warrior | Protection | 25 | 42 | 1.7 | 7.8 | 9 | 3 | 0.48 |
+| Warrior | Protection | 25 | 7.5 | 1.7 | 7.8 | 9 | 3 | 0.48 |
 | Hunter | Levels 1–9 | 6 | 7 | 6.5 | 0.6 |  | 0.6 | 0.45 |
 | Hunter | Beast Mastery | 11 | 10.92 | 6.5 | 0.6 |  | 0.4 | 0.4 |
 | Hunter | Marksmanship | 11.75 | 11.9 | 6.5 | 0.6 |  | 0.4 | 0.38 |

@@ -338,6 +338,8 @@ REP_FACTION={
  "Theramore Expeditionary Force":"Alliance",
  "The Defilers":"Horde", "Frostwolf Clan":"Horde",
  "Warsong Outriders":"Horde", "Darkspear Raiders":"Horde",
+ "Azeroth Commerce Authority":"Alliance",
+ "Durotar Supply and Logistics":"Horde",
 }
 # Vendor-based faction gate. Better than the zone whenever a camp hosts BOTH sides'
 # quartermasters -- "Mor'shan Base Camp" holds Illiyana Moonblaze (Alliance) and Kelm
@@ -690,10 +692,10 @@ RELIC_ABILITIES={
    "shockadin":["Holy Shock","Exorcism","Holy Wrath","Consecration","Seal",
                 "Judgement","Judgment","Holy Strike"]},
  "DRUID":{
-   "restoration":["Rejuvenation","Healing Touch","Lifebloom","Regrowth","Tree of Life"],
-   "feral":["Claw","Rake","Shred","Rip","Mangle","combo point","finishing move"],
-   "bear":["Maul","Swipe","Lacerate","Mangle"],
-   "balance":["Moonfire","Starfire","Wrath"]},
+   "restoration":["Rejuvenation","Healing Touch","Lifebloom","Regrowth","Tree of Life","Swiftmend","Tranquility"],
+   "feral":["Claw","Rake","Shred","Rip","Mangle (Cat)","Ferocious Bite","combo point","finishing move"],
+   "bear":["Maul","Swipe","Lacerate","Mangle (Bear)","Enrage","Frenzied Regeneration"],
+   "balance":["Moonfire","Starfire","Wrath","Insect Swarm","Hurricane"]},
  "SHAMAN":{
    "restoration":["Lesser Healing Wave","Healing Wave","Chain Heal","Water Shield","Riptide"],
    "elemental":["Lightning Bolt","Chain Lightning","Earth Shock","Flame Shock","Frost Shock",
@@ -708,11 +710,20 @@ def relic_ok(it, cls, spec):
     if not tbl or spec not in tbl: return True
     text=" ".join(it.get("effects") or [])
     if not text: return True
-    mine=[k for k in tbl[spec] if k.lower() in text.lower()]
+    low=text.lower()
+    # "Mangle" without a form is both feral forms. A line that names the
+    # other form stays off this spec.
+    if cls=="DRUID" and spec=="feral" and "mangle (bear)" in low and "mangle (cat)" not in low:
+        return False
+    if cls=="DRUID" and spec=="bear" and "mangle (cat)" in low and "mangle (bear)" not in low:
+        return False
+    mine=[k for k in tbl[spec] if k.lower() in low]
+    if spec in ("feral","bear") and "mangle" in low and "mangle (cat)" not in low and "mangle (bear)" not in low:
+        mine.append("Mangle")
     if mine: return True
     every=set()
     for v in tbl.values(): every.update(v)
-    return not any(k.lower() in text.lower() for k in every)   # names nothing -> keep
+    return not any(k.lower() in low for k in every)   # names nothing -> keep
 
 STAT_LABEL={"sta":"Stamina","int":"Intellect","str":"Strength","agi":"Agility",
  "spi":"Spirit","ap":"Attack Power","heal":"Healing","sp":"Spell Damage and Healing",

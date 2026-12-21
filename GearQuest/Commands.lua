@@ -37,7 +37,7 @@ end
 local memorySample
 
 local function MemorySay(text)
-    _G.print("|cff66ccffGearQuest|r mem: " .. tostring(text))
+    GQ:Chat("|cff66ccffGearQuest|r mem: " .. tostring(text))
 end
 
 local function MemoryWrap(tbl, key, label, counts, restores)

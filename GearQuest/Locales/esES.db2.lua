@@ -6326,6 +6326,8 @@ for k, v in pairs({
     ["Cenarion Circle"] = "Círculo Cenarion",
     ["Earthen Ring"] = "Anillo de la Tierra",
     ["Timbermaw Hold"] = "Bastión de los Fauces de Madera",
+    ["Azeroth Commerce Authority"] = "Autoridad Comercial de Azeroth",
+    ["Durotar Supply and Logistics"] = "Suministros y Logística de Durotar",
 }) do names.faction[k] = v end
 
 for k, v in pairs({

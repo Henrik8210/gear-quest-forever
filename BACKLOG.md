@@ -155,6 +155,10 @@ GODBANE (godbane), 18 Dec 2026, #general. Import stat weights from Pawn only mat
 
 Lentash (lentash), 17 Dec 2026, #missing-or-wrong-items. She asked again for an item with a Use effect to be scored for her Restoration shaman. Her screenshot shows which one. The effect also reaches party members. Weber answered that Use effects are hard to score, that a party effect raises the question of how to count the others, and that it is really important because some items would rank much higher. He asked for a site that simulates these effects. Today `procs.py` prices only some Use lines, and a Use line that says by up to N is not read at all (Blessed Prayer Beads scores 0). Later.
 
+## Inspect profile with that player's item ranks
+
+Dreamer, December 2026. Hovering a player who also has GearQuest already shows their GearQuest Index Score. He also asked for a profile tab with that player's item ranks after you inspect them. Similar score addons put that on the inspect window: GearScore and TacoTip print the total under the inspect model, GearScore Forever adds a talents button beside inspect, and Examiner opens its own inspect window with a gear list. Leave this off for now. Later.
+
 ## Gear and enchant window beside the character panel
 
 Dreamer, 8 and 12 Dec 2026, Discord chat with Weber. He keeps Forever Leveling BiS installed only for its window beside the equipment panel. It scores with other weights, so on his level 47 hunter it marks 1 BiS piece where GearQuest shows 4. He asks for that window inside GearQuest, one row per slot:
@@ -191,6 +195,15 @@ Dreamer, 12 and 16 Dec 2026, Discord chat with Weber. While the auction house is
 - World drops and containers: Runed Ring (862), Unearthed Bands (9428), Ribsplitter (12527), Elemental Plate Girdle (18529), Scepter of Interminable Focus (22329).
 
 Each one needs `refresh_forever_tips.py --ids`, a check that the Forever page still names that source, the audit emitted again, and a rescore of the classes that can wear it. The Lord Valthalak pieces need the Valthalak summoning quest checked first. Henrik decides. Later.
+
+## Resolved in v1.5.4
+
+- **GearQuest score on player tooltips.** Dreamer, December 2026. Hovering a player who also has GearQuest shows `GearQuest Index Score: 76 (Beast Mastery)`, their score bar average and the spec they are playing. No line for a player without GearQuest, no gear inspect, and nothing in chat. Tooltips, Target tooltips, Hide GearQuest score on player tooltips turns it off. The inspect profile stays open above.
+- **Item tooltip rank from another level.** Determined Bun, December 2026. Red Mageweave Headband read Rank #1, last ranked at level 43, and its arrow compared that old score with a level 55 piece. The rank now comes from this level's rank list. A piece with no rank here reads Last ranked at level M with no old number, and the score and the arrow are this level's.
+- **Feral idols unscored.** NubByForce, December 2026. Idol of Ferocity, Idol of the Dream, Idol of Brutality, Enraged Idol, and Idol of the Ursine Twins score their Forever effects, and the bear Mangle idols stay off the cat list. Druid was scored again. Idol of the Dream stores both Honored standings from its formula sellers.
+- **Protection warrior crit too high.** Nexim, December 2026. Crit is 7.5 per percent instead of 42 on the sheet, the spec tooltip, and the scorer. Warrior was scored again.
+- **Slot heading count.** CookiesShorts, 19 Dec 2026, #general. The first number is the hunt rows the heading shows when expanded, after Hunts per gear slot, as in Wrist (6/35).
+- **Wisdom of the Timbermaw is Horde only.** Merric (merric_), 19 Dec 2026, #general. Meilosh sells it and the other five Timbermaw pieces (19043, 19044, 19048, 19049, 19050) to both factions. The Horde vendor lock is gone, and all nine classes were scored again.
 
 ## Resolved in v1.5.3
 

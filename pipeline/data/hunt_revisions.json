@@ -13895,6 +13895,128 @@
         "instructions": "Reward from the quest 'Saving Sharpbeak'. Starts with Gryphon Master Talonaxe in The Hinterlands. Objective: Fight to the top of Jintha'Alor, kill Vile Priestess Hexx for the key to Sharpbeak's cage, and save Sharpbeak.",
         "pin": "Gryphon Master Talonaxe, The Hinterlands 9.8, 44.4, Alliance"
       }
+    },
+    "19043": {
+      "name": "Heavy Timbermaw Belt",
+      "reportedBy": "Henrik",
+      "date": "2026-12-19",
+      "where": "same Meilosh Timbermaw Hold vendor lock found while opening Wisdom of the Timbermaw",
+      "verifiedInGame": false,
+      "wowheadSays": "Waist, Requires Level 53. Sold by Meilosh in Felwood. Requires Timbermaw Hold - Honored. Item Side None. Meilosh is Timbermaw Hold and reacts friendly to both factions.",
+      "kept": "Both factions. Meilosh in Felwood sells it to Alliance and Horde. The Horde vendor-side lock was wrong.",
+      "lock": {
+        "vendorSide": null,
+        "sourceType": "vendor",
+        "npc": "Meilosh",
+        "zone": "Felwood"
+      }
+    },
+    "19044": {
+      "name": "Might of the Timbermaw",
+      "reportedBy": "Henrik",
+      "date": "2026-12-19",
+      "where": "same Meilosh Timbermaw Hold vendor lock found while opening Wisdom of the Timbermaw",
+      "verifiedInGame": false,
+      "wowheadSays": "Waist, Requires Level 53. Sold by Meilosh in Felwood. Requires Timbermaw Hold - Honored. Item Side None. Meilosh is Timbermaw Hold and reacts friendly to both factions.",
+      "kept": "Both factions. Meilosh in Felwood sells it to Alliance and Horde. The Horde vendor-side lock was wrong.",
+      "lock": {
+        "vendorSide": null,
+        "sourceType": "vendor",
+        "npc": "Meilosh",
+        "zone": "Felwood"
+      }
+    },
+    "19047": {
+      "name": "Wisdom of the Timbermaw",
+      "reportedBy": "merric_",
+      "date": "2026-12-19",
+      "where": "Discord #general",
+      "verifiedInGame": false,
+      "wowheadSays": "Waist, Requires Level 53. Sold by Meilosh in Felwood. Requires Timbermaw Hold - Honored. Item Side None. Meilosh is Timbermaw Hold and reacts friendly to both factions.",
+      "kept": "Both factions. Meilosh in Felwood sells it to Alliance and Horde. The Horde vendor-side lock was wrong.",
+      "lock": {
+        "vendorSide": null,
+        "sourceType": "vendor",
+        "npc": "Meilosh",
+        "zone": "Felwood"
+      }
+    },
+    "19048": {
+      "name": "Heavy Timbermaw Boots",
+      "reportedBy": "Henrik",
+      "date": "2026-12-19",
+      "where": "same Meilosh Timbermaw Hold vendor lock found while opening Wisdom of the Timbermaw",
+      "verifiedInGame": false,
+      "wowheadSays": "Feet, Requires Level 56. Sold by Meilosh in Felwood. Requires Timbermaw Hold - Revered. Item Side None. Meilosh is Timbermaw Hold and reacts friendly to both factions.",
+      "kept": "Both factions. Meilosh in Felwood sells it to Alliance and Horde. The Horde vendor-side lock was wrong.",
+      "lock": {
+        "vendorSide": null,
+        "sourceType": "vendor",
+        "npc": "Meilosh",
+        "zone": "Felwood"
+      }
+    },
+    "19049": {
+      "name": "Timbermaw Brawlers",
+      "reportedBy": "Henrik",
+      "date": "2026-12-19",
+      "where": "same Meilosh Timbermaw Hold vendor lock found while opening Wisdom of the Timbermaw",
+      "verifiedInGame": false,
+      "wowheadSays": "Hands, Requires Level 56. Sold by Meilosh in Felwood. Requires Timbermaw Hold - Revered. Item Side None. Meilosh is Timbermaw Hold and reacts friendly to both factions.",
+      "kept": "Both factions. Meilosh in Felwood sells it to Alliance and Horde. The Horde vendor-side lock was wrong.",
+      "lock": {
+        "vendorSide": null,
+        "sourceType": "vendor",
+        "npc": "Meilosh",
+        "zone": "Felwood"
+      }
+    },
+    "19050": {
+      "name": "Mantle of the Timbermaw",
+      "reportedBy": "Henrik",
+      "date": "2026-12-19",
+      "where": "same Meilosh Timbermaw Hold vendor lock found while opening Wisdom of the Timbermaw",
+      "verifiedInGame": false,
+      "wowheadSays": "Shoulder, Requires Level 56. Sold by Meilosh in Felwood. Requires Timbermaw Hold - Revered. Item Side None. Meilosh is Timbermaw Hold and reacts friendly to both factions.",
+      "kept": "Both factions. Meilosh in Felwood sells it to Alliance and Horde. The Horde vendor-side lock was wrong.",
+      "lock": {
+        "vendorSide": null,
+        "sourceType": "vendor",
+        "npc": "Meilosh",
+        "zone": "Felwood"
+      }
+    },
+    "23198": {
+      "name": "Idol of Brutality",
+      "reportedBy": "Henrik",
+      "date": "2026-12-21",
+      "where": "Wowhead Forever item page, looked up while scoring feral idols",
+      "verifiedInGame": false,
+      "wowheadSays": "Dropped by Magistrate Barthilas in Stratholme. Drop chance 13.85%. Requires Level 60. Equip: Reduces the Rage cost of Maul and Swipe by 2.",
+      "kept": "Boss drop from Magistrate Barthilas in Stratholme. The hunt line is Drops from Magistrate Barthilas.",
+      "lock": {
+        "sourceType": "boss_drop",
+        "npc": "Magistrate Barthilas",
+        "zone": "Stratholme",
+        "instructions": "Drops from Magistrate Barthilas."
+      }
+    },
+    "220606": {
+      "name": "Idol of the Dream",
+      "reportedBy": "Henrik",
+      "date": "2026-12-21",
+      "where": "Wowhead Forever formula page, Alynsia, and Beneris, after Henrik named the two Honored factions",
+      "verifiedInGame": false,
+      "wowheadSays": "Created by Enchanting (300). Taught by Formula: Idol of the Dream. The formula tooltip says Requires Honored with this faction. Alynsia is Azeroth Commerce Authority in Redridge Mountains and sells the formula for 240 Merchant's Favor. Beneris is Durotar Supply and Logistics in The Barrens and sells the formula for 240 Merchant's Favor. Equip: Increases the duration of Rip by 2 sec.",
+      "kept": "Profession. Enchanting 300. The recipe sentence names Beneris and Alynsia. Zone and npc stay empty so both factions keep the hunt. reqRep is Honored with Azeroth Commerce Authority and Honored with Durotar Supply and Logistics, so each faction sees its own standing.",
+      "lock": {
+        "sourceType": "profession",
+        "profession": "Enchanting",
+        "reqRep": [
+          ["Azeroth Commerce Authority", "Honored"],
+          ["Durotar Supply and Logistics", "Honored"]
+        ]
+      }
     }
   }
 }

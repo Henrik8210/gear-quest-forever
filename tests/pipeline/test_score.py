@@ -287,6 +287,36 @@ class TooltipHand(unittest.TestCase):
                             or not (score.is_either_hand(shield) or score.is_offhand_only(shield)))
 
 
+class FeralRelics(unittest.TestCase):
+    def test_ferocity_scores_the_live_energy_line(self):
+        import relic_score
+        it = {
+            "effects": ["Equip: Reduces the energy cost of Claw and Rake by 2."],
+            "flags": ["unscored:Increases the damage of your Claw and Rake abilites by 20."],
+        }
+        self.assertGreater(relic_score.score_relic(it, "DRUID", "feral", {}, 60), 0.65)
+        self.assertTrue(score.relic_ok(it, "DRUID", "feral"))
+        self.assertFalse(score.relic_ok(it, "DRUID", "bear"))
+
+    def test_ursine_twins_stay_off_the_cat_list(self):
+        it = {
+            "effects": [
+                "Equip: Your Lacerate hits have a 10% chance to reset the cooldown on Mangle (Bear)."
+            ],
+        }
+        self.assertFalse(score.relic_ok(it, "DRUID", "feral"))
+        self.assertTrue(score.relic_ok(it, "DRUID", "bear"))
+        import relic_score
+        self.assertGreater(relic_score.score_relic(it, "DRUID", "bear", {}, 60), 0.65)
+
+    def test_brutality_scores_for_bear(self):
+        import relic_score
+        it = {"effects": ["Equip: Reduces the Rage cost of Maul and Swipe by 2."]}
+        self.assertGreater(relic_score.score_relic(it, "DRUID", "bear", {}, 60), 0.65)
+        self.assertTrue(score.relic_ok(it, "DRUID", "bear"))
+        self.assertFalse(score.relic_ok(it, "DRUID", "feral"))
+
+
 class ProcLines(unittest.TestCase):
     def test_thunder_clap_wording_is_a_slow_and_damage(self):
         import procs
@@ -367,6 +397,21 @@ class StoredFacts(unittest.TestCase):
             self.assertIn(suffix, suffixes.get(item_id, set()),
                           f"{item_id} lost {suffix}: use convert-classic-random-to-pipeline.mjs --fill-missing")
         self.assertEqual(len(rows["1640"]), 17)
+
+    def test_idol_of_the_dream_keeps_both_honored_standings(self):
+        reps = self.items["220606"].get("reqRep") or []
+        self.assertEqual(
+            reps,
+            [
+                ["Azeroth Commerce Authority", "Honored"],
+                ["Durotar Supply and Logistics", "Honored"],
+            ],
+        )
+        locked = ((self.revisions.get("items") or {}).get("220606") or {}).get("lock") or {}
+        self.assertEqual(locked.get("reqRep"), reps)
+        idol = {"id": 220606, "reqRep": reps}
+        self.assertTrue(score.rep_ok(idol, "Alliance"))
+        self.assertTrue(score.rep_ok(idol, "Horde"))
 
 
 class ResistanceSchools(unittest.TestCase):

@@ -138,6 +138,20 @@ RELEASE_WIRING = [
     ("GearQuest/Data.lua", "function GQ.Data:VendorCostLine(", "Seal costs "),
     ("GearQuest/Log.lua", "function GQ.Log:BuildDetailLines(", "sealUpgrade"),
     ("GearQuest/Log.lua", "function GQ.Log:BuildDetailLines(", "RequiredItemHaveLine"),
+    # Tooltip rank is this level's rank list. An item with no rank here names
+    # the other level only, and the score is this level's link score.
+    ("GearQuest/Data.lua", "function GQ.Data:EntryForItemLink(", "RankListEntryForLink"),
+    ("GearQuest/Log.lua", "function GQ.Log:RankListEntryForLink(", "GetSlotRankList"),
+    ("GearQuest/Data.lua", "function GQ.Data:OffLevelRankPhrase(", "Last ranked at level %d"),
+    ("GearQuest/Data.lua", "function GQ.Data:GearScoreTooltipLine(", "CurrentLevelLinkScore"),
+    ("GearQuest/Data.lua", "function GQ.Data:EquippedPipelineScore(", "ShownPipelineScore"),
+    # The player hover asks with the character name from the GUID. The tooltip
+    # line includes the rank or the title, and that whisper prints a missing
+    # player line in chat.
+    ("GearQuest/PlayerScore.lua", "local function NameFromGuid(", "GetPlayerInfoByGUID"),
+    ("GearQuest/PlayerScore.lua", "local function FullNameFromUnit(", "GetUnitName"),
+    ("GearQuest/PlayerScore.lua", "local function MissingPlayerName(", "ERR_CHAT_PLAYER_NOT_FOUND_S"),
+    ("GearQuest/PlayerScore.lua", "function PS:Init(", "HideMissingPlayer"),
 ]
 
 # GearQuestForever_ItemStats is 14 MB. These are the only places that load it.
@@ -199,6 +213,12 @@ def main() -> int:
 
     failures += check_memory_wiring()
     failures += check_item_stats_callers()
+
+    off_level = function_body((ADDON / "Data.lua").read_text(encoding="utf-8-sig"),
+                              "function GQ.Data:OffLevelRankPhrase(")
+    if "Rank #%d, last ranked" in off_level or "Rank #%d at level" in off_level:
+        print("FAIL GearQuest/Data.lua: OffLevelRankPhrase still prints the other band's rank")
+        failures += 1
 
     log_locals = file_scope_locals((ADDON / "Log.lua").read_text(encoding="utf-8-sig"))
     if log_locals > LOG_FILE_LOCALS:

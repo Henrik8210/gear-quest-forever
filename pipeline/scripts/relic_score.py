@@ -34,6 +34,11 @@ def relic_effect_text(it):
         for line in it.get(key) or []:
             if line and line not in parts:
                 parts.append(line)
+    # Forever rewrote some idol lines. Idol of Ferocity now cuts Claw and
+    # Rake energy, while the old unscored flag still says +20 damage. Score
+    # the live effect. The flag is only a fallback when the effect is empty.
+    if parts:
+        return " ".join(parts)
     for flag in it.get("flags") or []:
         if isinstance(flag, str) and flag.startswith("unscored:"):
             parts.append(flag[9:])
@@ -92,5 +97,38 @@ def score_relic(it, cls, spec, w, level=0):
     if "lava burst" in low and cls == "SHAMAN" and spec == "elemental":
         # Rune unlock is strong but secondary to in-combat mana for levelling BiS.
         s += 12.0 * w.get("sp", 1.0)
+
+    # Feral idols. The live Forever line is the effect. A relic with no
+    # scored line falls back to item level * 0.01, which put Idol of
+    # Ferocity behind idols that do nothing for cat.
+    if cls == "DRUID" and spec == "feral":
+        m = re.search(r"reduces the energy cost of claw and rake by (\d+)", low)
+        if m:
+            s += int(m.group(1)) * 2.5
+        m = re.search(r"increases the duration of rip by (\d+)\s*sec", low)
+        if m:
+            s += int(m.group(1)) * 2.0
+        m = re.search(r"increases the damage of your claw and rake abilites by (\d+)", low)
+        if m:
+            s += int(m.group(1)) * 0.2
+        m = re.search(r"increases the damage dealt by mangle \(cat\) by (\d+)", low)
+        if m:
+            s += int(m.group(1)) * 0.15
+    if cls == "DRUID" and spec == "bear":
+        m = re.search(r"reduces the rage cost of maul and swipe by (\d+)", low)
+        if m:
+            s += int(m.group(1)) * 2.5
+        m = re.search(r"enrage ability generates an additional (\d+) rage", low)
+        if m:
+            s += int(m.group(1)) * 0.35
+        m = re.search(r"lacerate hits have a (\d+)% chance to reset the cooldown on mangle", low)
+        if m:
+            s += int(m.group(1)) * 0.6
+        m = re.search(r"increases your armor contribution from items by (\d+)%", low)
+        if m:
+            s += int(m.group(1)) * 1.5
+        m = re.search(r"increases the damage dealt by mangle \(bear\) by (\d+)", low)
+        if m:
+            s += int(m.group(1)) * 0.08
 
     return s

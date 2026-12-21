@@ -96,6 +96,7 @@ local LEFT_SETTING_KEYS = {
     "settingsUnitGearSourcesLabel", "settingsUnitGearSourcesRow", "settingsUnitGearSourcesBtn", "settingsUnitGearSourcesHint",
     "settingsUnitGearMinDropLabel", "settingsUnitGearMinDropLabelHit", "settingsUnitGearMinDropValue",
     "settingsUnitGearMinDropSlider", "settingsUnitGearMinDropHint",
+    "settingsPlayerScoreLabel", "settingsPlayerScoreLabelHit", "settingsPlayerScoreCheck", "settingsPlayerScoreHint",
 }
 
 local RIGHT_SETTING_KEYS = {
@@ -190,7 +191,7 @@ local function layoutColumnScroll(panel, side)
     child:SetWidth(COLUMN_W - SCROLLBAR_WIDTH - 4)
     local last = side == "left" and panel.leftSettingsLast or panel.rightSettingsLast
     if not last and side == "left" then
-        last = panel._frame and panel._frame.settingsUnitGearMinDropHint
+        last = panel._frame and (panel._frame.settingsPlayerScoreHint or panel._frame.settingsUnitGearMinDropHint)
     end
     if not last and side == "right" then
         last = panel._frame and (panel._frame.settingsScoreMissHint or panel._frame.settingsOtherSpecHint)
@@ -1161,6 +1162,12 @@ function GQ.Log:TargetTooltipsSettingsComplete(frame, leftChild)
     if not self:WidgetOnTooltipsChild(frame.settingsUnitGearMinDropHint, leftChild) then
         return false
     end
+    if not self:WidgetOnTooltipsChild(frame.settingsPlayerScoreLabelHit, leftChild) then
+        return false
+    end
+    if not self:WidgetOnTooltipsChild(frame.settingsPlayerScoreHint, leftChild) then
+        return false
+    end
     return true
 end
 
@@ -1214,7 +1221,7 @@ function GQ.Log:LayoutTooltipsPanelSettingRows(frame, panel)
 
     local leftHits = {
         "settingsUnitGearLabelHit", "settingsUnitGearAlwaysLabelHit", "settingsUnitGearChanceLabelHit",
-        "settingsUnitGearMinDropLabelHit",
+        "settingsUnitGearMinDropLabelHit", "settingsPlayerScoreLabelHit",
     }
     local rightHits = {
         "settingsEnchantLabelHit", "settingsScoreLabelHit", "settingsOtherSpecLabelHit",
@@ -1237,7 +1244,7 @@ function GQ.Log:LayoutTooltipsPanelSettingRows(frame, panel)
 
     wrapHints({
         "settingsUnitGearHint", "settingsUnitGearAlwaysHint", "settingsUnitGearChanceHint",
-        "settingsUnitGearSourcesHint", "settingsUnitGearMinDropHint",
+        "settingsUnitGearSourcesHint", "settingsUnitGearMinDropHint", "settingsPlayerScoreHint",
     })
     wrapHints({
         "settingsEnchantHint", "settingsScoreHint", "settingsOtherSpecHint", "settingsScoreMissHint",
@@ -1497,9 +1504,11 @@ function GQ.Log:MountTooltipsPanelSettings(frame, panel)
         self:CreateUnitGearSetting(frame, leftChild, leftAnchor)
         local unitChain = frame.settingsUnitGearHint or frame.settingsUnitGearLabelHit or leftAnchor
         self:CreateUnitGearTooltipOptions(frame, leftChild, unitChain)
+        local scoreAnchor = frame.settingsUnitGearMinDropHint or unitChain
+        self:CreatePlayerScoreSetting(frame, leftChild, scoreAnchor)
     end)
-    if not targetOk and DEFAULT_CHAT_FRAME and DEFAULT_CHAT_FRAME.AddMessage then
-        DEFAULT_CHAT_FRAME:AddMessage("GearQuest target tooltip settings: " .. tostring(targetErr), 1, 0.2, 0.2)
+    if not targetOk and GQ.Chat then
+        GQ:Chat("|cffff3333GearQuest target tooltip settings: " .. tostring(targetErr) .. "|r")
     end
 
     local rightAnchor = rightChild:CreateFontString(nil, "ARTWORK", "GameFontNormalSmall")
@@ -1512,8 +1521,8 @@ function GQ.Log:MountTooltipsPanelSettings(frame, panel)
         local itemChain = frame.settingsEnchantHint or frame.settingsEnchantLabelHit or rightAnchor
         self:CreateGearScoreTooltipSettings(frame, rightChild, itemChain)
     end)
-    if not itemOk and DEFAULT_CHAT_FRAME and DEFAULT_CHAT_FRAME.AddMessage then
-        DEFAULT_CHAT_FRAME:AddMessage("GearQuest item tooltip settings: " .. tostring(itemErr), 1, 0.2, 0.2)
+    if not itemOk and GQ.Chat then
+        GQ:Chat("|cffff3333GearQuest item tooltip settings: " .. tostring(itemErr) .. "|r")
     end
 
     local leftHints = {
@@ -1522,6 +1531,7 @@ function GQ.Log:MountTooltipsPanelSettings(frame, panel)
         frame.settingsUnitGearChanceHint,
         frame.settingsUnitGearSourcesHint,
         frame.settingsUnitGearMinDropHint,
+        frame.settingsPlayerScoreHint,
     }
     for i = 1, #leftHints do
         local hint = leftHints[i]
@@ -1546,7 +1556,7 @@ function GQ.Log:MountTooltipsPanelSettings(frame, panel)
         frame.settingsUnitGearMinDropSlider:SetWidth(math.min(200, COLUMN_W - SETTINGS_LEFT_PAD - 40))
     end
 
-    panel.leftSettingsLast = frame.settingsUnitGearMinDropHint
+    panel.leftSettingsLast = frame.settingsPlayerScoreHint or frame.settingsUnitGearMinDropHint
     panel.rightSettingsLast = frame.settingsScoreMissHint or frame.settingsOtherSpecHint
     panel.settingsReady = self:TargetTooltipsSettingsComplete(frame, leftChild)
         and self:ItemTooltipsSettingsComplete(frame, rightChild)
@@ -1629,9 +1639,8 @@ function GQ.Log:ToggleTooltipsPanel()
     local ok, err = pcall(self.RefreshTooltipsPanelContent, self, frame, panel)
     if not ok then
         panel:Show()
-        local msg = "GearQuest Tooltips failed to open: " .. tostring(err)
-        if DEFAULT_CHAT_FRAME and DEFAULT_CHAT_FRAME.AddMessage then
-            DEFAULT_CHAT_FRAME:AddMessage(msg, 1, 0.2, 0.2)
+        if GQ.Chat then
+            GQ:Chat("|cffff3333GearQuest Tooltips failed to open: " .. tostring(err) .. "|r")
         end
     end
 end

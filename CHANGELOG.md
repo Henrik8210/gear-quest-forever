@@ -2,60 +2,88 @@
 
 Forked from [GearQuest](https://github.com/Henrik8210/gear-quest) `v0.1.1-beta.3-bcc` for **World of Warcraft: Forever**.
 
-## v1.5.3
+## v1.5.4
 
-The log header reads **GearQuest Forever v1.5.3**. `/reload` after the update.
+The log header reads **GearQuest Forever v1.5.4**. `/reload` after the update.
 
-This release brings back three pieces of Eskhandar's set that were wrongly held back, and fixes the quest chain on Cleansed Vilebranch Medallion. All nine classes were scored again. No weights changed. Where a new piece enters a level-60 list, the pieces below it move down one rank, and their scores stay the same.
+This release puts a GearQuest score on other players' tooltips, makes the item tooltip rank always mean your own level, and fixes the feral idols and the Protection warrior crit weight. Druid and Warrior were scored again, and every class was scored again for the Timbermaw pieces. Most of it comes from your Discord reports.
 
-### Eskhandar's Pelt is a hunt again
+### GearQuest score when you hover a player
 
-**Who:** Every class that can use it, at level 60, both factions.
-
-**What was wrong:** GearQuest still had the old source, Lord Kazzak, a world boss that is not in Forever. So the pelt was on no hunt list. Wearing it gave a strange result: the score bar gave it a number (89 on a Marksmanship hunter), while its tooltip said **GearQuest is not scoring this item for your class**.
+**Who:** Every class, both factions, at every level. Asked for by **Dreamer**.
 
 **What you see now:**
 
-- The pelt drops from **Chillhowl** in **Barrow Deeps**, about 5% of kills on Wowhead Forever. The hunt says Drops from Chillhowl, and the map pins both Barrow Deeps entrances, in Mount Hyjal and in Winterspring.
-- The stats are the live Forever tooltip: 50 armor, +10 Stamina, 1% hit, 1% crit, +16 Attack Power, and +15 Attack Power against Humanoids. Requires level 60. It is part of Spirit of Eskhandar.
-- **Back rank 1 at 60:** Arms, Fury, and Protection warrior, Assassination and Subtlety rogue, Retribution paladin, and Enhancement shaman.
-- **Back rank 2 at 60:** Beast Mastery, Marksmanship, and Survival hunter (behind Omenfur Pelt), Combat rogue, and Feral and Bear druid.
-- Casters and the other tanks list it lower, for example Destruction warlock at rank 5, Fire Battle Mage at rank 6, and Elemental shaman at rank 7.
-- The bar and the tooltip agree now. On a Marksmanship hunter the pelt reads about 95 out of 100, because it is scored against that slot's list.
+- Hovering another player who has GearQuest adds one line: **GearQuest Index Score: 76 (Beast Mastery)**. The number is that player's own score bar, the 0 to 100 average of their worn slots. The spec in parentheses is the spec they are playing, not one they are simulating.
+- A player without GearQuest gets no line at all.
+- The other player needs **v1.5.4 or later**. An older copy does not answer, so no line appears for them.
+- GearQuest asks that player's addon once over a hidden addon channel. It does not inspect their gear, so hovering does not hitch, and nothing is posted in chat. The answer is kept for 90 seconds.
+- Titles are left out. "General Pvp Og" and "… Of the Magram" are asked by first and last name only, so the hover no longer prints **No player named '…' is currently playing.** in chat.
+- **Tooltips → Target tooltips → Hide GearQuest score on player tooltips** turns the line off.
 
-### Eskhandar's Left Claw and Right Claw
+### Item tooltip ranks are always for your level
 
-**Who:** Rogues and Fury warriors at level 60, both factions.
+**Who:** Every class and spec, including custom specs. Reported by **Determined Bun**.
 
-**What was wrong:** The claws were stored on Azuregos and Magmadar, a world boss and a Molten Core boss, so they stayed off the lists. Wowhead Forever lists a boss in Hyjal Summit for each.
-
-**What you see now:**
-
-- **Eskhandar's Left Claw** drops from **Bandalar, Summit Guardian** in Hyjal Summit. It is an Off Hand fist weapon, 51.7 DPS, +7 Strength and +9 Agility, and a chance on hit to slow the target and make it bleed. It is **off-hand rank 1 at 60** for Fury warrior and for Combat and Subtlety rogue.
-- **Eskhandar's Right Claw** drops from **Sylvestris Dusksong** in Hyjal Summit. It is a Main Hand fist weapon, 51.7 DPS, with a chance on hit for 10% attack speed for 6 seconds. The Forever tooltip has no Agility, so it ranks on its damage and its proc: **main-hand rank 7 at 60** for Combat and Subtlety rogue. Fury warrior's main-hand list at 60 is already full of stronger weapons, so the right claw is not on it.
-- Assassination lists daggers only, and hunters cannot use fist weapons, so neither claw is on those lists.
-- The map pins the Hyjal Summit entrance in Mount Hyjal.
-- The old stories about Kazzak, Azuregos, and Magmadar are gone from all three pieces.
-- **Eskhandar's Collar** still drops from Onyxia and was already a hunt. Nothing about it changed.
-
-### Cleansed Vilebranch Medallion shows its whole quest chain
-
-**Who:** Alliance, every class that lists the trinket, from level 46. Reported by **Dreamer**.
-
-**What was wrong:** The parchment called it a single quest reward from Saving Sharpbeak, with no chain, no place to start, and no map pin. Its sibling reward, Cleansed Vilebranch Icon, already had all of that.
+**What was wrong:** On a level 55 Arcane custom spec, Red Mageweave Headband read **Rank #1, last ranked at level 43**, with a red -17 against the worn Runecloth Headband. The headband was still rank #3 on the level 55 Head list. The tooltip had taken the level 43 rank and score and compared them with a level 55 piece, so the tooltip and the rank list disagreed.
 
 **What you see now:**
 
-- The chain lists all seven steps: Witherbark Cages, The Altar of Zul, Thadius Grimshade, Nekrum's Medallion, The Divination, Return to the Hinterlands, and Saving Sharpbeak. Each one says completed or not completed yet.
-- Nekrum's Medallion sends you into Zul'Farrak, so the Medallion is a **dungeon quest**. It has the dungeon quest icon, and **No Dungeons!** hides it.
-- The pin is **Gryphon Master Talonaxe** in The Hinterlands (9.8, 44.4), where the chain starts. The description and the quest story match the Icon.
-- It stays **Alliance only**. Horde lists never show it.
-- Its ranks did not change. For example, it is trinket rank 1 for Beast Mastery and Marksmanship hunters at 46 to 53, and it reaches rank 1 for Arms and Fury warriors too.
+- The rank on the tooltip is the place on this level's rank list, the same #N as the (i) list.
+- A piece with no rank at your level reads **Last ranked at level 43** after you passed that band, or **Ranked at level 22** before it. The old band's #N is no longer shown, because it belonged to another level.
+- The 0 to 100 score and the green or red arrow always use your level. The piece is scored with your spec's weights and compared with what you wear now.
+- A worn piece that left this level's list compares the same way.
 
-### Smaller changes
+### Feral idols score their effects
 
-- These four fixes are saved as corrections, so a later Wowhead refresh or a rescore keeps them.
-- We checked again the 647 pieces Wowhead Forever did not list. 52 of them have a Forever page again, mostly classic dungeon boss drops from Uldaman, Sunken Temple, Blackrock Depths, Blackrock Spire, Scholomance, and Dire Maul. They are not on the lists yet. Each one will be checked before it comes back.
+**Who:** Feral (cat) and Bear druids, both factions, mostly at 55 to 60. Reported by **NubByForce**.
+
+**What was wrong:** The idol effects were stored as unscored, so cat at 60 had Idol of Ferocity 6th, behind idols that scored almost nothing. Bear had Idol of Brutality 2nd behind Idol of the Ursine Twins, and bear-only idols could sit on the cat list.
+
+**What you see now:**
+
+- **Cat at 60:** Idol of Ferocity (Claw and Rake cost less energy, Lord Roccor in Blackrock Depths) is rank 1. Idol of the Dream (longer Rip) is rank 2.
+- **Bear at 60:** Idol of the Ursine Twins (Lacerate can reset Mangle) is rank 1, Mark of Urs'endris rank 2, Idol of Brutality (Maul and Swipe cost less rage) rank 3, and Enraged Idol (Enrage gives more rage) rank 4.
+- Ursine Twins and Enraged Idol are off the cat list.
+- **Idol of Brutality** drops from **Magistrate Barthilas** in Stratholme. The map pins the two Eastern Plaguelands doors.
+- **Idol of the Dream** is Enchanting 300. Beneris in the Barrens and Alynsia in Redridge sell the formula for 240 Merchant's Favor. It now shows the standing each faction needs: **Honored with Durotar Supply and Logistics** for Horde and **Honored with Azeroth Commerce Authority** for Alliance. **Get it now!** hides it until you have that standing.
+- Mark of Urs'endris, Unbalanced Idol, and Idol of the Heckler stay Unsourced. Their Forever pages name no source yet.
+
+### Protection warrior crit weight lowered
+
+**Who:** Protection warriors, both factions, every level from 10. Reported by **Nexim**.
+
+**What was wrong:** Crit was weighted 42 per percent, so a crit neck or ring could sit above a stamina piece. Mark of Fordring, a 1% crit neck, led the neck slot at 54.
+
+**What you see now:**
+
+- Crit is **7.5 per percent**. The spec name hover in the log and the Warrior tab of the stat weight sheet show 7.5.
+- At 54, Mark of Fordring drops to neck rank 6. Sentimental Locket and Artifact Seeker's Pendant lead, and Fire Opal Necklace of the Bear is rank 3.
+- Hit is still 25 per percent, so a hit piece can still sit high.
+
+### Slot headings count what you see
+
+**Who:** Every class. Reported by **CookiesShorts**.
+
+**What you see now:** A heading such as **Wrist (6/35)** means 6 hunt rows show when you expand it and 35 pieces are on its (i) list. The first number follows Hunts per gear slot, the filters, the play style, Hide lower ranks, and obtained or removed pieces. With nothing left it reads **Hands (0/24)**. When both numbers match, one number shows, as in **Head (27)**.
+
+### Timbermaw pieces for the Alliance
+
+**Who:** Alliance, every class that lists these pieces. Reported by **Merric**.
+
+**What was wrong:** Wisdom of the Timbermaw was on Horde lists only, though Meilosh in Felwood sells it to both factions.
+
+**What you see now:** Wisdom of the Timbermaw, Heavy Timbermaw Belt, Might of the Timbermaw, Heavy Timbermaw Boots, Timbermaw Brawlers, and Mantle of the Timbermaw are on both factions' lists. Alliance Frost mages, for example, now have Wisdom of the Timbermaw on the waist list from 53.
+
+### GearQuest chat is off by default
+
+- **General settings → Hide chat messages** now starts checked. Login lines, obtain notices, errors, and `/gq` replies stay out of chat.
+- If you want them back, uncheck the box. The log, tooltips, the obtain popup, and the score bar are unchanged.
+- The notice that a newer GearQuest version is out still shows.
+
+### v1.5.3
+
+Eskhandar's Pelt drops from Chillhowl in Barrow Deeps and is a hunt again, rank 1 or 2 at 60 for most melee specs, and the score bar and tooltip agree on it. Eskhandar's Left Claw (Bandalar, Summit Guardian) and Right Claw (Sylvestris Dusksong) drop in Hyjal Summit and are back on rogue and Fury warrior lists. Cleansed Vilebranch Medallion lists its seven Saving Sharpbeak steps, is a dungeon quest, and pins Gryphon Master Talonaxe. All nine classes were scored again.
 
 ### v1.5.2
 

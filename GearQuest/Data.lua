@@ -3914,6 +3914,7 @@ function GQ.Data:RefreshPendingTooltip(tooltip, entry, forceFallback)
     tooltip.gqScoreLineAdded = nil
     tooltip.gqSpecRankItem = nil
     tooltip.gqEnchantAdded = nil
+    tooltip.gqScoreWaiting = nil
     if forceFallback then
         if entry.itemId then
             self:NoteClientItemMissing(entry.itemId)
@@ -4322,6 +4323,7 @@ function GQ.Data:ShowEntryItemTooltip(tooltip, owner, entry, anchor, ...)
     tooltip.gqScoreLineAdded = nil
     tooltip.gqSpecRankItem = nil
     tooltip.gqEnchantAdded = nil
+    tooltip.gqScoreWaiting = nil
     tooltip:SetOwner(owner, anchor or "ANCHOR_RIGHT", ...)
     self:PopulateEntryItemTooltip(tooltip, entry)
     self:ApplyImbueTooltipLines(tooltip, entry.itemId)
@@ -5511,10 +5513,11 @@ function GQ.Data:WornSlotIndex(slotName, itemId, handKind, itemLink)
     if type(stored) == "number" and stored > 0 then
         return stored
     end
-    -- A worn piece that never made this list still has stats. Scaled Cloak
-    -- of Shadow Wrath is +9 shadow spell power, the same roll Sage's Cloak
-    -- indexes at 74, and the bar was printing 0. A non-positive link score
-    -- means the client has not loaded the item yet.
+    -- A worn piece that is not on this level's list still has stats. Scaled
+    -- Cloak of Shadow Wrath is +9 shadow spell power, the same roll Sage's
+    -- Cloak indexes at 74, and the bar was printing 0. A non-positive link
+    -- score means the client has not loaded the item yet. The score is this
+    -- level's weights, not the band where the piece was last ranked.
     local linkIndex
     if itemLink and GQ.Compare and GQ.Compare.ScoreItemLinkStats then
         linkIndex = indexFrom(GQ.Compare:ScoreItemLinkStats(itemLink, slotName))
@@ -6102,20 +6105,21 @@ function GQ.Data:WornRollScore(itemId, slotName, itemLink)
             return entry.pipelineScore
         end
     end
-    local stored = self:EquippedPipelineScore(itemId, slotName)
-    if itemLink and self.ItemLinkFullName then
-        local fullName = self:ItemLinkFullName(itemLink)
-        if fullName and string.find(fullName, " of ", 1, true) then
-            if GQ.Compare and GQ.Compare.ScoreItemLinkStats then
-                local actual = GQ.Compare:ScoreItemLinkStats(itemLink, slotName)
-                if type(actual) == "number" and actual > 0 then
-                    return actual
-                end
+    -- A piece with no row at this level is scored from the link, at this
+    -- level. An older band's stored score is a different list.
+    if itemLink and GQ.Compare and GQ.Compare.ScoreItemLinkStats then
+        local actual = GQ.Compare:ScoreItemLinkStats(itemLink, slotName)
+        if type(actual) == "number" and actual > 0 then
+            return actual
+        end
+        if itemLink and self.ItemLinkFullName then
+            local fullName = self:ItemLinkFullName(itemLink)
+            if fullName and string.find(fullName, " of ", 1, true) then
+                return nil
             end
-            return nil
         end
     end
-    return stored
+    return self:ShownPipelineScore(itemId, slotName)
 end
 
 -- The row of this item on the list in front of the player. Another spec's
@@ -6144,7 +6148,7 @@ function GQ.Data:WornListScore(itemId, slotName)
             return shown
         end
     end
-    return self:EquippedPipelineScore(itemId, slotName)
+    return self:ShownPipelineScore(itemId, slotName)
 end
 
 function GQ.Data:GearScoreContext(slotName, handKind)
@@ -6298,34 +6302,9 @@ function GQ.Data:GearScoreContext(slotName, handKind)
 end
 
 function GQ.Data:EquippedPipelineScore(itemId, slotName)
-    local current = self:ShownPipelineScore(itemId, slotName)
-    if current then
-        return current
-    end
-    slotName = self:NormalizeSlotName(slotName)
-    local spec = GQ.GetEffectiveSpec and GQ:GetEffectiveSpec()
-    local faction = GQ.GetEffectiveFaction and GQ:GetEffectiveFaction()
-    local level = GQ.GetEffectiveLevel and GQ:GetEffectiveLevel() or 1
-    local below, belowEnd, above, aboveStart
-    for _, entry in ipairs(self:GetEntriesByItemId(itemId)) do
-        if type(entry.pipelineScore) == "number"
-            and self:NormalizeSlotName(entry.slot) == slotName
-            and (not spec or not entry.specs or entry.specs[spec])
-            and (not faction or not entry.factions or entry.factions[faction]) then
-            local lo = entry.minLevel or 0
-            local hi = entry.maxLevel or lo
-            if hi <= level then
-                if not belowEnd or hi > belowEnd then
-                    below = entry.pipelineScore
-                    belowEnd = hi
-                end
-            elseif not aboveStart or lo < aboveStart then
-                above = entry.pipelineScore
-                aboveStart = lo
-            end
-        end
-    end
-    return below or above
+    -- Current band only. A worn piece that left this level's list is scored
+    -- from its link, the same way the item tooltip scores it.
+    return self:ShownPipelineScore(itemId, slotName)
 end
 
 -- A worn piece that is not on the hunt list has no pipeline score. Scale the
@@ -6458,8 +6437,11 @@ end
 -- The same green or red number the item tooltip prints. Positive beats
 -- what is worn. Negative is a downgrade. Nil means the worn piece could
 -- not be compared. Zero means the same piece, or a tie.
-function GQ.Data:GearScoreArrowDelta(entry, ctx)
-    if not ctx or not entry or type(entry.pipelineScore) ~= "number" then
+function GQ.Data:GearScoreArrowDelta(entry, ctx, scoreOverride)
+    if not ctx or not entry then
+        return nil
+    end
+    if type(scoreOverride) ~= "number" and type(entry.pipelineScore) ~= "number" then
         return nil
     end
     if entry.itemId and ctx.equippedIds and ctx.equippedIds[entry.itemId] then
@@ -6467,8 +6449,8 @@ function GQ.Data:GearScoreArrowDelta(entry, ctx)
             return 0
         end
     end
-    local indexScore = entry.pipelineScore
-    if self.EntryIsDamagingWeapon and self:EntryIsDamagingWeapon(entry) then
+    local indexScore = scoreOverride or entry.pipelineScore
+    if not scoreOverride and self.EntryIsDamagingWeapon and self:EntryIsDamagingWeapon(entry) then
         local shown = self:DisplayedWeaponScore(entry)
         if type(shown) == "number" then
             indexScore = shown
@@ -6501,7 +6483,12 @@ function GQ.Data:GearScoreArrowDelta(entry, ctx)
     -- shield included, and that arrow uses the loadout scale below. The same
     -- split runs the other way when a two-hander is what you are wearing. The
     -- shield is not the 100 mark on the white number.
-    local loadoutDelta, loadoutWorn = self:WeaponLoadoutPipelineDelta(entry)
+    -- An older band's stored score is not this level. The link score already
+    -- sits on this level's scale, so the loadout gap stays unused.
+    local loadoutDelta, loadoutWorn
+    if not scoreOverride then
+        loadoutDelta, loadoutWorn = self:WeaponLoadoutPipelineDelta(entry)
+    end
     -- A two-hander replaces the off-hand as well, shield included. The worn
     -- pair is part of the scale, so an off-hand that outscores the current
     -- band does not turn a small gap into a huge red number.
@@ -6541,12 +6528,15 @@ function GQ.Data:GearScoreArrowDelta(entry, ctx)
     return index - baseline
 end
 
-function GQ.Data:GearScoreTrail(entry, ctx)
-    if not ctx or not entry or type(entry.pipelineScore) ~= "number" then
+function GQ.Data:GearScoreTrail(entry, ctx, scoreOverride)
+    if not ctx or not entry then
         return ""
     end
-    local indexScore = entry.pipelineScore
-    if self.EntryIsDamagingWeapon and self:EntryIsDamagingWeapon(entry) then
+    if type(scoreOverride) ~= "number" and type(entry.pipelineScore) ~= "number" then
+        return ""
+    end
+    local indexScore = scoreOverride or entry.pipelineScore
+    if not scoreOverride and self.EntryIsDamagingWeapon and self:EntryIsDamagingWeapon(entry) then
         local shown = self:DisplayedWeaponScore(entry)
         if type(shown) == "number" then
             indexScore = shown
@@ -6558,7 +6548,7 @@ function GQ.Data:GearScoreTrail(entry, ctx)
     end
     local delta = ""
     if not (entry.itemId and ctx.equippedIds and ctx.equippedIds[entry.itemId]) then
-        local arrow = self:GearScoreArrowDelta(entry, ctx)
+        local arrow = self:GearScoreArrowDelta(entry, ctx, scoreOverride)
         if arrow and arrow ~= 0 then
             delta = self:GearScoreDeltaText(arrow, 0)
         end
@@ -6566,7 +6556,18 @@ function GQ.Data:GearScoreTrail(entry, ctx)
     return string.format("|cffffffff%d|r%s", index, delta)
 end
 
-function GQ.Data:GearScoreTooltipLine(entry)
+function GQ.Data:CurrentLevelLinkScore(link, slotName)
+    if not link or not GQ.Compare or not GQ.Compare.ScoreItemLinkStats then
+        return nil
+    end
+    local score = GQ.Compare:ScoreItemLinkStats(link, slotName)
+    if type(score) == "number" and score > 0 then
+        return score
+    end
+    return nil
+end
+
+function GQ.Data:GearScoreTooltipLine(entry, link, tooltip)
     if not entry then
         return nil
     end
@@ -6594,6 +6595,9 @@ function GQ.Data:GearScoreTooltipLine(entry)
     local visibleRank = GQ.Log and GQ.Log.VisibleSlotRank and GQ.Log:VisibleSlotRank(entry)
     local level = GQ.GetEffectiveLevel and GQ:GetEffectiveLevel() or 1
     local inBand = level >= (entry.minLevel or 1) and level <= (entry.maxLevel or level)
+    -- A row on this level's rank list keeps that list's rank and score,
+    -- including a piece the five-level grace still shows.
+    local onList = visibleRank ~= nil or inBand
     local rankText
     if visibleRank then
         rankText = string.format(L["Rank #%d for your level"], visibleRank)
@@ -6624,9 +6628,24 @@ function GQ.Data:GearScoreTooltipLine(entry)
     if simulating and rankText then
         rankText = rankText .. " " .. L["(Simulated)"]
     end
-    local trail = (not simulating and ctx) and self:GearScoreTrail(entry, ctx) or ""
+    -- An older band's stored score is not this level's score. The arrow
+    -- compares the link, scored with this level's weights.
+    local scoreOverride
+    if not onList then
+        scoreOverride = self:CurrentLevelLinkScore(link, slotName)
+        if not scoreOverride then
+            -- The client has not loaded the item yet. Do not cache a line
+            -- that is missing the score.
+            if tooltip then
+                tooltip.gqScoreWaiting = entry.itemId
+            end
+            local rankOnly = rankText and ("|cffffd100" .. rankText .. "|r") or nil
+            return rankOnly, nil, rankText ~= nil
+        end
+    end
+    local trail = (not simulating and ctx) and self:GearScoreTrail(entry, ctx, scoreOverride) or ""
     local note
-    if inBand and entry.setPiece and entry.curatedRank == 1 and ctx and ctx.bestListScore
+    if onList and entry.setPiece and entry.curatedRank == 1 and ctx and ctx.bestListScore
         and type(entry.pipelineScore) == "number"
         and entry.pipelineScore < ctx.bestListScore - 0.01 then
         note = "|cffd9bf73Rank 1 when you wear multiple pieces of this set.|r"
@@ -6724,14 +6743,18 @@ function GQ.Data:AppendOtherSpecRanksForEntry(tooltip, entry)
     self:AppendOtherSpecRanks(tooltip, link, entry)
 end
 
-function GQ.Data:AppendGearScoreLine(tooltip, entry)
+function GQ.Data:AppendGearScoreLine(tooltip, entry, explicitLink)
     if not tooltip or not tooltip.AddLine or not entry or tooltip.gqScoreLineAdded then
         return
     end
     local showScore = self:GearScoreTooltipEnabled()
     local line, note, hasRank
     if showScore then
-        line, note, hasRank = self:GearScoreTooltipLine(entry)
+        local link = (type(explicitLink) == "string" and explicitLink ~= "") and explicitLink or self:TooltipItemLink(tooltip)
+        if (not link or link == "") and self.GetEntryItemHyperlink then
+            link = self:GetEntryItemHyperlink(entry)
+        end
+        line, note, hasRank = self:GearScoreTooltipLine(entry, link, tooltip)
     end
     local enchant = GQ.Enchant and GQ.Enchant.Text and not tooltip.gqEnchantAdded and GQ.Enchant:Text(nil, entry)
     if not line and not enchant then
@@ -6830,25 +6853,20 @@ function GQ.Data:OffLevelRankPhrase(entry, wantSuffix)
     if level >= lo and level <= hi then
         return nil
     end
-    local rank = entry.curatedRank
+    -- The old band's rank belonged to that level. This level has no rank,
+    -- so the line names the level only.
     local rolled = entry.suffix
     local other = rolled and rolled ~= ""
         and (not wantSuffix or rolled:lower() ~= wantSuffix:lower())
         and (L[rolled] or rolled)
     if level > hi then
-        if rank and other then
-            return string.format(L["Rank #%d, last ranked at level %d (%s)"], rank, hi, other)
-        end
-        if rank then
-            return string.format(L["Rank #%d, last ranked at level %d"], rank, hi)
+        if other then
+            return string.format(L["Last ranked at level %d (%s)"], hi, other)
         end
         return string.format(L["Last ranked at level %d"], hi)
     end
-    if rank and other then
-        return string.format(L["Rank #%d at level %d (%s)"], rank, lo, other)
-    end
-    if rank then
-        return string.format(L["Rank #%d at level %d"], rank, lo)
+    if other then
+        return string.format(L["Ranked at level %d (%s)"], lo, other)
     end
     return string.format(L["Ranked at level %d"], lo)
 end
@@ -6915,6 +6933,14 @@ function GQ.Data:EntryForItemLink(link)
     local best
     for i = 1, #pool do
         best = prefer(best, pool[i])
+    end
+    -- The rank list is the row the player sees. Use it when the item-id
+    -- lookup missed a row that list still has at this level.
+    if not best then
+        if not (GQ.Log and GQ.Log.RankListEntryForLink) then
+            return nil
+        end
+        best = GQ.Log:RankListEntryForLink(link)
     end
     bucket[cacheKey] = best or false
     return best
@@ -7110,7 +7136,7 @@ function GQ.Data:AddGearScoreToItemTooltip(tooltip, explicitLink)
         tooltip.gqScoreBusy = nil
         return
     end
-    self:AppendGearScoreLine(tooltip, entry)
+    self:AppendGearScoreLine(tooltip, entry, link)
     if not tooltip.gqScoreLineAdded then
         local currentLine = GQ.Log and GQ.Log.CurrentSpecRankLine and GQ.Log:CurrentSpecRankLine(link, entry)
         local miss = not currentLine and self:GearScoreMissText(link)
@@ -7397,6 +7423,7 @@ function GQ.Data:NoteEquippedCompareTips(rows)
                 tip.gqGearQuestHeader = nil
                 tip.gqEnchantAdded = nil
                 tip.gqScoreBusy = nil
+                tip.gqScoreWaiting = nil
                 if self.AddGearScoreToItemTooltip then
                     self:AddGearScoreToItemTooltip(tip, row.link)
                 end
@@ -7449,6 +7476,7 @@ function GQ.Data:HookOneShoppingTip(tip)
         self.gqGearQuestHeader = nil
         self.gqCompareNoted = nil
         self.gqMissLine = nil
+        self.gqScoreWaiting = nil
     end)
 end
 
@@ -7635,6 +7663,7 @@ function GQ.Data:HookItemScoreTooltips()
             self.gqGearQuestHeader = nil
             self.gqCompareNoted = nil
             self.gqMissLine = nil
+            self.gqScoreWaiting = nil
         end)
     end
 
@@ -7696,6 +7725,35 @@ function GQ.Data:HookItemScoreTooltips()
             GQ.Data:HookItemScoreTooltips()
         end)
         self._scoreTooltipWatcher = watcher
+    end
+    -- An off-list hover scores the link. The first pass can land before the
+    -- client has the item, and that line is the rank without the score.
+    if not self._scoreWaitingListener and CreateFrame then
+        local waiter = CreateFrame("Frame")
+        GQ.RegisterEvent(waiter, "GET_ITEM_INFO_RECEIVED")
+        waiter:SetScript("OnEvent", function(_, _, itemId)
+            itemId = tonumber(itemId)
+            local function retry(tip)
+                if not tip or not tip.gqScoreWaiting or not tip.IsShown or not tip:IsShown() then
+                    return
+                end
+                if itemId and tip.gqScoreWaiting ~= itemId then
+                    return
+                end
+                tip.gqScoreWaiting = nil
+                tip.gqScoreLineAdded = nil
+                tip.gqSpecRankItem = nil
+                tip.gqEnchantAdded = nil
+                tip.gqGearQuestHeader = nil
+                tip.gqScoreBusy = nil
+                if tip.RefreshData then
+                    pcall(tip.RefreshData, tip)
+                end
+            end
+            retry(GameTooltip)
+            retry(ItemRefTooltip)
+        end)
+        self._scoreWaitingListener = waiter
     end
 end
 

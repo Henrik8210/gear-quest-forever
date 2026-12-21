@@ -6058,6 +6058,8 @@ for k, v in pairs({
     ["Undercity"] = "Entrañas",
     ["Wailing Caverns"] = "Cuevas de los Lamentos",
     ["Warsong Outriders"] = "Escoltas Grito de Guerra",
+    ["Azeroth Commerce Authority"] = "Autoridad Comercial de Azeroth",
+    ["Durotar Supply and Logistics"] = "Logística y suministros de Durotar",
 }) do names.faction[k] = v end
 
 for k, v in pairs({

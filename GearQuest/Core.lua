@@ -13,13 +13,13 @@ if GQ.LoadLocalePack then
     GQ:LoadLocalePack()
 end
 
-GQ.VERSION = "1.5.3"
+GQ.VERSION = "1.5.4"
 GQ.ADDON_NAME = ADDON_NAME
 
--- General -> Hide chat messages. Off until the player checks it.
+-- General -> Hide chat messages. On until the player unchecks it.
 function GQ:Chat(...)
     local settings = GearQuestForeverDB and GearQuestForeverDB.settings
-    if settings and settings.hideChat then
+    if not settings or settings.hideChat ~= false then
         return
     end
     _G.print(...)
@@ -564,6 +564,11 @@ function GQ:PLAYER_LOGIN()
         end)
     end
     self:StartVersionCheck()
+    if self.PlayerScore and self.PlayerScore.Init then
+        run("player-score", function()
+            self.PlayerScore:Init()
+        end)
+    end
 end
 
 function GQ:SyncLevelOverride()

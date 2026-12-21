@@ -729,6 +729,7 @@ local function ShowEquippedCompare(entry)
                 tip.gqEnchantAdded = nil
                 tip.gqScoreBusy = nil
                 tip.gqCompareNoted = nil
+                tip.gqScoreWaiting = nil
                 tip:SetOwner(GameTooltip, "ANCHOR_NONE")
                 tip:SetInventoryItem("player", invSlot)
                 rows[#rows + 1] = { tip = tip, link = worn, slot = invSlot }
@@ -776,6 +777,7 @@ local function ShowItemTooltipForRow(row)
     GameTooltip.gqScoreLineAdded = nil
     GameTooltip.gqSpecRankItem = nil
     GameTooltip.gqEnchantAdded = nil
+    GameTooltip.gqScoreWaiting = nil
     GameTooltip:SetOwner(row, "ANCHOR_RIGHT")
     GQ.Data:PopulateEntryItemTooltip(GameTooltip, row.entry)
 
@@ -2903,6 +2905,8 @@ GQ.Log.BATTLEGROUND_REP_SIDE = {
     ["Warsong Outriders"] = "Horde",
     ["Stormpike Guard"] = "Alliance",
     ["Frostwolf Clan"] = "Horde",
+    ["Azeroth Commerce Authority"] = "Alliance",
+    ["Durotar Supply and Logistics"] = "Horde",
 }
 
 -- Longest first, so "Sergeant Major's" is not filed as "Sergeant's".
@@ -14927,7 +14931,7 @@ function GQ.Log:CreateChatSetting(frame, detail, anchor)
     local check = GQ.Log.CreateSettingsCheck(detail, "", "GearQuestHideChatCheck")
     check:SetPoint("RIGHT", hit, "LEFT", -6, 0)
     local saved = GearQuestForeverDB and GearQuestForeverDB.settings
-    check:SetChecked(saved and saved.hideChat and true or false)
+    check:SetChecked(not saved or saved.hideChat ~= false)
     if check.text then
         check.text:SetText("")
         check.text:Hide()
@@ -15545,6 +15549,56 @@ function GQ.Log:CreateUnitGearTooltipOptions(frame, detail, anchor)
     minHint:SetText(L["Only lines with a known drop chance are filtered. 0 shows every upgrade."])
     frame.settingsUnitGearMinDropHint = minHint
 
+end
+
+function GQ.Log:CreatePlayerScoreSetting(frame, detail, anchor)
+    local existingHit = frame.settingsPlayerScoreLabelHit
+    if existingHit and existingHit.GetParent and existingHit:GetParent() == detail then
+        return
+    end
+
+    local label = CreateSettingTitle(detail, detail)
+    label:SetText(L["Hide GearQuest score on player tooltips"])
+    frame.settingsPlayerScoreLabel = label
+
+    local hit = CreateFrame("Button", nil, detail)
+    hit:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 0, -16)
+    hit:SetSize(math.max(label:GetStringWidth() or 0, 1) + 4, math.max(label:GetStringHeight() or 0, 18))
+    label:SetParent(hit)
+    label:ClearAllPoints()
+    label:SetPoint("LEFT", hit, "LEFT", 0, 0)
+    frame.settingsPlayerScoreLabelHit = hit
+
+    local function ApplyPlayerScoreCheck(checked)
+        GearQuestForeverDB.settings = GearQuestForeverDB.settings or {}
+        GearQuestForeverDB.settings.hidePlayerGearScore = checked and true or false
+        GQ.Log.RefreshUnitGearTooltipSetting()
+        GQ.Log:NotifyTooltipsPreview()
+    end
+
+    local check = GQ.Log.CreateSettingsCheck(detail, "")
+    check:SetPoint("RIGHT", hit, "LEFT", -6, 0)
+    local saved = GearQuestForeverDB and GearQuestForeverDB.settings
+    check:SetChecked(saved and saved.hidePlayerGearScore and true or false)
+    if check.text then
+        check.text:SetText("")
+        check.text:Hide()
+    end
+    check:SetScript("OnClick", function(self)
+        ApplyPlayerScoreCheck(self:GetChecked())
+    end)
+    hit:SetScript("OnClick", function()
+        local checked = not check:GetChecked()
+        check:SetChecked(checked)
+        ApplyPlayerScoreCheck(checked)
+    end)
+    frame.settingsPlayerScoreCheck = check
+
+    local hint = CreateSettingHint(detail, detail)
+    hint:SetPoint("TOPLEFT", hit, "BOTTOMLEFT", 0, -4)
+    hint:SetPoint("RIGHT", detail, "RIGHT", -16, 0)
+    hint:SetText(L["Shows the GearQuest Index Score when you mouse over a player who also has GearQuest. A player without GearQuest gets no extra line."])
+    frame.settingsPlayerScoreHint = hint
 end
 
 function GQ.Log:CreateTrackerSetting(frame, detail, anchor)
@@ -17519,7 +17573,7 @@ function GQ.Log:RefreshSettings()
     local chatCheck = frame.settingsChatCheck
     if chatCheck then
         local settings = GearQuestForeverDB and GearQuestForeverDB.settings
-        chatCheck:SetChecked(settings and settings.hideChat and true or false)
+        chatCheck:SetChecked(not settings or settings.hideChat ~= false)
     end
     local trackerCheck = frame.settingsTrackerCheck
     if trackerCheck then
@@ -17550,6 +17604,11 @@ function GQ.Log:RefreshSettings()
     if unitChance then
         local settings = GearQuestForeverDB and GearQuestForeverDB.settings
         unitChance:SetChecked(not settings or settings.unitGearShowDropChance ~= false)
+    end
+    local playerScoreCheck = frame.settingsPlayerScoreCheck
+    if playerScoreCheck then
+        local settings = GearQuestForeverDB and GearQuestForeverDB.settings
+        playerScoreCheck:SetChecked(settings and settings.hidePlayerGearScore and true or false)
     end
     local unitMinSlider = frame.settingsUnitGearMinDropSlider
     if unitMinSlider and not unitMinSlider._gqQuiet then
@@ -20027,6 +20086,46 @@ function GQ.Log:EnsureItemInfoListener()
     self.itemInfoListener = frame
 end
 
+-- The current level's rank-list row for this link. The item-id index can
+-- miss a custom-spec row the rank list still shows, and the tooltip then
+-- used an older band. The list in front of the player is the rank.
+function GQ.Log:RankListEntryForLink(link)
+    local data = GQ.Data
+    local itemId = link and data and data.ItemLinkToId and data:ItemLinkToId(link)
+    if not itemId then
+        return nil
+    end
+    local sample
+    for _, entry in ipairs(data:GetEntriesByItemId(itemId) or {}) do
+        if entry and entry.slot then
+            sample = entry
+            break
+        end
+    end
+    if not sample then
+        return nil
+    end
+    local slotName, handKind = self:RankListContext(sample)
+    if not slotName then
+        return nil
+    end
+    local list = self:GetSlotRankList(slotName, handKind)
+    local plain
+    for i = 1, #list do
+        local row = list[i]
+        if row and row.itemId == itemId then
+            if row.suffix and row.suffix ~= "" then
+                if data.EntrySuffixMatchesLink and data:EntrySuffixMatchesLink(row, link) then
+                    return row
+                end
+            elseif not plain then
+                plain = row
+            end
+        end
+    end
+    return plain
+end
+
 function GQ.Log:VisibleSlotRank(entry)
     if not entry or not entry.itemId then
         return nil
@@ -20882,33 +20981,22 @@ function GQ.Log:CachedRankListCount(slotName, handKind)
     return #cached
 end
 
--- How many of that (i) list still pass the source filter and the play style.
--- The header shows this over the full count when a filter is hiding rows.
+-- How many hunt rows that slot shows when it is expanded.
+-- Filters, obtained and removed pieces, hide lower ranks, and Hunts per gear
+-- slot all apply, the same lists the expanded heading paints. The header
+-- shows this over the full (i) count when the two differ.
 function GQ.Log:FilteredRankCount(slotName, handKind)
     local weaponList = (slotName == "MainHand" or slotName == "WeaponPair") and self:IsWeaponHandKind(handKind)
     if weaponList then
-        local pool = self:CollectWeaponPool()
-        local count = 0
-        for i = 1, #pool do
-            if self:WeaponShownInHunt(pool[i]) then
-                count = count + 1
-            end
-        end
-        return count
+        local weapons = self:FilteredWeaponEntries()
+        return weapons and #weapons or 0
     end
-    local list = self:GetSlotRankList(slotName, handKind)
-    if not list then
-        return nil
+    if slotName == "SecondaryHand" then
+        local held = self:HeldOffHandEntries()
+        return held and #held or 0
     end
-    local count = 0
-    for i = 1, #list do
-        local entry = list[i]
-        if entry and self:EntrySourceAllowed(entry) and self:EntryMatchesPlayStyle(entry)
-            and self:ArmorPassesFilter(entry, slotName) and self:StatPassesFilter(entry) then
-            count = count + 1
-        end
-    end
-    return count
+    local list = self:GetActiveSlotListEntries(slotName)
+    return list and #list or 0
 end
 
 function GQ.Log:SlotRankListEntries(row)
