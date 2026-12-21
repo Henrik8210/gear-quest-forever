@@ -3,8 +3,11 @@ local L = GQ.L
 
 -- Hovering a player asks that player for their GearQuest Index Score.
 -- The hover never inspects their gear. No reply means no extra line.
--- The local score is the same 0-100 average as the log bar, cached until
--- gear, spec, or level changes, so a mouseover does not rescore the bags.
+-- The local score is the log bar's number. The bar hands it over each time
+-- it paints, and it stays good while the gear, the level, and the spec are
+-- the same. Without a current bar number, one recalculation runs a second
+-- after the request, out of combat, and the waiting requests are answered
+-- from it. A request never scores the gear by itself.
 -- The whisper target is first name and last name. The tooltip line adds the
 -- title in front, as in "General Pvp Og", and whispering that line prints
 -- "No player named '…' is currently playing." in chat.
@@ -15,12 +18,17 @@ local PS = GQ.PlayerScore
 local PREFIX = "GQ_Score"
 local CACHE_SECONDS = 90
 local QUERY_GAP = 8
-local LOCAL_SCORE_GAP = 2
+local RECALC_DELAY = 1
+local MAX_WAITING = 40
 
 local cache = {}
 local askedAt = {}
 local localScore
-local localScoreAt = 0
+local localScoreKey
+local waitingReplies = {}
+local waitingCount = 0
+local recalcQueued
+local recalcAfterCombat
 local watchingName
 local hooked
 
@@ -187,35 +195,6 @@ local function SelfName()
     return ShortName(FullNameFromUnit("player"))
 end
 
-function PS:RefreshLocalScore(force)
-    if GQ.IsPreviewEnabled and GQ:IsPreviewEnabled() then
-        return localScore
-    end
-    if GQ._playerLevelOverride then
-        return localScore
-    end
-    local now = Now()
-    if not force and localScore and (now - localScoreAt) < LOCAL_SCORE_GAP then
-        return localScore
-    end
-    if not (GQ.Data and GQ.Data.GearScoreBarAverage) then
-        return localScore
-    end
-    local ok, avg = pcall(GQ.Data.GearScoreBarAverage, GQ.Data)
-    if not ok or type(avg) ~= "number" then
-        return localScore
-    end
-    local n = math.floor(avg + 0.5)
-    if n < 0 then
-        n = 0
-    elseif n > 100 then
-        n = 100
-    end
-    localScore = n
-    localScoreAt = now
-    return localScore
-end
-
 local function CachedScore(name)
     local key = ShortName(name)
     if not key then
@@ -233,9 +212,9 @@ end
 
 -- The spec the score was computed for. Simulation is left out: the other
 -- player is asking for this character, not the preview.
-local function LocalSpecLabel()
+local function LocalSpecId()
     local specApi = GQ.Spec
-    if not specApi or not specApi.GetSpecLabel or not UnitClass then
+    if not specApi or not UnitClass then
         return nil
     end
     local ok, _, classFile = pcall(UnitClass, "player")
@@ -259,15 +238,114 @@ local function LocalSpecLabel()
     if (not specId or specId == "") and specApi.GetDefaultSpec then
         specId = specApi:GetDefaultSpec(classFile)
     end
-    local label = specId and specApi:GetSpecLabel(specId, classFile)
+    if not specId or specId == "" then
+        return nil, classFile
+    end
+    return specId, classFile
+end
+
+-- english: the name sent to another player, which their GearQuest shows in
+-- its own language. Otherwise the name in this character's language.
+local function LocalSpecLabel(english)
+    local specApi = GQ.Spec
+    if not specApi or not specApi.GetSpecLabel then
+        return nil
+    end
+    local specId, classFile = LocalSpecId()
+    local base = specId and GQ.Custom and GQ.Custom.BaseOf and GQ.Custom:BaseOf(specId, classFile)
+    local label
+    if base and specApi.GetSpecEnglishLabel then
+        local baseName = specApi:GetSpecEnglishLabel(base, classFile)
+        label = baseName and ("Custom-" .. baseName) or nil
+    elseif specId and english and specApi.GetSpecEnglishLabel then
+        label = specApi:GetSpecEnglishLabel(specId, classFile)
+    elseif specId then
+        label = specApi:GetSpecLabel(specId, classFile)
+    end
     if type(label) ~= "string" or label == "" then
         return nil
     end
     label = string.gsub(label, "[|\r\n]", "")
     if #label > 40 then
-        label = string.sub(label, 1, 40)
+        label = string.sub(label, 1, 40):gsub("[\192-\255][\128-\191]*$", "")
     end
     return label
+end
+
+-- The spec as this client shows it. "Custom-Marksmanship" is a custom spec
+-- on that base, and both halves follow the selected language.
+local function SpecText(spec)
+    if type(spec) ~= "string" or spec == "" then
+        return nil
+    end
+    local base = string.match(spec, "^Custom%-(.+)$")
+    if base then
+        return string.format(L["Custom-%s"], L[base] or base)
+    end
+    return L[spec] or spec
+end
+
+local function CanScoreSelf()
+    if GQ.IsPreviewEnabled and GQ:IsPreviewEnabled() then
+        return false
+    end
+    return not GQ._playerLevelOverride
+end
+
+-- The worn links, the level, and the spec the number was made for. A
+-- different key is a stale number.
+local function ScoreKey()
+    local parts = {
+        tostring(LocalSpecId() or ""),
+        tostring(UnitLevel and UnitLevel("player") or 0),
+    }
+    if GetInventoryItemLink then
+        for slot = 1, 19 do
+            parts[#parts + 1] = GetInventoryItemLink("player", slot) or ""
+        end
+    end
+    return table.concat(parts, ";")
+end
+
+local function Clamp(avg)
+    local n = math.floor(avg + 0.5)
+    if n < 0 then
+        return 0
+    elseif n > 100 then
+        return 100
+    end
+    return n
+end
+
+function PS:FreshScore()
+    if localScore and localScoreKey and localScoreKey == ScoreKey() then
+        return localScore
+    end
+    return nil
+end
+
+local function Reply(sender, score)
+    if not (C_ChatInfo and C_ChatInfo.SendAddonMessage) then
+        return
+    end
+    local payload = "S" .. tostring(score)
+    local spec = LocalSpecLabel(true)
+    if spec then
+        payload = payload .. "|" .. spec
+    end
+    pcall(C_ChatInfo.SendAddonMessage, PREFIX, payload, "WHISPER", sender)
+end
+
+local function AnswerWaiting()
+    local score = PS:FreshScore()
+    if not score then
+        return
+    end
+    for sender in pairs(waitingReplies) do
+        Reply(sender, score)
+    end
+    wipe(waitingReplies)
+    waitingCount = 0
 end
 
 local function RememberAsk(target)
@@ -308,10 +386,10 @@ local function Paint(tooltip, score, spec)
         return
     end
     if type(spec) == "string" and spec ~= "" then
-        tooltip:AddLine(string.format(L["GearQuest Index Score: %d (%s)"], score, L[spec] or spec), 0.4, 0.75, 1)
+        tooltip:AddLine(string.format(L["GearQuest Index Score: %d/100 (%s)"], score, SpecText(spec)), 0.4, 0.75, 1)
         return
     end
-    tooltip:AddLine(string.format(L["GearQuest Index Score: %d"], score), 0.4, 0.75, 1)
+    tooltip:AddLine(string.format(L["GearQuest Index Score: %d/100"], score), 0.4, 0.75, 1)
 end
 
 function PS:AddToTooltip(tooltip, data)
@@ -326,7 +404,12 @@ function PS:AddToTooltip(tooltip, data)
     watchingName = name
     local selfKey = SelfName()
     if selfKey and ShortName(name) == selfKey then
-        Paint(tooltip, localScore or self:RefreshLocalScore(), LocalSpecLabel())
+        local own = self:FreshScore()
+        if own then
+            Paint(tooltip, own, LocalSpecLabel())
+        else
+            self:QueueRecalculate()
+        end
         return
     end
     local score, spec = CachedScore(name)
@@ -357,20 +440,327 @@ local function RefreshWatchedTooltip()
     end
 end
 
+local function RefreshIfWatchingSelf()
+    local selfKey = SelfName()
+    if watchingName and selfKey and ShortName(watchingName) == selfKey then
+        RefreshWatchedTooltip()
+    end
+end
+
+-- The bar is the same average, scored for this character at this level.
+function PS:NoteBarScore(avg)
+    if type(avg) ~= "number" or not CanScoreSelf() then
+        return
+    end
+    localScore = Clamp(avg)
+    localScoreKey = ScoreKey()
+    AnswerWaiting()
+    self:UpdateStatsLineIfShown()
+end
+
+function PS:Recalculate()
+    recalcQueued = nil
+    if InCombatLockdown and InCombatLockdown() then
+        recalcAfterCombat = true
+        return
+    end
+    if not CanScoreSelf() then
+        wipe(waitingReplies)
+        waitingCount = 0
+        return
+    end
+    if not self:FreshScore() and GQ.Data and GQ.Data.GearScoreBarAverage then
+        local ok, avg = pcall(GQ.Data.GearScoreBarAverage, GQ.Data)
+        if ok and type(avg) == "number" then
+            localScore = Clamp(avg)
+            localScoreKey = ScoreKey()
+        end
+    end
+    if self:FreshScore() then
+        AnswerWaiting()
+        RefreshIfWatchingSelf()
+        self:UpdateStatsLineIfShown()
+        self:UpdateInspectLineFor(SelfName())
+    end
+end
+
+-- The row above General in the character stats pane. The stats list is
+-- moved down by the row's height, so General and the rest keep their order.
+local STATS_ROW_MIN = 23
+local statsRow
+
+local function StatsRowEnabled()
+    local settings = GearQuestForeverDB and GearQuestForeverDB.settings
+    return not (settings and settings.showGearScoreBar == false)
+end
+
+local function PushStatsList(pane, drop)
+    local box = pane and pane.ScrollBox
+    if not box or pane.gqStatsDrop == drop then
+        return
+    end
+    pane.gqStatsDrop = drop
+    box:ClearAllPoints()
+    box:SetPoint("TOPLEFT", pane, "TOPLEFT", 10, -8 - drop)
+    box:SetPoint("BOTTOMRIGHT", pane, "BOTTOMRIGHT", -30, 30)
+end
+
+local function ScoreColorCode(score)
+    local r, g, b = 1, 1, 1
+    if GQ.Log and GQ.Log.GearScoreFillColor then
+        r, g, b = GQ.Log:GearScoreFillColor(score)
+    end
+    return string.format("|cff%02x%02x%02x", r * 255, g * 255, b * 255)
+end
+
+function PS:EnsureStatsRow()
+    if statsRow then
+        return statsRow
+    end
+    local pane = CharacterStatsPaneScrollBox
+    if not pane or not pane.ScrollBox or not CreateFrame then
+        return nil
+    end
+    local row = CreateFrame("Frame", nil, pane)
+    row:SetHeight(STATS_ROW_MIN)
+    row:SetPoint("TOPLEFT", pane, "TOPLEFT", 10, -8)
+    row:SetPoint("TOPRIGHT", pane, "TOPRIGHT", -30, -8)
+    local bg = row:CreateTexture(nil, "BACKGROUND")
+    if bg.SetAtlas then
+        bg:SetAtlas("UI-Character-Info-Line-Bounce2", true)
+    end
+    bg:SetPoint("CENTER")
+    local text = row:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+    text:SetPoint("LEFT", row, "LEFT", 6, 0)
+    text:SetPoint("RIGHT", row, "RIGHT", -6, 0)
+    text:SetJustifyH("CENTER")
+    text:SetWordWrap(true)
+    row.text = text
+    row:EnableMouse(true)
+    row:SetScript("OnEnter", function(self)
+        if not GameTooltip then
+            return
+        end
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:AddLine(L["GearQuest Score"], 1, 0.82, 0)
+        GameTooltip:AddLine(L["The GearQuest Index Score bar from the log: the average of your worn slots, where 100 is the best piece for your level and spec."], 1, 1, 1, true)
+        GameTooltip:Show()
+    end)
+    row:SetScript("OnLeave", function()
+        if GameTooltip then
+            GameTooltip:Hide()
+        end
+    end)
+    pane:HookScript("OnShow", function()
+        PS:UpdateStatsLine()
+    end)
+    statsRow = row
+    return row
+end
+
+function PS:UpdateStatsLine()
+    local pane = CharacterStatsPaneScrollBox
+    local row = self:EnsureStatsRow()
+    if not row then
+        return
+    end
+    local score = self:FreshScore()
+    if not StatsRowEnabled() or (not score and not CanScoreSelf()) then
+        row:Hide()
+        PushStatsList(pane, 0)
+        return
+    end
+    local value
+    if score then
+        value = ScoreColorCode(score) .. string.format("%d/100", score) .. "|r"
+    else
+        value = "..."
+        if pane:IsVisible() then
+            self:QueueRecalculate()
+        end
+    end
+    local spec = LocalSpecLabel()
+    if spec then
+        row.text:SetText(string.format(L["GearQuest Score: %s (%s)"], value, SpecText(spec)))
+    else
+        row.text:SetText(string.format(L["GearQuest Score: %s"], value))
+    end
+    local height = math.max(STATS_ROW_MIN, math.ceil((row.text:GetStringHeight() or 0) + 8))
+    row:SetHeight(height)
+    row:Show()
+    PushStatsList(pane, height + 2)
+end
+
+function PS:UpdateStatsLineIfShown()
+    local pane = CharacterStatsPaneScrollBox
+    if pane and pane.IsVisible and pane:IsVisible() then
+        self:UpdateStatsLine()
+    end
+end
+
+-- The inspect window has no stats pane. The line sits at the character's
+-- feet, above the weapon slots, and uses the same whispered answer as the
+-- player tooltip. A player without GearQuest gets no line.
+local inspectRow
+local inspectKey
+
+local function FormatScoreLine(score, spec)
+    local value = ScoreColorCode(score) .. string.format("%d/100", score) .. "|r"
+    if type(spec) == "string" and spec ~= "" then
+        return string.format(L["GearQuest Score: %s (%s)"], value, SpecText(spec))
+    end
+    return string.format(L["GearQuest Score: %s"], value)
+end
+
+function PS:EnsureInspectRow()
+    if inspectRow then
+        return inspectRow
+    end
+    local doll = InspectPaperDollFrame
+    local model = InspectModelFrame
+    local slot = InspectSecondaryHandSlot
+    if not doll or not model or not CreateFrame then
+        return nil
+    end
+    local row = CreateFrame("Frame", nil, doll)
+    row:SetFrameLevel((model:GetFrameLevel() or 0) + 20)
+    row:SetSize(model:GetWidth() or 231, 20)
+    if slot then
+        row:SetPoint("BOTTOM", slot, "TOP", 0, 4)
+    else
+        row:SetPoint("BOTTOM", model, "BOTTOM", 0, 52)
+    end
+    local back = row:CreateTexture(nil, "BACKGROUND")
+    back:SetColorTexture(0, 0, 0, 0.55)
+    row.back = back
+    local text = row:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    text:SetPoint("BOTTOM", row, "BOTTOM", 0, 3)
+    text:SetJustifyH("CENTER")
+    row.text = text
+    back:SetPoint("TOPLEFT", text, "TOPLEFT", -8, 3)
+    back:SetPoint("BOTTOMRIGHT", text, "BOTTOMRIGHT", 8, -3)
+    row:Hide()
+    doll:HookScript("OnShow", function()
+        PS:UpdateInspectLine()
+    end)
+    doll:HookScript("OnHide", function()
+        inspectKey = nil
+        row:Hide()
+    end)
+    inspectRow = row
+    return row
+end
+
+function PS:UpdateInspectLine()
+    local row = self:EnsureInspectRow()
+    if not row then
+        return
+    end
+    local frame = InspectFrame
+    local unit = frame and frame.unit
+    if Hidden() or not frame or not frame:IsShown() or type(unit) ~= "string" or IsSecret(unit) then
+        inspectKey = nil
+        row:Hide()
+        return
+    end
+    local name = FullNameFromUnit(unit)
+    local key = ShortName(name)
+    if not key then
+        inspectKey = nil
+        row:Hide()
+        return
+    end
+    inspectKey = key
+    local score, spec
+    if key == SelfName() then
+        score, spec = self:FreshScore(), LocalSpecLabel()
+        if not score then
+            self:QueueRecalculate()
+        end
+    else
+        score, spec = CachedScore(name)
+        if not score then
+            Ask(name)
+        end
+    end
+    if not score then
+        row:Hide()
+        return
+    end
+    self:FitInspectText(row, FormatScoreLine(score, spec))
+    row:Show()
+end
+
+-- A long spec name (Battle Mage (Arcane), a custom spec) first shrinks a
+-- little, then wraps onto a second line above, so it never covers the item
+-- slots beside the model or the weapon slots below.
+local INSPECT_MIN_SCALE = 0.85
+
+function PS:FitInspectText(row, line)
+    local text = row.text
+    local model = InspectModelFrame
+    local maxWidth = ((model and model:GetWidth()) or 231) - 24
+    if text.SetTextScale then
+        text:SetTextScale(1)
+    end
+    text:SetWidth(0)
+    text:SetWordWrap(false)
+    text:SetText(line)
+    local width = text.GetUnboundedStringWidth and text:GetUnboundedStringWidth() or text:GetStringWidth()
+    if width > maxWidth then
+        local scale = math.max(INSPECT_MIN_SCALE, maxWidth / width)
+        if text.SetTextScale then
+            text:SetTextScale(scale)
+        else
+            scale = 1
+        end
+        if width * scale > maxWidth then
+            text:SetWordWrap(true)
+            text:SetWidth(maxWidth)
+        end
+    end
+    row:SetHeight(math.max(20, math.ceil((text:GetStringHeight() or 14) + 6)))
+end
+
+function PS:UpdateInspectLineFor(key)
+    if inspectKey and key == inspectKey then
+        self:UpdateInspectLine()
+    end
+end
+
+-- One recalculation for every request that arrives in that second.
+function PS:QueueRecalculate()
+    if recalcQueued or recalcAfterCombat or not CanScoreSelf() then
+        return
+    end
+    recalcQueued = true
+    if C_Timer and C_Timer.After then
+        C_Timer.After(RECALC_DELAY, function()
+            PS:Recalculate()
+        end)
+    else
+        self:Recalculate()
+    end
+end
+
 function PS:OnAddonMessage(message, sender)
     if type(message) ~= "string" or type(sender) ~= "string" then
         return
     end
     if message == "Q" then
-        local score = self:RefreshLocalScore()
-        if type(score) == "number" and C_ChatInfo and C_ChatInfo.SendAddonMessage then
-            local spec = LocalSpecLabel()
-            local payload = "S" .. tostring(score)
-            if spec then
-                payload = payload .. "|" .. spec
-            end
-            pcall(C_ChatInfo.SendAddonMessage, PREFIX, payload, "WHISPER", sender)
+        if not CanScoreSelf() and not localScore then
+            return
         end
+        local score = self:FreshScore()
+        if score then
+            Reply(sender, score)
+            return
+        end
+        if not waitingReplies[sender] and waitingCount < MAX_WAITING then
+            waitingReplies[sender] = true
+            waitingCount = waitingCount + 1
+        end
+        self:QueueRecalculate()
         return
     end
     local digits, spec = string.match(message, "^S(%d+)|(.+)$")
@@ -397,6 +787,7 @@ function PS:OnAddonMessage(message, sender)
     if watchingName and ShortName(watchingName) == key then
         RefreshWatchedTooltip()
     end
+    self:UpdateInspectLineFor(key)
 end
 
 local function MissingPlayerName(message)
@@ -442,10 +833,19 @@ function PS:Init()
         return pcall(f.RegisterEvent, f, event)
     end
     register(frame, "CHAT_MSG_ADDON")
+    register(frame, "PLAYER_REGEN_ENABLED")
     register(frame, "PLAYER_EQUIPMENT_CHANGED")
-    register(frame, "PLAYER_ENTERING_WORLD")
+    register(frame, "PLAYER_LEVEL_UP")
     register(frame, "PLAYER_SPECIALIZATION_CHANGED")
+    register(frame, "ACTIVE_TALENT_GROUP_CHANGED")
+    register(frame, "ADDON_LOADED")
     frame:SetScript("OnEvent", function(_, event, prefix, message, _, sender)
+        if event == "ADDON_LOADED" then
+            if prefix == "Blizzard_InspectUI" then
+                pcall(PS.EnsureInspectRow, PS)
+            end
+            return
+        end
         if event == "CHAT_MSG_ADDON" then
             if prefix ~= PREFIX then
                 return
@@ -453,13 +853,13 @@ function PS:Init()
             pcall(PS.OnAddonMessage, PS, message, sender)
             return
         end
-        localScore = nil
-        if C_Timer and C_Timer.After then
-            C_Timer.After(0.5, function()
-                PS:RefreshLocalScore(true)
-            end)
-        else
-            PS:RefreshLocalScore(true)
+        if event ~= "PLAYER_REGEN_ENABLED" then
+            pcall(PS.UpdateStatsLineIfShown, PS)
+            return
+        end
+        if recalcAfterCombat then
+            recalcAfterCombat = nil
+            PS:QueueRecalculate()
         end
     end)
     if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall
@@ -474,9 +874,17 @@ function PS:Init()
         end)
         hooked = true
     end
-    if C_Timer and C_Timer.After then
-        C_Timer.After(3, function()
-            PS:RefreshLocalScore(true)
+    pcall(self.EnsureStatsRow, self)
+    if InspectPaperDollFrame then
+        pcall(self.EnsureInspectRow, self)
+    end
+    -- A late reply must not redraw an item tooltip that replaced the player.
+    if GameTooltip and GameTooltip.HookScript then
+        GameTooltip:HookScript("OnTooltipCleared", function()
+            watchingName = nil
+        end)
+        GameTooltip:HookScript("OnHide", function()
+            watchingName = nil
         end)
     end
 end

@@ -13,7 +13,7 @@ if GQ.LoadLocalePack then
     GQ:LoadLocalePack()
 end
 
-GQ.VERSION = "1.5.4"
+GQ.VERSION = "1.5.5"
 GQ.ADDON_NAME = ADDON_NAME
 
 -- General -> Hide chat messages. On until the player unchecks it.

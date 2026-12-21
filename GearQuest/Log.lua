@@ -9595,6 +9595,9 @@ function GQ.Log:UpdateGearScoreBar()
     end
     shell.rows = rows
     shell.score = score
+    if GQ.PlayerScore and GQ.PlayerScore.NoteBarScore then
+        GQ.PlayerScore:NoteBarScore(score)
+    end
     local n, word = self:GearScoreBarWords(score)
     local r, g, b = self:GearScoreFillColor(n)
     local hex = string.format(
@@ -14830,6 +14833,10 @@ function GQ.Log:CreateGearScoreBarSetting(frame, detail, anchor)
         if log and log.UpdateContextStatus then
             log:UpdateContextStatus()
         end
+        local ps = _G.GearQuest and _G.GearQuest.PlayerScore
+        if ps and ps.UpdateStatsLine then
+            ps:UpdateStatsLine()
+        end
     end
 
     local barCheck = GQ.Log.CreateSettingsCheck(detail, "")
@@ -16556,7 +16563,7 @@ function GQ.Log:EnsureSettingsPage(frame)
     creditsBody:SetPoint("TOPLEFT", creditsTitle, "BOTTOMLEFT", 0, -6)
     creditsBody:SetPoint("RIGHT", detail, "RIGHT", -16, 0)
     creditsBody:SetJustifyH("LEFT")
-    creditsBody:SetText("Eao\nMainWon\nStikmyre\nClick\nVaniron\nThrayne\nAlteredigor\nDeadlybrew\nTheWawan\nBart2137\nmoosetraxftw\nkaeldrin\nCookiesShorts\nGoadah\nShengjie")
+    creditsBody:SetText("Eao\nMainWon\nStikmyre\nClick\nVaniron\nThrayne\nAlteredigor\nDeadlybrew\nTheWawan\nBart2137\nmoosetraxftw\nkaeldrin\nCookiesShorts\nGoadah\nShengjie\nDreamer")
     creditsBody:SetTextColor(DETAIL_TEXT_COLOR[1], DETAIL_TEXT_COLOR[2], DETAIL_TEXT_COLOR[3])
     creditsBody:Hide()
     frame.settingsCreditsBody = creditsBody

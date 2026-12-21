@@ -21,55 +21,55 @@ local SPEC_BY_TAB = {
 -- classFile -> spec options (id, label, icon, default for leveling BiS, comingLater)
 GQ.Spec.CLASS_SPECS = GQ.LocaleTable({
     WARRIOR = {
-        { id = "arms", label = L["Arms"], icon = "Interface\\Icons\\Ability_Warrior_SavageBlow", default = true },
-        { id = "fury", label = L["Fury"], icon = "Interface\\Icons\\Ability_Warrior_InnerRage" },
-        { id = "protection", label = L["Protection"], icon = "Interface\\Icons\\Ability_Warrior_DefensiveStance" },
+        { id = "arms", label = L["Arms"], en = "Arms", icon = "Interface\\Icons\\Ability_Warrior_SavageBlow", default = true },
+        { id = "fury", label = L["Fury"], en = "Fury", icon = "Interface\\Icons\\Ability_Warrior_InnerRage" },
+        { id = "protection", label = L["Protection"], en = "Protection", icon = "Interface\\Icons\\Ability_Warrior_DefensiveStance" },
     },
     PALADIN = {
-        { id = "retribution", label = L["Retribution"], icon = "Interface\\Icons\\Spell_Holy_AuraOfLight", default = true },
-        { id = "holy", label = L["Holy"], icon = "Interface\\Icons\\Spell_Holy_HolyBolt" },
-        { id = "protection", label = L["Protection"], icon = "Interface\\Icons\\Spell_Holy_DevotionAura" },
-        { id = "shockadin", label = L["Shockadin"], icon = "Interface\\Icons\\Spell_Holy_HolySmite" },
+        { id = "retribution", label = L["Retribution"], en = "Retribution", icon = "Interface\\Icons\\Spell_Holy_AuraOfLight", default = true },
+        { id = "holy", label = L["Holy"], en = "Holy", icon = "Interface\\Icons\\Spell_Holy_HolyBolt" },
+        { id = "protection", label = L["Protection"], en = "Protection", icon = "Interface\\Icons\\Spell_Holy_DevotionAura" },
+        { id = "shockadin", label = L["Shockadin"], en = "Shockadin", icon = "Interface\\Icons\\Spell_Holy_HolySmite" },
     },
     HUNTER = {
-        { id = "beast_mastery", label = L["Beast Mastery"], icon = "Interface\\Icons\\Ability_Hunter_BeastTaming", default = true },
-        { id = "marksmanship", label = L["Marksmanship"], icon = "Interface\\Icons\\Ability_Hunter_AimedShot" },
-        { id = "survival", label = L["Survival"], icon = "Interface\\Icons\\Ability_Hunter_SwiftStrike" },
+        { id = "beast_mastery", label = L["Beast Mastery"], en = "Beast Mastery", icon = "Interface\\Icons\\Ability_Hunter_BeastTaming", default = true },
+        { id = "marksmanship", label = L["Marksmanship"], en = "Marksmanship", icon = "Interface\\Icons\\Ability_Hunter_AimedShot" },
+        { id = "survival", label = L["Survival"], en = "Survival", icon = "Interface\\Icons\\Ability_Hunter_SwiftStrike" },
     },
     ROGUE = {
-        { id = "combat", label = L["Combat"], icon = "Interface\\Icons\\Ability_BackStab", default = true },
-        { id = "assassination", label = L["Assassination"], icon = "Interface\\Icons\\Ability_Rogue_Eviscerate" },
-        { id = "subtlety", label = L["Subtlety"], icon = "Interface\\Icons\\Ability_Stealth" },
+        { id = "combat", label = L["Combat"], en = "Combat", icon = "Interface\\Icons\\Ability_BackStab", default = true },
+        { id = "assassination", label = L["Assassination"], en = "Assassination", icon = "Interface\\Icons\\Ability_Rogue_Eviscerate" },
+        { id = "subtlety", label = L["Subtlety"], en = "Subtlety", icon = "Interface\\Icons\\Ability_Stealth" },
     },
     PRIEST = {
-        { id = "shadow", label = L["Shadow"], icon = "Interface\\Icons\\Spell_Shadow_ShadowWordPain", default = true },
-        { id = "discipline", label = L["Discipline"], icon = "Interface\\Icons\\Spell_Holy_PowerWordShield" },
-        { id = "holy", label = L["Holy"], icon = "Interface\\Icons\\Spell_Holy_Heal" },
+        { id = "shadow", label = L["Shadow"], en = "Shadow", icon = "Interface\\Icons\\Spell_Shadow_ShadowWordPain", default = true },
+        { id = "discipline", label = L["Discipline"], en = "Discipline", icon = "Interface\\Icons\\Spell_Holy_PowerWordShield" },
+        { id = "holy", label = L["Holy"], en = "Holy", icon = "Interface\\Icons\\Spell_Holy_Heal" },
     },
     SHAMAN = {
-        { id = "elemental", label = L["Elemental"], icon = "Interface\\Icons\\Spell_Nature_Lightning", default = true },
-        { id = "enhancement", label = L["Enhancement"], icon = "Interface\\Icons\\Spell_Nature_LightningShield" },
-        { id = "enhancement_tank", label = L["Enhancement Tank"], icon = "Interface\\Icons\\INV_Shield_06" },
-        { id = "restoration", label = L["Restoration"], icon = "Interface\\Icons\\Spell_Nature_MagicImmunity" },
+        { id = "elemental", label = L["Elemental"], en = "Elemental", icon = "Interface\\Icons\\Spell_Nature_Lightning", default = true },
+        { id = "enhancement", label = L["Enhancement"], en = "Enhancement", icon = "Interface\\Icons\\Spell_Nature_LightningShield" },
+        { id = "enhancement_tank", label = L["Enhancement Tank"], en = "Enhancement Tank", icon = "Interface\\Icons\\INV_Shield_06" },
+        { id = "restoration", label = L["Restoration"], en = "Restoration", icon = "Interface\\Icons\\Spell_Nature_MagicImmunity" },
     },
     MAGE = {
-        { id = "frost", label = L["Frost"], icon = "Interface\\Icons\\Spell_Frost_FrostBolt02", default = true },
-        { id = "arcane", label = L["Arcane"], icon = "Interface\\Icons\\Spell_Holy_ArcaneIntellect" },
-        { id = "fire", label = L["Fire"], icon = "Interface\\Icons\\Spell_Fire_FireBolt02" },
-        { id = "battlemage_frost", label = L["Battle Mage (Frost)"], icon = "Interface\\Icons\\INV_Sword_04" },
-        { id = "battlemage_fire", label = L["Battle Mage (Fire)"], icon = "Interface\\Icons\\INV_Sword_11" },
-        { id = "battlemage_arcane", label = L["Battle Mage (Arcane)"], icon = "Interface\\Icons\\INV_Sword_20" },
+        { id = "frost", label = L["Frost"], en = "Frost", icon = "Interface\\Icons\\Spell_Frost_FrostBolt02", default = true },
+        { id = "arcane", label = L["Arcane"], en = "Arcane", icon = "Interface\\Icons\\Spell_Holy_ArcaneIntellect" },
+        { id = "fire", label = L["Fire"], en = "Fire", icon = "Interface\\Icons\\Spell_Fire_FireBolt02" },
+        { id = "battlemage_frost", label = L["Battle Mage (Frost)"], en = "Battle Mage (Frost)", icon = "Interface\\Icons\\INV_Sword_04" },
+        { id = "battlemage_fire", label = L["Battle Mage (Fire)"], en = "Battle Mage (Fire)", icon = "Interface\\Icons\\INV_Sword_11" },
+        { id = "battlemage_arcane", label = L["Battle Mage (Arcane)"], en = "Battle Mage (Arcane)", icon = "Interface\\Icons\\INV_Sword_20" },
     },
     WARLOCK = {
-        { id = "affliction", label = L["Affliction"], icon = "Interface\\Icons\\Spell_Shadow_DeathCoil", default = true },
-        { id = "demonology", label = L["Demonology"], icon = "Interface\\Icons\\Spell_Shadow_SummonFelHunter" },
-        { id = "destruction", label = L["Destruction"], icon = "Interface\\Icons\\Spell_Shadow_RainOfFire" },
+        { id = "affliction", label = L["Affliction"], en = "Affliction", icon = "Interface\\Icons\\Spell_Shadow_DeathCoil", default = true },
+        { id = "demonology", label = L["Demonology"], en = "Demonology", icon = "Interface\\Icons\\Spell_Shadow_SummonFelHunter" },
+        { id = "destruction", label = L["Destruction"], en = "Destruction", icon = "Interface\\Icons\\Spell_Shadow_RainOfFire" },
     },
     DRUID = {
-        { id = "feral", label = L["Feral (Cat)"], icon = "Interface\\Icons\\Ability_Druid_CatForm", default = true },
-        { id = "bear", label = L["Bear Tank"], icon = "Interface\\Icons\\Ability_Druid_Maul" },
-        { id = "balance", label = L["Balance"], icon = "Interface\\Icons\\Spell_Nature_StarFall" },
-        { id = "restoration", label = L["Restoration"], icon = "Interface\\Icons\\Spell_Nature_HealingTouch" },
+        { id = "feral", label = L["Feral (Cat)"], en = "Feral (Cat)", icon = "Interface\\Icons\\Ability_Druid_CatForm", default = true },
+        { id = "bear", label = L["Bear Tank"], en = "Bear Tank", icon = "Interface\\Icons\\Ability_Druid_Maul" },
+        { id = "balance", label = L["Balance"], en = "Balance", icon = "Interface\\Icons\\Spell_Nature_StarFall" },
+        { id = "restoration", label = L["Restoration"], en = "Restoration", icon = "Interface\\Icons\\Spell_Nature_HealingTouch" },
     },
 })
 
@@ -226,6 +226,21 @@ function GQ.Spec:GetSpecLabel(specId, classFile)
     end
     local custom = GQ.Custom and GQ.Custom.Option and GQ.Custom:Option(classFile, specId)
     return custom and custom.label
+end
+
+-- The English name, the GQ.L key, for text another player's GearQuest shows
+-- in its own language. A custom spec is the name its player wrote.
+function GQ.Spec:GetSpecEnglishLabel(specId, classFile)
+    classFile = classFile or GQ:GetEffectiveClass()
+    local options = self:GetOptions(classFile)
+    if options and specId then
+        for _, opt in ipairs(options) do
+            if opt.id == specId and opt.en then
+                return opt.en
+            end
+        end
+    end
+    return self:GetSpecLabel(specId, classFile)
 end
 
 function GQ.Spec:GetSpecIcon(specId, classFile)

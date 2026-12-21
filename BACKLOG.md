@@ -157,7 +157,7 @@ Lentash (lentash), 17 Dec 2026, #missing-or-wrong-items. She asked again for an 
 
 ## Inspect profile with that player's item ranks
 
-Dreamer, December 2026. Hovering a player who also has GearQuest already shows their GearQuest Index Score. He also asked for a profile tab with that player's item ranks after you inspect them. Similar score addons put that on the inspect window: GearScore and TacoTip print the total under the inspect model, GearScore Forever adds a talents button beside inspect, and Examiner opens its own inspect window with a gear list. Leave this off for now. Later.
+Dreamer, December 2026. Hovering a player who also has GearQuest already shows their GearQuest Index Score. He also asked for a profile tab with that player's item ranks after you inspect them. Similar score addons put that on the inspect window: GearScore and TacoTip print the total under the inspect model, GearScore Forever adds a talents button beside inspect, and Examiner opens its own inspect window with a gear list. Since v1.5.5 the inspect window shows that player's GearQuest Score at the character's feet. The item ranks are still open. Later.
 
 ## Gear and enchant window beside the character panel
 
@@ -195,6 +195,11 @@ Dreamer, 12 and 16 Dec 2026, Discord chat with Weber. While the auction house is
 - World drops and containers: Runed Ring (862), Unearthed Bands (9428), Ribsplitter (12527), Elemental Plate Girdle (18529), Scepter of Interminable Focus (22329).
 
 Each one needs `refresh_forever_tips.py --ids`, a check that the Forever page still names that source, the audit emitted again, and a rescore of the classes that can wear it. The Lord Valthalak pieces need the Valthalak summoning quest checked first. Henrik decides. Later.
+
+## Resolved in v1.5.5
+
+- **Lag spikes in v1.5.4.** Henrik, 21 Dec 2026. Every gear change, loading screen, spec change, and login scored all worn slots for the player hover, and every hover from another player could score them again. The answer is now the score bar's stored number, and one recalculation runs only when it is stale, out of combat.
+- **GearQuest Score in the character and inspect windows.** Dreamer, December 2026. A row above General in the character stats pane, and a line at the character's feet in the inspect window. The player tooltip reads 73/100. The spec is sent in English and shown in each player's language, and a custom spec is Custom-Marksmanship.
 
 ## Resolved in v1.5.4
 

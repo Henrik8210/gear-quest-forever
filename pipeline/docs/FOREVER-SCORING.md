@@ -1151,10 +1151,10 @@ the Fang** (6473) rank 1, score 13.09; **Garb of Florid Feathers** rank 2,
 score 16.34. Fang stays rank 1. Do not change the set
 promotion or the weights to make those two numbers match.
 
-## Player tooltips (v1.5.4)
+## Player tooltips, character pane, and inspect (v1.5.4, v1.5.5)
 
 Hovering another player who runs GearQuest adds one line,
-`GearQuest Index Score: 76 (Beast Mastery)`. The number is that player's
+`GearQuest Index Score: 76/100 (Beast Mastery)`. The number is that player's
 own score bar average (`GQ.Data:GearScoreBarAverage()`), the 0–100 index,
 not a sum of item scores. The spec in parentheses is the spec that player
 is playing, not one they are simulating. A player without GearQuest gets no
@@ -1163,7 +1163,36 @@ over the hidden addon channel (`C_ChatInfo.SendAddonMessage`, prefix
 `GQ_Score`, `WHISPER`), keeps the answer 90 seconds, and asks the same
 player at most every 8 seconds. Nothing is written to chat. The answer is
 `S{score}|{spec}`. The version number is not checked, but a copy older than
-v1.5.4 does not answer.
+v1.5.4 does not answer. The spec is sent as the English name, the `GQ.L` key
+(`GQ.Spec:GetSpecEnglishLabel`, the `en` field on each spec option), and the
+receiver shows it in its own language, or English without a language pack. A
+custom spec is sent as `Custom-` and the English base name
+(`Custom-Marksmanship`), never the name its player wrote, and the receiver
+shows both halves in its language (`L["Custom-%s"]`, German
+`Eigene-Treffsicherheit`). The player's own row, hover, and inspect use the
+same form. A v1.5.4 sender still sends
+the name in its own language, and that name is shown as it arrives.
+
+The answer is the number the score bar last painted (`NoteBarScore`, called
+from `UpdateGearScoreBar`). It is good while the worn item links, the level,
+and the spec are the ones it was painted for. A request never scores the gear
+on its own frame. When the bar has not painted this session, or the gear,
+level, or spec changed since, one recalculation runs a second later, out of
+combat, and every request that arrived in that second is answered from it.
+Equipping gear, a ding, or a zone change does not recalculate. Simulation
+never hands over a number, and a simulated level does not answer.
+
+The character stats pane shows the same number on a row above General,
+`GearQuest Score: 78/100 (Beast Mastery)`, the number in the bar's color.
+The row sits in `CharacterStatsPaneScrollBox`, and the stats list
+(`ScrollBox`) is moved down by the row's height. It reads the stored bar
+number. When that is stale and the pane is open, it shows `...` and the same
+one recalculation fills it. General settings, GearQuest score bar off hides
+the row. The Camelot inspect window has no stats pane. Its line sits at the
+character's feet, centered above the weapon slots, on a dark strip, in the
+same words and colors. It asks over the same whisper as the player tooltip
+and shares that 90-second answer, so a player without GearQuest gets no
+line. Hide GearQuest score on player tooltips hides it too.
 
 The whisper target is the first name and the last name with a space
 (`GetUnitName(unit, true)`, then `UnitName` first and last). In Forever the
