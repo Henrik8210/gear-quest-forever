@@ -45,6 +45,12 @@ LOCKED_SOURCE = {
     if (row.get("lock") or {}).get("sourceType")
 }
 LORE=json.load(open(G+"lore.json", encoding="utf-8"))
+# A quest reward a vendor sells again. Finishing the quest does not close it.
+_DUNGEON_SET = json.load(open(G+"dungeon_set_vendors.json", encoding="utf-8"))
+REBUY = {int(i) for i in _DUNGEON_SET.get("items") or []}
+REBUY_LUA = "rebuy={" + ",".join(
+    '{"%s","%s","%s"}' % (v["name"], v["zone"], v["side"]) for v in _DUNGEON_SET.get("vendors") or []
+) + "}"
 
 # Embrace of the Viper. The drop line stays on the source. The rest is the
 # package result for this class: when 4 pieces are the hunt, when 5 are,
@@ -277,8 +283,9 @@ def lua(v):
     return '"'+s+'"'
 
 # Same key as score.hunt_name_key. A dungeon-set quest piece and its Forever
-# spec copy share a name. When the stats differ, both ship (Beastmaster's Cap
-# 22013 and 226887). Identical stats still collapse (the belt).
+# spec copy share a name. When the stats differ, both ship. Identical stats
+# still collapse. The classic copies (Beastmaster's Cap 22013) are locked out
+# in forever_absent.json since 22 December 2026, so only Forever copies meet.
 DUNGEON_SET_QUESTS = {
     "An Earnest Proposition",
     "Just Compensation",
@@ -340,6 +347,7 @@ def build_facts(used):
             if val: kv.append(f'{k}={lua(val)}')
         if s.get("seasonal"): kv.append("seasonal=true")
         if s.get("zoneOpen"): kv.append("zoneOpen=true")
+        if int(iid) in REBUY: kv.append(REBUY_LUA)
         skills = it.get("reqSkills") or []
         if skills:
             kv.append("reqSkills={" + ",".join(

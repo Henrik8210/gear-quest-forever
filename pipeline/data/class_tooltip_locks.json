@@ -4130,7 +4130,9 @@
     "PALADIN"
   ],
   "272393": [
-    "MAGE"
+    "MAGE",
+    "PRIEST",
+    "WARLOCK"
   ],
   "272394": [
     "PRIEST"
@@ -6173,5 +6175,44 @@
   ],
   "281628": [
     "PALADIN"
+  ],
+  "6968": [
+    "WARRIOR"
+  ],
+  "6970": [
+    "WARRIOR"
+  ],
+  "6982": [
+    "WARRIOR"
+  ],
+  "6983": [
+    "WARRIOR"
+  ],
+  "7117": [
+    "WARRIOR"
+  ],
+  "7120": [
+    "WARRIOR"
+  ],
+  "7328": [
+    "WARRIOR"
+  ],
+  "12752": [
+    "DRUID",
+    "MAGE",
+    "PRIEST",
+    "SHAMAN",
+    "WARLOCK"
+  ],
+  "15105": [
+    "WARLOCK"
+  ],
+  "20133": [
+    "SHAMAN"
+  ],
+  "22303": [
+    "MAGE",
+    "PRIEST",
+    "WARLOCK"
   ]
 }

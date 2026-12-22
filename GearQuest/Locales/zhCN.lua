@@ -79,6 +79,7 @@ L["City of Dalaran has an attunement. Start with Key to the City from Magus Word
 L["City of Dalaran has an attunement. Pick up An Alarming Request from Emissary Jacques at the Southshore Town Hall in Hillsbrad Foothills. The Alliance entrance is in front of the city in Alterac Mountains. Image of Archmage Modera teleports you in, and the dungeon pipe is inside at Cantrips & Crows. The outside sewer on the northwest shore is the Horde entrance."] = "达拉然城需要进入资格。在希尔斯布莱德丘陵南海镇市政厅从使者雅克处接取 An Alarming Request。联盟入口位于奥特兰克山脉中的城市前方。大法师莫德拉的影像会把你传送进去，地下城管道在 Cantrips & Crows 内。西北岸的外部下水道是部落入口。"
 L["No prequests. You can pick this quest up without finishing another quest first."] = "没有前置任务。无需先完成其他任务即可接取此任务。"
 L["No longer obtainable, you completed this quest already!"] = "已经无法获得，你已经完成了这个任务！"
+L["You completed this quest. %s in %s sells it again."] = "你已经完成了这个任务。%s（%s）会再次出售它。"
 L["Part of a quest chain."] = "任务线的一部分。"
 L["%d quests until you get this."] = "还需 %d 个任务才能获得。"
 L["Coordinates: %s %.1f, %.1f"] = "坐标：%s %.1f, %.1f"

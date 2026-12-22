@@ -61,7 +61,12 @@ jobs:
       - name: Code rules
         run: python scripts/ci/check_rules.py
 
+      # Also fails when a language file lost a key that the base commit had.
       - name: Translations
+        env:
+          GITHUB_BASE_REF: ${{ github.base_ref }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_EVENT_BEFORE: ${{ github.event.before }}
         run: python scripts/ci/check_locales.py
 
       # Ranks, factions, and the Classes: lock. A one-class line ends at a
@@ -71,6 +76,9 @@ jobs:
 
       - name: Ranking export matches the addon
         run: python scripts/ci/check_export_json.py
+
+      - name: Item stats match the addon
+        run: python pipeline/scripts/emit_item_stats.py --check
 
       - name: Scoring vs tooltip weights
         run: python scripts/ci/check_scoring_weights_parity.py

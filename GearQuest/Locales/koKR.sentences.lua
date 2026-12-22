@@ -73,6 +73,7 @@ for k, v in pairs({
     ["Fished up."] = "낚시로 획득.",
     ["Ultra-rare, with no confirmed pool."] = "극히 희귀하며, 확인된 전리품 목록이 없습니다.",
     ["Found inside another item."] = "다른 아이템 안에서 획득.",
+    ["Found inside Hakkari Urn."] = "학카르의 단지 안에서 획득.",
     ["Indexed from Wowhead Forever."] = "Wowhead Forever에서 가져옴.",
     ["Source not listed yet."] = "출처가 아직 없습니다.",
     ["Druid idol: shapeshifting costs 40 less mana."] = "드루이드 우상: 변신에 드는 마나가 40 감소합니다.",

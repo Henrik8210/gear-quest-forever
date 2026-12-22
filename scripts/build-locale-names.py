@@ -165,6 +165,84 @@ def lua_string(text: str) -> str:
     return '"' + text.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n") + '"'
 
 
+LUA_ENTRY = re.compile(r'^\s*\[((?:"(?:[^"\\]|\\.)*")|(?:\d+))\]\s*=\s*("(?:[^"\\]|\\.)*"),?\s*$')
+
+
+def lua_value(literal: str):
+    """The text of a Lua string literal written by lua_string, or None."""
+    if not (literal.startswith('"') and literal.endswith('"')):
+        return None
+    body = literal[1:-1]
+    out, i = [], 0
+    while i < len(body):
+        c = body[i]
+        if c == "\\" and i + 1 < len(body):
+            nxt = body[i + 1]
+            out.append({"n": "\n", "\\": "\\", '"': '"'}.get(nxt, "\\" + nxt))
+            i += 2
+            continue
+        out.append(c)
+        i += 1
+    return "".join(out)
+
+
+def existing_tables(path: Path) -> dict[str, dict]:
+    """Every keyed table in a language file already on disk, by its header line.
+
+    A rebuild used to write only what it generated, and about 1,100 names per
+    language and the whole GQ.LocaleQuestTitle table were lost that way.
+    """
+    tables: dict[str, dict] = {}
+    if not path.exists():
+        return tables
+    current = None
+    lines = path.read_text(encoding="utf-8-sig").splitlines()
+    for index, line in enumerate(lines):
+        header = None
+        if line.startswith("for k, v in pairs({"):
+            header = "pairs"
+        elif re.match(r"^(GQ\.\w+|local \w+) = \{$", line):
+            header = line
+        if header:
+            # The pairs block is named by the `do names.item[k] = v end` line after it.
+            if header == "pairs":
+                header = "pairs:" + str(len(tables))
+            else:
+                header = header[:-len(" = {")]
+            current = tables.setdefault(header, {})
+            if header.startswith("pairs:"):
+                for later in lines[index + 1:]:
+                    end = re.match(r"^}\) do (.+)\[k\] = v end$", later)
+                    if end:
+                        tables[end.group(1)] = tables.pop(header)
+                        current = tables[end.group(1)]
+                        break
+                    if LUA_ENTRY.match(later):
+                        m = LUA_ENTRY.match(later)
+                        key = lua_value(m.group(1)) if m.group(1).startswith('"') else int(m.group(1))
+                        current[key] = lua_value(m.group(2))
+            continue
+        if current is None:
+            continue
+        if line == "}":
+            current = None
+            continue
+        m = LUA_ENTRY.match(line)
+        if m and not header:
+            key = lua_value(m.group(1)) if m.group(1).startswith('"') else int(m.group(1))
+            current[key] = lua_value(m.group(2))
+    return tables
+
+
+def keep_existing(generated: dict, existing: dict, prefer_generated: bool) -> dict:
+    """Keys already in the file stay. An existing translation wins unless asked."""
+    merged = dict(generated)
+    for key, value in existing.items():
+        if key not in merged or not prefer_generated:
+            merged[key] = value
+    return merged
+
+
 def main() -> None:
     toc = sys.argv[1]
     locale = sys.argv[2] if len(sys.argv) > 2 else "frFR"
@@ -186,6 +264,11 @@ def main() -> None:
             enchants[name] = re.sub(r"^Formule\s*:\s*", "", formula)
     out["enchant"] = enchants
 
+    target = ADDON / "Locales" / f"{locale}.names.lua"
+    prefer_generated = "--prefer-generated" in sys.argv
+    existing = existing_tables(target)
+    for kind in out:
+        out[kind] = keep_existing(out[kind], existing.get(f"names.{kind}", {}), prefer_generated)
     lines = [
         "local _, GQ = ...",
         "",
@@ -203,7 +286,12 @@ def main() -> None:
         for en in sorted(table):
             lines.append(f"    [{lua_string(en)}] = {lua_string(table[en])},")
         lines.append(f"}}) do names.{kind}[k] = v end")
-    target = ADDON / "Locales" / f"{locale}.names.lua"
+        # Quest titles by id are added by hand from the Wowhead tooltip. Keep them.
+        if kind == "quest" and existing.get("GQ.LocaleQuestTitle"):
+            lines.append("GQ.LocaleQuestTitle = {")
+            for quest_id in sorted(existing["GQ.LocaleQuestTitle"]):
+                lines.append(f"    [{quest_id}] = {lua_string(existing['GQ.LocaleQuestTitle'][quest_id])},")
+            lines.append("}")
     target.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(target, {k: len(v) for k, v in out.items()})
 

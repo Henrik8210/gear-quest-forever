@@ -73,6 +73,7 @@ for k, v in pairs({
     ["Fished up."] = "Вылавливается.",
     ["Ultra-rare, with no confirmed pool."] = "Крайне редкий, без подтвержденной таблицы добычи.",
     ["Found inside another item."] = "Находится внутри другого предмета.",
+    ["Found inside Hakkari Urn."] = "Находится внутри урны Хаккари.",
     ["Indexed from Wowhead Forever."] = "Взято с Wowhead Forever.",
     ["Source not listed yet."] = "Источник пока не указан.",
     ["Druid idol: shapeshifting costs 40 less mana."] = "Идол друида: смена облика стоит на 40 ед. маны меньше.",

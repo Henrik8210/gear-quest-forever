@@ -51,6 +51,11 @@ DUNGEON_SET_60 = {
     22099, 22100, 22101, 22102, 22106, 22107, 22108, 22109, 22110, 22111,
     22112, 22113,
 }
+# The Forever copies Deliana and Mokvar sell are the same four quests.
+_DUNGEON_SET_FILE = os.path.join(DATA, "dungeon_set_vendors.json")
+if os.path.exists(_DUNGEON_SET_FILE):
+    with open(_DUNGEON_SET_FILE, encoding="utf-8") as _handle:
+        DUNGEON_SET_60 |= {int(i) for i in json.load(_handle).get("items") or []}
 JSON_BLOCK = re.compile(r"<json><!\[CDATA\[(.*?)\]\]></json>", re.S)
 QUEST_REQ = re.compile(r"Requires level (\d+)", re.I)
 

@@ -62,6 +62,26 @@ Thrayne thinks Thrash Blade is the best Protection warrior weapon until 60. Its 
 
 PUG asked for this in December 2026. It is not clear whether that means five hunts per slot (Hunts per gear slot already goes from 3 to 10) or only the five slots with the biggest upgrades. Ask before building it.
 
+## Hammer of the Fallen Thane is paladin only
+
+mr_butterbear, 19 Dec 2026, #missing-or-wrong-items. The hunt sent a level 54 player to A Thane's Gratitude, which only a paladin can take. The hammer (227935) is still on the priest, druid, and shaman lists in v1.5.6, up to rank 2 for a Shadow priest at 54. The tooltip has no `Classes:` line, so the lock has to come from the quest. Read the quest page, lock the class, log it, and score priest, druid, and shaman again. Then check the other class quests the same way. Weber promised a fix in an upcoming version. Next.
+
+## Tooltip rank leftovers
+
+22 Dec 2026, found while checking v1.5.6. Two small faults that are older than v1.5.6. A random-suffix item on the Lookup page can say Last ranked at level N while another roll of it is on the current list. A few pieces that are not on the list still show Rank #N. Next.
+
+## Survival hunter starts on Two-hand
+
+chump (okchump), 19 Dec 2026, #hunter. Survival hunters dual wield, and the Weapons filter starts on Two-hand for every hunter spec. The missing off-hand weapons are fixed in v1.5.6. The starting check is not changed. Ask the hunter channel first. Later.
+
+## Play style for tier sets
+
+Determined Bun (bunmun), 22 Dec 2026, #bug-report. A setting that puts tier sets first as the end goal. Weber liked it as a play style or a filter that shows only tier gear. Later.
+
+## Stamina for healers in raids
+
+SuiBee (thesuibee_), 22 Dec 2026, #priest. A green with no stamina should not be a top piece for a raiding healer. Weber will consider the level-60 weights. It needs an accepted number on the sheet before anything changes. Later.
+
 ## Unscored Forever stat lines
 
 Some Forever tooltip lines are stored as `unscored:` flags and have no weight, so an item that carries one ranks without it. Henrik chose to leave them out in December 2026, during the spell piercing pass, and pick them up later:
@@ -71,6 +91,10 @@ Some Forever tooltip lines are stored as `unscored:` flags and have no weight, s
 - Spell damage against a creature type, such as `Increases damage done to Undead by magical spells and effects by up to N` (rating ids 133 to 139). Attack power against a creature type is already scored at a third of attack power (`apVs`). This would be the caster half of that.
 
 Each one is a new key in `weights.json`, a row on every class tab of the sheet, a pattern in `parse_tooltip` and in `ParseTooltipStatLine`, a label in every locale, and a rescore. The table in `docs/DATA_RULES.md` ("Forever tooltip lines and the stat they become") lists them as unscored until then.
+
+## Store weapon skill and on-hit or on-use effects
+
+Henrik, 22 Dec 2026. Before those lines can be scored, the stored item needs a place for them. Today a weapon-skill line such as `Increased Two-Handed Maces +1` stays only as effect text. Taran Icebreaker (2915) is that case: the stored stats are 14 stamina, and the +1 is not a stored key. A chance-on-hit line is kept on `procs`, and a Use line is kept on `effects`, but neither is a stored fact the way stamina or hit is. The later job is a stored form for weapon skill, chance on hit, and Use, so a weight or a proc rule can read the same fact the tooltip shows. Scoring stays as it is until that storage exists. Later.
 
 ## Tooltip specs the player chooses
 
@@ -195,6 +219,18 @@ Dreamer, 12 and 16 Dec 2026, Discord chat with Weber. While the auction house is
 - World drops and containers: Runed Ring (862), Unearthed Bands (9428), Ribsplitter (12527), Elemental Plate Girdle (18529), Scepter of Interminable Focus (22329).
 
 Each one needs `refresh_forever_tips.py --ids`, a check that the Forever page still names that source, the audit emitted again, and a rescore of the classes that can wear it. The Lord Valthalak pieces need the Valthalak summoning quest checked first. Henrik decides. Later.
+
+## Resolved in v1.5.6
+
+- **Missing raid loot and changed tooltips.** SuiBee (thesuibee_), 22 Dec 2026, #priest. 71 Hyjal Summit and Barrow Deeps boss drops were missing. 70 are hunts. Bark of the Scale has only nature resistance and stays off. Every hunt was compared with its live dataEnv 16 tooltip, and all nine classes were scored again.
+- **Rank and score disagree in Lookup.** Determined Bun (bunmun), 22 Dec 2026, #bug-report. The Lookup hover took the item's best row from any spec or level. `GQ.Data:ScoreLineEntry` now finds the row for the spec, level, and faction on screen first. Two small leftovers are under Tooltip rank leftovers, above.
+- **Tier 0.5 listed twice.** Hannah (hannah_gbs), 22 Dec 2026, #bug-report. The 72 Classic copies are in `forever_absent.json`. The Forever copies stay.
+- **Tier 0.5 marked No longer obtainable.** Robn (robngg), 9 Dec 2026, #bug-report. Deliana and Mokvar sell the pieces again, so a finished quest no longer closes the hunt. A quest reward that does not bind on pickup stays open too.
+- **Green Tinted Goggles missing at 15.** Keeria (keeria_11637), 22 Dec 2026, #priest. An Engineering piece with no required level starts where its skill can be reached.
+- **No off-hand weapons for a Survival hunter.** chump (okchump), 19 Dec 2026, #hunter. The off hand keeps ten of the 30 weapon places. v1.5.5 had none at 38-39 (Horde), 46-47, and 55-59.
+- **Survival strength.** Henrik, 22 Dec 2026. 0.2 instead of 0.7, on the sheet, the spec tooltip, and the scorer.
+- **Custom spec spinner never closes.** Henrik, 22 Dec 2026, in game. A cancelled or replaced arrow rebuild dropped its callback, so the refresh waited forever. The callbacks now pass to the next rebuild or run on the next frame.
+- **Custom specs and stat boxes on v1.5.0 stats.** `Data.ItemStats.generated.lua` is written after every rescore, and CI checks it.
 
 ## Resolved in v1.5.5
 

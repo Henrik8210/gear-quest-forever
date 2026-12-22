@@ -145,6 +145,14 @@ RELEASE_WIRING = [
     ("GearQuest/Data.lua", "function GQ.Data:OffLevelRankPhrase(", "Last ranked at level %d"),
     ("GearQuest/Data.lua", "function GQ.Data:GearScoreTooltipLine(", "CurrentLevelLinkScore"),
     ("GearQuest/Data.lua", "function GQ.Data:EquippedPipelineScore(", "ShownPipelineScore"),
+    # A Lookup row is the item's best rank in any spec or band. The score line
+    # prints this spec's row at this level, so Lookup and the item hook agree.
+    ("GearQuest/Data.lua", "function GQ.Data:GearScoreTooltipLine(", "ScoreLineEntry"),
+    ("GearQuest/Data.lua", "function GQ.Data:ScoreLineEntry(", "GetSlotRankList"),
+    # Deliana and Mokvar sell tier 0.5 again, and a reward that does not bind on
+    # pickup can be bought from a player, so a completed quest does not close it.
+    ("GearQuest/Log.lua", "function GQ.Log:QuestRewardMissed(", "QuestRewardStillOffered"),
+    ("GearQuest/Data.lua", "function GQ.Data:QuestRewardStillOffered(", "RebuyVendors"),
     # The player hover asks with the character name from the GUID. The tooltip
     # line includes the rank or the title, and that whisper prints a missing
     # player line in chat.

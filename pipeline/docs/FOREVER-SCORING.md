@@ -29,7 +29,9 @@ source says Bottle of Disease in Ashenvale. Ring of the Eternal Flame
 (21836) and Gloves of the Immortal (21888) drop from Vekniss Soldier in
 the Temple of Ahn'Qiraj and stay out. Ritssyn's Wand of Bad Mojo is
 Stratholme and stays. Stillwind String (254679) is a datamined placeholder,
-quality 0, with no source. It is a test item and stays out. Atiesh stays out until
+quality 0, with no source. It is a test item and stays out. Gilded Blademaster's
+Greatsword (287648) is a test item, item level 1, with no source, and stays out.
+Atiesh stays out until
 Naxxramas is open. The Perfect Poison starts in
 Silithus and needs Kurinnaxx and High Priest Venoxis. Fahrad's Reloading Repeater (22347) and the other five rewards stay
 out. The pickup zone is not the gate. Core Marksman Rifle (18282) was
@@ -267,6 +269,7 @@ Rows added on 10 to 16 Dec 2026 (v1.5.0):
 - **Ebon Scimitar of Magic** (8196), **Greater Scythe of the Sorcerer** (15234), **Murphstar of the Sorcerer** (1207). sevence (Adam G). **Duskwoven Gloves of Shadow Wrath** (10062). clovie_owo. Those suffixes exist only in Forever, and neither Wowhead Classic nor Wowhead Forever lists them. Each row is the roll on the player's in-game tooltip, with no published chance. Do not invent another Forever suffix row without a player's tooltip.
 - **Moonmist Mask** (278929). Lentash. The client shows 19 intellect, 27 spirit, 29 healing, and 10 damage. Wowhead says 27, 19, and 28. Pinned in `client_item_overrides.json`, not in the revision log.
 - **Beastmaster's** and the other dungeon set 2 families. Claw. The classic copies (Beastmaster's Cap 22013, Mantle 22016, Pants 22017) and the Forever spec copies share names. For a set piece rewarded by An Earnest Proposition, Just Compensation, Anthion's Parting Words, or Saving the Best for Last, the one-name-per-slot key is the name plus the stats (`pick_name_key` in `payload.py`, `hunt_name_key` in `score.py`). Different stats ship both copies. Identical stats still collapse to one (the belt). The two keys must stay the same, or the scorer ranks a piece the catalog then drops. The check after a fix like this reads the emitted catalogs, not the scorer output.
+- **Deathmist Bracers** (22071) and the other 71 classic dungeon set 2 copies. hannah_gbs, 22 December 2026. The Forever quests reward only the Forever copies (226907 for the bracers), with the Forever set bonuses, and Deliana and Mokvar sell those copies and no classic id. The classic ids are locked in `forever_absent.json`. `pipeline/data/dungeon_set_vendors.json` lists the 144 Forever copies, the two sellers, and the classic-to-Forever map. Robn (robngg) reported on 9 December that a completed quest marked those hunts No longer obtainable while the vendor still sells them. A reward on that list, or one that does not bind on pickup, keeps its hunt after the quest is done.
 
 The (i) list keeps each random-enchant roll. Two greens of one item share
 an entry id, so the list used to keep the first roll and drop the one the
@@ -531,15 +534,17 @@ above, with Beast Mastery and Marksmanship melee `dpsWeight` still **0.05**):
   through about 24. **Armor of the Fang is not on the list.** The chest has
   no agility, and Dream Venom is priced at `dpsWeight` 0.05, so the stun is
   almost nothing. Do not force the chest back unless asked.
-- Survival: the chest is rank 1 only at 18–21. At 22 it falls off
-  (**Brawler's Leather Tunic**, 252508, takes the slot). The other four
-  pieces carry the set.
+- Survival: the chest is rank 1 at 18 for both factions. Horde keeps it
+  at rank 1 at 19. Alliance drops it at 19. From 20 the chest is off both
+  lists. The other four pieces can still carry the set.
 - Combat, Assassination, Subtlety: the package still covers the early
   leather slots. Once it stops, **Blackened Defias Belt** (10402) enters
   the top 3 from 17 and is rank 1 from 22. That is the Fang chest getting
   worse, not a Defias stat change.
-- Enhancement: the Fang chest is rank 1 through 24. At 26 it leaves
-  (since the 17 Nov 2026 retune to agility 0.65, intellect 0.75).
+- Enhancement: the Fang chest is rank 1 through 25 for Horde and through
+  22 for Alliance. Horde loses it at 26. Alliance drops it past rank 20
+  at 23 and off the list at 24. Defender's Leather Pants require 25 on
+  the client, so they are not the Alliance legs at 22.
 - Feral: the chest is rank 1 at 18 for both factions. At 20 the v1.3.9
   percent weights drop the set share. Horde chest rank 1 is **Brawler's
   Leather Armor** (252490). **Armor of the Fang** is under a quarter of that
@@ -2954,3 +2959,15 @@ A simulated character passes `CanPlayerEquip` after the required level.
 Weapon skill and `IsEquippableItem` describe whoever is logged in, so a
 level 2 would otherwise hide a level 15 hunt. The required level is still
 enforced.
+
+## 22 Dec 2026
+
+- **Engineering pieces with no Requires Level.** Keeria wore Green Tinted Goggles (4385) on a level 15 priest while the list showed Flying Tiger Goggles at rank 1. The goggles have no `Requires Level`, only `Requires Engineering (150)`, and the scorer had guessed level 25 from the item level. `eff_req` now starts such a piece at the level its Engineering skill can be reached: 75 at level 1, 150 at 10, 225 at 20, 300 at 35 (Wowhead's Forever Engineering guide, 26 Nov 2026). The skill comes from that line on the stored tooltip. A stated `Requires Level` wins. Goblin Mining Helmet, Goblin Construction Helmet, and Gnomish Goggles bind on pickup and need the specialization, which starts at 30. Gnomish Mind Control Cap has the skill stored and no such line, so it keeps the old rule. Eighteen pieces move. At 15 a priest sees Shadow Goggles, Green Tinted Goggles, Flying Tiger Goggles, and a combat rogue sees Green Tinted Goggles first. At 20 Spellpower Goggles Xtreme is rank 1 for priests and frost mages.
+- **Two tooltip lines the parser missed.** Legwraps of Gathering Flame (278970) say the healing and damage are doubled after 5 seconds without moving. The `for 5 sec` made the parser treat the line as a proc, so the piece stored no healing. The parser now drops that condition sentence and stores the always-on 44 healing and 15 damage. Snowrunners (278656) say `Increases damage and healing done by up to 21 for all magical spells and effects`, a wording with no pattern. It now stores 21 and 21. Across 11,808 cached tooltips only these two items changed.
+- **The damage half is `damageDone`.** The parser stored the Y in `healing done by up to X and damage done by up to Y for all magical spells` as `sp_from_heal`, which only healers score. The scorer then read the piece as healing only and kept it off every damage caster's list. It is `damageDone` now, the same as Staff of Westfall. Four items used it: Legwraps of Gathering Flame (44 and 15), Moonwoven Leggings (278203, 22 and 7), Dawnbloom Bracers (278545, 18 and 6), and Black Horn Necklace (279863, 11 and 4).
+- **A band starts where an unstated piece can be worn.** The addon hides a piece below its stored required level. A piece with none stored has only the band start, so `collapse` ends the band before it. Gnomish Harm Prevention Belt (10721) is worn from 20 and was listed from 18 for Horde Enhancement.
+- **Two generated files a rescore does not write.** `Data.ItemStats.generated.lua` (custom specs, the stat filter) was last written for v1.5.0: 118 listed items had no row and 600 rows were old. Run `emit_item_stats.py` after every rescore. CI runs it with `--check`. `Data.ForeverAudit.generated.lua` (the stored tooltip) was from 18 December. Run `emit_forever_audit.py` after a tooltip refresh. CI cannot check that one, because the tooltip cache is not in git.
+- **Off-hand places.** Main hand and off hand share 30 weapon places. The block that adds a weapon new at this level filled them with main-hand weapons, and hunters lost off-hand weapons: Marksmanship Horde had none at 35 and 47. The off hand now keeps ten of the 30. `check_gear.py` fails when a hunter off-hand band from level 20 lists fewer than ten.
+- **The score line reads the spec on screen (v1.5.6).** The Lookup hover passed the item's lowest-numbered row from any spec and any level, and `GearScoreTooltipLine` put that row's score on the current spec's 0-100 span. Determined Bun saw rank #2 with a red -10 against his rank #6 (Burial Shawl, custom Arcane, 56). `GQ.Data:ScoreLineEntry` runs first in `GearScoreTooltipLine`: the current rank list, then this spec's row at this level, then its nearest band. `check_rules.py` fails when that call is gone. It changes no stored score.
+- **A cancelled arrow rebuild calls back (v1.5.6).** `RebuildCacheAsync` keeps its callbacks, so a replaced rebuild hands them to the next one, and a cleared cache releases them on the next frame. Without that `RefreshUI` stayed queued and the custom spec spinner never closed. `tests/addon/test_refresh_queue.py` covers it.
+- **Language files.** `build-locale-names.py` and `build-locale-db2.py` keep every key already in the file, including `GQ.LocaleQuestTitle`, and an existing translation wins over a generated one. `check_locales.py` fails when a key in the committed file is gone.

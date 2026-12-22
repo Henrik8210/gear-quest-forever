@@ -88,7 +88,8 @@ SOURCE_TYPES = {
 }
 TEST_ITEMS = {280304: "Invisible Dagger", 24358: "QATest +1000 Spell Dmg Ring",
               19503: "2200 Test sword", 19504: "2200 Test sword",
-              254679: "Stillwind String"}
+              254679: "Stillwind String",
+              287648: "Gilded Blademaster's Greatsword"}
 # Rune Broker relics stay out of every hunt list.
 RUNE_BROKER = {
     205420, 208849, 208851, 211472,
@@ -355,6 +356,7 @@ def check_tooltips(cat: Catalog, fail, warn) -> None:
 
 
 MIN_MAIN_HAND_WEAPONS = 10
+MIN_OFF_HAND_WEAPONS = 10
 
 
 def check_weapon_depth(cat: Catalog, fail) -> None:
@@ -372,6 +374,17 @@ def check_weapon_depth(cat: Catalog, fail) -> None:
             if n < MIN_MAIN_HAND_WEAPONS:
                 fail(f"{cls} {spec} {faction} MainHand {lo}-{hi}: {n} weapons, expected at least "
                      f"{MIN_MAIN_HAND_WEAPONS}. A shield or a held item may be taking weapon places")
+    # Main hand and off hand share 30 places, and the off hand keeps ten of
+    # them. Without that reserve, two-handers filled the 30 and a hunter had
+    # no off-hand weapon at some levels (Marksmanship Horde 35 and 47).
+    counts = defaultdict(int)
+    for item, slot, lo, hi, rank, spec, faction, *_ in cat.rows["Hunter"]:
+        if slot == "SecondaryHand" and lo >= 20:
+            counts[(spec, faction, lo, hi)] += 1
+    for (spec, faction, lo, hi), n in sorted(counts.items()):
+        if n < MIN_OFF_HAND_WEAPONS:
+            fail(f"Hunter {spec} {faction} SecondaryHand {lo}-{hi}: {n} weapons, expected at least "
+                 f"{MIN_OFF_HAND_WEAPONS}. Main-hand weapons may be taking the off-hand places")
 
 
 def classes_named_on_tip(tip: str) -> set[str] | None:

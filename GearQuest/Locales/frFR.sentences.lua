@@ -74,6 +74,7 @@ for k, v in pairs({
     ["Fished up."] = "Pêché.",
     ["Ultra-rare, with no confirmed pool."] = "Ultra-rare, aucune liste de butin confirmée.",
     ["Found inside another item."] = "Se trouve dans un autre objet.",
+    ["Found inside Hakkari Urn."] = "Se trouve dans Urne hakkari.",
     ["Indexed from Wowhead Forever."] = "Répertorié depuis Wowhead Forever.",
     ["Source not listed yet."] = "Source pas encore indiquée.",
     ["Druid idol: shapeshifting costs 40 less mana."] = "Idole de druide : les changements de forme coûtent 40 points de mana de moins.",

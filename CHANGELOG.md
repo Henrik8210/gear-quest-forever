@@ -2,72 +2,109 @@
 
 Forked from [GearQuest](https://github.com/Henrik8210/gear-quest) `v0.1.1-beta.3-bcc` for **World of Warcraft: Forever**.
 
-## v1.5.5
+## v1.5.6
 
-The log header reads **GearQuest Forever v1.5.5**. `/reload` after the update.
+The log header reads **GearQuest Forever v1.5.6**. `/reload` after the update.
 
-This release fixes the lag spikes some of you had in v1.5.4, and puts your GearQuest Score in the character window and on the inspect window. The score on a player's tooltip now reads out of 100, and the spec name follows your language. Hunt lists and scores are the same as v1.5.4.
+This release adds the missing Hyjal Summit and Barrow Deeps loot, reads the recent item buffs and nerfs, and scores all nine classes again, so expect ranks to move, most of all at level 60. It also fixes scores that disagreed with the rank next to them, cleans up the tier 0.5 sets, and gives hunters their off-hand weapons back. Nearly all of it comes from your Discord reports.
 
-### Lag spikes from v1.5.4 fixed
+### New loot from Hyjal Summit and Barrow Deeps
 
-**Who:** Every class, both factions, at every level.
+**Who:** Every class, both factions, at level 60. Reported by **SuiBee**.
 
-**What was wrong:** v1.5.4 worked out your score again for the player tooltip every time you changed a piece of gear, went through a loading screen, changed spec, or logged in. A player hovering you could make it work it out again too. Each time it scored every worn slot in one frame, so the game hitched.
+**What was wrong:** 71 boss drops from the two raids were missing from GearQuest.
 
-**What you see now:**
+**What you see now:** 70 of them are on the hunt lists, each with its boss, its raid, and a pin at the entrance. The one left out, Bark of the Scale, only has nature resistance to score. Some of the new rank #1 pieces at 60:
 
-- The score other players see is the number your score bar in the log already shows. Nothing is worked out when someone hovers you.
-- When that number is old, because your gear, level, or spec changed since the bar last showed it, GearQuest works it out once, a second later, and never in combat. Everyone who asked in that second gets that one answer.
-- Equipping gear, a loading screen, and logging in no longer work it out at all.
-- A late answer no longer redraws an item tooltip that replaced the player you hovered.
+- **Priest:** Circlet of Preserved Moments (Del'lynar Songwood), Lucid Slumber Leggings (Nythus the Dreambound), and Sayaadstep Sandals (Ravus and Darlissa) for Holy and Discipline.
+- **Mage, warlock, Shadow priest, Balance druid, and Elemental shaman:** King's Covenant (Valdrus Blackthorne), Gloves of Distant Self (Del'lynar Songwood), and Signet of Darkhallow (Sonya Darkhallow).
+- **Rogue and cat druid:** Thaloruun, Crown of the Wild King and Gloves of Stolen Divinity (Valdrus Blackthorne), Moonsplitter Cord (Anara Chillwind), and Nightwarden Bindings (Sonya Darkhallow).
+- **Hunter:** Hunter's Trophy (Sonya Darkhallow), Band of Fallen Ambition (Valdrus Blackthorne), and Moonsplitter Cord.
+- **Warrior:** Mortal King Legguards (Valdrus Blackthorne) for Arms and Fury. Secare'alas, Edge of Shattering Skies (Nythus the Dreambound) for Protection.
+- **Paladin:** Convergence Plate (Anara Chillwind) for Protection and Retribution. Grovemender's Cinch (Mave Whisperwind) for Holy.
+- **Enhancement shaman:** Flickerstep Treads (Del'lynar Songwood) and Bracers of Natural Order (Lady Starsong).
 
-### GearQuest Score in the character window
+### Item buffs and nerfs
 
-**Who:** Every class, both factions, at every level. Asked for by **Dreamer**.
+**Who:** Every class, both factions, all levels. Reported by **SuiBee**.
 
-**What you see now:**
+**What was wrong:** Blizzard changed a lot of gear, and GearQuest still scored the old numbers.
 
-- The stats pane on the right of the character window has a new first row, above **General**: **GearQuest Score: 78/100 (Beast Mastery)**. General and the rest of the stats move down to make room.
-- It is the same number as the score bar in the log, the 0 to 100 average of your worn slots. The number is green, blue, purple, or orange, the same colors as the bar.
-- Hovering the row says what the number means.
-- Right after you change gear the row shows **...** for a second, then the new score.
-- A long spec name wraps onto a second line.
-- **General settings → GearQuest score bar** turns the row off together with the bar.
+**What you see now:** Every hunt from level 1 to 60 was compared with its live Wowhead Forever tooltip. More than 600 pieces on the lists have new stats, weapon damage, or quality, and most of them are level 60. A few examples:
 
-### GearQuest Score on the inspect window
+- **Matron's Call** went from 176 to 184 healing, and from 31.3 to 34.4 DPS.
+- **Deathbringer** and **Vis'kag the Bloodletter** went from about 47 to about 51.5 DPS.
+- **Twilight Void Bracers**, **Acid-etched Pauldrons**, and **Banshee's Touch** are blue now, with more stats.
+- **Serenity Field** dropped from 42 to 21 healing. **Band of the Penitent** is green now and lost its stamina.
+- **Legwraps of Gathering Flame** and **Snowrunners** had a healing and damage line GearQuest could not read. Both are scored with it now.
 
-**Who:** Every class, both factions, at every level. Asked for by **Dreamer**.
+### Scores that disagreed with the rank
 
-**What you see now:**
+**Who:** Every class and spec, and custom specs the most. Reported by **Determined Bun**.
 
-- Inspecting a player who has GearQuest shows **GearQuest Score: 67/100 (Affliction)** at the character's feet, just above the three weapon slots, on a dark strip.
-- It uses the same answer as the player tooltip. If you hovered that player in the last 90 seconds it shows at once. Otherwise it shows as soon as their GearQuest answers, usually within a second.
-- A player without GearQuest gets no line, the same as on the tooltip.
-- A long spec name such as **Battle Mage (Arcane)** first shrinks a little, then wraps onto a second line above, so it never covers the item slots.
-- Inside dungeons and raids the game hides who you are inspecting from addons, so no line shows there.
-- **Tooltips → Target tooltips → Hide GearQuest score on player tooltips** hides this line too.
-
-### Player tooltip score out of 100
-
-**Who:** Every class, both factions.
-
-**What you see now:** Hovering a player who has GearQuest reads **GearQuest Index Score: 73/100 (Marksmanship)**, the same 73/100 as the inspect window and the character window.
-
-### Spec names in your language
-
-**Who:** Every player who sees another player's score, in every language GearQuest has.
-
-**What was wrong:** The spec came over in the other player's language. A German Affliction warlock showed as **(Gebrechen)** to an English or French player.
+**What was wrong:** In the Lookup window, and in the rank list you open from an (i), the score could come from another spec or another level. A rank #2 piece could show a red arrow and a lower score than the rank #6 piece you were wearing.
 
 **What you see now:**
 
-- The spec is shown in the language you picked for GearQuest. Without a language pack it is English.
-- A custom spec shows as **Custom** and its base spec, for example **Custom-Marksmanship**. In German that is **Eigene-Treffsicherheit**. The name the player typed is not shown.
-- The other player needs v1.5.5 for this. A v1.5.4 player's spec still shows in their language.
+- The score, the arrow, and the rank all come from the same row: your spec, your level, your faction.
+- A custom spec shows its own scores there too.
+- Far fewer pieces that are not on your list show a rank number. A few still can, and those are next.
 
-### The GearQuest Community
+### Tier 0.5 sets
 
-**Dreamer** is on the list under **Settings → The GearQuest Community**, for the player score ideas.
+**Who:** All nine classes, both factions, at level 60. Reported by **Hannah** and **Robn**.
+
+**What was wrong:** The old Classic copy of every tier 0.5 piece was listed beside the Forever one, so Deathmist Bracers showed up twice. The old copies cannot be obtained. And once you had finished the quest, the hunt said **No longer obtainable**, even though a vendor sells the piece again.
+
+**What you see now:**
+
+- The 72 old copies are gone. Only the Forever pieces are left, with the Forever set bonuses.
+- A finished quest no longer closes the hunt. It names the vendor who sells the piece again: **Deliana** in Ironforge for the Alliance, **Mokvar** in Orgrimmar for the Horde.
+- The same goes for any quest reward that does not bind when picked up, since you can still buy or trade for it.
+
+### Engineering goggles at the right level
+
+**Who:** Every class that can wear them, both factions, from level 10. Reported by **Keeria**.
+
+**What was wrong:** Green Tinted Goggles have no required level on the tooltip, so GearQuest guessed 25. Keeria was wearing them at 15.
+
+**What you see now:**
+
+- An Engineering piece with no required level starts at the level you can reach the skill it needs: skill 150 at level 10, 225 at 20, and 300 at 35. Eighteen pieces moved.
+- At 15 a priest sees Shadow Goggles, then Green Tinted Goggles, then Flying Tiger Goggles. A Combat rogue sees Green Tinted Goggles first.
+- At 20 Spellpower Goggles Xtreme is rank #1 for priests and Frost mages.
+
+### Off-hand weapons for hunters
+
+**Who:** All three hunter specs, both factions, from level 20. Reported by **chump**.
+
+**What was wrong:** Main-hand weapons pushed the off-hand weapons off the list. A Horde Survival hunter had none at all at 38 and 39, and both factions had none at 46, 47, and 55 to 59. The Weapons filter then only offered Two-hand.
+
+**What you see now:** Every hunter spec has at least ten off-hand weapons at every level from 20, also in the simulator. The Weapons filter still starts on Two-hand. Check Main Hand and Off Hand there to see them.
+
+### Survival hunter strength
+
+**Who:** Survival hunters, both factions, from level 10.
+
+**What you see now:** Strength is worth 0.2 instead of 0.7, because it was ranking strength gear too high. Agility pieces move up. The number is the same on the spec tooltip and in the weights sheet. No other weight changed.
+
+### Custom specs
+
+**Who:** Anyone with a custom spec, and anyone who uses the stat boxes in the Filter window.
+
+**What was wrong:** Building a custom spec could leave the loading spinner on screen until you reloaded. Custom specs and the stat boxes were also using item stats from v1.5.0.
+
+**What you see now:** The spinner closes when the list is ready, and both use the current stats.
+
+### Hakkari Urn rewards
+
+**Who:** Every class that can use them, both factions, from level 46.
+
+**What you see now:** Mark of Hakkar, Hakkari Breastplate, and Hakkari Shroud come from the Hakkari Urn, the reward for **Secret of the Circle**. They show from level 46, and the pin is where your faction starts the chain in Feralas: Angelas Moonbreeze for the Alliance, Witch Doctor Uzer'i for the Horde.
+
+### v1.5.5
+
+The lag spikes from v1.5.4 are gone: the score other players see is the number your score bar already shows, and it is worked out again only when it is old, never in combat. Your GearQuest Score is the first row in the character window's stats pane, and it shows at the character's feet when you inspect a player who has GearQuest. The player tooltip reads out of 100. Another player's spec is shown in your language, and a custom spec reads as Custom-Marksmanship. Dreamer is on The GearQuest Community list. Hunt lists and scores were the same as v1.5.4.
 
 ### v1.5.4
 

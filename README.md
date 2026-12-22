@@ -184,7 +184,7 @@ When a hunt or an item is added, or its name, description, or story changes, tha
 - Project brief: [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md)
 - Data rules: [docs/DATA_RULES.md](docs/DATA_RULES.md)
 - Addon data layout, staging, and memory: [docs/ADDON-DATA-LAYOUT.md](docs/ADDON-DATA-LAYOUT.md)
-- Changelog: [CHANGELOG.md](CHANGELOG.md) (current release **v1.5.5** — GearQuest Score in the character stats pane and the inspect window, player tooltip score out of 100, the lag spikes from v1.5.4 fixed)
+- Changelog: [CHANGELOG.md](CHANGELOG.md) (current release **v1.5.6** — 70 new Hyjal Summit and Barrow Deeps drops, the live tooltip refresh, Lookup scores that match the rank, Forever-only tier 0.5 sets, hunter off-hand weapons)
 - BiS scorer (authors only, not in CurseForge zip): [pipeline/README.md](pipeline/README.md) — adding Forever items: [pipeline/docs/FOREVER-SCORING.md](pipeline/docs/FOREVER-SCORING.md)
 - CurseForge: [RELEASE.md](RELEASE.md)
 

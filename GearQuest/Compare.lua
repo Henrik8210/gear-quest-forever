@@ -604,6 +604,8 @@ local function ParseTooltipStatLine(text, byName)
         end
         local both = text:match("[Ii]ncreases damage and healing done by magical spells and effects by up to (%d+)")
             or text:match("^Equip: [Ii]ncreases spell damage and healing by up to (%d+)")
+            -- Snowrunners. The Snowy-areas sentence after it only doubles the amount.
+            or text:match("[Ii]ncreases damage and healing done by up to (%d+) for all magical spells")
         if both then
             local amount = tonumber(both)
             byName.Healing = math.max(byName.Healing or 0, amount)

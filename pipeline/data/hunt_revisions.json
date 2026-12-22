@@ -1365,7 +1365,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Belt of Valor and Gauntlets of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 21994 is the classic Belt of Heroism, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Just Compensation on Wowhead Forever is Updated, Rewards changed, and rewards Belt of Heroism (226864). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Belt of Heroism 21994 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "21995": {
       "name": "Boots of Heroism",
@@ -1375,7 +1388,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Boots of Valor, Legplates of Valor and Spaulders of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 21995 is the classic Boots of Heroism, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Anthion's Parting Words on Wowhead Forever is Updated, Rewards changed, and rewards the Forever copies of that slot (Battleboots of Heroism 226857, Sabatons of Heroism 226871). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Boots of Heroism 21995 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "21996": {
       "name": "Bracers of Heroism",
@@ -1385,7 +1411,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Bracers of Valor, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 21996 is the classic Bracers of Heroism, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. An Earnest Proposition on Wowhead Forever is Updated, Rewards changed, and rewards Bracers of Heroism (226863). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Bracers of Heroism 21996 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "21997": {
       "name": "Breastplate of Heroism",
@@ -1395,7 +1434,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Helm of Valor and Breastplate of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 21997 is the classic Breastplate of Heroism, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Saving the Best for Last on Wowhead Forever is Updated, Rewards changed, and rewards Breastplate of Heroism (226862). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Breastplate of Heroism 21997 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "21998": {
       "name": "Gauntlets of Heroism",
@@ -1405,7 +1457,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Belt of Valor and Gauntlets of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 21998 is the classic Gauntlets of Heroism, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Just Compensation on Wowhead Forever is Updated, Rewards changed, and rewards Gauntlets of Heroism (226861). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Gauntlets of Heroism 21998 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "21999": {
       "name": "Helm of Heroism",
@@ -1415,7 +1480,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Helm of Valor and Breastplate of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 21999 is the classic Helm of Heroism, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Saving the Best for Last on Wowhead Forever is Updated, Rewards changed, and rewards the Forever copies of that slot (Crown of Heroism 226860, Faceguard of Heroism 226869). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Helm of Heroism 21999 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22000": {
       "name": "Legplates of Heroism",
@@ -1425,7 +1503,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Boots of Valor, Legplates of Valor and Spaulders of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22000 is the classic Legplates of Heroism, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Anthion's Parting Words on Wowhead Forever is Updated, Rewards changed, and rewards Legplates of Heroism (226859). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Legplates of Heroism 22000 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22001": {
       "name": "Spaulders of Heroism",
@@ -1435,7 +1526,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Boots of Valor, Legplates of Valor and Spaulders of Valor to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22001 is the classic Spaulders of Heroism, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Anthion's Parting Words on Wowhead Forever is Updated, Rewards changed, and rewards Spaulders of Heroism (226858). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Spaulders of Heroism 22001 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22003": {
       "name": "Darkmantle Boots",
@@ -1445,7 +1549,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Shadowcraft Boots, Shadowcraft Pants and Shadowcraft Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22003 is the classic Darkmantle Boots, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Anthion's Parting Words on Wowhead Forever is Updated, Rewards changed, and rewards Darkmantle Footpads (226831). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Darkmantle Boots 22003 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22004": {
       "name": "Darkmantle Bracers",
@@ -1455,7 +1572,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Shadowcraft Bracers, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22004 is the classic Darkmantle Bracers, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. An Earnest Proposition on Wowhead Forever is Updated, Rewards changed, and rewards Darkmantle Bracers (226830). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Darkmantle Bracers 22004 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22005": {
       "name": "Darkmantle Cap",
@@ -1465,7 +1595,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Shadowcraft Cap and Shadowcraft Tunic to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22005 is the classic Darkmantle Cap, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Saving the Best for Last on Wowhead Forever is Updated, Rewards changed, and rewards Darkmantle Cap (226829). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Darkmantle Cap 22005 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22006": {
       "name": "Darkmantle Gloves",
@@ -1475,7 +1618,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Shadowcraft Belt and Shadowcraft Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22006 is the classic Darkmantle Gloves, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Just Compensation on Wowhead Forever is Updated, Rewards changed, and rewards Darkmantle Grips (226828). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Darkmantle Gloves 22006 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22007": {
       "name": "Darkmantle Pants",
@@ -1485,7 +1641,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Shadowcraft Boots, Shadowcraft Pants and Shadowcraft Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22007 is the classic Darkmantle Pants, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Anthion's Parting Words on Wowhead Forever is Updated, Rewards changed, and rewards Darkmantle Pants (226827). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Darkmantle Pants 22007 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22009": {
       "name": "Darkmantle Tunic",
@@ -1495,7 +1664,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Shadowcraft Cap and Shadowcraft Tunic to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22009 is the classic Darkmantle Tunic, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Saving the Best for Last on Wowhead Forever is Updated, Rewards changed, and rewards Darkmantle Tunic (226825). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Darkmantle Tunic 22009 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22010": {
       "name": "Beastmaster's Belt",
@@ -1505,7 +1687,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Beaststalker's Belt and Beaststalker's Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22010 is the classic Beastmaster's Belt, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Just Compensation on Wowhead Forever is Updated, Rewards changed, and rewards Beastmaster's Belt (226888). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Beastmaster's Belt 22010 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22015": {
       "name": "Beastmaster's Gloves",
@@ -1515,7 +1710,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Beaststalker's Belt and Beaststalker's Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22015 is the classic Beastmaster's Gloves, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Just Compensation on Wowhead Forever is Updated, Rewards changed, and rewards Beastmaster's Gauntlets (226883). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Beastmaster's Gloves 22015 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22016": {
       "name": "Beastmaster's Mantle",
@@ -1525,7 +1733,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Beaststalker's Boots, Beaststalker's Pants and Beaststalker's Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22016 is the classic Beastmaster's Mantle, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Anthion's Parting Words on Wowhead Forever is Updated, Rewards changed, and rewards Beastmaster's Mantle (226884). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Beastmaster's Mantle 22016 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22017": {
       "name": "Beastmaster's Pants",
@@ -1535,7 +1756,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Beaststalker's Boots, Beaststalker's Pants and Beaststalker's Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22017 is the classic Beastmaster's Pants, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Anthion's Parting Words on Wowhead Forever is Updated, Rewards changed, and rewards Beastmaster's Pants (226882). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Beastmaster's Pants 22017 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22062": {
       "name": "Sorcerer's Belt",
@@ -1545,7 +1779,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Magister's Belt and Magister's Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22062 is the classic Sorcerer's Belt, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Just Compensation on Wowhead Forever is Updated, Rewards changed, and rewards Sorcerer's Belt (226934). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Sorcerer's Belt 22062 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22063": {
       "name": "Sorcerer's Bindings",
@@ -1555,7 +1802,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Magister's Bindings, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22063 is the classic Sorcerer's Bindings, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. An Earnest Proposition on Wowhead Forever is Updated, Rewards changed, and rewards Sorcerer's Bindings (226929). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Sorcerer's Bindings 22063 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22064": {
       "name": "Sorcerer's Boots",
@@ -1565,7 +1825,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Magister's Boots, Magister's Leggings and Magister's Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22064 is the classic Sorcerer's Boots, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Anthion's Parting Words on Wowhead Forever is Updated, Rewards changed, and rewards Sorcerer's Sandals (226931). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Sorcerer's Boots 22064 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22065": {
       "name": "Sorcerer's Crown",
@@ -1575,7 +1848,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Magister's Crown and Magister's Robes to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22065 is the classic Sorcerer's Crown, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Saving the Best for Last on Wowhead Forever is Updated, Rewards changed, and rewards Sorcerer's Crown (226935). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Sorcerer's Crown 22065 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22066": {
       "name": "Sorcerer's Gloves",
@@ -1585,7 +1871,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Magister's Belt and Magister's Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22066 is the classic Sorcerer's Gloves, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Just Compensation on Wowhead Forever is Updated, Rewards changed, and rewards Sorcerer's Gauntlets (226930). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Sorcerer's Gloves 22066 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22067": {
       "name": "Sorcerer's Leggings",
@@ -1595,7 +1894,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Magister's Boots, Magister's Leggings and Magister's Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22067 is the classic Sorcerer's Leggings, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Anthion's Parting Words on Wowhead Forever is Updated, Rewards changed, and rewards Sorcerer's Leggings (226933). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Sorcerer's Leggings 22067 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22068": {
       "name": "Sorcerer's Mantle",
@@ -1605,7 +1917,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Magister's Boots, Magister's Leggings and Magister's Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22068 is the classic Sorcerer's Mantle, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Anthion's Parting Words on Wowhead Forever is Updated, Rewards changed, and rewards Sorcerer's Mantle (226936). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Sorcerer's Mantle 22068 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22070": {
       "name": "Deathmist Belt",
@@ -1615,7 +1940,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Dreadmist Belt and Dreadmist Wraps to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22070 is the classic Deathmist Belt, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Just Compensation on Wowhead Forever is Updated, Rewards changed, and rewards Deathmist Belt (226905). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Deathmist Belt 22070 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22071": {
       "name": "Deathmist Bracers",
@@ -1625,7 +1963,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Dreadmist Bracers, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22071 is the classic Deathmist Bracers, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. An Earnest Proposition on Wowhead Forever is Updated, Rewards changed, and rewards Deathmist Bracers (226907). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Deathmist Bracers 22071 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22072": {
       "name": "Deathmist Leggings",
@@ -1635,7 +1986,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Dreadmist Sandals, Dreadmist Leggings and Dreadmist Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22072 is the classic Deathmist Leggings, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Anthion's Parting Words on Wowhead Forever is Updated, Rewards changed, and rewards Deathmist Leggings (226910). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Deathmist Leggings 22072 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22073": {
       "name": "Deathmist Mantle",
@@ -1645,7 +2009,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Dreadmist Sandals, Dreadmist Leggings and Dreadmist Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22073 is the classic Deathmist Mantle, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Anthion's Parting Words on Wowhead Forever is Updated, Rewards changed, and rewards Deathmist Mantle (226912). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Deathmist Mantle 22073 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22074": {
       "name": "Deathmist Mask",
@@ -1655,7 +2032,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Dreadmist Mask and Dreadmist Robe to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22074 is the classic Deathmist Mask, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Saving the Best for Last on Wowhead Forever is Updated, Rewards changed, and rewards Deathmist Mask (226909). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Deathmist Mask 22074 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22075": {
       "name": "Deathmist Robe",
@@ -1665,7 +2055,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Dreadmist Mask and Dreadmist Robe to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22075 is the classic Deathmist Robe, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Saving the Best for Last on Wowhead Forever is Updated, Rewards changed, and rewards Deathmist Robe (226906). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Deathmist Robe 22075 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22076": {
       "name": "Deathmist Sandals",
@@ -1675,7 +2078,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Dreadmist Sandals, Dreadmist Leggings and Dreadmist Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22076 is the classic Deathmist Sandals, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Anthion's Parting Words on Wowhead Forever is Updated, Rewards changed, and rewards Deathmist Sandals (226908). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Deathmist Sandals 22076 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22078": {
       "name": "Virtuous Belt",
@@ -1685,7 +2101,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Devout Belt and Devout Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22078 is the classic Virtuous Belt, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Just Compensation on Wowhead Forever is Updated, Rewards changed, and rewards Virtuous Belt (226948). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Virtuous Belt 22078 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22079": {
       "name": "Virtuous Bracers",
@@ -1695,7 +2124,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Devout Bracers, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22079 is the classic Virtuous Bracers, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. An Earnest Proposition on Wowhead Forever is Updated, Rewards changed, and rewards Virtuous Bracers (226949). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Virtuous Bracers 22079 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22080": {
       "name": "Virtuous Crown",
@@ -1705,7 +2147,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Devout Crown and Devout Robe to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22080 is the classic Virtuous Crown, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Saving the Best for Last on Wowhead Forever is Updated, Rewards changed, and rewards Virtuous Crown (226947). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Virtuous Crown 22080 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22081": {
       "name": "Virtuous Gloves",
@@ -1715,7 +2170,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Devout Belt and Devout Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22081 is the classic Virtuous Gloves, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Just Compensation on Wowhead Forever is Updated, Rewards changed, and rewards the Forever copies of that slot (Virtuous Mitts 226950, Virtuous Hands 226958). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Virtuous Gloves 22081 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22082": {
       "name": "Virtuous Mantle",
@@ -1725,7 +2193,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Devout Sandals, Devout Skirt and Devout Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22082 is the classic Virtuous Mantle, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Anthion's Parting Words on Wowhead Forever is Updated, Rewards changed, and rewards Virtuous Mantle (226951). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Virtuous Mantle 22082 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22083": {
       "name": "Virtuous Robe",
@@ -1735,7 +2216,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Devout Crown and Devout Robe to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22083 is the classic Virtuous Robe, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Saving the Best for Last on Wowhead Forever is Updated, Rewards changed, and rewards Virtuous Robe (226945). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Virtuous Robe 22083 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22084": {
       "name": "Virtuous Sandals",
@@ -1745,7 +2239,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Devout Sandals, Devout Skirt and Devout Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22084 is the classic Virtuous Sandals, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Anthion's Parting Words on Wowhead Forever is Updated, Rewards changed, and rewards Virtuous Sandals (226952). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Virtuous Sandals 22084 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22085": {
       "name": "Virtuous Skirt",
@@ -1755,7 +2262,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Devout Sandals, Devout Skirt and Devout Mantle to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22085 is the classic Virtuous Skirt, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Anthion's Parting Words on Wowhead Forever is Updated, Rewards changed, and rewards Virtuous Skirt (226946). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Virtuous Skirt 22085 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22086": {
       "name": "Soulforge Belt",
@@ -1765,7 +2285,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Lightforge Belt and Lightforge Gauntlets to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22086 is the classic Soulforge Belt, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Just Compensation on Wowhead Forever is Updated, Rewards changed, and rewards Soulforge Belt (226971). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Soulforge Belt 22086 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22087": {
       "name": "Soulforge Boots",
@@ -1775,7 +2308,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Lightforge Boots, Lightforge Legplates and Lightforge Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22087 is the classic Soulforge Boots, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Anthion's Parting Words on Wowhead Forever is Updated, Rewards changed, and rewards the Forever copies of that slot (Soulforge Warboots 226974, Soulforge Treads 226983, Soulforge Sabatons 226991). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Soulforge Boots 22087 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22088": {
       "name": "Soulforge Bracers",
@@ -1785,7 +2331,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Lightforge Bracers, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22088 is the classic Soulforge Bracers, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. An Earnest Proposition on Wowhead Forever is Updated, Rewards changed, and rewards Soulforge Bracers (226970). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Soulforge Bracers 22088 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22089": {
       "name": "Soulforge Breastplate",
@@ -1795,7 +2354,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Lightforge Helm and Lightforge Breastplate to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22089 is the classic Soulforge Breastplate, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Saving the Best for Last on Wowhead Forever is Updated, Rewards changed, and rewards Soulforge Breastplate (226973). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Soulforge Breastplate 22089 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22090": {
       "name": "Soulforge Gauntlets",
@@ -1805,7 +2377,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Lightforge Belt and Lightforge Gauntlets to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22090 is the classic Soulforge Gauntlets, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Just Compensation on Wowhead Forever is Updated, Rewards changed, and rewards Soulforge Gauntlets (226975). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Soulforge Gauntlets 22090 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22091": {
       "name": "Soulforge Helm",
@@ -1815,7 +2400,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Lightforge Helm and Lightforge Breastplate to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22091 is the classic Soulforge Helm, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Saving the Best for Last on Wowhead Forever is Updated, Rewards changed, and rewards the Forever copies of that slot (Soulforge Greathelm 226976, Soulforge Crown 226981, Soulforge Faceguard 226989). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Soulforge Helm 22091 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22092": {
       "name": "Soulforge Legplates",
@@ -1825,7 +2423,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Lightforge Boots, Lightforge Legplates and Lightforge Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22092 is the classic Soulforge Legplates, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Anthion's Parting Words on Wowhead Forever is Updated, Rewards changed, and rewards Soulforge Legplates (226972). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Soulforge Legplates 22092 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22093": {
       "name": "Soulforge Spaulders",
@@ -1835,7 +2446,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Lightforge Boots, Lightforge Legplates and Lightforge Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22093 is the classic Soulforge Spaulders, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Anthion's Parting Words on Wowhead Forever is Updated, Rewards changed, and rewards Soulforge Spaulders (226969). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Soulforge Spaulders 22093 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22095": {
       "name": "Bindings of The Five Thunders",
@@ -1845,7 +2469,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Bindings of Elements, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22095 is the classic Bindings of The Five Thunders, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. An Earnest Proposition on Wowhead Forever is Updated, Rewards changed, and rewards Bindings of The Five Thunders (227001). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Bindings of The Five Thunders 22095 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22096": {
       "name": "Boots of The Five Thunders",
@@ -1855,7 +2492,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Boots of Elements, Kilt of Elements and Pauldrons of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22096 is the classic Boots of The Five Thunders, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Anthion's Parting Words on Wowhead Forever is Updated, Rewards changed, and rewards the Forever copies of that slot (Slippers of The Five Thunders 227007, Greaves of The Five Thunders 227015, Treads of The Five Thunders 227023). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Boots of The Five Thunders 22096 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22097": {
       "name": "Coif of The Five Thunders",
@@ -1865,7 +2515,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Coif of Elements and Vest of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22097 is the classic Coif of The Five Thunders, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Saving the Best for Last on Wowhead Forever is Updated, Rewards changed, and rewards Coif of The Five Thunders (227002). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Coif of The Five Thunders 22097 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22098": {
       "name": "Cord of The Five Thunders",
@@ -1875,7 +2538,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Cord of Elements and Gauntlets of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22098 is the classic Cord of The Five Thunders, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Just Compensation on Wowhead Forever is Updated, Rewards changed, and rewards Cord of The Five Thunders (227008). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Cord of The Five Thunders 22098 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22099": {
       "name": "Gauntlets of The Five Thunders",
@@ -1885,7 +2561,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Cord of Elements and Gauntlets of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22099 is the classic Gauntlets of The Five Thunders, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Just Compensation on Wowhead Forever is Updated, Rewards changed, and rewards Gauntlets of The Five Thunders (227006). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Gauntlets of The Five Thunders 22099 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22100": {
       "name": "Kilt of The Five Thunders",
@@ -1895,7 +2584,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Boots of Elements, Kilt of Elements and Pauldrons of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22100 is the classic Kilt of The Five Thunders, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Anthion's Parting Words on Wowhead Forever is Updated, Rewards changed, and rewards Kilt of The Five Thunders (227005). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Kilt of The Five Thunders 22100 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22101": {
       "name": "Pauldrons of The Five Thunders",
@@ -1905,7 +2607,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Boots of Elements, Kilt of Elements and Pauldrons of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22101 is the classic Pauldrons of The Five Thunders, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Anthion's Parting Words on Wowhead Forever is Updated, Rewards changed, and rewards Pauldrons of The Five Thunders (227003). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Pauldrons of The Five Thunders 22101 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22102": {
       "name": "Vest of The Five Thunders",
@@ -1915,7 +2630,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Coif of Elements and Vest of Elements to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22102 is the classic Vest of The Five Thunders, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Saving the Best for Last on Wowhead Forever is Updated, Rewards changed, and rewards Vest of The Five Thunders (227004). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Vest of The Five Thunders 22102 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22106": {
       "name": "Feralheart Belt",
@@ -1925,7 +2653,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Wildheart Belt and Wildheart Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22106 is the classic Feralheart Belt, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Just Compensation on Wowhead Forever is Updated, Rewards changed, and rewards the Forever copies of that slot (Feralheart Sash 226772, Feralheart Cord 226780, Feralheart Girdle 226789, Feralheart Waistguard 226797). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Feralheart Belt 22106 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22107": {
       "name": "Feralheart Boots",
@@ -1935,7 +2676,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Wildheart Boots, Wildheart Kilt and Wildheart Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22107 is the classic Feralheart Boots, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Anthion's Parting Words on Wowhead Forever is Updated, Rewards changed, and rewards the Forever copies of that slot (Feralheart Galoshes 226774, Feralheart Sandals 226781, Feralheart Walkers 226794, Feralheart Treads 226803). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Feralheart Boots 22107 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22108": {
       "name": "Feralheart Bracers",
@@ -1945,7 +2699,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'An Earnest Proposition'. Objective: Bring 15 Winterspring Blood Samples and 20 gold, with your Wildheart Bracers, to Deliana in Ironforge. Horde brings 15 Silithus Venom Samples and 20 gold, with the same bracers, to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22108 is the classic Feralheart Bracers, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. An Earnest Proposition on Wowhead Forever is Updated, Rewards changed, and rewards the Forever copies of that slot (Feralheart Wraps 226775, Feralheart Bindings 226782, Feralheart Bands 226788, Feralheart Wristguards 226796). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Feralheart Bracers 22108 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22109": {
       "name": "Feralheart Cowl",
@@ -1955,7 +2722,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Wildheart Cowl and Wildheart Vest to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22109 is the classic Feralheart Cowl, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Saving the Best for Last on Wowhead Forever is Updated, Rewards changed, and rewards Feralheart Cowl (226773). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Feralheart Cowl 22109 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22110": {
       "name": "Feralheart Gloves",
@@ -1965,7 +2745,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Just Compensation'. Objective: Bring your Wildheart Belt and Wildheart Gloves to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22110 is the classic Feralheart Gloves, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Just Compensation on Wowhead Forever is Updated, Rewards changed, and rewards the Forever copies of that slot (Feralheart Hands 226777, Feralheart Gauntlets 226784, Feralheart Fists 226793, Feralheart Grips 226802). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Feralheart Gloves 22110 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22111": {
       "name": "Feralheart Kilt",
@@ -1975,7 +2768,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Wildheart Boots, Wildheart Kilt and Wildheart Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22111 is the classic Feralheart Kilt, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Anthion's Parting Words on Wowhead Forever is Updated, Rewards changed, and rewards Feralheart Kilt (226779). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Feralheart Kilt 22111 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22112": {
       "name": "Feralheart Spaulders",
@@ -1985,7 +2791,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Anthion's Parting Words'. Objective: Bring your Wildheart Boots, Wildheart Kilt and Wildheart Spaulders to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22112 is the classic Feralheart Spaulders, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Anthion's Parting Words on Wowhead Forever is Updated, Rewards changed, and rewards Feralheart Spaulders (226778). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Feralheart Spaulders 22112 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "22113": {
       "name": "Feralheart Vest",
@@ -1995,7 +2814,20 @@
       "verifiedInGame": false,
       "wowheadSays": "The turn-in is the same quest for every version of that slot. The stored objective had named another class's dungeon set, or only one of Deliana and Mokvar.",
       "kept": "Reward from the quest 'Saving the Best for Last'. Objective: Give your Wildheart Cowl and Wildheart Vest to Deliana in Ironforge, or to Mokvar in Orgrimmar. You choose one version at this turn-in. The other versions are the same quest, so finishing it closes them.",
-      "lock": {}
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "hannah_gbs",
+          "date": "2026-12-22",
+          "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+          "verifiedInGame": true,
+          "wowheadSays": "Item 22113 is the classic Feralheart Vest, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Saving the Best for Last on Wowhead Forever is Updated, Rewards changed, and rewards Feralheart Vest (226776). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+          "kept": "Feralheart Vest 22113 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+          "lock": {
+            "obtainable": false
+          }
+        }
+      ]
     },
     "226772": {
       "name": "Feralheart Sash",
@@ -14013,10 +14845,188 @@
         "sourceType": "profession",
         "profession": "Enchanting",
         "reqRep": [
-          ["Azeroth Commerce Authority", "Honored"],
-          ["Durotar Supply and Logistics", "Honored"]
+          [
+            "Azeroth Commerce Authority",
+            "Honored"
+          ],
+          [
+            "Durotar Supply and Logistics",
+            "Honored"
+          ]
         ]
       }
+    },
+    "22002": {
+      "name": "Darkmantle Belt",
+      "reportedBy": "hannah_gbs",
+      "date": "2026-12-22",
+      "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+      "verifiedInGame": true,
+      "wowheadSays": "Item 22002 is the classic Darkmantle Belt, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Just Compensation on Wowhead Forever is Updated, Rewards changed, and rewards Darkmantle Belt (226832). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+      "kept": "Darkmantle Belt 22002 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+      "lock": {
+        "obtainable": false
+      }
+    },
+    "22008": {
+      "name": "Darkmantle Spaulders",
+      "reportedBy": "hannah_gbs",
+      "date": "2026-12-22",
+      "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+      "verifiedInGame": true,
+      "wowheadSays": "Item 22008 is the classic Darkmantle Spaulders, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Anthion's Parting Words on Wowhead Forever is Updated, Rewards changed, and rewards Darkmantle Spaulders (226826). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+      "kept": "Darkmantle Spaulders 22008 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+      "lock": {
+        "obtainable": false
+      }
+    },
+    "22011": {
+      "name": "Beastmaster's Bindings",
+      "reportedBy": "hannah_gbs",
+      "date": "2026-12-22",
+      "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+      "verifiedInGame": true,
+      "wowheadSays": "Item 22011 is the classic Beastmaster's Bindings, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. An Earnest Proposition on Wowhead Forever is Updated, Rewards changed, and rewards Beastmaster's Bindings (226885). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+      "kept": "Beastmaster's Bindings 22011 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+      "lock": {
+        "obtainable": false
+      }
+    },
+    "22013": {
+      "name": "Beastmaster's Cap",
+      "reportedBy": "hannah_gbs",
+      "date": "2026-12-22",
+      "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+      "verifiedInGame": true,
+      "wowheadSays": "Item 22013 is the classic Beastmaster's Cap, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Saving the Best for Last on Wowhead Forever is Updated, Rewards changed, and rewards Beastmaster's Cap (226887). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+      "kept": "Beastmaster's Cap 22013 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+      "lock": {
+        "obtainable": false
+      }
+    },
+    "22060": {
+      "name": "Beastmaster's Tunic",
+      "reportedBy": "hannah_gbs",
+      "date": "2026-12-22",
+      "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+      "verifiedInGame": true,
+      "wowheadSays": "Item 22060 is the classic Beastmaster's Tunic, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Saving the Best for Last on Wowhead Forever is Updated, Rewards changed, and rewards Beastmaster's Tunic (226886). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+      "kept": "Beastmaster's Tunic 22060 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+      "lock": {
+        "obtainable": false
+      }
+    },
+    "22061": {
+      "name": "Beastmaster's Boots",
+      "reportedBy": "hannah_gbs",
+      "date": "2026-12-22",
+      "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+      "verifiedInGame": true,
+      "wowheadSays": "Item 22061 is the classic Beastmaster's Boots, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Anthion's Parting Words on Wowhead Forever is Updated, Rewards changed, and rewards Beastmaster's Treads (226881). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+      "kept": "Beastmaster's Boots 22061 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+      "lock": {
+        "obtainable": false
+      }
+    },
+    "22069": {
+      "name": "Sorcerer's Robes",
+      "reportedBy": "hannah_gbs",
+      "date": "2026-12-22",
+      "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+      "verifiedInGame": true,
+      "wowheadSays": "Item 22069 is the classic Sorcerer's Robes, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Saving the Best for Last on Wowhead Forever is Updated, Rewards changed, and rewards Sorcerer's Robes (226932). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+      "kept": "Sorcerer's Robes 22069 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+      "lock": {
+        "obtainable": false
+      }
+    },
+    "22077": {
+      "name": "Deathmist Wraps",
+      "reportedBy": "hannah_gbs",
+      "date": "2026-12-22",
+      "where": "#bug-report, Hannah's reply in Robn's 0.5 set thread, with screenshots of the warlock Wrist rank list (Deathmist Bracers 22071 at #7 and 226907 at #9, equipped)",
+      "verifiedInGame": true,
+      "wowheadSays": "Item 22077 is the classic Deathmist Wraps, marked Unchanged, with the classic set bonuses. Its quest rows are the classic ones and it has no Sold by tab. Just Compensation on Wowhead Forever is Updated, Rewards changed, and rewards Deathmist Wraps (226911). Deliana (npc 230319) and Mokvar (npc 230317) sell the Forever copies and no classic id.",
+      "kept": "Deathmist Wraps 22077 is off every hunt list. The id is locked in forever_absent.json items. The Forever copy stays the hunt.",
+      "lock": {
+        "obtainable": false
+      }
+    },
+    "10780": {
+      "name": "Mark of Hakkar",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "Henrik, this pass",
+      "verifiedInGame": false,
+      "wowheadSays": "The item page lists Hakkari Urn. Secret of the Circle awards that urn in the Sunken Temple. The quest requires level 46. Side Both. Alliance starts with The Sunken Temple from Angelas Moonbreeze in Feralas. Horde starts with The Sunken Temple from Witch Doctor Uzer'i in Feralas.",
+      "kept": "Container hunt. Found inside Hakkari Urn. Required level 46. Zone Sunken Temple. Pin is the first chain step for that faction.",
+      "lock": {
+        "sourceType": "container",
+        "npc": "Hakkari Urn",
+        "zone": "Sunken Temple",
+        "questName": "Secret of the Circle",
+        "instructions": "Found inside Hakkari Urn. Reward from the quest 'Secret of the Circle'. The chain starts with Angelas Moonbreeze in Feralas.",
+        "rlvl": 46,
+        "pin": "Alliance Angelas Moonbreeze, Feralas 31.8, 45.4. Horde Witch Doctor Uzer'i, Feralas 74.4, 43.4."
+      }
+    },
+    "10781": {
+      "name": "Hakkari Breastplate",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "Henrik, this pass",
+      "verifiedInGame": false,
+      "wowheadSays": "The item page lists Hakkari Urn. Secret of the Circle awards that urn in the Sunken Temple. The quest requires level 46. Side Both. Alliance starts with The Sunken Temple from Angelas Moonbreeze in Feralas. Horde starts with The Sunken Temple from Witch Doctor Uzer'i in Feralas.",
+      "kept": "Container hunt. Found inside Hakkari Urn. Required level 46. Zone Sunken Temple. Pin is the first chain step for that faction.",
+      "lock": {
+        "sourceType": "container",
+        "npc": "Hakkari Urn",
+        "zone": "Sunken Temple",
+        "questName": "Secret of the Circle",
+        "instructions": "Found inside Hakkari Urn. Reward from the quest 'Secret of the Circle'. The chain starts with Angelas Moonbreeze in Feralas.",
+        "rlvl": 46,
+        "pin": "Alliance Angelas Moonbreeze, Feralas 31.8, 45.4. Horde Witch Doctor Uzer'i, Feralas 74.4, 43.4."
+      }
+    },
+    "10782": {
+      "name": "Hakkari Shroud",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "Henrik, this pass",
+      "verifiedInGame": false,
+      "wowheadSays": "The item page lists Hakkari Urn. Secret of the Circle awards that urn in the Sunken Temple. The quest requires level 46. Side Both. Alliance starts with The Sunken Temple from Angelas Moonbreeze in Feralas. Horde starts with The Sunken Temple from Witch Doctor Uzer'i in Feralas.",
+      "kept": "Container hunt. Found inside Hakkari Urn. Required level 46. Zone Sunken Temple. Pin is the first chain step for that faction.",
+      "lock": {
+        "sourceType": "container",
+        "npc": "Hakkari Urn",
+        "zone": "Sunken Temple",
+        "questName": "Secret of the Circle",
+        "instructions": "Found inside Hakkari Urn. Reward from the quest 'Secret of the Circle'. The chain starts with Angelas Moonbreeze in Feralas.",
+        "rlvl": 46,
+        "pin": "Alliance Angelas Moonbreeze, Feralas 31.8, 45.4. Horde Witch Doctor Uzer'i, Feralas 74.4, 43.4."
+      }
+    },
+    "287648": {
+      "name": "Gilded Blademaster's Greatsword",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "Henrik, this pass",
+      "verifiedInGame": false,
+      "wowheadSays": "New in Forever. Side None. No drop, quest, or vendor. Item level 1.",
+      "kept": "Test item. Stays out of every hunt list. Locked in forever_absent.json items.",
+      "lock": {
+        "obtainable": false
+      }
+    },
+    "4385": {
+      "name": "Green Tinted Goggles",
+      "reportedBy": "Keeria",
+      "date": "2026-12-22",
+      "where": "Discord, priest channel",
+      "verifiedInGame": false,
+      "wowheadSays": "No Requires Level line. Requires Engineering (150). Item level 30. Head, Cloth, 35 armor, +8 stamina, +7 spirit. Binds when equipped.",
+      "kept": "Stats as stored. The hunt starts at level 10, the level Engineering 150 can be reached, because the tooltip states no required level. No level is locked, because the item has none. The old start of 25 was a guess from the item level.",
+      "lock": {}
     }
   }
 }

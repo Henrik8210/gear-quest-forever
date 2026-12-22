@@ -65,6 +65,31 @@ INV = {
     22: "OffHand", 23: "Held", 15: "Ranged", 26: "Ranged", 25: "Thrown",
     28: "Relic",
 }
+# A cloak tooltip can omit the subclass comment. The slot line is enough:
+# Back is armor class 4, subclass -6, Misc.
+SLOT_MISC = {
+    "Neck": -3,
+    "Finger": -2,
+    "Trinket": -4,
+    "Held": -5,
+    "Back": -6,
+}
+HAND_INV = {
+    "One-Hand": 13,
+    "Two-Hand": 17,
+    "Main Hand": 21,
+    "Off Hand": 22,
+    "Held In Off-hand": 23,
+    "Ranged": 15,
+    "Thrown": 25,
+}
+SLOT_INV = {
+    "Head": 1, "Neck": 2, "Shoulder": 3, "Chest": 5, "Waist": 6,
+    "Legs": 7, "Feet": 8, "Wrist": 9, "Hands": 10, "Finger": 11,
+    "Trinket": 12, "Back": 16, "Shield": 14, "OneHand": 13,
+    "TwoHand": 17, "MainHand": 21, "OffHand": 22, "Held": 23,
+    "Ranged": 15, "Thrown": 25, "Relic": 28,
+}
 ARMOR_SUB = {
     0: "Misc", 1: "Cloth", 2: "Leather", 3: "Mail", 4: "Plate", 5: "Buckler",
     6: "Shield", 7: "Libram", 8: "Idol", 9: "Totem", 10: "Sigil",
@@ -100,6 +125,8 @@ PATS = [
     (r"Increases damage and healing done by magical spells and effects by up to (\d+)", "both"),
     # Royal Seal of Eldre'Thalas. The demon bonus after it is not scored.
     (r"Increases spell damage and healing by up to (\d+)", "both"),
+    # Snowrunners. The Snowy-areas sentence after it is dropped before this.
+    (r"Increases damage and healing done by up to (\d+) for all magical spells", "both"),
     (r"Increases healing done by up to (\d+) and damage done by up to (\d+) for all magical spells", "heal_sp"),
     (r"Increases attack power by (\d+) in Cat, Bear, Dire Bear, and Moonkin forms only", "feralAp"),
     (r"Increases melee and ranged attack power by (\d+)", "ap"),
@@ -135,13 +162,66 @@ SKIP_NAME = re.compile(r"\(DNT\)|\AHidden |\AMonster ", re.I)
 # 217727 Ward of the Dead is a level-1 trinket that reveals a grave.
 # 24358, 19503, and 19504 are QA test items. 280304 is a hidden spell, not a dagger.
 # Beta copies are the level-30 Molten Core sets and weapons. Never index them.
-SKIP_IDS = {271965, 286140, 217727, 24358, 19503, 19504, 280304} | forever_beta_copy_ids()
+SKIP_IDS = {271965, 286140, 217727, 24358, 19503, 19504, 280304, 254679, 287648} | forever_beta_copy_ids()
 UNKNOWN_RTG = {}
 
 
 def plain(s):
     s = re.sub(r"<!--[^>]*?-->", "", s)
     return html.unescape(rx_tag.sub("", s))
+
+
+def fill_equip_identity(item, tip):
+    """Fill class, subclass, kind, and inventory type from the Forever tooltip.
+
+    A raid ingest can store the slot and leave cls, kind, and inv empty.
+    Jewelry then has kind ?, which is not wearable, and a One-Hand weapon
+    with inv 0 never copies onto the off hand.
+    """
+    text = tip or ""
+    parsed = parse_tooltip(text) if text else {}
+    if parsed.get("tipClass") is not None:
+        item["cls"] = parsed["tipClass"]
+        item["sub"] = parsed["tipSub"]
+    plain_tip = plain(text) if "<" in text else text
+    hand = None
+    slot_line = None
+    for line in plain_tip.splitlines():
+        line = line.strip()
+        if line in HAND_INV:
+            hand = line
+            break
+        if line in SLOT_MISC or line in SLOT_INV:
+            slot_line = line
+            break
+    slot = item.get("slot")
+    if slot in ("OneHand", "MainHand", "TwoHand", "OffHand", "Held", "Ranged", "Thrown"):
+        slot_line = slot_line or {
+            "OneHand": "One-Hand",
+            "MainHand": "Main Hand",
+            "TwoHand": "Two-Hand",
+            "OffHand": "Off Hand",
+            "Held": "Held In Off-hand",
+            "Ranged": "Ranged",
+            "Thrown": "Thrown",
+        }.get(slot)
+        hand = hand or slot_line
+    if item.get("cls") in (None, 0) and (slot in SLOT_MISC or slot_line in SLOT_MISC):
+        key = slot if slot in SLOT_MISC else slot_line
+        item["cls"] = 4
+        item["sub"] = SLOT_MISC[key]
+    if item.get("cls") == 4 and item.get("sub") in ARMOR_SUB:
+        item["kind"] = ARMOR_SUB[item["sub"]]
+    elif item.get("cls") == 2 and item.get("sub") in WEAP_SUB:
+        item["kind"] = WEAP_SUB[item["sub"]]
+    if not item.get("inv"):
+        if hand in HAND_INV:
+            item["inv"] = HAND_INV[hand]
+        elif slot in SLOT_INV:
+            item["inv"] = SLOT_INV[slot]
+        elif slot_line in SLOT_INV:
+            item["inv"] = SLOT_INV[slot_line]
+    return item
 
 
 def parse_tooltip(t):
@@ -169,7 +249,9 @@ def parse_tooltip(t):
     m = re.search(r"<!--dps-->\(([\d.]+)", t)
     if m:
         o["dps"] = float(m.group(1))
-    m = re.search(r"<!--scstart(\d+):(\d+)-->", t)
+    # Jewelry, cloaks, and held items use a negative subclass
+    # (finger -2, neck -3, trinket -4, held -5, cloak -6).
+    m = re.search(r"<!--scstart(\d+):(-?\d+)-->", t)
     if m:
         o["tipClass"], o["tipSub"] = int(m.group(1)), int(m.group(2))
 
@@ -204,6 +286,10 @@ def parse_tooltip(t):
         # which is always on, and drops "an additional 10 ... in Forest areas".
         sentences = [s for s in re.split(r"(?<=\.)\s+", visible.strip()) if s]
         always = [s for s in sentences if not re.search(r"\bin\b[^.]*\bareas?\b", s, re.I)]
+        # Legwraps of Gathering Flame: the healing line is always on, and
+        # standing still only doubles it. The "for 5 sec" is that condition,
+        # not a proc, so the sentence goes before the proc test below.
+        always = [s for s in always if not re.match(r"When you have not moved for \d+ sec\b", s, re.I)]
         if not always:
             o["flags"].append("unscored:" + visible.strip()[:70])
             continue
@@ -274,7 +360,10 @@ def parse_tooltip(t):
                 continue
             if key == "heal_sp":
                 add("heal", int(mm.group(1)))
-                add("sp_from_heal", int(mm.group(2)))
+                # The damage half is spell damage for everyone. sp_from_heal is
+                # only read for healers and took Legwraps of Gathering Flame
+                # off every mage and warlock list.
+                add("damageDone", int(mm.group(2)))
             elif key == "both":
                 add("heal", int(mm.group(1)))
                 add("damageDone", int(mm.group(1)))
@@ -807,6 +896,10 @@ def build_item(row, tip):
         "sub": sub,
         "kind": kind,
         "inv": row.get("slotId") or 0,
+    }
+    if html_tip:
+        fill_equip_identity(item, html_tip)
+    item.update({
         "allowClass": -1,
         "allowRace": -1,
         "randProp": 0,
@@ -837,7 +930,7 @@ def build_item(row, tip):
         "procs": parsed.get("procs") or [],
         "effectDriven": parsed.get("_effectDriven", False),
         "tipClasses": parsed.get("tipClasses") or [],
-    }
+    })
     # A stated Requires Level is the equip level. Item level is not a
     # requirement. The floor is only for a missing line (0 or the Wowhead
     # stub of 1), so an unstated ilvl-48 axe cannot rank at level 1.

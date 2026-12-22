@@ -1,16 +1,15 @@
 {
   "summary": {
     "boss_drop": {
-      "ok": 1365,
+      "ok": 1366,
       "gap": 8,
       "gap:not indexed since the source changed": 7,
       "gap:not indexed yet": 1
     },
     "container": {
-      "gap": 12,
+      "gap": 11,
       "gap:found inside another item, and that container has no pin": 3,
-      "ok": 4,
-      "gap:not indexed yet": 1,
+      "ok": 5,
       "gap:not indexed since the source changed": 8
     },
     "fishing": {
@@ -32,9 +31,9 @@
       "gap:recipe trainer is not listed on the Wowhead page we can fetch": 2
     },
     "quest_reward": {
-      "ok": 1703,
-      "gap": 311,
-      "gap:not indexed yet": 112,
+      "ok": 1635,
+      "gap": 313,
+      "gap:not indexed yet": 114,
       "gap:not indexed since the source changed": 158,
       "gap:quest starter has no map pin": 15,
       "gap:Wowhead page not cached yet": 26
@@ -58,7 +57,7 @@
     "vendor": {
       "gap": 162,
       "gap:vendor has no map pin": 107,
-      "ok": 1515,
+      "ok": 1512,
       "gap:not indexed yet": 23,
       "gap:not indexed since the source changed": 19,
       "gap:vendor is not named": 10,
@@ -6922,15 +6921,6 @@
       "reason": "not indexed yet",
       "zone": null,
       "npc": "Plaguemaw the Rotting",
-      "questName": null
-    },
-    {
-      "id": 10780,
-      "name": "Mark of Hakkar",
-      "sourceType": "container",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
       "questName": null
     },
     {
@@ -16294,6 +16284,15 @@
       "questName": "The Head of the Serpent"
     },
     {
+      "id": 260213,
+      "name": "Great Bear Claw",
+      "sourceType": "quest_reward",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": "Claws That Rend, Tusks that Gore"
+    },
+    {
       "id": 260214,
       "name": "Staff of Wild Beasts",
       "sourceType": "quest_reward",
@@ -20909,6 +20908,15 @@
       "zone": null,
       "npc": null,
       "questName": "WANTED: Blademaster Kaijo"
+    },
+    {
+      "id": 287074,
+      "name": "Lard's Lunch Slicer",
+      "sourceType": "quest_reward",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": "Lard Lost His Lunch"
     },
     {
       "id": 287077,

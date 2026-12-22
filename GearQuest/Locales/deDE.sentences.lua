@@ -74,6 +74,7 @@ for k, v in pairs({
     ["Fished up."] = "Geangelt.",
     ["Ultra-rare, with no confirmed pool."] = "Extrem selten, ohne bestätigte Beutetabelle.",
     ["Found inside another item."] = "In einem anderen Gegenstand gefunden.",
+    ["Found inside Hakkari Urn."] = "In der Urne der Hakkari gefunden.",
     ["Indexed from Wowhead Forever."] = "Von Wowhead Forever übernommen.",
     ["Source not listed yet."] = "Quelle noch nicht bekannt.",
     ["Druid idol: shapeshifting costs 40 less mana."] = "Druidengötze: Gestaltwandeln kostet 40 Mana weniger.",

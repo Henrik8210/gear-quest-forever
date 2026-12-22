@@ -6,7 +6,7 @@ from gq_paths import G, DATA, forever_beta_copy_ids
 index = json.load(open(os.path.join(DATA, "forever_wowhead", "index.json"), encoding="utf-8"))
 items = json.load(open(G + "items.json", encoding="utf-8"))
 pool = set(json.load(open(G + "classic_item_ids.json", encoding="utf-8")))
-NOT_GEAR = {24358, 19503, 19504, 280304}
+NOT_GEAR = {24358, 19503, 19504, 280304, 254679, 287648}
 beta_copies = forever_beta_copy_ids() | NOT_GEAR
 
 new_ids = []

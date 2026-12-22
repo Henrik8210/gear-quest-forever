@@ -5,6 +5,7 @@ One row per item the class hunts already list. Suffix rolls are the jackpot
 """
 import json
 import re
+import sys
 from pathlib import Path
 
 from equip_percents import merge_equip_percents
@@ -214,6 +215,22 @@ def main():
         "}",
         "",
     ]
+    if "--check" in sys.argv[1:]:
+        # Custom specs and the stat filter read this file. It sat at the
+        # v1.5.0 stats until 22 Dec 2026 because a rescore does not write it.
+        have = OUT.read_text(encoding="utf-8").splitlines() if OUT.exists() else []
+        want = "\n".join(body).splitlines()
+        if have == want:
+            print("OK item stats match items.json and the hunt lists:", len(stat_lines), "items")
+            return
+        have_set, want_set = set(have), set(want)
+        stale = [line for line in want if line not in have_set]
+        print("FAIL", OUT.name, "is out of date.", len(stale), "rows differ and",
+              len([line for line in have if line not in want_set]), "stored rows are old.")
+        for line in stale[:5]:
+            print("  ", line.strip()[:160])
+        print("Run: python pipeline/scripts/emit_item_stats.py")
+        sys.exit(1)
     OUT.write_text("\n".join(body), encoding="utf-8", newline="\n")
     print("items", len(stat_lines), "rolls", len(roll_lines), "missing", missing, "bytes", OUT.stat().st_size)
 

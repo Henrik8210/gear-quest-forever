@@ -142,6 +142,12 @@ def main() -> None:
     used_suffixes = set(re.findall(r'"(of [^"]+)"', blob))
     suffix = {s: suffixes[s] for s in sorted(used_suffixes) if s in suffixes}
 
+    target = ADDON / "Locales" / f"{locale}.db2.lua"
+    prefer_generated = "--prefer-generated" in sys.argv
+    existing = names.existing_tables(target)
+    for kind in out:
+        out[kind] = names.keep_existing(out[kind], existing.get(f"names.{kind}", {}), prefer_generated)
+    suffix = names.keep_existing(suffix, existing.get("L", {}), prefer_generated)
     lines = [
         "local _, GQ = ...",
         "",
@@ -162,13 +168,13 @@ def main() -> None:
     item_ids.update(by_id(cache, "ItemSparse", "Display_lang", locale, wanted))
     hotfixed = hotfix_item_names(Path(sys.argv[3]), wanted) if len(sys.argv) > 3 else {}
     item_ids.update(hotfixed)
+    item_ids = names.keep_existing(item_ids, existing.get("GQ.LocaleItemNames", {}), prefer_generated)
     lines += ["", "-- Item names by item id, for items whose English name the data lacks.", "GQ.LocaleItemNames = {"]
     lines += [f"    [{i}] = {lua_string(item_ids[i])}," for i in sorted(item_ids)]
     lines.append("}")
     lines += ["", "-- Random enchant suffixes, shown after the item name.", "local L = GQ.L", "for k, v in pairs({"]
     lines += [f"    [{lua_string(en)}] = {lua_string(fr)}," for en, fr in suffix.items()]
     lines.append("}) do L[k] = v end")
-    target = ADDON / "Locales" / f"{locale}.db2.lua"
     target.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(target, {k: len(v) for k, v in out.items()}, "suffix", len(suffix), "item ids", len(item_ids), "from hotfixes", len(hotfixed))
 

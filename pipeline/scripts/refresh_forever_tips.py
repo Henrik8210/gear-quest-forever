@@ -15,8 +15,10 @@ Does not touch client-pinned items or Greater Magic Wand 11288. A stated
 Requires Level wins over item level. Quality is taken from the live tooltip.
 
 One request at a time. GQ_TIP_DELAY seconds between items (default 1.5).
-`--ids 870,10657` refreshes only those rows. Add `--refetch` to ask Wowhead
-again for those ids instead of reading them from the cache.
+`--ids 870,10657` refreshes only those rows. `--ids-file path` reads the same
+comma-separated list from a file, for a list too long for the command line.
+Add `--refetch` to ask Wowhead again for those ids instead of reading them
+from the cache.
 """
 from __future__ import annotations
 
@@ -32,7 +34,7 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gq_paths import DATA, forever_beta_copy_ids
 from hunt_revisions import locked_rlvl, lock
-from ingest_forever_wowhead import ARMOR_SUB, RESIST_KEYS, parse_tooltip
+from ingest_forever_wowhead import ARMOR_SUB, RESIST_KEYS, fill_equip_identity, parse_tooltip
 from probe_forever_hunt_tooltips import plain as plain_tip
 
 ITEMS = Path(DATA) / "items.json"
@@ -148,6 +150,10 @@ def apply_row(item: dict, raw: dict) -> bool:
     sub = item.get("sub")
     if item.get("kind") == "?" and sub in ARMOR_SUB:
         item["kind"] = ARMOR_SUB[sub]
+    # A stored slot with no inventory type, or jewelry left as kind ?,
+    # is not wearable. The tooltip slot line fills those fields.
+    if item.get("kind") in (None, "?") or not item.get("inv") or item.get("cls") in (None, 0):
+        fill_equip_identity(item, html)
     return True
 
 
@@ -168,7 +174,7 @@ def hunt_row(iid: int, raw: dict, item: dict) -> dict:
     return row
 
 
-BETA_COPIES = forever_beta_copy_ids() | {24358, 19503, 19504, 280304}
+BETA_COPIES = forever_beta_copy_ids() | {24358, 19503, 19504, 280304, 254679, 287648}
 
 def missing_ids():
     import re
@@ -191,9 +197,19 @@ def main():
         if it.get("kind") == "?" and sub in ARMOR_SUB:
             it["kind"] = ARMOR_SUB[sub]
             fixed_kind += 1
+        elif it.get("kind") in (None, "?") or not it.get("inv") or it.get("cls") in (None, 0):
+            tip = ((hunt.get(str(it.get("id"))) or {}).get("tip")
+                   or (cache.get(str(it.get("id"))) or {}).get("tooltip")
+                   or "")
+            if tip:
+                fill_equip_identity(it, tip)
+                fixed_kind += 1
 
     only = None
-    if "--ids" in sys.argv:
+    if "--ids-file" in sys.argv:
+        raw_ids = Path(sys.argv[sys.argv.index("--ids-file") + 1]).read_text(encoding="utf-8")
+        only = {int(part) for part in raw_ids.split(",") if part.strip()}
+    elif "--ids" in sys.argv:
         only = {
             int(part)
             for part in sys.argv[sys.argv.index("--ids") + 1].split(",")

@@ -19012,6 +19012,9 @@ function GQ.Log:QuestRewardMissed(entry)
     if PlayerHasObtainedEntryItem(entry) then
         return false
     end
+    if GQ.Data.QuestRewardStillOffered and GQ.Data:QuestRewardStillOffered(entry) then
+        return false
+    end
     return true
 end
 
@@ -21369,6 +21372,16 @@ function GQ.Log:PlaceQuestClosedHeader(entry)
     end
     local closed = entry and self:QuestRewardMissed(entry)
     if not closed then
+        local sellers = entry and not self:IsEntryObtained(entry.id) and not PlayerHasObtainedEntryItem(entry)
+            and GQ.Data:QuestRewardClosed(entry) and GQ.Data:RebuyVendors(entry)
+        if sellers then
+            local seller = sellers[1]
+            note:SetText(string.format(L["You completed this quest. %s in %s sells it again."],
+                GQ.TN("npc", seller[1]), GQ.TN("zone", seller[2])))
+            note:SetTextColor(1, 0.82, 0)
+            note:Show()
+            return
+        end
         note:SetText("")
         note:Hide()
         return

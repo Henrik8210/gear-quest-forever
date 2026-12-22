@@ -1963,6 +1963,14 @@ function GQ.Data:GetEntryInstructions(entry)
 
     local text = entry.instructions
     local itemId = entry.itemId
+    -- Hakkari Urn pieces. The stored paragraph is the Alliance chain start.
+    -- Horde starts with Witch Doctor Uzer'i.
+    if itemId and (itemId == 10780 or itemId == 10781 or itemId == 10782) then
+        local faction = GQ.GetEffectiveFaction and GQ:GetEffectiveFaction()
+        if faction == "Horde" then
+            text = "Found inside Hakkari Urn. Reward from the quest 'Secret of the Circle'. The chain starts with Witch Doctor Uzer'i in Feralas."
+        end
+    end
     -- Tremors of the Earth and Broken Alliances reward the same four pieces.
     -- The stored paragraph is Garek. Horde starts with Gorn.
     if itemId and (itemId == 11193 or itemId == 11194 or itemId == 11195 or itemId == 11196) then
@@ -2690,6 +2698,44 @@ function GQ.Data:QuestRewardClosed(entry)
     end
     local _, titles = self:CompletedQuestMarks()
     return self:QuestTitleDone(entry.questName, titles)
+end
+
+-- The vendors this faction can buy a quest reward from again ({npc, zone,
+-- side} from the item fact). Deliana and Mokvar sell every tier 0.5 piece.
+function GQ.Data:RebuyVendors(entry)
+    local fact = entry and entry.itemId and self:GetItemFact(entry.itemId)
+    local list = fact and fact.rebuy
+    if type(list) ~= "table" then
+        return nil
+    end
+    local faction = GQ.GetEffectiveFaction and GQ:GetEffectiveFaction() or nil
+    local out
+    for i = 1, #list do
+        local side = list[i][3]
+        if not faction or not side or side == "Both" or side == faction then
+            out = out or {}
+            out[#out + 1] = list[i]
+        end
+    end
+    return out
+end
+
+-- A completed quest does not close a reward a vendor sells again, or one
+-- that does not bind on pickup, because another player can sell it.
+function GQ.Data:QuestRewardStillOffered(entry)
+    if not entry or not entry.itemId then
+        return false
+    end
+    if self:RebuyVendors(entry) then
+        return true
+    end
+    local bindType = GQ.Equip and GQ.Equip.GetItemBindType and GQ.Equip:GetItemBindType(entry.itemId)
+    if bindType == nil then
+        return false
+    end
+    local onPickup = (Enum and Enum.ItemBind and Enum.ItemBind.OnAcquire) or 1
+    local onQuest = (Enum and Enum.ItemBind and Enum.ItemBind.Quest) or 4
+    return bindType ~= onPickup and bindType ~= onQuest
 end
 
 function GQ.Data:NoteCompletedQuestChange(log)
@@ -6567,7 +6613,74 @@ function GQ.Data:CurrentLevelLinkScore(link, slotName)
     return nil
 end
 
+-- The row whose score the tooltip line may print for this class, spec,
+-- level, and faction. A Lookup row is the item's best rank in any spec or
+-- band, and its score is on that list's scale: Burial Shawl's Fire row
+-- read 64 on an Arcane span where its own row is above the worn rank #6.
+-- The rank list row comes first, then this spec's row at this level or in
+-- the grace band, then the nearest band of this spec. Nil when this spec
+-- never ranks it.
+function GQ.Data:ScoreLineEntry(entry)
+    if not entry or not entry.itemId then
+        return entry
+    end
+    local suffix = entry.suffix
+    if suffix == "" then
+        suffix = nil
+    end
+    if GQ.Log and GQ.Log.RankListContext and GQ.Log.GetSlotRankList then
+        local slotName, handKind = GQ.Log:RankListContext(entry)
+        if slotName then
+            local list = GQ.Log:GetSlotRankList(slotName, handKind) or {}
+            local same, other
+            for i = 1, #list do
+                local row = list[i]
+                if row == entry then
+                    return row
+                end
+                if row.itemId == entry.itemId then
+                    local rowSuffix = row.suffix
+                    if rowSuffix == "" then
+                        rowSuffix = nil
+                    end
+                    if suffix then
+                        if rowSuffix and rowSuffix:lower() == suffix:lower() then
+                            same = same or row
+                        end
+                    elseif rowSuffix then
+                        other = other or row
+                    else
+                        same = same or row
+                    end
+                end
+            end
+            if same or other then
+                return same or other
+            end
+        end
+    end
+    if self:EntryMatchesPlayerBand(entry) then
+        return entry
+    end
+    local level = GQ.GetEffectiveLevel and GQ:GetEffectiveLevel() or 1
+    local graceRow
+    for _, row in ipairs(self:GetEntriesByItemId(entry.itemId) or {}) do
+        if type(row.pipelineScore) == "number" and (row.suffix or "") == (entry.suffix or "")
+            and self:EntryMatchesPlayerBand(row) then
+            if level >= (row.minLevel or 1) and level <= (row.maxLevel or level) then
+                return row
+            end
+            graceRow = graceRow or row
+        end
+    end
+    if graceRow then
+        return graceRow
+    end
+    return self:NearestRankedEntry(nil, entry.itemId, suffix)
+end
+
 function GQ.Data:GearScoreTooltipLine(entry, link, tooltip)
+    entry = self:ScoreLineEntry(entry)
     if not entry then
         return nil
     end

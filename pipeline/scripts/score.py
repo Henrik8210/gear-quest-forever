@@ -535,6 +535,11 @@ def eff_req(it):
     r=it["rlvl"]
     if r>0:
         return r
+    # An Engineering piece with no Requires Level is worn from the level its
+    # skill can be reached. Keeria wore Green Tinted Goggles at 15.
+    wear=engineering_wear_level(it)
+    if wear:
+        return wear
     # No stated requirement. Wowhead agrees these are genuinely unrestricted --
     # 1,369 items of item level 60+ have no "Requires Level" line at all -- so a
     # level 1 character really could equip one if handed it. But most are Binds
@@ -544,6 +549,32 @@ def eff_req(it):
     # RequiredLevel of items at that item level -- the median over the ~28.5k items
     # that do state one, so it is measured rather than picked.
     return max(srcs[str(it["id"])].get("gateLevel") or 0, ILVL_FLOOR.get(str(it["ilvl"]), 0))
+
+# Engineering ranks in Forever: Journeyman at level 10 takes skill to 150,
+# Expert at 20 takes it to 225, Artisan at 35 takes it to 300 (Wowhead's
+# Forever Engineering guide, 26 Nov 2026). The skill is read from the
+# "Requires Engineering (N)" line on the stored tooltip, not from reqSkills:
+# Gnomish Mind Control Cap carries the skill and no such line.
+ENGINEERING_RANK_LEVEL = ((75, 1), (150, 10), (225, 20), (300, 35))
+# Bind on pickup, and the Goblin or Gnomish specialization starts at level 30.
+ENGINEERING_SPECIALIZATION = {10542, 10543, 10545}
+ENGINEERING_WEAR = {}
+if os.path.exists(_TIPS_PATH):
+    for _id, _row in json.load(open(_TIPS_PATH, encoding="utf-8")).items():
+        _tip = _row.get("tip") if isinstance(_row, dict) else _row
+        _m = re.search(r"^Requires Engineering \((\d+)\)", _tip or "", re.M)
+        if _m and str(_id).isdigit():
+            ENGINEERING_WEAR[int(_id)] = int(_m.group(1))
+
+def engineering_wear_level(it):
+    """The level an Engineering piece with no required level can be worn, or 0."""
+    skill = ENGINEERING_WEAR.get(it["id"])
+    if not skill:
+        return 0
+    level = next((lv for cap, lv in ENGINEERING_RANK_LEVEL if skill <= cap), 35)
+    if it["id"] in ENGINEERING_SPECIALIZATION:
+        level = max(level, 30)
+    return level
 
 # PvP rank rewards are faction-exclusive, but the gate is the quartermaster, not the
 # item: every one of these carries AllowableRace = -1, so Field Marshal's Plate Helm
@@ -909,7 +940,8 @@ HAND_EXCLUDED={15141, 6730, 2867, 13262, 22589, 22630, 22631, 22632}
 # 280304 Invisible Dagger is spell 1308095, a hidden dummy aura.
 # 24358 is QATest +1000 Spell Dmg Ring. 19503 and 19504 are the 2200 Test swords.
 # 254679 Stillwind String is a datamined placeholder, quality 0, no source.
-SPELL_NOT_GEAR={280304, 24358, 19503, 19504, 254679}
+# 287648 Gilded Blademaster's Greatsword is a test item. Item level 1, no source.
+SPELL_NOT_GEAR={280304, 24358, 19503, 19504, 254679, 287648}
 
 def hidden_spell_item(it):
     """A hidden spell or an unused placeholder. Not gear a player can hunt."""
@@ -1552,6 +1584,25 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
                             continue
                         kept.append(r)
                     rows = kept
+                # Last level's weapons can fill the kept list. A weapon that
+                # first scores at this level still enters when it ranks inside
+                # the top 30. Eskhandar's Right Claw is that case at 60.
+                if sl in ("MainHand", "SecondaryHand") and ranked_all:
+                    have = {r[1]["id"] for r in rows}
+                    names = {hunt_name_key(r[1]) for r in rows}
+                    skip_spell = not spec_uses_spell_power(wl)
+                    for r in ranked_all[:VIABLE_LATER]:
+                        it = r[1]
+                        if it["id"] in FOREVER_MISSING or it["id"] in have or hunt_name_key(it) in names:
+                            continue
+                        if slot_rejects_item(it, sl, cls, spec_key, level, dw_level, skip_spell):
+                            continue
+                        rows.append(r)
+                        have.add(it["id"])
+                        names.add(hunt_name_key(it))
+                    head, tail = rows[:8], rows[8:]
+                    tail.sort(key=rank_order)
+                    rows = head + tail
                 rows = keep_missing_weapon_types(
                     rows, ranked_all, sl, cls, spec_key, level, dw_level)
                 per[(faction,level,sl)]=rows
@@ -2089,7 +2140,15 @@ def style_band_key(rows):
     tail = tuple(r[1]["id"] for r in rows[8:])
     return (tuple((r[1]["id"], r[2]) for r in picked), tail)
 
-def collapse(per, factions, slots, levels):
+def starts_unstated(rows, level):
+    """A piece with no stored required level becomes wearable at this level.
+
+    The addon hides a piece below its stored level. With none stored, the band
+    start is the only gate, so the band has to start here. Gnomish Harm
+    Prevention Belt starts at 20 and sat in an 18-22 band."""
+    return any(not r[1].get("rlvl") and eff_req(r[1]) == level for r in rows)
+
+def collapse(per, factions, slots, levels, alts=None):
     """merge adjacent levels whose top-3 pick is identical"""
     bands=[]
     for faction in factions:
@@ -2098,7 +2157,8 @@ def collapse(per, factions, slots, levels):
             for lv in list(levels)+[None]:
                 rows=per.get((faction,lv,sl),[]) if lv else []
                 key=style_band_key(rows) if rows else None
-                if key!=run_key:
+                extra=((alts or {}).get((faction,lv,sl)) or []) if lv else []
+                if key!=run_key or (key and starts_unstated(list(rows)+list(extra), lv)):
                     if run_key: bands.append((faction,sl,start,prev,run_key,per[(faction,prev,sl)]))
                     run_key=key; start=lv
                 prev=lv
@@ -2217,6 +2277,16 @@ def cap_weapon_bands(bands, limit=WEAPON_LIST_CAP):
                     continue
                 if _take(item, seen, keep):
                     reserved += 1
+        # The off hand keeps ten of the shared places. Without this, two-handers
+        # filled all 30 and a hunter had no off-hand weapon at some levels.
+        off = 0
+        for item in ranked:
+            if off >= 10:
+                break
+            if item[3].get("slot") != "SecondaryHand":
+                continue
+            _take(item, seen, keep)
+            off += 1
         for item in ranked:
             if len(seen) >= limit:
                 break
@@ -2259,7 +2329,7 @@ if __name__=="__main__":
             if out[spec] is None:
                 out[spec]={"label":cfg["label"],"bands":[]}
             slots=sorted({k[2] for k in per})
-            bands=collapse(per,("Alliance","Horde"),slots,lv)
+            bands=collapse(per,("Alliance","Horde"),slots,lv,source_alts)
             early_band = max(lv)==9
             def emit(faction,sl,lo,hi,rows,origins=None, guide_list=False, guide_places=None, guide_rows=None, _spec=spec, _notable=notable, _alts=source_alts):
                 # Append source alternates after the existing picks. Ranks 1-3

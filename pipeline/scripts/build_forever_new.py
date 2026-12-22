@@ -24,7 +24,7 @@ GEN = os.path.join(ROOT, "GearQuest", "_generated")
 LUA = os.path.join(GEN, "Data.ForeverNew.generated.lua")
 
 def load_ids():
-    beta = forever_beta_copy_ids() | {24358, 19503, 19504, 280304}
+    beta = forever_beta_copy_ids() | {24358, 19503, 19504, 280304, 254679, 287648}
     ids = set()
     if os.path.exists(INDEX):
         index = json.load(open(INDEX, encoding="utf-8"))

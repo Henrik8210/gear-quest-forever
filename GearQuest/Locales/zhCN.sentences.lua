@@ -73,6 +73,7 @@ for k, v in pairs({
     ["Fished up."] = "钓鱼获得。",
     ["Ultra-rare, with no confirmed pool."] = "极为稀有，没有已确认的掉落表。",
     ["Found inside another item."] = "可在其他物品中找到。",
+    ["Found inside Hakkari Urn."] = "可在哈卡莱骨灰中找到。",
     ["Indexed from Wowhead Forever."] = "收录自 Wowhead Forever。",
     ["Source not listed yet."] = "暂未列出来源。",
     ["Druid idol: shapeshifting costs 40 less mana."] = "德鲁伊神像：变形消耗的法力值降低40点。",

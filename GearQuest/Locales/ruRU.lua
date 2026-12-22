@@ -79,6 +79,7 @@ L["City of Dalaran has an attunement. Start with Key to the City from Magus Word
 L["City of Dalaran has an attunement. Pick up An Alarming Request from Emissary Jacques at the Southshore Town Hall in Hillsbrad Foothills. The Alliance entrance is in front of the city in Alterac Mountains. Image of Archmage Modera teleports you in, and the dungeon pipe is inside at Cantrips & Crows. The outside sewer on the northwest shore is the Horde entrance."] = "Для Города Даларан нужен допуск. Возьмите задание An Alarming Request у посланницы Жак в ратуше Южнобережья, Предгорья Хилсбрада. Вход Альянса находится перед городом в Альтеракских горах. Изображение архимага Модеры переносит вас внутрь, а труба подземелья находится в Cantrips & Crows. Внешний сток на северо-западном берегу — вход Орды."
 L["No prequests. You can pick this quest up without finishing another quest first."] = "Без предварительных заданий. Это задание можно взять, не выполняя другие."
 L["No longer obtainable, you completed this quest already!"] = "Больше нельзя получить, это задание уже выполнено!"
+L["You completed this quest. %s in %s sells it again."] = "Вы уже выполнили это задание. %s (%s) снова продаёт этот предмет."
 L["Part of a quest chain."] = "Часть цепочки заданий."
 L["%d quests until you get this."] = "Заданий до получения: %d."
 L["Coordinates: %s %.1f, %.1f"] = "Координаты: %s %.1f, %.1f"

@@ -80,6 +80,7 @@ L["City of Dalaran has an attunement. Start with Key to the City from Magus Word
 L["City of Dalaran has an attunement. Pick up An Alarming Request from Emissary Jacques at the Southshore Town Hall in Hillsbrad Foothills. The Alliance entrance is in front of the city in Alterac Mountains. Image of Archmage Modera teleports you in, and the dungeon pipe is inside at Cantrips & Crows. The outside sewer on the northwest shore is the Horde entrance."] = "Für die Stadt Dalaran gibt es eine Zugangsquest. Nimm „An Alarming Request“ bei Abgesandtem Jacques im Rathaus von Süderstade im Vorgebirge des Hügellands an. Der Allianz-Eingang liegt vor der Stadt im Alteracgebirge. Das Abbild der Erzmagierin Modera teleportiert dich hinein, und das Dungeonrohr befindet sich drinnen bei „Cantrips & Crows“. Die äußere Kanalisation am Nordwestufer ist der Eingang der Horde."
 L["No prequests. You can pick this quest up without finishing another quest first."] = "Keine Vorquests. Du kannst diese Quest annehmen, ohne vorher eine andere abzuschließen."
 L["No longer obtainable, you completed this quest already!"] = "Nicht mehr erhältlich, du hast diese Quest bereits abgeschlossen!"
+L["You completed this quest. %s in %s sells it again."] = "Du hast diese Quest abgeschlossen. %s in %s verkauft es erneut."
 L["Part of a quest chain."] = "Teil einer Questreihe."
 L["%d quests until you get this."] = "Noch %d Quests, bis du das bekommst."
 L["Coordinates: %s %.1f, %.1f"] = "Koordinaten: %s %.1f, %.1f"

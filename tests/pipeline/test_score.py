@@ -425,6 +425,27 @@ class ResistanceSchools(unittest.TestCase):
         self.assertEqual(stats["resShadow"], 3)
         self.assertNotIn("resist", stats)
 
+    def test_negative_subclass_and_cloak_slot_are_wearable(self):
+        from ingest_forever_wowhead import fill_equip_identity, parse_tooltip
+        ring = ('<table><tr><td>Finger</td><th><!--scstart4:-2--><span class="q1"></span>'
+                '<!--scend--></th></tr></table>')
+        parsed = parse_tooltip(ring)
+        self.assertEqual(parsed.get("tipClass"), 4)
+        self.assertEqual(parsed.get("tipSub"), -2)
+        item = {"slot": "Finger", "cls": None, "sub": None, "kind": "?", "inv": 0}
+        fill_equip_identity(item, ring)
+        self.assertEqual(item["kind"], "Misc")
+        self.assertEqual(item["inv"], 11)
+        cloak = "<table><tr><td>Back</td></tr></table>"
+        cloak_item = {"slot": "Back", "cls": None, "sub": None, "kind": "?", "inv": 0}
+        fill_equip_identity(cloak_item, cloak)
+        self.assertEqual(cloak_item["kind"], "Misc")
+        self.assertEqual(cloak_item["inv"], 16)
+        sword = '<table><tr><td>One-Hand</td><th><!--scstart2:7--><span class="q1">Sword</span><!--scend--></th></tr></table>'
+        weapon = {"slot": "OneHand", "cls": 2, "sub": 7, "kind": "Sword1H", "inv": 0}
+        fill_equip_identity(weapon, sword)
+        self.assertEqual(weapon["inv"], 13)
+
     def test_forever_spell_penetration_wording(self):
         from ingest_forever_wowhead import parse_tooltip
         tip = ('<table><tr><td>Item Level 45<br><span class="q2">Equip: Your spells pierce 3 '
@@ -471,6 +492,95 @@ class ForeverStatLines(unittest.TestCase):
         stats = self.parse("+<!--rtg131-->9 Attack Power against Beasts.")["stats"]
         self.assertEqual(stats.get("apVs"), 9)
         self.assertNotIn("ap", stats)
+
+    def test_standing_still_doubles_an_always_on_heal_line(self):
+        # Legwraps of Gathering Flame. The "for 5 sec" is the doubling
+        # condition, not a proc. Only the always-on amount is stored.
+        stats = self.parse("Increases healing done by up to 44 and damage done by up to 15 for all "
+                           "magical spells and effects. When you have not moved for 5 sec, this "
+                           "effect is doubled.")["stats"]
+        self.assertEqual((stats.get("heal"), stats.get("damageDone")), (44, 15))
+        self.assertNotIn("sp_from_heal", stats)
+
+    def test_the_damage_half_counts_for_a_damage_caster(self):
+        # Stored as sp_from_heal, the damage half made these healing-only and
+        # took them off every mage, warlock, and shadow priest list.
+        items = json.loads((Path(__file__).resolve().parents[2] / "pipeline" / "data" / "items.json")
+                           .read_text(encoding="utf-8-sig"))
+        for item_id, heal, damage in (("278970", 44, 15), ("278203", 22, 7),
+                                      ("278545", 18, 6), ("279863", 11, 4)):
+            stats = items[item_id]["stats"]
+            self.assertEqual((stats.get("heal"), stats.get("damageDone")), (heal, damage), msg=item_id)
+            self.assertFalse(score.item_is_heal_only(items[item_id]), msg=item_id)
+
+    def test_damage_and_healing_for_all_magical_spells(self):
+        # Snowrunners. The Snowy-areas sentence only doubles the amount.
+        stats = self.parse("Increases damage and healing done by up to 21 for all magical spells and "
+                           "effects. This effect is doubled in Snowy areas.")["stats"]
+        self.assertEqual((stats.get("heal"), stats.get("damageDone")), (21, 21))
+
+    def test_a_timed_effect_is_still_a_proc(self):
+        stats = self.parse("Increases healing done by up to 44 and damage done by up to 15 for all "
+                           "magical spells and effects for 10 sec.")["stats"]
+        self.assertNotIn("heal", stats)
+        self.assertNotIn("damageDone", stats)
+
+
+class EngineeringWearLevel(unittest.TestCase):
+    """An Engineering piece with no Requires Level starts at the level its skill can be reached."""
+
+    def wear(self, item_id, skill, rlvl=0):
+        before = score.ENGINEERING_WEAR.get(item_id)
+        score.ENGINEERING_WEAR[item_id] = skill
+        try:
+            return score.eff_req({"id": item_id, "rlvl": rlvl, "ilvl": 30})
+        finally:
+            if before is None:
+                score.ENGINEERING_WEAR.pop(item_id, None)
+            else:
+                score.ENGINEERING_WEAR[item_id] = before
+
+    def test_rank_levels(self):
+        for skill, level in ((75, 1), (100, 10), (150, 10), (151, 20), (225, 20), (226, 35), (300, 35)):
+            self.assertEqual(self.wear(999901, skill), level, msg=f"Engineering {skill}")
+
+    def test_a_stated_level_wins(self):
+        self.assertEqual(self.wear(999901, 150, rlvl=25), 25)
+
+    def test_specialization_pieces_start_at_30(self):
+        self.assertEqual(self.wear(10545, 210), 30)
+
+    def test_a_band_starts_where_an_unstated_piece_can_be_worn(self):
+        # Gnomish Harm Prevention Belt is worn from 20 and is a source
+        # alternate. An 18-22 band listed it at 18.
+        belt = {"id": 999901, "rlvl": 0, "ilvl": 43, "slot": "Waist", "kind": "Leather"}
+        top = {"id": 999902, "rlvl": 16, "ilvl": 24, "slot": "Waist", "kind": "Leather"}
+        per = {("Horde", lv, "Waist"): [(9.0, top, None)] for lv in range(18, 23)}
+        alts = {("Horde", lv, "Waist"): [(1.0, belt, None)] for lv in range(20, 23)}
+        score.ENGINEERING_WEAR[999901] = 215
+        try:
+            bands = score.collapse(per, ("Horde",), ["Waist"], range(18, 23), alts)
+        finally:
+            score.ENGINEERING_WEAR.pop(999901, None)
+        self.assertEqual([(b[2], b[3]) for b in bands], [(18, 19), (20, 22)])
+
+    def test_a_skill_without_the_tooltip_line_keeps_the_old_rule(self):
+        # Gnomish Mind Control Cap has reqSkills and no Requires Engineering line.
+        self.assertNotIn(10726, score.ENGINEERING_WEAR)
+        items = json.loads((Path(__file__).resolve().parents[2] / "pipeline" / "data" / "items.json")
+                           .read_text(encoding="utf-8-sig"))
+        cap = items["10726"] if isinstance(items, dict) else next(r for r in items if r["id"] == 10726)
+        self.assertEqual(cap.get("rlvl") or 0, 0)
+        self.assertEqual(score.eff_req(cap), max(score.srcs["10726"].get("gateLevel") or 0,
+                                                 score.ILVL_FLOOR.get(str(cap["ilvl"]), 0)))
+
+    def test_stored_tooltips_when_the_local_cache_is_there(self):
+        tips = Path(__file__).resolve().parents[2] / "pipeline" / "data" / "forever_wowhead" / "hunt_tooltips.json"
+        if not tips.exists():
+            self.skipTest("hunt_tooltips.json is a local cache")
+        self.assertEqual(score.ENGINEERING_WEAR.get(4385), 150)
+        self.assertEqual(score.ENGINEERING_WEAR.get(4373), 120)
+        self.assertNotIn(10726, score.ENGINEERING_WEAR)
 
 
 class PvpSealUpgrades(unittest.TestCase):

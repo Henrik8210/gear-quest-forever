@@ -1279,6 +1279,9 @@ GQ.Data.vendorCost[278469] = { honor = 10500, tokens = { {10, "inv_misc_rune_14"
 GQ.Data.vendorCost[287063] = { copper = 3612, sellers = { ["Frederick Stover"] = 3612, ["Kuna Thunderhorn"] = 3802, ["Landria"] = 3802, ["Railee Thriceforged"] = 3612, ["Rallic Finn"] = 3802 } }
 
 GQ.Data.questChain = {}
+GQ.Data.questChain[10780] = { Alliance = { {3445, "The Sunken Temple"}, {3444, "The Stone Circle"}, {3447, "Secret of the Circle"} }, Horde = { {3380, "The Sunken Temple"}, {3444, "The Stone Circle"}, {3447, "Secret of the Circle"} } }
+GQ.Data.questChain[10781] = { Alliance = { {3445, "The Sunken Temple"}, {3444, "The Stone Circle"}, {3447, "Secret of the Circle"} }, Horde = { {3380, "The Sunken Temple"}, {3444, "The Stone Circle"}, {3447, "Secret of the Circle"} } }
+GQ.Data.questChain[10782] = { Alliance = { {3445, "The Sunken Temple"}, {3444, "The Stone Circle"}, {3447, "Secret of the Circle"} }, Horde = { {3380, "The Sunken Temple"}, {3444, "The Stone Circle"}, {3447, "Secret of the Circle"} } }
 GQ.Data.questChain[219343] = { {80526, "Fool Me Twice"}, {80411, "The Talisman of Kazdor"}, {80453, "Best Laid Plans"}, {80454, "One Last Drop"}, {80455, "Biding Our Time"} }
 GQ.Data.questChain[270111] = { {7845, "Kidnapped Elder Torntusk!"}, {7846, "Recover the Key!"}, {7847, "Return to Primal Torntusk"} }
 GQ.Data.questChain[9655] = { {2879, "The Stave of Equinex"}, {2942, "The Morrow Stone"} }

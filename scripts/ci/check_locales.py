@@ -85,11 +85,67 @@ def pack_keys(lua, locale: str, as_locale: str) -> set[str]:
     return keys
 
 
+ENTRY = re.compile(r'^\s*\[((?:"(?:[^"\\]|\\.)*")|(?:\d+))\]\s*=', re.M)
+PACKS = ("names", "db2")
+
+
+def baseline() -> str | None:
+    """The commit whose language files this change must not lose keys from.
+
+    CI checks out the commit itself, so HEAD is that commit and compares the
+    file with itself. A pull request compares with its base, a push with the
+    commit before it, and a local run with HEAD.
+    """
+    import os
+    import subprocess
+
+    def git(*args: str) -> str | None:
+        done = subprocess.run(["git", *args], cwd=REPO, capture_output=True, text=True)
+        return done.stdout.strip() if done.returncode == 0 else None
+
+    if os.environ.get("GITHUB_BASE_REF"):
+        base = os.environ["GITHUB_BASE_REF"]
+        return git("merge-base", "HEAD", f"origin/{base}") or git("merge-base", "HEAD", base)
+    if os.environ.get("GITHUB_EVENT_NAME") == "push":
+        before = os.environ.get("GITHUB_EVENT_BEFORE") or ""
+        if before.strip("0") and git("cat-file", "-e", before + "^{commit}") is not None:
+            return before
+        return git("rev-parse", "HEAD~1")
+    return git("rev-parse", "HEAD")
+
+
+def lost_keys() -> int:
+    import subprocess
+
+    ref = baseline()
+    if not ref:
+        print("No git baseline, so lost language keys were not checked")
+        return 0
+    failures = 0
+    checked = 0
+    for locale in LOCALES + ["esMX"]:
+        for pack in PACKS:
+            rel = f"GearQuest/Locales/{locale}.{pack}.lua"
+            path = REPO / rel
+            old = subprocess.run(["git", "show", f"{ref}:{rel}"], cwd=REPO, capture_output=True)
+            if old.returncode != 0:
+                continue
+            checked += 1
+            before = set(ENTRY.findall(old.stdout.decode("utf-8-sig")))
+            now = set(ENTRY.findall(path.read_text(encoding="utf-8-sig"))) if path.exists() else set()
+            missing = sorted(before - now)
+            if missing:
+                print(f"FAIL {rel}: {len(missing)} keys from {ref[:12]} are gone, e.g. {missing[:5]}")
+                failures += 1
+    print(f"Checked {checked} language files against {ref[:12]} for lost keys, {failures} failures")
+    return failures
+
+
 def main(argv: list[str]) -> int:
     lua = LuaRuntime()
     lua.execute(STUB)
     used = used_keys(lua)
-    failures = 0
+    failures = lost_keys()
 
     for locale in LOCALES:
         other = "enUS"

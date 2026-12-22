@@ -17,7 +17,7 @@ GQ.ScoringLeveling = {
     mana = 1,
 }
 
-GQ.SCORING_WEIGHTS_REVISION = "e353203413"
+GQ.SCORING_WEIGHTS_REVISION = "54b040e806"
 
 GQ.ScoringWeights = {
     DRUID = {
@@ -275,7 +275,7 @@ GQ.ScoringWeights = {
                 defense = 0.02,
                 dodge = 0.6,
                 expertise = 1.2,
-                str = 0.7,
+                str = 0.2,
                 ap = 0.34,
                 agi = 1,
                 rap = 0.34,

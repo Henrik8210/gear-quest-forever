@@ -88,6 +88,13 @@ At **runtime**, a generated hunt with `curatedRank` keeps that pipeline order. `
 - Tooltip settings read the saved checks after the boxes are built. Closing and opening that menu must not paint every box checked.
 - Bugri is on the donators list, under Gabriyel. Jerome is under Bugri.
 
+**22 Dec 2026 (v1.5.6) — do not undo these.** The detail is in `pipeline/docs/FOREVER-SCORING.md`, "22 Dec 2026".
+
+- The 72 Classic dungeon set 2 copies (21994 through 22113) are locked in `forever_absent.json`. The Forever copies in `pipeline/data/dungeon_set_vendors.json` are the hunts, and Deliana and Mokvar sell them again.
+- An Engineering piece with no `Requires Level` starts at the level its skill can be reached: 75 at 1, 150 at 10, 225 at 20, 300 at 35.
+- The hunts were compared with dataEnv 16 on 22 December, and 71 Hyjal Summit and Barrow Deeps drops were added. Run `emit_item_stats.py` after every rescore and `emit_forever_audit.py` after a tooltip refresh.
+- The off hand keeps ten of the 30 weapon places.
+
 **2 Dec 2026 (v1.4.5) — do not undo these.** The locks are in `pipeline/data/hunt_revisions.json`. A scrape must not put a locked field back.
 
 - Rune of Perfection (21565, 21566) keeps both Friendly standings on `reqRep`: Silverwing Sentinels and Warsong Outriders. `npc` and `zone` stay empty. The parchment and Get it now show the character's faction only.
@@ -218,6 +225,8 @@ A green line with a rating comment (`<!--rtgN-->`) is read from that number (`MO
 | `Increases your spell penetration by N` and `Decreases the magical resistances of your spell targets by N` (older wordings) | `spellPen` | Spell piercing |
 | `Increases damage and healing done by magical spells and effects by up to N` | `heal` N and `damageDone` N | Healing, Spell power |
 | `Increases spell damage and healing by up to N` (Royal Seal of Eldre'Thalas, Runic Leather) | `heal` N and `damageDone` N | Healing, Spell power |
+| `Increases damage and healing done by up to N for all magical spells and effects` (Snowrunners) | `heal` N and `damageDone` N | Healing, Spell power |
+| `Increases healing done by up to X and damage done by up to Y for all magical spells and effects. When you have not moved for 5 sec, this effect is doubled.` (Legwraps of Gathering Flame) | `heal` X and `damageDone` Y, the always-on amount. Not `sp_from_heal`, which only healers score | Healing, Spell power |
 | `Increases healing done by up to X and damage done by up to Y` | `heal` X and `damageDone` Y | Healing, Spell power |
 | `+N Spell Power` (green) | `sp` | Spell power |
 | `Increases damage done by Shadow spells and effects by up to N` | `spShadow` (one key per school) | Shadow spell power |

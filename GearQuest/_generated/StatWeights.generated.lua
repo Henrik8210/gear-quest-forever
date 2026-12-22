@@ -207,7 +207,7 @@ GQ.StatWeights.HUNTER = {
     },
     survival = {
         agi = 1,
-        str = 0.7,
+        str = 0.2,
         int = 0.15,
         sta = 0.1,
         spi = 0.02,

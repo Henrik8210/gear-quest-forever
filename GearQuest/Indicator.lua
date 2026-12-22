@@ -884,6 +884,34 @@ function GQ.Indicator:UpgradeArrowsHidden()
     return settings and settings.hideUpgradeArrows and true or false
 end
 
+-- GQ:RefreshUI waits for its rebuild to call back before it takes another
+-- refresh. A rebuild that is cancelled or replaced still owes that call. A
+-- dropped one left every later refresh queued, and the custom spec spinner
+-- stayed up until /reload.
+function GQ.Indicator:RunRebuildCallbacks()
+    local waiting = self._rebuildCallbacks
+    self._rebuildCallbacks = nil
+    for i = 1, waiting and #waiting or 0 do
+        local ok, err = pcall(waiting[i])
+        if not ok and geterrorhandler then
+            geterrorhandler()(err)
+        end
+    end
+end
+
+function GQ.Indicator:ReleaseRebuildCallbacks()
+    if not self._rebuildCallbacks then
+        return
+    end
+    if C_Timer and C_Timer.After then
+        C_Timer.After(0, function()
+            self:RunRebuildCallbacks()
+        end)
+    else
+        self:RunRebuildCallbacks()
+    end
+end
+
 function GQ.Indicator:ClearUpgradeArrowCache()
     if self._rebuildCacheTimer and self._rebuildCacheTimer.Cancel then
         self._rebuildCacheTimer:Cancel()
@@ -894,6 +922,7 @@ function GQ.Indicator:ClearUpgradeArrowCache()
     self._rebuildNames = nil
     self.upgradeItems = {}
     self.upgradeItemNames = {}
+    self:ReleaseRebuildCallbacks()
 end
 
 function GQ.Indicator:ApplyArrowVisibility()
@@ -987,6 +1016,7 @@ function GQ.Indicator:RebuildCache()
     self.upgradeItems = {}
     self.upgradeItemNames = {}
     self.itemNameCache = self.itemNameCache or {}
+    self:ReleaseRebuildCallbacks()
 
     if not GQ.Data or not GQ.Data.GetSlotsForClass then
         return
@@ -1115,6 +1145,11 @@ function GQ.Indicator:RebuildCacheAsync(onComplete, slotsPerFrame)
     self._rebuildItems = {}
     self._rebuildNames = {}
     self.itemNameCache = self.itemNameCache or {}
+    -- A rebuild this one replaces leaves its callbacks here for this pass.
+    if onComplete then
+        self._rebuildCallbacks = self._rebuildCallbacks or {}
+        self._rebuildCallbacks[#self._rebuildCallbacks + 1] = onComplete
+    end
 
     local slots = GQ.Data:GetSlotsForClass(classFile)
     local index = 1
@@ -1129,7 +1164,10 @@ function GQ.Indicator:RebuildCacheAsync(onComplete, slotsPerFrame)
         end
         local last = math.min(index + perFrame - 1, #slots)
         for i = index, last do
-            self:RebuildCacheForSlot(slots[i])
+            local ok, err = pcall(self.RebuildCacheForSlot, self, slots[i])
+            if not ok and geterrorhandler then
+                geterrorhandler()(err)
+            end
         end
         index = last + 1
 
@@ -1151,9 +1189,7 @@ function GQ.Indicator:RebuildCacheAsync(onComplete, slotsPerFrame)
             self.upgradeItemNames = self._rebuildNames or {}
             self._rebuildItems = nil
             self._rebuildNames = nil
-            if onComplete then
-                onComplete()
-            end
+            self:RunRebuildCallbacks()
             self:RefreshAll()
         end
         -- This frame already went to the last slot. Paint next frame.

@@ -135,7 +135,7 @@ ROW_BB = re.compile(r"\[tr\](.*?)\[/tr\]", re.S | re.I)
 ROW_HTML = re.compile(r"<tr\b[^>]*>(.*?)</tr>", re.S | re.I)
 H3 = re.compile(r"\[h3\b([^\]]*)\](.*?)(?=\[h3\b|\[/guide\]|\Z)", re.S | re.I)
 TOC = re.compile(r'toc="([^"]+)"', re.I)
-TEST_IDS = {280304, 24358, 19503, 19504}
+TEST_IDS = {280304, 24358, 19503, 19504, 254679, 287648}
 
 
 def slot_of(toc: str):
@@ -160,6 +160,23 @@ def banned_ids():
         elif isinstance(raw, list):
             out |= {int(x) for x in raw}
     return out
+
+
+def dungeon_set_copies():
+    """Classic tier 0.5 id -> the Forever copy the quest now rewards.
+
+    The combat rogue page still links Darkmantle Spaulders 22008 and
+    Darkmantle Belt 22002. Only the Forever copy is in the game. None when
+    that slot has several copies and the name matches none of them.
+    """
+    path = os.path.join(DATA, "dungeon_set_vendors.json")
+    if not os.path.exists(path):
+        return {}
+    raw = json.load(open(path, encoding="utf-8"))
+    return {
+        int(k): (int(v) if isinstance(v, int) else None)
+        for k, v in (raw.get("classic") or {}).items()
+    }
 
 
 def fetch(url: str):
@@ -487,6 +504,7 @@ def tooltip_missing(iid: int) -> bool:
 
 def main():
     skip = banned_ids()
+    copies = dungeon_set_copies()
     items = json.load(open(os.path.join(DATA, "items.json"), encoding="utf-8"))
     known = {int(k) for k in items}
     tree = {}
@@ -512,6 +530,11 @@ def main():
         clean = {}
         order = []
         for slot, iid in pairs:
+            if iid in copies:
+                if copies[iid] is None:
+                    skipped.append((cls, spec, slot, iid))
+                    continue
+                iid = copies[iid]
             if iid in skip:
                 skipped.append((cls, spec, slot, iid))
                 continue
