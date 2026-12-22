@@ -69,6 +69,17 @@ class SecretNames(unittest.TestCase):
         self.lua.execute("NAME = SECRET; HOVER({}, { guid = GUID })")
         self.assertEqual(self.whispers(), [])
 
+    def test_plain_name_drops_secrets_and_failed_calls(self) -> None:
+        plain = self.load(
+            "local _, GQ = ...\n"
+            + lua_function("PlayerScore.lua", "local function PlainName(value)")
+            + "return PlainName",
+            "@PlayerScore.lua",
+        )
+        self.assertIsNone(plain("<secret>"))
+        self.assertIsNone(plain(False))
+        self.assertEqual(plain("Bob Smith"), "Bob Smith")
+
     def test_secret_guid_and_data_are_skipped(self) -> None:
         self.lua.execute("HOVER({}, { guid = SECRET }); HOVER({}, SECRET)")
         self.assertEqual(self.whispers(), [])

@@ -114,7 +114,7 @@ local function FullNameFromUnit(unit)
     end
     if GetUnitName then
         local ok, full = pcall(GetUnitName, unit, true)
-        full = PlainName(ok and full or nil)
+        full = PlainName(ok and full)
         if full then
             return full
         end
