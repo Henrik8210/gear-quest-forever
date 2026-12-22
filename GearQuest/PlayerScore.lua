@@ -42,7 +42,9 @@ local function Hidden()
 end
 
 local function ShortName(name)
-    name = GQ.PublicText and GQ.PublicText(name) or name
+    if GQ.PublicText then
+        name = GQ.PublicText(name)
+    end
     if type(name) ~= "string" or name == "" then
         return nil
     end
@@ -75,11 +77,16 @@ local function IsSecret(value)
 end
 
 local function PlayerGuid(data)
-    local guid = data and data.guid
+    if not data or IsSecret(data) then
+        return nil
+    end
+    local guid = data.guid
     if IsSecret(guid) then
         return nil
     end
-    guid = GQ.PublicText and GQ.PublicText(guid) or guid
+    if GQ.PublicText then
+        guid = GQ.PublicText(guid)
+    end
     if type(guid) ~= "string" then
         return nil
     end
@@ -90,7 +97,9 @@ local function PlayerGuid(data)
 end
 
 local function PlainName(value)
-    value = GQ.PublicText and GQ.PublicText(value) or value
+    if GQ.PublicText then
+        value = GQ.PublicText(value)
+    end
     if type(value) ~= "string" or value == "" then
         return nil
     end
@@ -105,7 +114,7 @@ local function FullNameFromUnit(unit)
     end
     if GetUnitName then
         local ok, full = pcall(GetUnitName, unit, true)
-        full = PlainName(ok and full or nil)
+        full = PlainName(ok and full)
         if full then
             return full
         end
@@ -174,7 +183,7 @@ local function NameFromMouseover()
         return nil
     end
     local okPlayer, player = pcall(UnitIsPlayer, "mouseover")
-    if not okPlayer or player ~= true then
+    if not okPlayer or IsSecret(player) or player ~= true then
         return nil
     end
     return FullNameFromUnit("mouseover")
@@ -792,7 +801,7 @@ end
 
 local function MissingPlayerName(message)
     local fmt = ERR_CHAT_PLAYER_NOT_FOUND_S
-    if type(fmt) ~= "string" or type(message) ~= "string" then
+    if IsSecret(message) or type(fmt) ~= "string" or type(message) ~= "string" then
         return nil
     end
     local head, tail = string.match(fmt, "^(.*)%%s(.*)$")

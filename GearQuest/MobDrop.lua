@@ -260,7 +260,12 @@ local function UnitNpcFactionCode(token)
     if not ok or not group then
         return nil
     end
-    group = GQ.PublicText and GQ.PublicText(group) or group
+    if GQ.PublicText then
+        group = GQ.PublicText(group)
+    end
+    if not group then
+        return nil
+    end
     if group == "Alliance" then
         return 1
     end
