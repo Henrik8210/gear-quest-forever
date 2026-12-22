@@ -66,6 +66,15 @@ PUG asked for this in December 2026. It is not clear whether that means five hun
 
 mr_butterbear, 19 Dec 2026, #missing-or-wrong-items. The hunt sent a level 54 player to A Thane's Gratitude, which only a paladin can take. The hammer (227935) is still on the priest, druid, and shaman lists in v1.5.6, up to rank 2 for a Shadow priest at 54. The tooltip has no `Classes:` line, so the lock has to come from the quest. Read the quest page, lock the class, log it, and score priest, druid, and shaman again. Then check the other class quests the same way. Weber promised a fix in an upcoming version. Next.
 
+## Sources left over from Outland
+
+Henrik, 22 Dec 2026, found after v1.5.6. Two hunts still have a source in Outland, which is not in Forever. The rows most likely come from the old TBC database.
+
+- Worn Shortsword (25). The hunt says Drops from Crazed Murkblood Miner in Netherwing Ledge and has no pin. It is new on the lists in v1.5.6, for hunter, mage, paladin, rogue, and warrior at levels 1-2, best rank 17. Read its Wowhead Forever page, then give it the real source and pin, or take it off the lists.
+- Left-Handed Blades (15909). The sentence and the pins are right (Ariyell Skyshadow in Darnassus, Shoma in Orgrimmar, Ironforge, Alterac Mountains). Only the stored `npc` (Lissaf) and `zone` (Outland) are wrong. Set them to Ariyell Skyshadow and Darnassus, the same as Left-Handed Claw (15907), and add the City of Dalaran seller the Forever page lists. Check whether 15907 is missing that seller too.
+
+Log both in `hunt_revisions.json`. Then add a check to `check_gear.py` that fails when a hunt's zone is not in Forever. Dalaran on Summoner's Wand (5245) is the one in Alterac Mountains and is fine. Do this in the same pass as Hammer of the Fallen Thane, above. Next.
+
 ## Tooltip rank leftovers
 
 22 Dec 2026, found while checking v1.5.6. Two small faults that are older than v1.5.6. A random-suffix item on the Lookup page can say Last ranked at level N while another roll of it is on the current list. A few pieces that are not on the list still show Rank #N. Next.
