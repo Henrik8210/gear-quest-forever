@@ -75,6 +75,12 @@ Henrik, 22 Dec 2026, found after v1.5.6. Two hunts still have a source in Outlan
 
 Log both in `hunt_revisions.json`. Then add a check to `check_gear.py` that fails when a hunt's zone is not in Forever. Dalaran on Summoner's Wand (5245) is the one in Alterac Mountains and is fine. Do this in the same pass as Hammer of the Fallen Thane, above. Next.
 
+## Sageblade is locked out on an old reason
+
+Bagel (bagel1133), 22 Dec 2026, #paladin. Sageblade (22383) is on no list, for any class. `forever_absent.json` says its plan drops only in Molten Core, Blackwing Lair, Ahn'Qiraj, and Naxxramas, a lock from 17 Nov 2026. The Wowhead Forever page for Plans: Sageblade (22389) now lists droppers in open content: Onyxia, Warchief Rend Blackhand and other Blackrock Spire mobs, Stratholme, Scholomance, Dire Maul, Blackrock Depths, Deepfrost Spiderling and Frost Elemental in Barrow Deeps, and Winterspring and Azshara mobs. The plan needs Blacksmithing 300 and Master Swordsmith. The sword binds when equipped and requires level 59. The stored stats match the live tooltip.
+
+Read the plan page again, give Sageblade its real source and pins, take 22383 out of `forever_absent.json`, log it in `hunt_revisions.json` with Bagel as the reporter, and score every class that can use a one-hand sword again. Check the other crafted epics locked the same way in that file, such as The Persuader (22384). Weber told Bagel it will be fixed in the upcoming version. Next.
+
 ## Tooltip rank leftovers
 
 22 Dec 2026, found while checking v1.5.6. Two small faults that are older than v1.5.6. A random-suffix item on the Lookup page can say Last ranked at level N while another roll of it is on the current list. A few pieces that are not on the list still show Rank #N. Next.
