@@ -85,6 +85,21 @@ Read the plan page again, give Sageblade its real source and pins, take 22383 ou
 
 22 Dec 2026, found while checking v1.5.6. Two small faults that are older than v1.5.6. A random-suffix item on the Lookup page can say Last ranked at level N while another roll of it is on the current list. A few pieces that are not on the list still show Rank #N. Next.
 
+Nexim (nexim5764), 22 Dec 2026, #warrior, on v1.5.5. A Horde Protection warrior at 55 wears Emerald Gauntlets of the Bear (10277). The Hands rank list shows them at #20, and they stay on the Protection list up to 59, but the tooltip says Last ranked at level 52, with a score of 30 and a red -54. The roll he wears is the roll the list ranks, so this is not the other-roll case above. Find why the worn link misses the current row. The bot answered him on 22 Dec.
+
+## Dungeon and world drops hidden by a PvP name
+
+Nexim (nexim5764), 22 Dec 2026, #warrior. His Sentinel's Gloves (250552) say Not ranked for your faction. They drop in Zul'Farrak, Blackrock Depths, and Maraudon, for both factions. `pvp_side` in `score.py` reads any name that starts with a rank title as that faction's PvP gear, unless the source is Profession. So a dungeon or world drop with such a name is scored for one faction only. Sentinel's Gloves are on the Alliance lists only, for warrior and paladin.
+
+The same rule hides these non-vendor hunts from one faction:
+
+- Alliance only: Sentinel's Gloves (250552), Sentinel's Boots (250547, Scarlet Monastery), Protector's Chain Shirt (250490) and Protector's Chain Leggings (250495) in the Deadmines, Protector's Chain Helm (250500, the Stockade).
+- Horde only: Marksman's Girdle (22232, Blackrock Spire), Outrider's Gloves (287010), Warlord's Axe (15238), the ten green Champion's pieces (7536, 7538 through 7546), and the nine Grunt's pieces (15506 through 15514). The rules already say a green Champion's piece is not PvP.
+
+The quest rewards with those names, such as Protector's Armguards (270105), Sentinel's Guard (9664), Sentinel's Plate (260181), Sentinel's Boots (270047), Sentinel's Slasher (286735), and Scout's Dagger (260180), follow their quest's Side and need a check of their own. The Alterac Valley insignias are right as they are.
+
+The vendor pieces with these names are the real PvP rewards. Read each non-vendor page on Wowhead Forever, one page at a time, and confirm both factions can loot it. Then make the name rule skip a drop, the way it skips a profession, log each item in `hunt_revisions.json` with Nexim as the reporter for 250552, and score again. Add a check to `check_gear.py` that fails when a boss drop, trash drop, or world drop is on one faction's lists only because of its name. The bot told Nexim on 22 Dec that this is a bug. Next.
+
 ## Survival hunter starts on Two-hand
 
 chump (okchump), 19 Dec 2026, #hunter. Survival hunters dual wield, and the Weapons filter starts on Two-hand for every hunter spec. The missing off-hand weapons are fixed in v1.5.6. The starting check is not changed. Ask the hunter channel first. Later.
