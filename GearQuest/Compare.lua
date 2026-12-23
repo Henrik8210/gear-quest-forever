@@ -853,6 +853,39 @@ local function PercentStatScore(percentByName)
     return total
 end
 
+-- A listed chance-on-hit or Use line scored as a permanent stat. The client
+-- tooltip still prints the proc, so the score adds the stored amounts here.
+local EFFECT_STAT_NAME = {
+    defense = "Defense",
+    armor = "Armor",
+    ap = "Attack Power",
+    sta = "Stamina",
+    str = "Strength",
+    agi = "Agility",
+}
+
+local function EffectScore(itemId)
+    local row = itemId and GQ.EffectScores and GQ.EffectScores[itemId]
+    if not row then
+        return 0
+    end
+    local total = 0
+    for key, amount in pairs(row) do
+        if type(amount) == "number" and amount > 0 then
+            if key == "apVs" then
+                -- Conditional attack power is one third of attack power, the same share as the hunt.
+                total = total + amount * GQ.Compare:GetStatWeight("Attack Power") / 3
+            else
+                local statName = EFFECT_STAT_NAME[key]
+                if statName then
+                    total = total + amount * GQ.Compare:GetStatWeight(statName)
+                end
+            end
+        end
+    end
+    return total
+end
+
 local function WeaponDpsWeight(slotName)
     local classFile = GQ.GetEffectiveClass and GQ:GetEffectiveClass()
     local specId = GQ.GetEffectiveSpec and GQ:GetEffectiveSpec()
@@ -913,6 +946,7 @@ function GQ.Compare:ScoreItemLinkStats(itemLink, slotName)
     if dps and dps > 0 and dpsWeight > 0 then
         statScore = statScore + dps * dpsWeight
     end
+    statScore = statScore + EffectScore(itemId)
     if statScore <= 0 then
         return 0
     end
@@ -947,6 +981,7 @@ function GQ.Compare:ScoreItemStats(entry)
     if penalty then
         statScore = statScore + penalty
     end
+    statScore = statScore + EffectScore(entry.itemId)
 
     if statScore <= 0 then
         return 0

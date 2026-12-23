@@ -106,6 +106,10 @@ BOTH_FACTION_QUEST_ITEMS = {
     18406,  # Onyxia Blood Talisman
     # Eye of the Beast: For The Horde! (Horde) or General Drakkisath's Demise (Alliance).
     13968,
+    # Falrin's Vendetta is Side: Both. A Side parse stamped these Horde, and
+    # Alliance lost Beads of Ogre Mojo and Beads of Ogre Might.
+    22149,
+    22150,
 }
 
 HAND_FACTION = {
@@ -135,6 +139,15 @@ HAND_FACTION = {
     # Sentiments of the Lost is Side: Alliance. The stored quest races were 0,
     # so Horde balance was shown Hearts of the Lost. There is no Horde chain.
     281258: "Alliance",
+    # Dark Heart is Side: Horde. Protector's Armguards starts with Protector's,
+    # an Alliance rank title, and the name used to hide the Horde reward.
+    270104: "Horde",
+    270105: "Horde",
+    # Murloc Thieves is Side: Alliance. Scout's Dagger starts with Scout's,
+    # a Horde rank title, and the name used to hide the Alliance reward.
+    260180: "Alliance",
+    260181: "Alliance",
+    260182: "Alliance",
     # Earthen Echo has no Side on the quest record. The series is Elder
     # Knowledge, then Earthen Echo, and both steps are Horde. DR. BRE.
     271719: "Horde",
@@ -143,6 +156,14 @@ HAND_FACTION = {
 EXTRA_CHAIN_ROOTS = {
     96016: (1531, 1532),  # Alliance Tempest's Weapons — also pin Horde Call of Air
 }
+# Falrin's Vendetta starts at An Earnest Proposition. The cached earlier
+# pointers cycle between the two Just Compensation quests, so the walk stops
+# on the Alliance start. These are the published Deliana and Mokvar pins
+# already stored for the other Forever rewards on this chain.
+FALRIN_CHAIN_STARTS = (
+    {"map": "Ironforge", "mapId": 1455, "x": 42.2, "y": 52.6, "faction": "Alliance", "npc": "Deliana"},
+    {"map": "Orgrimmar", "mapId": 1454, "x": 34.4, "y": 37.4, "faction": "Horde", "npc": "Mokvar"},
+)
 # The series begins at a later giver. Pin these quests instead of that root.
 # Horde Tempest's Weapons lists Elemental Aid (Rau Cliffrunner) as step 1.
 # Call of Air is the starter; Prate Cloudseer is where that step turns in.
@@ -859,6 +880,10 @@ def spots_for_quest(name: str, item_id: int, cache: dict, xml_cache: dict) -> li
     for hit in hits:
         qid = int(hit["id"])
         reward = quest_record(qid, cache)
+        if qid == 8949:
+            for spot in FALRIN_CHAIN_STARTS:
+                _add_spot(spots, seen, dict(spot))
+            continue
         replace = REPLACE_CHAIN_ROOTS.get(qid)
         if replace:
             for extra in replace:
@@ -880,7 +905,7 @@ def spots_for_quest(name: str, item_id: int, cache: dict, xml_cache: dict) -> li
             continue
         for place in choose_quest_places(reward.get("places") or [], side):
             _add_spot(spots, seen, _stamp_spot(place, place.get("faction") or side))
-    if int(item_id) in BOTH_FACTION_QUEST_ITEMS:
+    if int(item_id) in BOTH_FACTION_QUEST_ITEMS and int(item_id) not in (22149, 22150):
         for spot in spots:
             spot.pop("faction", None)
     return spots
@@ -1484,7 +1509,10 @@ def write_quest_faction(sides: dict[int, str]) -> None:
     for iid, side in HAND_FACTION.items():
         sides[iid] = side
     for iid, side in locked_quest_factions().items():
-        sides[iid] = side
+        if side == "Both":
+            sides.pop(iid, None)
+        else:
+            sides[iid] = side
     payload = {str(iid): side for iid, side in sorted(sides.items())}
     QUEST_FACTION_JSON.write_text(
         json.dumps(payload, indent=2) + "\n",

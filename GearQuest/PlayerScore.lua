@@ -42,7 +42,7 @@ local function Hidden()
 end
 
 local function ShortName(name)
-    name = GQ.PublicText and GQ.PublicText(name) or name
+    name = GQ.PublicText and GQ.PublicText(name) or nil
     if type(name) ~= "string" or name == "" then
         return nil
     end
@@ -79,7 +79,7 @@ local function PlayerGuid(data)
     if IsSecret(guid) then
         return nil
     end
-    guid = GQ.PublicText and GQ.PublicText(guid) or guid
+    guid = GQ.PublicText and GQ.PublicText(guid) or nil
     if type(guid) ~= "string" then
         return nil
     end
@@ -90,7 +90,12 @@ local function PlayerGuid(data)
 end
 
 local function PlainName(value)
-    value = GQ.PublicText and GQ.PublicText(value) or value
+    -- PublicText returns nil for a secret string. Falling back to that
+    -- string makes the empty-name compare throw while the addon is tainted.
+    if IsSecret(value) then
+        return nil
+    end
+    value = GQ.PublicText and GQ.PublicText(value) or nil
     if type(value) ~= "string" or value == "" then
         return nil
     end

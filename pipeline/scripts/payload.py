@@ -27,7 +27,11 @@ def season1_epic_pick(pick):
     return any(name.startswith(title) for title in EPIC_TITLES)
 
 def pvp_pick_side(pick):
-    if (pick.get("src") or {}).get("sourceType") == "profession":
+    source_type = (pick.get("src") or {}).get("sourceType")
+    if source_type in ("profession", "quest_reward", "boss_drop", "raid_trash", "world_drop", "rare_npc"):
+        return None
+    # Legionnaire's Leggings is sold to both factions. The name is not a lock.
+    if pick.get("id") == 4816:
         return None
     name = pick.get("name") or ""
     if name.startswith("Premier "):

@@ -137,6 +137,8 @@ CLASS_BIT={"WARRIOR":1,"PALADIN":2,"HUNTER":4,"ROGUE":8,"PRIEST":16,"SHAMAN":64,
 # Rage of the Storm (280604), Tidebringer's Claw (280605), Lightning's Grasp
 # (280607), Elementalist's Guard (280696).
 TEMPEST_WEAPON_IDS = {280604, 280605, 280607, 280696}
+# A Thane's Gratitude is paladin only. The hammer has no Classes line.
+THANE_HAMMER_ID = 227935
 
 # Wowhead Forever "Classes: Priest" (and multi-class lists). Item allowClass is
 # often -1 on remakes, so the tooltip line is the lock.
@@ -305,7 +307,8 @@ RATCHET_VENDORS = {"Vexspindle", "Grazlix", "Lizzarik", "Ironzar"}
 # TBC race hubs and Outland towns do not exist in Forever. Deny both factions so
 # leftover item zones cannot leak after those names left the faction lists.
 # Zephras Isle is the shared Skyborne start and stays unlisted (reachable by both).
-GONE_ZONES={"Azuremyst Isle","Bloodmyst Isle","The Exodar","Ammen Vale",
+GONE_ZONES={"Outland","Netherwing Ledge",
+ "Azuremyst Isle","Bloodmyst Isle","The Exodar","Ammen Vale",
  "Eversong Woods","Sunstrider Isle","Ghostlands","Silvermoon City","Tranquillien",
  "Honor Hold","Telaar","Temple of Telhamat","Wildhammer Stronghold","Sylvanaar",
  "Toshley's Station","Allerian Stronghold",
@@ -459,12 +462,18 @@ def spec_uses_spell_power(w):
     return max((w.get(k, 0) or 0) for k in SPELL_OFFENSE_KEYS) >= 0.05
 
 def item_is_spell_gear(it):
-    """Caster gloves (SP/heal, no str/agi/ap) are not warrior-tank BiS."""
+    """Caster gloves (SP/heal, no str/agi/ap) are not warrior-tank BiS.
+
+    A piece with defense, dodge, parry, or block is tank gear even when it
+    also has spell power. Protector's Chain Leggings are that case: defense
+    and spell power, and protection warrior keeps them past the top 8.
+    """
     st = forever_stats(it.get("stats") or {})
     spell = sum((st.get(k, 0) or 0) for k in SPELL_OFFENSE_KEYS)
     spell += st.get("damageDone") or 0
     phys = sum((st.get(k, 0) or 0) for k in PHYS_OFFENSE_KEYS)
-    return spell > 0 and phys <= 0
+    tank = sum((st.get(k, 0) or 0) for k in TANK_SKILL_KEYS)
+    return spell > 0 and phys <= 0 and tank <= 0
 
 def item_is_heal_only(it):
     """Healing with no spell damage. A DPS caster should not hunt these."""
@@ -589,11 +598,24 @@ def engineering_wear_level(it):
 # vendor row at all and are also left ungated. See pvp_prefix_faction.json.
 PVP_PREFIX = json.load(open(G+"pvp_prefix_faction.json"))
 _PVP_ORDER = sorted(PVP_PREFIX, key=len, reverse=True)
-def pvp_side(name, source_type=None):
+# A rank title gates a vendor purchase. A drop or a world drop with that
+# name is loot both factions can take, unless drop_faction says otherwise.
+# Sentinel's Gloves are the case: the plan drops in Sunken Temple for both.
+PVP_DROP_SOURCES = {"boss_drop", "raid_trash", "world_drop", "rare_npc"}
+
+# Legionnaire's Leggings starts with a Horde rank title. Forever sells it to
+# both factions: Grazlix, Vrang Wildgore, Robert Aebischer, and Morg Gnarltree.
+PVP_NAME_BOTH_VENDOR = {4816}
+
+def pvp_side(name, source_type=None, item_id=None):
     # A crafted Protector's or Sentinel's piece is the Merchant's Favor set.
     # The same words are also an Alliance PvP family. The craft is made by
     # both factions, so the rank-title gate does not apply to a profession.
-    if source_type == "profession":
+    # A quest reward follows that quest's Side. Scout's Cloak is an Alliance
+    # quest, and Protector's Armguards are a Horde quest, whatever the name.
+    if source_type == "profession" or source_type == "quest_reward" or source_type in PVP_DROP_SOURCES:
+        return None
+    if item_id in PVP_NAME_BOTH_VENDOR:
         return None
     # Premier is the Forever name in front of the same rank title.
     if name.startswith("Premier "):
@@ -651,6 +673,8 @@ def eligible(it, cls, spec, level, faction, prof, wsubs):
     qc=src.get("questClasses") or 0
     if it["id"] in TEMPEST_WEAPON_IDS:
         qc = CLASS_BIT["SHAMAN"]
+    if it["id"] == THANE_HAMMER_ID:
+        qc = CLASS_BIT["PALADIN"]
     if qc and not (qc & CLASS_BIT[cls]): return False
     ar=it["allowRace"]
     mask=(CLASS_RACES.get(cls) or {}).get(faction, FACTION_MASK[faction])
@@ -680,7 +704,7 @@ def eligible(it, cls, spec, level, faction, prof, wsubs):
         return False
     if not quest_side_ok(it, faction): return False
     if not drop_side_ok(it, faction): return False
-    side=pvp_side(it["name"], src.get("sourceType"))
+    side=pvp_side(it["name"], src.get("sourceType"), it["id"])
     if side and side!=faction: return False
     if not rep_ok(it, faction): return False
     if not npc_ok(src, faction): return False
@@ -829,10 +853,46 @@ def forever_stats(st):
         out["sp_from_heal"] = max(out.get("sp_from_heal") or 0, heal / 3.0)
     return out
 
+def _effect_score_rows():
+    path = os.path.join(G, "effect_scores.json")
+    try:
+        raw = json.load(open(path, encoding="utf-8"))
+    except OSError:
+        return {}
+    return raw.get("items") or {}
+
+
+EFFECT_SCORES = _effect_score_rows()
+
+
+def permanent_effect_stats(it):
+    """Stats a listed chance-on-hit or Use line is scored as, for that item only."""
+    row = EFFECT_SCORES.get(str(it.get("id"))) or {}
+    out = {}
+    for effect in row.get("effects") or []:
+        if effect.get("scoreAs") != "permanent":
+            continue
+        for key, value in (effect.get("stats") or {}).items():
+            if isinstance(value, (int, float)) and value:
+                out[key] = (out.get(key) or 0) + value
+    return out
+
+
+def permanent_effect_lines(it):
+    row = EFFECT_SCORES.get(str(it.get("id"))) or {}
+    return {
+        effect.get("line")
+        for effect in row.get("effects") or []
+        if effect.get("scoreAs") == "permanent" and effect.get("line")
+    }
+
+
 def _level60_stats(it, level):
     """Stats the score uses. Percent lines count as that percent at every level."""
     from equip_percents import merge_equip_percents
     base = forever_stats(it.get("stats") or {})
+    for key, value in permanent_effect_stats(it).items():
+        base[key] = (base.get(key) or 0) + value
     effects = it.get("effects") or []
     if level >= 60:
         equip = "\n".join(e for e in effects if e.lower().startswith("equip:")).lower()
@@ -1383,11 +1443,16 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
                 # For anyone but a hunter the ranged slot is a stat stick, so an
                 # on-attack proc there scores zero. A Use: effect still counts:
                 # it fires from the item, not from a shot.
-                pr=[line for line in (it.get("procs") or []) if not _stat_penalty(line)]
+                # A line listed as a permanent stat is already in the item
+                # stats. Pricing the same line again as a proc would count it twice.
+                scored_lines = permanent_effect_lines(it)
+                pr=[line for line in (it.get("procs") or []) if not _stat_penalty(line) and line not in scored_lines]
                 seen=set(pr)
                 for line in it.get("effects") or []:
                     # Some Forever lines say "17% chance when struck" and never
                     # matched the Chance-on-hit filter, so the proc scored 0.
+                    if line in scored_lines:
+                        continue
                     if line not in seen and PROCS.struck_stat_line(line):
                         pr.append(line)
                         seen.add(line)
@@ -2332,9 +2397,10 @@ if __name__=="__main__":
             bands=collapse(per,("Alliance","Horde"),slots,lv,source_alts)
             early_band = max(lv)==9
             def emit(faction,sl,lo,hi,rows,origins=None, guide_list=False, guide_places=None, guide_rows=None, _spec=spec, _notable=notable, _alts=source_alts):
-                # Append source alternates after the existing picks. Ranks 1-3
-                # stay the rows this band already chose. A Forever BiS list is
-                # the whole order, so those extras stay off it.
+                # Place source alternates where their score belongs. Appending
+                # them left a lower rank with a higher score. A set piece may
+                # lead with a lower score; the insert does not land in that dip.
+                # A Forever BiS list is the whole order, so those extras stay off it.
                 have={r[1]["id"] for r in rows}
                 have_names={hunt_name_key(r[1]) for r in rows}
                 merged=list(rows)
@@ -2345,7 +2411,15 @@ if __name__=="__main__":
                             continue
                         have.add(r[1]["id"]); have_names.add(hunt_name_key(r[1]))
                         alt_ids.add(r[1]["id"])
-                        merged.append(r)
+                        score=r[0]
+                        index=len(merged)
+                        for i, existing in enumerate(merged):
+                            if existing[0] + 1e-9 < score:
+                                later=max(item[0] for item in merged[i:])
+                                if later <= score + 1e-9:
+                                    index=i
+                                    break
+                        merged.insert(index, r)
                 # A page piece the scored list missed is inserted where its
                 # score belongs, after the alternates, so it does not sit in
                 # front of a higher-scoring alternate. A set piece may lead
@@ -2389,9 +2463,9 @@ if __name__=="__main__":
                         p["origin"] = "guide"
                     if not spec_wants_heal(cls, _spec) and item_is_heal_only({"stats": p.get("stats") or {}}):
                         p["healOnly"] = True
-                for p in out[_spec]["bands"][-1]["picks"]:
-                    if p["id"] in alt_ids:
-                        p["alt"]=True
+                # Placed extras stay in score order. Marking them alt made
+                # payload skip them for the first three ranks, so a higher
+                # score sat under a lower one.
                 if origins: out[_spec]["bands"][-1]["origins"]=origins
                 if guide_list:
                     out[_spec]["bands"][-1]["guideList"]=True

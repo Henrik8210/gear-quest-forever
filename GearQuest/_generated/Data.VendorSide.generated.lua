@@ -3,6 +3,7 @@ GQ.Data = GQ.Data or {}
 
 -- A vendor whose every seller is one faction. Absent means both factions.
 GQ.Data.vendorSide = {
+    [25] = "Alliance",
     [85] = "Horde",
     [193] = "Horde",
     [194] = "Horde",

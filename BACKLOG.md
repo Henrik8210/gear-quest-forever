@@ -30,7 +30,7 @@ Still later: copy the current spec's weights back out, and a Forever Leveling Bi
 
 ## Stat caps in the score
 
-The hide half of this request shipped in v1.5.2 (see Resolved in v1.5.2, below). A player types a cap after a stat in the Filter window, and hunts with that stat hide once the Character Stats panel reaches it. What is still open: the score itself still pays for hit past the cap, so the rank number, the (i) list, the tooltip index, and the green arrow still count it. Scoring a capped stat at 0 needs the live total at score time, and the stored ranks are built without the character's gear. Later.
+The hide half of this request shipped in v1.5.2. A player types a cap after a stat in the Filter window, and hunts with that stat hide once the Character Stats panel reaches it. What is still open: the score itself still pays for hit past the cap, so the rank number, the (i) list, the tooltip index, and the green arrow still count it. Scoring a capped stat at 0 needs the live total at score time, and the stored ranks are built without the character's gear. Later.
 
 ## Named boss drops stored as unobtainable
 
@@ -62,43 +62,18 @@ Thrayne thinks Thrash Blade is the best Protection warrior weapon until 60. Its 
 
 PUG asked for this in December 2026. It is not clear whether that means five hunts per slot (Hunts per gear slot already goes from 3 to 10) or only the five slots with the biggest upgrades. Ask before building it.
 
-## Hammer of the Fallen Thane is paladin only
+## Resolved in v1.5.7
 
-mr_butterbear, 19 Dec 2026, #missing-or-wrong-items. The hunt sent a level 54 player to A Thane's Gratitude, which only a paladin can take. The hammer (227935) is still on the priest, druid, and shaman lists in v1.5.6, up to rank 2 for a Shadow priest at 54. The tooltip has no `Classes:` line, so the lock has to come from the quest. Read the quest page, lock the class, log it, and score priest, druid, and shaman again. Then check the other class quests the same way. Weber promised a fix in an upcoming version. Next.
+These shipped. The detail is in `CHANGELOG.md` and `pipeline/docs/FOREVER-SCORING.md`, "23 Dec 2026".
 
-## Sources left over from Outland
-
-Henrik, 22 Dec 2026, found after v1.5.6. Two hunts still have a source in Outland, which is not in Forever. The rows most likely come from the old TBC database.
-
-- Worn Shortsword (25). The hunt says Drops from Crazed Murkblood Miner in Netherwing Ledge and has no pin. It is new on the lists in v1.5.6, for hunter, mage, paladin, rogue, and warrior at levels 1-2, best rank 17. Read its Wowhead Forever page, then give it the real source and pin, or take it off the lists.
-- Left-Handed Blades (15909). The sentence and the pins are right (Ariyell Skyshadow in Darnassus, Shoma in Orgrimmar, Ironforge, Alterac Mountains). Only the stored `npc` (Lissaf) and `zone` (Outland) are wrong. Set them to Ariyell Skyshadow and Darnassus, the same as Left-Handed Claw (15907), and add the City of Dalaran seller the Forever page lists. Check whether 15907 is missing that seller too.
-
-Log both in `hunt_revisions.json`. Then add a check to `check_gear.py` that fails when a hunt's zone is not in Forever. Dalaran on Summoner's Wand (5245) is the one in Alterac Mountains and is fine. Do this in the same pass as Hammer of the Fallen Thane, above. Next.
-
-## Sageblade is locked out on an old reason
-
-Bagel (bagel1133), 22 Dec 2026, #paladin. Sageblade (22383) is on no list, for any class. `forever_absent.json` says its plan drops only in Molten Core, Blackwing Lair, Ahn'Qiraj, and Naxxramas, a lock from 17 Nov 2026. The Wowhead Forever page for Plans: Sageblade (22389) now lists droppers in open content: Onyxia, Warchief Rend Blackhand and other Blackrock Spire mobs, Stratholme, Scholomance, Dire Maul, Blackrock Depths, Deepfrost Spiderling and Frost Elemental in Barrow Deeps, and Winterspring and Azshara mobs. The plan needs Blacksmithing 300 and Master Swordsmith. The sword binds when equipped and requires level 59. The stored stats match the live tooltip.
-
-Read the plan page again, give Sageblade its real source and pins, take 22383 out of `forever_absent.json`, log it in `hunt_revisions.json` with Bagel as the reporter, and score every class that can use a one-hand sword again. Check the other crafted epics locked the same way in that file, such as The Persuader (22384). Weber told Bagel it will be fixed in the upcoming version. Next.
-
-## Tooltip rank leftovers
-
-22 Dec 2026, found while checking v1.5.6. Two small faults that are older than v1.5.6. A random-suffix item on the Lookup page can say Last ranked at level N while another roll of it is on the current list. A few pieces that are not on the list still show Rank #N. Next.
-
-Nexim (nexim5764), 22 Dec 2026, #warrior, on v1.5.5. A Horde Protection warrior at 55 wears Emerald Gauntlets of the Bear (10277). The Hands rank list shows them at #20, and they stay on the Protection list up to 59, but the tooltip says Last ranked at level 52, with a score of 30 and a red -54. The roll he wears is the roll the list ranks, so this is not the other-roll case above. Find why the worn link misses the current row. The bot answered him on 22 Dec.
-
-## Dungeon and world drops hidden by a PvP name
-
-Nexim (nexim5764), 22 Dec 2026, #warrior. His Sentinel's Gloves (250552) say Not ranked for your faction. They drop in Zul'Farrak, Blackrock Depths, and Maraudon, for both factions. `pvp_side` in `score.py` reads any name that starts with a rank title as that faction's PvP gear, unless the source is Profession. So a dungeon or world drop with such a name is scored for one faction only. Sentinel's Gloves are on the Alliance lists only, for warrior and paladin.
-
-The same rule hides these non-vendor hunts from one faction:
-
-- Alliance only: Sentinel's Gloves (250552), Sentinel's Boots (250547, Scarlet Monastery), Protector's Chain Shirt (250490) and Protector's Chain Leggings (250495) in the Deadmines, Protector's Chain Helm (250500, the Stockade).
-- Horde only: Marksman's Girdle (22232, Blackrock Spire), Outrider's Gloves (287010), Warlord's Axe (15238), the ten green Champion's pieces (7536, 7538 through 7546), and the nine Grunt's pieces (15506 through 15514). The rules already say a green Champion's piece is not PvP.
-
-The quest rewards with those names, such as Protector's Armguards (270105), Sentinel's Guard (9664), Sentinel's Plate (260181), Sentinel's Boots (270047), Sentinel's Slasher (286735), and Scout's Dagger (260180), follow their quest's Side and need a check of their own. The Alterac Valley insignias are right as they are.
-
-The vendor pieces with these names are the real PvP rewards. Read each non-vendor page on Wowhead Forever, one page at a time, and confirm both factions can loot it. Then make the name rule skip a drop, the way it skips a profession, log each item in `hunt_revisions.json` with Nexim as the reporter for 250552, and score again. Add a check to `check_gear.py` that fails when a boss drop, trash drop, or world drop is on one faction's lists only because of its name. The bot told Nexim on 22 Dec that this is a bug. Next.
+- Hammer of the Fallen Thane (227935) is paladin only. mr_butterbear.
+- Worn Shortsword (25) is Brammold Deepmine in the City of Dalaran. Left-Handed Blades (15909) have the four pins and the two prices. `check_gone_zones` fails on Outland and Netherwing Ledge.
+- Sageblade (22383) and The Persuader (22384) are off `forever_absent.json`. Their plans drop in open content. Bagel reported Sageblade.
+- Quel'Serrar (18348) stays a hunt. Its chance on hit is scored as permanent for this item only.
+- The hunt list, the (i) list, and the tooltip Rank #N are the unfiltered rank list. `check_unfiltered_ranks` fails when a raw list disagrees. Nexim's Emerald Gauntlets of the Bear, Determined Bun, and Blue-Yoshi2015.
+- Rank-titled dungeon and world drops stay on both factions when both can loot them. Sentinel's Gloves (250552). Nexim. `check_pvp_drops` keeps the one-faction case only when the missing faction's rank-30 score is already above that piece.
+- Beads of Ogre Mojo (22149) are both factions. The pin is the chain start. Determined Bun.
+- eveningchill's secret player name no longer throws. A secret inspect item link no longer throws. The hunt row highlights under the cursor.
 
 ## Survival hunter starts on Two-hand
 
@@ -107,6 +82,10 @@ chump (okchump), 19 Dec 2026, #hunter. Survival hunters dual wield, and the Weap
 ## Play style for tier sets
 
 Determined Bun (bunmun), 22 Dec 2026, #bug-report. A setting that puts tier sets first as the end goal. Weber liked it as a play style or a filter that shows only tier gear. Later.
+
+## Play styles built from the plain boxes
+
+CookiesShorts, 27 Nov 2026, #feature-ideas. Filter, Stats, and Play style are one Filter window. CookiesShorts also asked that every play style be something you can build from the plain boxes. The play styles are still their own cards in that window. Later.
 
 ## Stamina for healers in raids
 
@@ -249,39 +228,3 @@ Dreamer, 12 and 16 Dec 2026, Discord chat with Weber. While the auction house is
 - World drops and containers: Runed Ring (862), Unearthed Bands (9428), Ribsplitter (12527), Elemental Plate Girdle (18529), Scepter of Interminable Focus (22329).
 
 Each one needs `refresh_forever_tips.py --ids`, a check that the Forever page still names that source, the audit emitted again, and a rescore of the classes that can wear it. The Lord Valthalak pieces need the Valthalak summoning quest checked first. Henrik decides. Later.
-
-## Resolved in v1.5.6
-
-- **Missing raid loot and changed tooltips.** SuiBee (thesuibee_), 22 Dec 2026, #priest. 71 Hyjal Summit and Barrow Deeps boss drops were missing. 70 are hunts. Bark of the Scale has only nature resistance and stays off. Every hunt was compared with its live dataEnv 16 tooltip, and all nine classes were scored again.
-- **Rank and score disagree in Lookup.** Determined Bun (bunmun), 22 Dec 2026, #bug-report. The Lookup hover took the item's best row from any spec or level. `GQ.Data:ScoreLineEntry` now finds the row for the spec, level, and faction on screen first. Two small leftovers are under Tooltip rank leftovers, above.
-- **Tier 0.5 listed twice.** Hannah (hannah_gbs), 22 Dec 2026, #bug-report. The 72 Classic copies are in `forever_absent.json`. The Forever copies stay.
-- **Tier 0.5 marked No longer obtainable.** Robn (robngg), 9 Dec 2026, #bug-report. Deliana and Mokvar sell the pieces again, so a finished quest no longer closes the hunt. A quest reward that does not bind on pickup stays open too.
-- **Green Tinted Goggles missing at 15.** Keeria (keeria_11637), 22 Dec 2026, #priest. An Engineering piece with no required level starts where its skill can be reached.
-- **No off-hand weapons for a Survival hunter.** chump (okchump), 19 Dec 2026, #hunter. The off hand keeps ten of the 30 weapon places. v1.5.5 had none at 38-39 (Horde), 46-47, and 55-59.
-- **Survival strength.** Henrik, 22 Dec 2026. 0.2 instead of 0.7, on the sheet, the spec tooltip, and the scorer.
-- **Custom spec spinner never closes.** Henrik, 22 Dec 2026, in game. A cancelled or replaced arrow rebuild dropped its callback, so the refresh waited forever. The callbacks now pass to the next rebuild or run on the next frame.
-- **Custom specs and stat boxes on v1.5.0 stats.** `Data.ItemStats.generated.lua` is written after every rescore, and CI checks it.
-
-## Resolved in v1.5.5
-
-- **Lag spikes in v1.5.4.** Henrik, 21 Dec 2026. Every gear change, loading screen, spec change, and login scored all worn slots for the player hover, and every hover from another player could score them again. The answer is now the score bar's stored number, and one recalculation runs only when it is stale, out of combat.
-- **GearQuest Score in the character and inspect windows.** Dreamer, December 2026. A row above General in the character stats pane, and a line at the character's feet in the inspect window. The player tooltip reads 73/100. The spec is sent in English and shown in each player's language, and a custom spec is Custom-Marksmanship.
-
-## Resolved in v1.5.4
-
-- **GearQuest score on player tooltips.** Dreamer, December 2026. Hovering a player who also has GearQuest shows `GearQuest Index Score: 76 (Beast Mastery)`, their score bar average and the spec they are playing. No line for a player without GearQuest, no gear inspect, and nothing in chat. Tooltips, Target tooltips, Hide GearQuest score on player tooltips turns it off. The inspect profile stays open above.
-- **Item tooltip rank from another level.** Determined Bun, December 2026. Red Mageweave Headband read Rank #1, last ranked at level 43, and its arrow compared that old score with a level 55 piece. The rank now comes from this level's rank list. A piece with no rank here reads Last ranked at level M with no old number, and the score and the arrow are this level's.
-- **Feral idols unscored.** NubByForce, December 2026. Idol of Ferocity, Idol of the Dream, Idol of Brutality, Enraged Idol, and Idol of the Ursine Twins score their Forever effects, and the bear Mangle idols stay off the cat list. Druid was scored again. Idol of the Dream stores both Honored standings from its formula sellers.
-- **Protection warrior crit too high.** Nexim, December 2026. Crit is 7.5 per percent instead of 42 on the sheet, the spec tooltip, and the scorer. Warrior was scored again.
-- **Slot heading count.** CookiesShorts, 19 Dec 2026, #general. The first number is the hunt rows the heading shows when expanded, after Hunts per gear slot, as in Wrist (6/35).
-- **Wisdom of the Timbermaw is Horde only.** Merric (merric_), 19 Dec 2026, #general. Meilosh sells it and the other five Timbermaw pieces (19043, 19044, 19048, 19049, 19050) to both factions. The Horde vendor lock is gone, and all nine classes were scored again.
-
-## Resolved in v1.5.3
-
-- **Cleansed Vilebranch Medallion has no quest chain.** Dreamer, 8 Dec 2026, Discord chat with Weber. The Medallion (270275) lists the seven Saving Sharpbeak steps from Witherbark Cages, with Nekrum's Medallion in Zul'Farrak, so it is a dungeon quest. It is Alliance only and pinned at Gryphon Master Talonaxe in The Hinterlands (9.8, 44.4). Logged in `hunt_revisions.json` with Dreamer as the reporter.
-- **Eskhandar's Pelt scores 89 on the bar and is not scored on the tooltip.** Henrik, 18 Dec 2026, in game. The pelt was stored on Lord Kazzak and was on no list, so the tooltip said it was not scored while the bar scored the worn link. It drops from Chillhowl in Barrow Deeps and is a hunt for every class that wears a cloak. Eskhandar's Left Claw (Bandalar, Summit Guardian) and Right Claw (Sylvestris Dusksong) in Hyjal Summit came with it.
-
-## Resolved in v1.5.2
-
-- **One filter for Play style.** cowboybenalman and cookiesshorts, 27 Nov 2026, #feature-ideas. Filter, Stats, and Play style are one Filter window with one Apply filters button, so the combination is set and seen in one place. CookiesShorts' current-zone view stays the Focus Zone play style. Still open: CookiesShorts also asked that every play style be something you can build from the plain boxes. The play styles are still their own cards in that window.
-- **Stat caps (hide).** The shaman channel, Svježi (#feature-ideas thread), and Marius, December 2026. Each stat in the Filter window has a cap box. Once the Character Stats panel reaches the number, hunts with that stat hide, and they come back when the character drops under it. The score still counts the stat; that part is Stat caps in the score, above.

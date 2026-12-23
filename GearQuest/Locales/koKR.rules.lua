@@ -46,6 +46,7 @@ GQ.AddPhraseRules({
     drops_from_in = "드롭: {1} ({2}).",
     drops_from = "드롭: {1}.",
     pattern_drops = "{1} 도안 드롭: {2}.",
+    plans_drop = "{1} 도면 드롭: {2}.",
     pattern_dropped = "{1} 도안 드롭: {2}.",
     pattern_is_drop = "드롭은 {1} 도안입니다.",
     world_drop_range = "필드 드롭, 약 {1}-{2}레벨.",

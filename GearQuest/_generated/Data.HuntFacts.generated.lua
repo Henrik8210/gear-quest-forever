@@ -83,6 +83,7 @@ GQ.Data.vendorCost[12254] = { copper = 22416 }
 GQ.Data.vendorCost[15057] = { copper = 16000, sellers = { ["Leonard Porter"] = 16000, ["Werg Thickblade"] = 16941 } }
 GQ.Data.vendorCost[15200] = { copper = 20000 }
 GQ.Data.vendorCost[15807] = { copper = 294 }
+GQ.Data.vendorCost[15909] = { copper = 19896, sellers = { ["Ariyell Skyshadow"] = 19896, ["Thalgus Thunderfist"] = 19896, ["Shoma"] = 19896, ["Bartram Haller"] = 22107 } }
 GQ.Data.vendorCost[16335] = { copper = 40000 }
 GQ.Data.vendorCost[16341] = { copper = 21425 }
 GQ.Data.vendorCost[16342] = { copper = 44154 }

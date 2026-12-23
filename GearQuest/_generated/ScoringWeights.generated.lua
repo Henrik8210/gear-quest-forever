@@ -17,7 +17,7 @@ GQ.ScoringLeveling = {
     mana = 1,
 }
 
-GQ.SCORING_WEIGHTS_REVISION = "54b040e806"
+GQ.SCORING_WEIGHTS_REVISION = "2544625a22"
 
 GQ.ScoringWeights = {
     DRUID = {
@@ -707,14 +707,14 @@ GQ.ScoringWeights = {
                 resFrost = 0.03,
                 resShadow = 0.03,
                 resArcane = 0.03,
-                heal = 1,
+                heal = 0.85,
                 sp = 0.3,
                 sp_from_heal = 0.3,
                 int = 0.55,
                 mp5 = 2.2,
-                spi = 0.65,
+                spi = 0.73,
                 mana = 0.02,
-                sta = 0.08,
+                sta = 0.45,
             },
         },
         levelling_1_9 = {

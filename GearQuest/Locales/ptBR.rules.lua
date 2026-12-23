@@ -44,6 +44,7 @@ GQ.AddPhraseRules({
     drops_from_in = "Saque de {1} ({2}).",
     drops_from = "Saque de {1}.",
     pattern_drops = "O molde de {1} é obtido de: {2}.",
+    plans_drop = "Os planos de {1} são obtidos de: {2}.",
     pattern_dropped = "O molde de {1} é largado por: {2}.",
     pattern_is_drop = "O saque é o molde de {1}.",
     world_drop_range = "Saque do mundo por volta dos níveis {1}-{2}.",

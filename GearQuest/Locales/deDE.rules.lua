@@ -633,6 +633,9 @@ end)
 add("^The (%a[%a ]-) pattern drops from (.+)%.$", function(prof, who)
     return "Das Muster (" .. L[prof] .. ") ist Beute von " .. List(who) .. "."
 end)
+add("^Plans: (.+) drop from (.+)%.$", function(item, who)
+    return "Die Pläne (" .. Thing(item) .. ") sind Beute von " .. DropPlaces(who) .. "."
+end)
 add("^The (%a[%a ]-) pattern is dropped by (.+)%.$", function(prof, who)
     return "Das Muster (" .. L[prof] .. ") ist Beute von " .. List(who) .. "."
 end)

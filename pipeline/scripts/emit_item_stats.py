@@ -13,6 +13,43 @@ from equip_percents import merge_equip_percents
 ROOT = Path(__file__).resolve().parents[2]
 GEN = ROOT / "GearQuest" / "_generated"
 ITEMS = ROOT / "pipeline" / "data" / "items.json"
+EFFECTS = ROOT / "pipeline" / "data" / "effect_scores.json"
+EFFECT_LUA = GEN / "Data.EffectScores.generated.lua"
+
+
+def permanent_effect_stats(item_id):
+    if not EFFECTS.exists():
+        return {}
+    raw = json.loads(EFFECTS.read_text(encoding="utf-8"))
+    row = (raw.get("items") or {}).get(str(item_id)) or {}
+    out = {}
+    for effect in row.get("effects") or []:
+        if effect.get("scoreAs") != "permanent":
+            continue
+        for key, value in (effect.get("stats") or {}).items():
+            if isinstance(value, (int, float)) and value:
+                out[key] = (out.get(key) or 0) + value
+    return out
+
+
+def effect_lua_text():
+    raw = json.loads(EFFECTS.read_text(encoding="utf-8")) if EFFECTS.exists() else {}
+    lines = [
+        "-- AUTO-GENERATED from pipeline/data/effect_scores.json — do not edit.",
+        "-- Permanent stats for a listed chance-on-hit or Use effect. The hunt score",
+        "-- and the tooltip score both read this table.",
+        "local _, GQ = ...",
+        "GQ.EffectScores = {",
+    ]
+    for item_id in sorted((raw.get("items") or {}), key=lambda n: int(n)):
+        stats = permanent_effect_stats(item_id)
+        if not stats:
+            continue
+        body = ",".join("%s=%s" % (key, num(stats[key])) for key in sorted(stats))
+        lines.append("    [%s] = { %s }," % (item_id, body))
+    lines.append("}")
+    lines.append("")
+    return "\n".join(lines)
 ROLLS = ROOT / "pipeline" / "data" / "items_random.json"
 OUT = GEN / "Data.ItemStats.generated.lua"
 
@@ -165,6 +202,8 @@ def main():
             continue
         folded = forever_stats(it.get("stats") or {})
         merge_equip_percents(folded, it.get("effects") or [])
+        for key, value in permanent_effect_stats(item_id).items():
+            folded[key] = (folded.get(key) or 0) + value
         extra = []
         if it.get("cls") == 2:
             if it.get("dps"):
@@ -232,6 +271,7 @@ def main():
         print("Run: python pipeline/scripts/emit_item_stats.py")
         sys.exit(1)
     OUT.write_text("\n".join(body), encoding="utf-8", newline="\n")
+    EFFECT_LUA.write_text(effect_lua_text(), encoding="utf-8", newline="\n")
     print("items", len(stat_lines), "rolls", len(roll_lines), "missing", missing, "bytes", OUT.stat().st_size)
 
 

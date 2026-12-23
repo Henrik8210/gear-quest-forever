@@ -46,6 +46,7 @@ GQ.AddPhraseRules({
     drops_from_in = "Добыча: {1} ({2}).",
     drops_from = "Добыча: {1}.",
     pattern_drops = "Выкройка ({1}) добывается: {2}.",
+    plans_drop = "Чертеж ({1}) добывается: {2}.",
     pattern_dropped = "Выкройка ({1}) добывается: {2}.",
     pattern_is_drop = "Добыча — выкройка ({1}).",
     world_drop_range = "Добыча в мире, примерно {1}-{2} уровни.",

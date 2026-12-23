@@ -1,7 +1,7 @@
 {
   "summary": {
     "boss_drop": {
-      "ok": 1366,
+      "ok": 1443,
       "gap": 8,
       "gap:not indexed since the source changed": 7,
       "gap:not indexed yet": 1
@@ -13,25 +13,25 @@
       "gap:not indexed since the source changed": 8
     },
     "fishing": {
-      "gap": 3,
-      "gap:fished up, with no pool or zone": 3
+      "gap": 2,
+      "gap:fished up, with no pool or zone": 2
     },
     "object_drop": {
       "ok": 10,
-      "gap": 16,
+      "gap": 15,
       "gap:not indexed yet": 7,
-      "gap:container is not a named object": 7,
+      "gap:container is not a named object": 6,
       "gap:not indexed since the source changed": 2
     },
     "profession": {
-      "ok": 244,
-      "gap": 412,
-      "gap:not indexed yet": 140,
+      "ok": 239,
+      "gap": 411,
+      "gap:not indexed yet": 139,
       "gap:not indexed since the source changed": 270,
       "gap:recipe trainer is not listed on the Wowhead page we can fetch": 2
     },
     "quest_reward": {
-      "ok": 1635,
+      "ok": 1640,
       "gap": 313,
       "gap:not indexed yet": 114,
       "gap:not indexed since the source changed": 158,
@@ -39,7 +39,7 @@
       "gap:Wowhead page not cached yet": 26
     },
     "raid_trash": {
-      "ok": 230
+      "ok": 231
     },
     "rare_npc": {
       "ok": 303,
@@ -49,26 +49,26 @@
       "gap:not indexed since the source changed": 9
     },
     "unsourced": {
-      "gap": 196,
+      "gap": 200,
       "gap:not indexed since the source changed": 96,
-      "gap:not indexed yet": 97,
+      "gap:not indexed yet": 101,
       "gap:source not listed yet": 3
     },
     "vendor": {
-      "gap": 162,
-      "gap:vendor has no map pin": 107,
-      "ok": 1512,
+      "ok": 1516,
+      "gap": 161,
+      "gap:vendor has no map pin": 106,
       "gap:not indexed yet": 23,
       "gap:not indexed since the source changed": 19,
       "gap:vendor is not named": 10,
       "gap:Wowhead page not cached yet": 3
     },
     "world_drop": {
-      "ok": 2205,
-      "gap": 1161,
-      "gap:not indexed yet": 1033,
+      "ok": 2230,
+      "gap": 1177,
+      "gap:not indexed yet": 1050,
       "gap:Wowhead page not cached yet": 21,
-      "gap:drop creature has no map pin": 21,
+      "gap:drop creature has no map pin": 20,
       "gap:world drop names no creature": 53,
       "gap:not indexed since the source changed": 33
     }
@@ -561,6 +561,15 @@
       "questName": null
     },
     {
+      "id": 2232,
+      "name": "Dark Runner Boots",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": "Duskwood",
+      "npc": "Nightbane Dark Runner",
+      "questName": null
+    },
+    {
       "id": 2233,
       "name": "Shadow Weaver Leggings",
       "sourceType": "world_drop",
@@ -702,6 +711,15 @@
       "reason": "not indexed yet",
       "zone": "Ironforge",
       "npc": "Thalgus Thunderfist",
+      "questName": null
+    },
+    {
+      "id": 2566,
+      "name": "Sacrificial Robes",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": "Redridge Mountains",
+      "npc": "Morganth",
       "questName": null
     },
     {
@@ -1623,6 +1641,24 @@
       "questName": null
     },
     {
+      "id": 4722,
+      "name": "Insignia Cloak",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 4723,
+      "name": "Humbert's Pants",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": "Dun Garok",
+      "npc": "Dun Garok Priest",
+      "questName": null
+    },
+    {
       "id": 4725,
       "name": "Chief Brigadier Pauldrons",
       "sourceType": "world_drop",
@@ -1879,15 +1915,6 @@
       "name": "Greater Adept's Robe",
       "sourceType": "vendor",
       "reason": "vendor is not named",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 6360,
-      "name": "Steelscale Crushfish",
-      "sourceType": "fishing",
-      "reason": "fished up, with no pool or zone",
       "zone": null,
       "npc": null,
       "questName": null
@@ -3369,6 +3396,15 @@
       "questName": null
     },
     {
+      "id": 8106,
+      "name": "Hibernal Armor",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 8109,
       "name": "Hibernal Cloak",
       "sourceType": "world_drop",
@@ -3585,6 +3621,15 @@
       "questName": null
     },
     {
+      "id": 8245,
+      "name": "Imperial Red Tunic",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 8261,
       "name": "Serpentskin Helm",
       "sourceType": "world_drop",
@@ -3605,6 +3650,24 @@
     {
       "id": 8267,
       "name": "Ebonhold Gauntlets",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 8286,
+      "name": "Arcane Cloak",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 8297,
+      "name": "Traveler's Cloak",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -6717,15 +6780,6 @@
       "questName": null
     },
     {
-      "id": 10543,
-      "name": "Goblin Construction Helmet",
-      "sourceType": "profession",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
       "id": 10567,
       "name": "Quillshooter",
       "sourceType": "world_drop",
@@ -7974,15 +8028,6 @@
       "reason": "not indexed since the source changed",
       "zone": null,
       "npc": null,
-      "questName": null
-    },
-    {
-      "id": 12775,
-      "name": "Huge Thorium Battleaxe",
-      "sourceType": "vendor",
-      "reason": "vendor has no map pin",
-      "zone": "Western Plaguelands",
-      "npc": "Magnus Frostwake",
       "questName": null
     },
     {
@@ -9741,6 +9786,15 @@
       "questName": null
     },
     {
+      "id": 14379,
+      "name": "Sanguine Trousers",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 14404,
       "name": "Resilient Leggings",
       "sourceType": "world_drop",
@@ -9804,6 +9858,15 @@
       "questName": null
     },
     {
+      "id": 14419,
+      "name": "Silksand Bracers",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 14420,
       "name": "Silksand Cape",
       "sourceType": "world_drop",
@@ -9813,8 +9876,35 @@
       "questName": null
     },
     {
+      "id": 14422,
+      "name": "Silksand Gloves",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14424,
+      "name": "Silksand Legwraps",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 14426,
       "name": "Silksand Girdle",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14427,
+      "name": "Windchaser Wraps",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -9840,8 +9930,44 @@
       "questName": null
     },
     {
+      "id": 14434,
+      "name": "Windchaser Robes",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 14440,
       "name": "Venomshroud Cape",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14445,
+      "name": "Venomshroud Silk Robes",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14446,
+      "name": "Venomshroud Belt",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14457,
+      "name": "Elunarian Cuffs",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -9986,6 +10112,15 @@
     {
       "id": 14680,
       "name": "Indomitable Vest",
+      "sourceType": "world_drop",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 14683,
+      "name": "Indomitable Cloak",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -11453,15 +11588,6 @@
     {
       "id": 15239,
       "name": "Felstone Reaver",
-      "sourceType": "world_drop",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 15240,
-      "name": "Demon's Claw",
       "sourceType": "world_drop",
       "reason": "not indexed yet",
       "zone": null,
@@ -13935,15 +14061,6 @@
       "questName": null
     },
     {
-      "id": 19808,
-      "name": "Rockhide Strongfish",
-      "sourceType": "object_drop",
-      "reason": "container is not a named object",
-      "zone": null,
-      "npc": "Wooden Chair",
-      "questName": null
-    },
-    {
       "id": 19982,
       "name": "Duskbat Drape",
       "sourceType": "quest_reward",
@@ -14520,6 +14637,15 @@
       "questName": null
     },
     {
+      "id": 208222,
+      "name": "Old Guard Retaliator",
+      "sourceType": "quest_reward",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": "Legacy of Valor"
+    },
+    {
       "id": 210195,
       "name": "Unbalanced Idol",
       "sourceType": "unsourced",
@@ -14601,26 +14727,8 @@
       "questName": null
     },
     {
-      "id": 215374,
-      "name": "Ancestral Sword",
-      "sourceType": "unsourced",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
       "id": 215375,
       "name": "Tactician's Staff",
-      "sourceType": "unsourced",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 215376,
-      "name": "Crusader's Mace",
       "sourceType": "unsourced",
       "reason": "not indexed yet",
       "zone": null,
@@ -14736,6 +14844,15 @@
       "questName": null
     },
     {
+      "id": 241087,
+      "name": "Scarlet Staff",
+      "sourceType": "unsourced",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 241089,
       "name": "Scarlet Dagger",
       "sourceType": "unsourced",
@@ -14803,6 +14920,15 @@
       "name": "Summit Guardian Polearm",
       "sourceType": "unsourced",
       "reason": "not indexed since the source changed",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 250217,
+      "name": "Purveyor of Light",
+      "sourceType": "unsourced",
+      "reason": "not indexed yet",
       "zone": null,
       "npc": null,
       "questName": null
@@ -15951,6 +16077,15 @@
       "questName": null
     },
     {
+      "id": 256039,
+      "name": "Rake of the Sleeper",
+      "sourceType": "unsourced",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 257135,
       "name": "Huntress' Kite Shield",
       "sourceType": "unsourced",
@@ -16090,6 +16225,15 @@
       "name": "Prideclaw Hide Armor",
       "sourceType": "unsourced",
       "reason": "not indexed since the source changed",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 259460,
+      "name": "Shield, Lordaeron Guard",
+      "sourceType": "unsourced",
+      "reason": "not indexed yet",
       "zone": null,
       "npc": null,
       "questName": null
@@ -16284,15 +16428,6 @@
       "questName": "The Head of the Serpent"
     },
     {
-      "id": 260213,
-      "name": "Great Bear Claw",
-      "sourceType": "quest_reward",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": "Claws That Rend, Tusks that Gore"
-    },
-    {
       "id": 260214,
       "name": "Staff of Wild Beasts",
       "sourceType": "quest_reward",
@@ -16426,6 +16561,15 @@
       "zone": null,
       "npc": null,
       "questName": "A Token of Vengeance"
+    },
+    {
+      "id": 269327,
+      "name": "Edge of Oblivion",
+      "sourceType": "unsourced",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
     },
     {
       "id": 269501,
@@ -17125,6 +17269,15 @@
       "name": "Apprentice's Blouse",
       "sourceType": "unsourced",
       "reason": "not indexed since the source changed",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 273822,
+      "name": "Vengeance",
+      "sourceType": "unsourced",
+      "reason": "not indexed yet",
       "zone": null,
       "npc": null,
       "questName": null
@@ -18183,15 +18336,6 @@
       "questName": "Wood Remains"
     },
     {
-      "id": 276335,
-      "name": "Polished Doomguard Edge",
-      "sourceType": "quest_reward",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": "Yashiro's Windwalk"
-    },
-    {
       "id": 276336,
       "name": "Yashiro's Spirit Bead",
       "sourceType": "quest_reward",
@@ -18930,6 +19074,15 @@
       "questName": null
     },
     {
+      "id": 277214,
+      "name": "Crusty Cuffs",
+      "sourceType": "quest_reward",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": "Returning to Port"
+    },
+    {
       "id": 277215,
       "name": "Plain Handwraps",
       "sourceType": "quest_reward",
@@ -19204,6 +19357,15 @@
       "name": "Fermented Restoration Potion",
       "sourceType": "unsourced",
       "reason": "not indexed since the source changed",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
+      "id": 277518,
+      "name": "Last Week's Ration",
+      "sourceType": "unsourced",
+      "reason": "not indexed yet",
       "zone": null,
       "npc": null,
       "questName": null
@@ -19785,6 +19947,15 @@
       "questName": null
     },
     {
+      "id": 280399,
+      "name": "Damaged Scimitar",
+      "sourceType": "unsourced",
+      "reason": "not indexed yet",
+      "zone": null,
+      "npc": null,
+      "questName": null
+    },
+    {
       "id": 280400,
       "name": "Worn Bludgeon",
       "sourceType": "unsourced",
@@ -20122,15 +20293,6 @@
       "name": "Corsepickers",
       "sourceType": "unsourced",
       "reason": "not indexed since the source changed",
-      "zone": null,
-      "npc": null,
-      "questName": null
-    },
-    {
-      "id": 282023,
-      "name": "Clack's Claw",
-      "sourceType": "unsourced",
-      "reason": "not indexed yet",
       "zone": null,
       "npc": null,
       "questName": null
@@ -20685,15 +20847,6 @@
       "questName": null
     },
     {
-      "id": 287010,
-      "name": "Outrider's Gloves",
-      "sourceType": "world_drop",
-      "reason": "drop creature has no map pin",
-      "zone": null,
-      "npc": "Twilight Outrider",
-      "questName": null
-    },
-    {
       "id": 287017,
       "name": "Chaplain's Mitre",
       "sourceType": "unsourced",
@@ -20926,15 +21079,6 @@
       "zone": null,
       "npc": null,
       "questName": "Flags of Our Forebears"
-    },
-    {
-      "id": 287648,
-      "name": "Gilded Blademaster's Greatsword",
-      "sourceType": "unsourced",
-      "reason": "not indexed yet",
-      "zone": null,
-      "npc": null,
-      "questName": null
     },
     {
       "id": 290333,

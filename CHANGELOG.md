@@ -2,105 +2,97 @@
 
 Forked from [GearQuest](https://github.com/Henrik8210/gear-quest) `v0.1.1-beta.3-bcc` for **World of Warcraft: Forever**.
 
-## v1.5.6
+## v1.5.7
 
-The log header reads **GearQuest Forever v1.5.6**. `/reload` after the update.
+The log header reads **GearQuest Forever v1.5.7**. `/reload` after the update.
 
-This release adds the missing Hyjal Summit and Barrow Deeps loot, reads the recent item buffs and nerfs, and scores all nine classes again, so expect ranks to move, most of all at level 60. It also fixes scores that disagreed with the rank next to them, cleans up the tier 0.5 sets, and gives hunters their off-hand weapons back. Nearly all of it comes from your Discord reports.
+This release puts Sageblade, The Persuader, and Quel'Serrar on the lists they belong on, takes Hammer of the Fallen Thane off the classes that cannot take its quest, and opens rank-titled dungeon drops to both factions. The rank on a hunt, the (i) list, and the item tooltip are the same unfiltered place. All nine classes were scored again, so other ranks can move. Most of it comes from your Discord reports.
 
-### New loot from Hyjal Summit and Barrow Deeps
+### Sageblade and The Persuader
 
-**Who:** Every class, both factions, at level 60. Reported by **SuiBee**.
+**Who:** Paladin, warrior, rogue, and mage, both factions, from level 58. Reported by **Bagel** (Sageblade).
 
-**What was wrong:** 71 boss drops from the two raids were missing from GearQuest.
+**What was wrong:** Both swords were locked out because an old note said their plans dropped only in closed raids. The plans now drop in open content.
 
-**What you see now:** 70 of them are on the hunt lists, each with its boss, its raid, and a pin at the entrance. The one left out, Bark of the Scale, only has nature resistance to score. Some of the new rank #1 pieces at 60:
+**What you see now:** Sageblade is on the lists from level 59. The plan drops from Onyxia in Onyxia's Lair, and from Tyranosaur in Shaper's Terrace. It needs Blacksmithing 300 and Master Swordsmith, binds when equipped, and requires level 59.
 
-- **Priest:** Circlet of Preserved Moments (Del'lynar Songwood), Lucid Slumber Leggings (Nythus the Dreambound), and Sayaadstep Sandals (Ravus and Darlissa) for Holy and Discipline.
-- **Mage, warlock, Shadow priest, Balance druid, and Elemental shaman:** King's Covenant (Valdrus Blackthorne), Gloves of Distant Self (Del'lynar Songwood), and Signet of Darkhallow (Sonya Darkhallow).
-- **Rogue and cat druid:** Thaloruun, Crown of the Wild King and Gloves of Stolen Divinity (Valdrus Blackthorne), Moonsplitter Cord (Anara Chillwind), and Nightwarden Bindings (Sonya Darkhallow).
-- **Hunter:** Hunter's Trophy (Sonya Darkhallow), Band of Fallen Ambition (Valdrus Blackthorne), and Moonsplitter Cord.
-- **Warrior:** Mortal King Legguards (Valdrus Blackthorne) for Arms and Fury. Secare'alas, Edge of Shattering Skies (Nythus the Dreambound) for Protection.
-- **Paladin:** Convergence Plate (Anara Chillwind) for Protection and Retribution. Grovemender's Cinch (Mave Whisperwind) for Holy.
-- **Enhancement shaman:** Flickerstep Treads (Del'lynar Songwood) and Bracers of Natural Order (Lady Starsong).
+- **Protection paladin and Shockadin:** main hand rank 1 at 59. At 60 Protection has it at rank 2, behind Quel'Serrar.
+- **Protection warrior:** main hand rank 6 at 59.
+- **Frost, Fire, Arcane, and Battle Mage:** main hand rank 2 at 59.
 
-### Item buffs and nerfs
+The Persuader is on the lists from level 58. The plan drops from Onyxia. It needs Blacksmithing 300 and Master Hammersmith, and requires level 58.
 
-**Who:** Every class, both factions, all levels. Reported by **SuiBee**.
+- **Protection warrior:** main hand rank 1 at 58 and 59.
+- **Fury warrior:** rank 2 in both hands at 58 and 59.
+- **Combat and Subtlety:** rank 4 in both hands at 58 and 59.
 
-**What was wrong:** Blizzard changed a lot of gear, and GearQuest still scored the old numbers.
+### Quel'Serrar
 
-**What you see now:** Every hunt from level 1 to 60 was compared with its live Wowhead Forever tooltip. More than 600 pieces on the lists have new stats, weapon damage, or quality, and most of them are level 60. A few examples:
+**Who:** Warrior and paladin, both factions, at level 60.
 
-- **Matron's Call** went from 176 to 184 healing, and from 31.3 to 34.4 DPS.
-- **Deathbringer** and **Vis'kag the Bloodletter** went from about 47 to about 51.5 DPS.
-- **Twilight Void Bracers**, **Acid-etched Pauldrons**, and **Banshee's Touch** are blue now, with more stats.
-- **Serenity Field** dropped from 42 to 21 healing. **Band of the Penitent** is green now and lost its stamina.
-- **Legwraps of Gathering Flame** and **Snowrunners** had a healing and damage line GearQuest could not read. Both are scored with it now.
+**What was wrong:** The sword was already a hunt, and its chance on hit was left unscored. A Protection tank ranked it below swords with printed defense.
 
-### Scores that disagreed with the rank
+**What you see now:** For this sword only, the chance on hit counts as 13 defense, 300 armor, 30 attack power, and 36 attack power against dragonkin. Protection warrior, Fury warrior, and Protection paladin have it at main hand rank 1 at 60. The chain still starts from Nostro's Compendium of Dragon Slaying in Dire Maul, and the blade is tempered on Onyxia.
 
-**Who:** Every class and spec, and custom specs the most. Reported by **Determined Bun**.
+### Hammer of the Fallen Thane
 
-**What was wrong:** In the Lookup window, and in the rank list you open from an (i), the score could come from another spec or another level. A rank #2 piece could show a red arrow and a lower score than the rank #6 piece you were wearing.
+**Who:** Paladin, both factions, from level 54. Reported by **mr_butterbear**.
 
-**What you see now:**
+**What was wrong:** A Thane's Gratitude is a paladin quest. The hammer was also on the priest, druid, and shaman lists, up to rank 2 for a Shadow priest at 54.
 
-- The score, the arrow, and the rank all come from the same row: your spec, your level, your faction.
-- A custom spec shows its own scores there too.
-- Far fewer pieces that are not on your list show a rank number. A few still can, and those are next.
+**What you see now:** Hammer of the Fallen Thane is a paladin hunt only. Protection and Shockadin have it at main hand rank 1 at 54. Holy has it at rank 3 at 54.
 
-### Tier 0.5 sets
+### Rank-titled dungeon and world drops
 
-**Who:** All nine classes, both factions, at level 60. Reported by **Hannah** and **Robn**.
+**Who:** Warrior and paladin, both factions. Reported by **Nexim**.
 
-**What was wrong:** The old Classic copy of every tier 0.5 piece was listed beside the Forever one, so Deathmist Bracers showed up twice. The old copies cannot be obtained. And once you had finished the quest, the hunt said **No longer obtainable**, even though a vendor sells the piece again.
+**What was wrong:** A name that starts with a rank title was treated as one faction's PvP gear. Sentinel's Gloves drop in Zul'Farrak, Blackrock Depths, and Maraudon, and both factions can loot them. Horde saw **Not ranked for your faction**.
 
-**What you see now:**
+**What you see now:** A dungeon, trash, or world drop keeps both factions when both can loot it. Sentinel's Gloves are on both lists. Protection warrior has them at Hands rank 3 at 50. The same pass opened Sentinel's Boots, Protector's Chain Shirt, Protector's Chain Leggings, Protector's Chain Helm, Marksman's Girdle, Outrider's Gloves, Warlord's Axe, the green Champion's pieces, and the Grunt's pieces. A vendor with a rank title stays one faction.
 
-- The 72 old copies are gone. Only the Forever pieces are left, with the Forever set bonuses.
-- A finished quest no longer closes the hunt. It names the vendor who sells the piece again: **Deliana** in Ironforge for the Alliance, **Mokvar** in Orgrimmar for the Horde.
-- The same goes for any quest reward that does not bind when picked up, since you can still buy or trade for it.
+Protector's Chain Leggings are Protection paladin legs rank 1 from 20 through 24, both factions, and stay on the Protection warrior list through 25.
 
-### Engineering goggles at the right level
+### The rank matches the list
 
-**Who:** Every class that can wear them, both factions, from level 10. Reported by **Keeria**.
+**Who:** Every class. Reported by **Determined Bun**, **Nexim**, and **Blue-Yoshi2015**.
 
-**What was wrong:** Green Tinted Goggles have no required level on the tooltip, so GearQuest guessed 25. Keeria was wearing them at 15.
+**What was wrong:** A hunt, the (i) list, and the item tooltip could disagree. Nexim wore Emerald Gauntlets of the Bear on a Horde Protection warrior at 55. The Hands list ranked them, and the tooltip said Last ranked at level 52. A random roll that was not the listed roll could show a green arrow both ways.
 
-**What you see now:**
+**What you see now:** Rank #N is this level's unfiltered rank list for the spec on screen. Emerald Gauntlets of the Bear are Horde Protection hands rank 22 at 55. A piece the list left out says it is not ranked for your level. A different random roll is scored from the item you have, and the tooltip names the roll the hunt is ranked on. A filter still hides rows. It does not change the rank number.
 
-- An Engineering piece with no required level starts at the level you can reach the skill it needs: skill 150 at level 10, 225 at 20, and 300 at 35. Eighteen pieces moved.
-- At 15 a priest sees Shadow Goggles, then Green Tinted Goggles, then Flying Tiger Goggles. A Combat rogue sees Green Tinted Goggles first.
-- At 20 Spellpower Goggles Xtreme is rank #1 for priests and Frost mages.
+### Holy priest weights
 
-### Off-hand weapons for hunters
+**Who:** Holy priest, both factions.
 
-**Who:** All three hunter specs, both factions, from level 20. Reported by **chump**.
+**What you see now:** Healing is 0.85, spirit is 0.73, and stamina is 0.45. Legwraps of Gathering Flame are Holy legs rank 3 at 60.
 
-**What was wrong:** Main-hand weapons pushed the off-hand weapons off the list. A Horde Survival hunter had none at all at 38 and 39, and both factions had none at 46, 47, and 55 to 59. The Weapons filter then only offered Two-hand.
+### Beads of Ogre Mojo
 
-**What you see now:** Every hunter spec has at least ten off-hand weapons at every level from 20, also in the simulator. The Weapons filter still starts on Two-hand. Check Main Hand and Off Hand there to see them.
+**Who:** Healers and the other classes that can wear the neck, both factions, from level 58. Reported by **Determined Bun**.
 
-### Survival hunter strength
+**What was wrong:** The neck was locked to one faction, and the pin was Ironforge only.
 
-**Who:** Survival hunters, both factions, from level 10.
+**What you see now:** Beads of Ogre Mojo are on both faction lists. Holy priest has them at neck rank 8 Alliance and rank 7 Horde at 58. The reward is Falrin's Vendetta. The pin is the chain start, An Earnest Proposition: Deliana in Ironforge, Mokvar in Orgrimmar.
 
-**What you see now:** Strength is worth 0.2 instead of 0.7, because it was ranking strength gear too high. Agility pieces move up. The number is the same on the spec tooltip and in the weights sheet. No other weight changed.
+### Two sources that were still in Outland
 
-### Custom specs
+**Who:** Alliance at levels 1 and 2 for the sword. Both factions for the blades.
 
-**Who:** Anyone with a custom spec, and anyone who uses the stat boxes in the Filter window.
+**What was wrong:** Worn Shortsword said it dropped in Netherwing Ledge. Left-Handed Blades still named an Outland seller.
 
-**What was wrong:** Building a custom spec could leave the loading spinner on screen until you reloaded. Custom specs and the stat boxes were also using item stats from v1.5.0.
+**What you see now:** Worn Shortsword is bought from Brammold Deepmine in the City of Dalaran, Alliance only. Left-Handed Blades have four pins: Ariyell Skyshadow in Darnassus 58.6, 44.8; Thalgus Thunderfist in Ironforge 61.6, 89.0; Bartram Haller in Alterac Mountains 14.6, 71.2; and Shoma in Orgrimmar 81.6, 19.0. The three city sellers cost 1 gold 98 silver 96 copper. Bartram Haller costs 2 gold 21 silver 7 copper.
 
-**What you see now:** The spinner closes when the list is ready, and both use the current stats.
+### Tooltips, inspect, and hover
 
-### Hakkari Urn rewards
+**Who:** Every class. Reported by **eveningchill**.
 
-**Who:** Every class that can use them, both factions, from level 46.
+**What was wrong:** Hovering a player could throw an error on a hidden name. Inspecting an item could throw on a hidden item link. A hunt row did not always highlight under the cursor.
 
-**What you see now:** Mark of Hakkar, Hakkari Breastplate, and Hakkari Shroud come from the Hakkari Urn, the reward for **Secret of the Circle**. They show from level 46, and the pin is where your faction starts the chain in Feralas: Angelas Moonbreeze for the Alliance, Witch Doctor Uzer'i for the Horde.
+**What you see now:** Those errors stay off the screen. The hunt row and the Lookup row highlight under the cursor.
+
+### v1.5.6
+
+Seventy Hyjal Summit and Barrow Deeps drops are on the level 60 lists, each with its boss and a pin at the entrance. Live tooltips replaced more than 600 old stat rows. Lookup scores match the rank beside them. The 72 Classic tier 0.5 copies are gone, and Deliana and Mokvar sell the Forever pieces again. Engineering goggles start at the level their skill can be reached. Hunters have at least ten off-hand weapons from level 20. Survival strength is 0.2. The custom spec spinner closes when the list is ready. Hakkari Urn rewards show from level 46.
 
 ### v1.5.5
 

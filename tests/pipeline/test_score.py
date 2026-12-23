@@ -361,6 +361,27 @@ class StoredFacts(unittest.TestCase):
         self.assertNotIn("spHoly", stats)
         self.assertNotIn("resFire", stats)
 
+    def test_quelserrar_chance_on_hit_is_a_permanent_stat(self):
+        item = self.items["18348"]
+        self.assertEqual(item.get("ilvl"), 70)
+        self.assertEqual(item.get("dps"), 51.5)
+        self.assertEqual((item.get("stats") or {}).get("sta"), 13)
+        scored = score._level60_stats(item, 60)
+        self.assertEqual(scored.get("defense"), 13)
+        self.assertEqual(scored.get("armor"), 300)
+        self.assertEqual(scored.get("ap"), 30)
+        self.assertEqual(scored.get("apVs"), 36)
+        self.assertIn(
+            "Chance on hit: Grants the wielder 13 Defense, 300 Armor, 30 Attack Power, and 36 additional Attack Power against Dragonkin for 10 sec.",
+            score.permanent_effect_lines(item),
+        )
+
+    def test_protectors_chain_leggings_are_tank_gear(self):
+        item = self.items["250495"]
+        self.assertFalse(score.item_is_spell_gear(item))
+        self.assertEqual((item.get("stats") or {}).get("defense"), 5)
+        self.assertEqual((item.get("stats") or {}).get("damageDone"), 6)
+
     def test_timed_parry_proc_is_not_stored(self):
         from ingest_forever_wowhead import parse_tooltip
         tip = ('<table><tr><td>Item Level 46<br><span class="q2">Equip: Increases your chance '

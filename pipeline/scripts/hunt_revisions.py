@@ -50,6 +50,6 @@ def locked_quest_factions() -> dict[int, str]:
     out = {}
     for key, row in items().items():
         side = (row.get("lock") or {}).get("questFaction")
-        if side in ("Alliance", "Horde"):
+        if side in ("Alliance", "Horde", "Both"):
             out[int(key)] = side
     return out

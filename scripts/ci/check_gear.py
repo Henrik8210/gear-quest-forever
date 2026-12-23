@@ -12,10 +12,12 @@ Structure
   slot do not overlap.
 - Every row's item has a facts row with a name and a known source type.
 Order
-- Outside MainHand and SecondaryHand, a higher rank never has a lower score,
-  except a set piece, which may lead for its set bonus. The weapon slots rank
-  a one-hander with its off-hand partner, so their order is not the stored
-  score.
+- The stored list is the unfiltered rank list. Ranks close up, and the same
+  item and roll is on that list once. Outside MainHand and SecondaryHand, a
+  higher rank never has a lower score, except a set piece, which may lead
+  for its set bonus. The weapon slots rank a one-hander with its off-hand
+  partner, so their order is not the stored score. A filter hides rows. It
+  does not renumber them, so this check reads the raw lists.
 Banned
 - The level-30 beta copies (pipeline/data/forever_beta_copies.json), the test
   items, UNUSED / (DNT) / Placeholder records, every id in
@@ -37,6 +39,13 @@ Weapon depth
 Faction locks
 - An item in quest_faction.json, vendor_side.json or drop_faction.json is only
   on that faction's list.
+- A boss drop, trash drop, world drop, or rare whose name starts with a rank
+  title, and that has no faction lock, is on both factions for a class that
+  has both lists. A vendor piece with that name stays on the faction the
+  title names.
+Gone zones
+- A hunt's stored zone is not Outland, Netherwing Ledge, or another zone
+  Forever does not have.
 Class locks
 - A Wowhead Forever tooltip that says Classes: is only a hunt for those
   classes. The line ends at a newline, the same way score.py reads it.
@@ -165,7 +174,7 @@ function(t)
     local out = {}
     for i = 1, #t do
         local r = t[i]
-        out[i] = { r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8] or 0, r.origin or false, r.guidePlace or false }
+        out[i] = { r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8] or 0, r.origin or false, r.guidePlace or false, r.suffix or "" }
     end
     return out
 end
@@ -188,7 +197,8 @@ class Catalog:
         self.dump = self.lua.eval(DUMP)
         self.facts = self.lua.eval(FACTS)
         self.run = self.lua.eval("function(c, n) local f, e = loadstring(c, n); assert(f, e); f() end")
-        # rows[cls] = list of (item, slot, lo, hi, rank, spec, faction, score)
+        # rows[cls] = list of (item, slot, lo, hi, rank, spec, faction, score,
+        # origin, guidePlace, suffix)
         self.rows: dict[str, list[tuple]] = {}
         # facts[cls][item] = (name, sourceType, setPiece, reqLevel, quality)
         self.item: dict[str, dict[int, tuple]] = {}
@@ -225,6 +235,43 @@ class Catalog:
                 facts.setdefault(item, tuple(v if v is not False else None for v in f.values()))
         self.lua.execute("GearQuest = nil")
         self.rows[cls], self.item[cls] = rows, facts
+
+
+def check_unfiltered_ranks(cat: Catalog, fail) -> None:
+    """The raw list is the unfiltered rank list. Rank and score agree there.
+
+    A filter, a play style, and Hunts per gear slot hide rows. They do not
+    change the rank number. A later rank with a higher score, or the same
+    item and roll twice in one band, is a disagreement on that raw list.
+    """
+    for cls in CLASSES:
+        facts = cat.item[cls]
+        groups: dict[tuple, list[tuple]] = defaultdict(list)
+        for row in cat.rows[cls]:
+            item, slot, lo, hi, rank, spec, faction, score = row[:8]
+            suffix = row[10] if len(row) > 10 else ""
+            groups[(spec, faction, slot, lo, hi)].append((item, rank, score, suffix or ""))
+        for (spec, faction, slot, lo, hi), group in groups.items():
+            ranks = sorted(row[1] for row in group)
+            if ranks != list(range(1, len(ranks) + 1)):
+                fail(f"{cls} {spec} {faction} {slot} {lo}-{hi}: unfiltered ranks {ranks[:15]} do not close up")
+            seen: dict[tuple, int] = {}
+            for item, rank, _score, suffix in group:
+                key = (item, suffix)
+                if key in seen:
+                    name = (facts.get(item) or (str(item),))[0]
+                    fail(f"{cls} {spec} {faction} {slot} {lo}-{hi}: {name} is on the unfiltered list twice")
+                seen[key] = rank
+            if slot in WEAPON_PAIR_SLOTS:
+                continue
+            ordered = sorted(group, key=lambda row: row[1])
+            for a, b in zip(ordered, ordered[1:]):
+                if a[2] < b[2] - 1e-9 and not facts.get(a[0], (None, None, False))[2]:
+                    fail(
+                        f"{cls} {spec} {faction} {slot} {lo}-{hi}: unfiltered rank {a[1]} "
+                        f"{facts.get(a[0], (a[0],))[0]} scores {a[2]}, below rank {b[1]} "
+                        f"{facts.get(b[0], (b[0],))[0]} at {b[2]}"
+                    )
 
 
 def check_structure(cat: Catalog, fail) -> None:
@@ -450,6 +497,102 @@ def check_factions(cat: Catalog, fail) -> None:
                 fail(f"{cls}: {item} {name} is {lock[0]} only ({lock[1]}) and is on the {faction} list")
 
 
+DROP_SOURCES = {"boss_drop", "raid_trash", "world_drop", "rare_npc"}
+
+
+def _gone_zones() -> set[str]:
+    text = (REPO / "pipeline" / "scripts" / "score.py").read_text(encoding="utf-8")
+    match = re.search(r"GONE_ZONES=\{(.*?)\}", text, re.S)
+    if not match:
+        return {"Outland", "Netherwing Ledge"}
+    return set(re.findall(r'"([^"]+)"', match.group(1)))
+
+
+def _pvp_prefixes() -> list[tuple[str, str]]:
+    raw = json.loads((DATA / "pvp_prefix_faction.json").read_text(encoding="utf-8"))
+    return sorted(raw.items(), key=lambda kv: len(kv[0]), reverse=True)
+
+
+def _band_scores(cat: Catalog, cls: str) -> dict[tuple, dict[int, float]]:
+    """Rank -> score for each spec, faction, slot, and level band."""
+    bands: dict[tuple, dict[int, float]] = defaultdict(dict)
+    for item, slot, lo, hi, rank, spec, faction, score, *_ in cat.rows[cls]:
+        if faction and rank:
+            bands[(spec, faction, slot, lo, hi)][rank] = score
+    return bands
+
+
+def _lost_on_score(bands: dict[tuple, dict[int, float]], spec, faction, slot, lo, hi, score) -> bool:
+    """Past its item level a piece stays only inside the other faction's top 30.
+
+    Alliance shaman legs at 40 keep Protector's Chain Leggings off that list:
+    the 30th Alliance score is 9.63 and the legs score 7.88. Horde's 30th is
+    weaker, so Horde still lists them. That is the keep cut, not a faction lock.
+    """
+    ranks = bands.get((spec, faction, slot, lo, hi)) or {}
+    cutoff = ranks.get(30)
+    if cutoff is None:
+        return False
+    return score <= cutoff
+
+
+def check_pvp_drops(cat: Catalog, fail) -> None:
+    """A rank title does not lock a drop that both factions can loot."""
+    prefixes = _pvp_prefixes()
+    locks: set[int] = set()
+    for name in ("quest_faction.json", "vendor_side.json", "drop_faction.json"):
+        locks.update(int(item) for item in json.loads((DATA / name).read_text(encoding="utf-8")))
+    sources = json.loads((DATA / "sources.json").read_text(encoding="utf-8"))
+    for cls in CLASSES:
+        factions_seen = {row[6] for row in cat.rows[cls] if row[6]}
+        if factions_seen != {"Alliance", "Horde"}:
+            continue
+        by_item: dict[int, set[str]] = defaultdict(set)
+        names: dict[int, str] = {}
+        placed: dict[int, list] = defaultdict(list)
+        bands = _band_scores(cat, cls)
+        for item, slot, lo, hi, rank, spec, faction, score, *_ in cat.rows[cls]:
+            if faction:
+                by_item[item].add(faction)
+                placed[item].append((spec, faction, slot, lo, hi, score))
+            fact = cat.item[cls].get(item)
+            if fact and fact[0]:
+                names[item] = fact[0]
+        for item, sides in by_item.items():
+            if item in locks:
+                continue
+            src = sources.get(str(item)) or {}
+            if src.get("sourceType") not in DROP_SOURCES:
+                continue
+            name = names.get(item) or ""
+            titled = next((title for title, _side in prefixes if name.startswith(title)), None)
+            if not titled:
+                continue
+            if sides != {"Alliance", "Horde"}:
+                present = next(iter(sides))
+                missing = "Alliance" if present == "Horde" else "Horde"
+                rows = [row for row in placed[item] if row[1] == present]
+                if rows and all(
+                    _lost_on_score(bands, spec, missing, slot, lo, hi, score)
+                    for spec, _faction, slot, lo, hi, score in rows
+                ):
+                    continue
+                fail(f"{cls}: {item} {name} is a {src.get('sourceType')} with a rank title and is only on the {present} list")
+
+
+def check_gone_zones(cat: Catalog, fail) -> None:
+    gone = _gone_zones()
+    sources = json.loads((DATA / "sources.json").read_text(encoding="utf-8"))
+    seen: set[tuple] = set()
+    for cls in CLASSES:
+        for item, *_rest in cat.rows[cls]:
+            zone = (sources.get(str(item)) or {}).get("zone")
+            if zone in gone and (cls, item) not in seen:
+                seen.add((cls, item))
+                name = (cat.item[cls].get(item) or (None,))[0]
+                fail(f"{cls}: {item} {name} is filed in {zone}, which is not in Forever")
+
+
 def check_seal_upgrades(cat: Catalog, fail) -> None:
     """Rank-titled Premier epic armor is the blue piece of that slot plus its seal.
 
@@ -608,10 +751,13 @@ def main() -> int:
         check_class_locks(cat, failures.append)
     if not args.banned_only and not args.class_locks_only:
         check_structure(cat, failures.append)
+        check_unfiltered_ranks(cat, failures.append)
         check_forever_guides(cat, failures.append)
         check_tooltips(cat, failures.append, warnings.append)
         check_weapon_depth(cat, failures.append)
         check_factions(cat, failures.append)
+        check_pvp_drops(cat, failures.append)
+        check_gone_zones(cat, failures.append)
         check_seal_upgrades(cat, failures.append)
         check_expectations(cat, failures.append, warnings.append)
     for line in failures[:200]:

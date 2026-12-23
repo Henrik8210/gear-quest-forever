@@ -149,6 +149,18 @@ RELEASE_WIRING = [
     # prints this spec's row at this level, so Lookup and the item hook agree.
     ("GearQuest/Data.lua", "function GQ.Data:GearScoreTooltipLine(", "ScoreLineEntry"),
     ("GearQuest/Data.lua", "function GQ.Data:ScoreLineEntry(", "GetSlotRankList"),
+    # Rank #N is this level's rank list. A Lookup row from another band still
+    # finds that list by item and roll, and another roll on the list is named.
+    ("GearQuest/Log.lua", "function GQ.Log:VisibleSlotRank(", "row.suffix or \"\""),
+    ("GearQuest/Log.lua", "function GQ.Log:RankListRoll(", "GetSlotRankList"),
+    ("GearQuest/Log.lua", "function GQ.Log:LookupDetailEntry(", "EntryMatchesPlayerBand"),
+    ("GearQuest/Log.lua", "function GQ.Log:CurrentSpecRankLine(", "RankListRoll"),
+    ("GearQuest/Data.lua", "function GQ.Data:GearScoreTooltipLine(", "RankListRoll"),
+    # A bag roll the hunt does not rank is scored from the link. The hunt
+    # row's jackpot score on that tooltip made both pieces look like upgrades.
+    ("GearQuest/Data.lua", "function GQ.Data:GearScoreTooltipLine(", "LinkRollMatchesEntry"),
+    ("GearQuest/Data.lua", "function GQ.Data:GearScoreTooltipLine(", "not rollMatches"),
+    ("GearQuest/PlayerScore.lua", "local function PlainName(", "or nil"),
     # Deliana and Mokvar sell tier 0.5 again, and a reward that does not bind on
     # pickup can be bought from a player, so a completed quest does not close it.
     ("GearQuest/Log.lua", "function GQ.Log:QuestRewardMissed(", "QuestRewardStillOffered"),
@@ -160,6 +172,25 @@ RELEASE_WIRING = [
     ("GearQuest/PlayerScore.lua", "local function FullNameFromUnit(", "GetUnitName"),
     ("GearQuest/PlayerScore.lua", "local function MissingPlayerName(", "ERR_CHAT_PLAYER_NOT_FOUND_S"),
     ("GearQuest/PlayerScore.lua", "function PS:Init(", "HideMissingPlayer"),
+    # Hunt and Lookup rows keep the hover wash from the hover flag. IsMouseOver
+    # misses some rows inside the scroll, so the tooltip opened with no highlight.
+    # The cursor rectangle is what lights the row the mouse is actually over.
+    ("GearQuest/Log.lua", "local function UpdateListRowHighlight(row)", "gqRowHover"),
+    ("GearQuest/Log.lua", "function GQ.Log:PaintLookupRows()", "gqRowHover"),
+    ("GearQuest/Log.lua", "function GQ.Log:ListRowUnderMouse(", "GamepadPointerFrame"),
+    ("GearQuest/Log.lua", "function GQ.Log:CursorOverListRow(", "GetCursorPosition"),
+    ("GearQuest/Log.lua", "function GQ.Log:RefreshListRowHovers()", "CursorOverListRow"),
+    # The hunt list number is the unfiltered rank list. A stored curatedRank
+    # from another band disagrees with that list and with the score.
+    ("GearQuest/Log.lua", "function GQ.Log:HuntListRank(", "GetSlotRankList"),
+    ("GearQuest/Log.lua", "function GQ.Log:HuntListRank(", "HuntDisplayRank"),
+    ("GearQuest/Log.lua", "function GQ.Log:HuntDisplayRank(", "VisibleSlotRank"),
+]
+
+# A function that still reads a stale rank prints a number the unfiltered
+# list does not have.
+FORBIDDEN_WIRING = [
+    ("GearQuest/Log.lua", "function GQ.Log:HuntListRank(", "curatedRank"),
 ]
 
 # GearQuestForever_ItemStats is 14 MB. These are the only places that load it.
@@ -204,6 +235,16 @@ def check_memory_wiring() -> int:
         elif needle not in body:
             print(f"FAIL {rel}: {signature} no longer contains {needle}")
             failures += 1
+    for rel, signature, needle in FORBIDDEN_WIRING:
+        if rel not in loaded:
+            loaded[rel] = (REPO / rel).read_text(encoding="utf-8-sig")
+        body = function_body(loaded[rel], signature)
+        if not body:
+            print(f"FAIL {rel}: missing {signature}")
+            failures += 1
+        elif needle in body:
+            print(f"FAIL {rel}: {signature} still contains {needle}")
+            failures += 1
     return failures
 
 
@@ -226,6 +267,17 @@ def main() -> int:
                               "function GQ.Data:OffLevelRankPhrase(")
     if "Rank #%d, last ranked" in off_level or "Rank #%d at level" in off_level:
         print("FAIL GearQuest/Data.lua: OffLevelRankPhrase still prints the other band's rank")
+        failures += 1
+
+    score_line = function_body((ADDON / "Data.lua").read_text(encoding="utf-8-sig"),
+                               "function GQ.Data:GearScoreTooltipLine(")
+    if "inBand and entry.curatedRank" in score_line:
+        print("FAIL GearQuest/Data.lua: GearScoreTooltipLine still prints a rank the list does not have")
+        failures += 1
+    spec_line = function_body((ADDON / "Log.lua").read_text(encoding="utf-8-sig"),
+                              "function GQ.Log:CurrentSpecRankLine(")
+    if "rank = entry.curatedRank" in spec_line:
+        print("FAIL GearQuest/Log.lua: CurrentSpecRankLine still prints a rank the list does not have")
         failures += 1
 
     log_locals = file_scope_locals((ADDON / "Log.lua").read_text(encoding="utf-8-sig"))

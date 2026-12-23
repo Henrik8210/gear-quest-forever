@@ -605,6 +605,9 @@ end)
 add("^The (%a[%a ]-) pattern drops from (.+)%.$", function(prof, who)
     return "Le patron (" .. L[prof] .. ") est un butin " .. De(List(who)) .. "."
 end)
+add("^Plans: (.+) drop from (.+)%.$", function(item, who)
+    return "Les plans (" .. Thing(item) .. ") sont un butin " .. DropPlaces(who) .. "."
+end)
 add("^The (%a[%a ]-) pattern is dropped by (.+)%.$", function(prof, who)
     return "Le patron (" .. L[prof] .. ") est un butin " .. De(List(who)) .. "."
 end)

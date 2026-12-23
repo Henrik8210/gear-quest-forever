@@ -276,6 +276,11 @@ function GQ.Custom:Weights(classFile, record, level)
             weights.sp_from_heal = 0
         end
     end
+    -- Attack power against one creature type is one third of attack power,
+    -- the same share the hunt uses.
+    if not typed.apVs then
+        weights.apVs = (weights.ap or 0) / 3
+    end
     return weights, dps, dpsRanged, speed
 end
 
@@ -639,6 +644,10 @@ local function ClassifyProc(text)
 end
 
 local function ProcPoints(entry, row, weights, dpsWeight, specId, level, onUseOnly)
+    -- A listed effect scored as a permanent stat is already on the item row.
+    if entry and entry.itemId and GQ.EffectScores and GQ.EffectScores[entry.itemId] then
+        return 0
+    end
     local text = entry and entry.proc
     if not text or text == "" then
         return 0

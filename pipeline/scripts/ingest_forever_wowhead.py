@@ -694,6 +694,21 @@ def apply_tempest_quest_class(sources):
     return n
 
 
+# A Thane's Gratitude is paladin only. The item page has no class mask.
+THANE_HAMMER_ID = 227935
+PALADIN_CLASS_BIT = 2
+
+def apply_thane_quest_class(sources):
+    """Keep Hammer of the Fallen Thane on the paladin list only."""
+    src = sources.get(str(THANE_HAMMER_ID))
+    if not src:
+        return 0
+    if src.get("questClasses") != PALADIN_CLASS_BIT:
+        src["questClasses"] = PALADIN_CLASS_BIT
+        return 1
+    return 0
+
+
 def _craft_skills():
     """Item id -> (profession, skill) from the generated craft table."""
     path = os.path.join(ADDON_GEN, "CraftSkills.generated.lua")
@@ -1107,6 +1122,7 @@ def main():
     apply_pinned_faction_zones(sources)
     apply_named_drop_kinds(sources)
     apply_tempest_quest_class(sources)
+    apply_thane_quest_class(sources)
     apply_held_unsourced(sources)
     held_ids = held_unsourced_ids()
     coord_ids = [iid for iid in coord_ids if iid not in held_ids]

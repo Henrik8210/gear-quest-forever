@@ -46,6 +46,7 @@ GQ.AddPhraseRules({
     drops_from_in = "由{1}掉落（{2}）。",
     drops_from = "由{1}掉落。",
     pattern_drops = "{1}图样掉落于：{2}。",
+    plans_drop = "{1}设计图掉落于：{2}。",
     pattern_dropped = "{1}图样由以下目标掉落：{2}。",
     pattern_is_drop = "掉落物是{1}图样。",
     world_drop_range = "世界掉落，约 {1}-{2} 级。",

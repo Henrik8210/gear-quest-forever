@@ -155,6 +155,88 @@ local function IsListRowHighlightable(rowType)
     return rowType == "item"
 end
 
+-- Cursor position against the row rectangle. IsMouseOver misses rows inside
+-- the list scroll, and a recycled row does not always get OnEnter again.
+function GQ.Log:CursorOverListRow(row, scroll)
+    if not row or not row.IsShown or not row:IsShown() then
+        return false
+    end
+    local ok, over = pcall(function()
+        local left, right, top, bottom = row:GetLeft(), row:GetRight(), row:GetTop(), row:GetBottom()
+        if not (left and right and top and bottom) then
+            return false
+        end
+        local scale = (row.GetEffectiveScale and row:GetEffectiveScale()) or 1
+        if not scale or scale == 0 then
+            scale = 1
+        end
+        local cursorX, cursorY = GetCursorPosition()
+        if not cursorX or not cursorY then
+            return false
+        end
+        cursorX = cursorX / scale
+        cursorY = cursorY / scale
+        if cursorX < left or cursorX > right or cursorY < bottom or cursorY > top then
+            return false
+        end
+        if scroll and scroll.GetLeft then
+            local scrollLeft, scrollRight = scroll:GetLeft(), scroll:GetRight()
+            local scrollTop, scrollBottom = scroll:GetTop(), scroll:GetBottom()
+            if scrollLeft and scrollRight and scrollTop and scrollBottom then
+                if cursorX < scrollLeft or cursorX > scrollRight or cursorY < scrollBottom or cursorY > scrollTop then
+                    return false
+                end
+            end
+        end
+        return true
+    end)
+    return ok and over and true or false
+end
+
+function GQ.Log:ListRowScroll(row)
+    local frame = self.frame
+    if not frame or not row then
+        return nil
+    end
+    local parent = row.GetParent and row:GetParent()
+    if parent and parent == frame.lookupScrollChild then
+        return frame.lookupScroll
+    end
+    return frame.scroll
+end
+
+-- IsMouseOver misses some rows inside the list scroll, so the hover flag
+-- is what keeps the wash on while the tooltip is up.
+function GQ.Log:ListRowUnderMouse(row)
+    if not row then
+        return false
+    end
+    local focus = self.GamepadPointerFrame and self:GamepadPointerFrame()
+    local ok, under = pcall(function()
+        local node = focus
+        while node do
+            if node == row then
+                return true
+            end
+            node = node.GetParent and node:GetParent()
+        end
+        return false
+    end)
+    if ok and under then
+        return true
+    end
+    if self.CursorOverListRow and self:CursorOverListRow(row, self:ListRowScroll(row)) then
+        return true
+    end
+    if row.IsMouseOver then
+        local mouseOk, over = pcall(row.IsMouseOver, row)
+        if mouseOk and over then
+            return true
+        end
+    end
+    return false
+end
+
 local function UpdateListRowHighlight(row)
     if not row or not row.highlight then
         return
@@ -166,10 +248,55 @@ local function UpdateListRowHighlight(row)
 
     local log = _G.GearQuest and _G.GearQuest.Log
     local selected = log and row.entry and row.entry.id and row.entry.id == log.selectedHuntId
-    if selected or row:IsMouseOver() then
+    local hovered = row.gqRowHover
+    if not hovered and log and log.ListRowUnderMouse then
+        hovered = log:ListRowUnderMouse(row)
+    end
+    if selected or hovered then
         row.highlight:Show()
     else
         row.highlight:Hide()
+    end
+end
+
+function GQ.Log:NoteListRowHover(row, hovering)
+    if not row then
+        return
+    end
+    row.gqRowHover = hovering and true or nil
+    UpdateListRowHighlight(row)
+end
+
+function GQ.Log:RefreshListRowHovers()
+    local frame = self.frame
+    if self.listRows then
+        local scroll = frame and frame.scroll
+        for i = 1, #self.listRows do
+            local row = self.listRows[i]
+            if row and row:IsShown() and row.rowType == "item" then
+                local over = self:CursorOverListRow(row, scroll) or self:ListRowUnderMouse(row)
+                row.gqRowHover = over and true or nil
+                UpdateListRowHighlight(row)
+            end
+        end
+    end
+    if frame and frame.lookupRows and frame.lookupPage and frame.lookupPage:IsShown() then
+        local scroll = frame.lookupScroll
+        for i = 1, #frame.lookupRows do
+            local row = frame.lookupRows[i]
+            if row and row:IsShown() and row.lookupItem then
+                local over = self:CursorOverListRow(row, scroll) or self:ListRowUnderMouse(row)
+                row.gqRowHover = over and true or nil
+                local selected = row.lookupItem.key == self.lookupItemKey
+                if row.highlight then
+                    if selected or over then
+                        row.highlight:Show()
+                    else
+                        row.highlight:Hide()
+                    end
+                end
+            end
+        end
     end
 end
 
@@ -8380,14 +8507,29 @@ function GQ.Log:CreateListRow(index)
     row.sourceMark.icon:SetAllPoints()
     row.sourceMark:SetAlpha(0.7)
     row.sourceMark:SetScript("OnEnter", function(self)
+        local parent = self:GetParent()
+        if parent and GQ.Log and GQ.Log.NoteListRowHover then
+            GQ.Log:NoteListRowHover(parent, true)
+        end
         HideItemTooltip()
         local label = self.sourceLabel or (GQ.GetSourceLabel and GQ:GetSourceLabel(self.kind)) or self.kind
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText(label or "")
         GameTooltip:Show()
     end)
-    row.sourceMark:SetScript("OnLeave", function()
+    row.sourceMark:SetScript("OnLeave", function(self)
         GameTooltip:Hide()
+        local parent = self:GetParent()
+        if parent and GQ.Log and GQ.Log.ListRowUnderMouse and GQ.Log:ListRowUnderMouse(parent) then
+            GQ.Log:NoteListRowHover(parent, true)
+            if parent.rowType ~= "header" then
+                ShowItemTooltipForRow(parent)
+            end
+            return
+        end
+        if parent and GQ.Log and GQ.Log.NoteListRowHover then
+            GQ.Log:NoteListRowHover(parent, false)
+        end
     end)
     row.sourceMark:SetScript("OnMouseWheel", function(_, delta)
         local log = _G.GearQuest and _G.GearQuest.Log
@@ -8462,13 +8604,28 @@ function GQ.Log:CreateListRow(index)
     row.trackCheck:SetHitRectInsets(0, 0, -4, -4)
     row.trackCheck:EnableMouseWheel(true)
     row.trackCheck:SetScript("OnEnter", function(self)
+        local parent = self:GetParent()
+        if parent and GQ.Log and GQ.Log.NoteListRowHover then
+            GQ.Log:NoteListRowHover(parent, true)
+        end
         HideItemTooltip()
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText(L["Untrack"])
         GameTooltip:Show()
     end)
-    row.trackCheck:SetScript("OnLeave", function()
+    row.trackCheck:SetScript("OnLeave", function(self)
         GameTooltip:Hide()
+        local parent = self:GetParent()
+        if parent and GQ.Log and GQ.Log.ListRowUnderMouse and GQ.Log:ListRowUnderMouse(parent) then
+            GQ.Log:NoteListRowHover(parent, true)
+            if parent.rowType ~= "header" then
+                ShowItemTooltipForRow(parent)
+            end
+            return
+        end
+        if parent and GQ.Log and GQ.Log.NoteListRowHover then
+            GQ.Log:NoteListRowHover(parent, false)
+        end
     end)
     row.trackCheck:SetScript("OnMouseWheel", function(_, delta)
         local log = _G.GearQuest and _G.GearQuest.Log
@@ -8492,15 +8649,18 @@ function GQ.Log:CreateListRow(index)
         if self.rowType == "header" then
             return
         end
+        self.gqRowHover = true
         ShowItemTooltipForRow(self)
         UpdateListRowHighlight(self)
     end)
 
     row:SetScript("OnLeave", function(self)
-        if self.recommendInfo and self.recommendInfo:IsMouseOver() then
+        if GQ.Log and GQ.Log.ListRowUnderMouse and GQ.Log:ListRowUnderMouse(self) then
+            self.gqRowHover = true
             UpdateListRowHighlight(self)
             return
         end
+        self.gqRowHover = nil
         HideItemTooltip()
         UpdateListRowHighlight(self)
     end)
@@ -18501,6 +18661,22 @@ function GQ.Log:Init()
             if GQ.Log and GQ.Log.ClampListRowMouse then
                 GQ.Log:ClampListRowMouse()
             end
+            if GQ.Log and GQ.Log.RefreshListRowHovers then
+                GQ.Log:RefreshListRowHovers()
+            end
+        end)
+    end
+    if frame.scroll.HookScript then
+        frame.scroll:HookScript("OnUpdate", function()
+            if GQ.Log and GQ.Log.RefreshListRowHovers then
+                GQ.Log:RefreshListRowHovers()
+            end
+        end)
+    else
+        frame.scroll:SetScript("OnUpdate", function()
+            if GQ.Log and GQ.Log.RefreshListRowHovers then
+                GQ.Log:RefreshListRowHovers()
+            end
         end)
     end
 
@@ -18952,14 +19128,27 @@ function GQ.Log:EnsureRecommendWidgets(row)
     info.icon:SetAllPoints()
     info.icon:SetTexture("Interface\\FriendsFrame\\InformationIcon")
     info:SetScript("OnEnter", function(self)
+        local parent = self:GetParent()
+        if parent and GQ.Log and GQ.Log.NoteListRowHover then
+            GQ.Log:NoteListRowHover(parent, true)
+        end
         HideItemTooltip()
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText(L["GearQuest Recommends"], 1, 0.82, 0)
         GameTooltip:AddLine(L["One of the best upgrades for your level. GearQuest marks up to three rank #1 pieces, the ones that improve what you are wearing the most."], 1, 1, 1, true)
         GameTooltip:Show()
     end)
-    info:SetScript("OnLeave", function()
+    info:SetScript("OnLeave", function(self)
         GameTooltip:Hide()
+        local parent = self:GetParent()
+        if parent and GQ.Log and GQ.Log.ListRowUnderMouse and GQ.Log:ListRowUnderMouse(parent) then
+            GQ.Log:NoteListRowHover(parent, true)
+            ShowItemTooltipForRow(parent)
+            return
+        end
+        if parent and GQ.Log and GQ.Log.NoteListRowHover then
+            GQ.Log:NoteListRowHover(parent, false)
+        end
     end)
     info:SetScript("OnClick", function() end)
     info:EnableMouseWheel(true)
@@ -19080,13 +19269,26 @@ function GQ.Log:EnsureQuestClosed(row)
     mark.icon:SetAllPoints()
     mark.icon:SetTexture("Interface\\RaidFrame\\ReadyCheck-NotReady")
     mark:SetScript("OnEnter", function(self)
+        local parent = self:GetParent()
+        if parent and GQ.Log and GQ.Log.NoteListRowHover then
+            GQ.Log:NoteListRowHover(parent, true)
+        end
         HideItemTooltip()
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText(L["No longer obtainable, you completed this quest already!"], 110 / 255, 18 / 255, 18 / 255, 1, true)
         GameTooltip:Show()
     end)
-    mark:SetScript("OnLeave", function()
+    mark:SetScript("OnLeave", function(self)
         GameTooltip:Hide()
+        local parent = self:GetParent()
+        if parent and GQ.Log and GQ.Log.ListRowUnderMouse and GQ.Log:ListRowUnderMouse(parent) then
+            GQ.Log:NoteListRowHover(parent, true)
+            ShowItemTooltipForRow(parent)
+            return
+        end
+        if parent and GQ.Log and GQ.Log.NoteListRowHover then
+            GQ.Log:NoteListRowHover(parent, false)
+        end
     end)
     mark:EnableMouseWheel(true)
     mark:SetScript("OnMouseWheel", function(_, delta)
@@ -19238,12 +19440,11 @@ function GQ.Log:HuntListRank(entry, slotName, handKind)
             return i
         end
     end
+    -- The unfiltered rank list is the rank. A stored number from a band
+    -- this level left is not that place, and it disagrees with the list.
     local display = self:HuntDisplayRank(entry)
     if type(display) == "number" and display >= 1 then
         return display
-    end
-    if type(entry.curatedRank) == "number" and entry.curatedRank >= 1 then
-        return entry.curatedRank
     end
     return nil
 end
@@ -19363,6 +19564,9 @@ function GQ.Log:ConfigureRow(row, yOffset, rowType, slotName, entry, label, hand
     row.handKind = handKind
     row.entry = entry
     row.huntId = entry and entry.id or nil
+    if rowType ~= "item" then
+        row.gqRowHover = nil
+    end
     if row.info then
         row.info:Hide()
     end
@@ -20151,10 +20355,65 @@ function GQ.Log:VisibleSlotRank(entry)
     local suffix = entry.suffix or ""
     for i = 1, #list do
         local row = list[i]
+        -- The list is already this level. A Lookup row from another band is
+        -- the same piece when the item and the roll match.
         if row == entry or row.id == entry.id
-            or (row.itemId == entry.itemId and (row.suffix or "") == suffix and row.minLevel == entry.minLevel) then
+            or (row.itemId == entry.itemId and (row.suffix or "") == suffix) then
             return i
         end
+    end
+    return nil
+end
+
+-- The rank-list row for this item. same is this roll. other is a different
+-- roll of the same item that this level still ranks.
+function GQ.Log:RankListRoll(itemId, suffix)
+    if not itemId or not GQ.Data then
+        return nil
+    end
+    local sample
+    for _, entry in ipairs(GQ.Data:GetEntriesByItemId(itemId) or {}) do
+        if entry and entry.slot then
+            sample = entry
+            break
+        end
+    end
+    if not sample then
+        return nil
+    end
+    local slotName, handKind = self:RankListContext(sample)
+    if not slotName then
+        return nil
+    end
+    local list = self:GetSlotRankList(slotName, handKind) or {}
+    local want = suffix
+    if want == "" then
+        want = nil
+    end
+    if want then
+        want = want:lower()
+    end
+    local other, otherPlace
+    for i = 1, #list do
+        local row = list[i]
+        if row and row.itemId == itemId then
+            local rowSuffix = row.suffix
+            if rowSuffix == "" then
+                rowSuffix = nil
+            end
+            if want and rowSuffix and rowSuffix:lower() == want then
+                return row, i, false
+            end
+            if not want and not rowSuffix then
+                return row, i, false
+            end
+            if not other then
+                other, otherPlace = row, i
+            end
+        end
+    end
+    if other then
+        return other, otherPlace, true
     end
     return nil
 end
@@ -20304,29 +20563,39 @@ function GQ.Log:CurrentSpecRankLine(link, baseEntry)
     if suffix == "" then
         suffix = nil
     end
-    local level = GQ.GetEffectiveLevel and GQ:GetEffectiveLevel() or 1
-    local entry
-    if suffix then
-        entry = self:SuffixEntryForSpec(itemId, suffix) or self:SuffixEntryForSpec(itemId, nil)
-    else
-        entry = baseEntry
-        if (not entry or not entry.specs or not entry.specs[spec]) and data.EntryForItemLink and link then
-            entry = data:EntryForItemLink(link)
-        end
+    -- NearestRankedEntry can hand back the hunt roll for a different "of".
+    -- The rank line names that hunt roll, and the score line prices the link.
+    local rollMatches = not link or not data.LinkRollMatchesEntry or data:LinkRollMatchesEntry(baseEntry or {}, link)
+    if link and not rollMatches then
+        suffix = data.LinkSuffixName and data:LinkSuffixName(link) or nil
+    end
+    local entry = baseEntry
+    if rollMatches and entry and data.ScoreLineEntry then
+        entry = data:ScoreLineEntry(entry) or entry
+    elseif (not entry or not entry.specs or not entry.specs[spec]) and data.EntryForItemLink and link then
+        entry = data:EntryForItemLink(link)
+    elseif not rollMatches then
+        entry = nil
     end
     local rank, rolled
-    if entry and type(entry.pipelineScore) == "number"
-        and (not entry.classes or entry.classes[classFile])
-        and entry.specs and entry.specs[spec] then
+    if entry then
         rolled = entry.suffix
         rank = self:VisibleSlotRank(entry)
-        if not rank and level >= (entry.minLevel or 1) and level <= (entry.maxLevel or level) then
-            rank = entry.curatedRank
+    end
+    if not rank then
+        local listed, _, otherRoll = self:RankListRoll(itemId, suffix)
+        local place = listed and self:VisibleSlotRank(listed)
+        if listed and place then
+            rank = place
+            rolled = listed.suffix
+            if otherRoll then
+                suffix = suffix or ""
+            end
         end
     end
     if rank then
         local text
-        if suffix and rolled and rolled:lower() ~= suffix:lower() then
+        if rolled and rolled ~= "" and (not suffix or rolled:lower() ~= suffix:lower()) then
             text = string.format(L["%s: Rank #%d for your level (%s)"], label, rank, L[rolled] or rolled)
         else
             text = string.format(L["%s: Rank #%d for your level"], label, rank)
@@ -20353,6 +20622,9 @@ function GQ.Log:OtherSpecRankLines(link, baseEntry)
     local suffix = baseEntry and baseEntry.suffix
     if suffix == "" then
         suffix = nil
+    end
+    if link and data.LinkRollMatchesEntry and baseEntry and not data:LinkRollMatchesEntry(baseEntry, link) then
+        suffix = data.LinkSuffixName and data:LinkSuffixName(link) or nil
     end
     if not suffix and not link then
         return nil
@@ -20406,9 +20678,12 @@ function GQ.Log:OtherSpecRankLines(link, baseEntry)
                     if visible then
                         return visible
                     end
-                    if level >= (entry.minLevel or 1) and level <= (entry.maxLevel or level) and entry.curatedRank then
-                        return entry.curatedRank
-                    end
+                end
+                local listed = self:RankListRoll(itemId, suffix)
+                local place = listed and self:VisibleSlotRank(listed)
+                if listed and place then
+                    rolled = listed.suffix
+                    return place
                 end
                 local near = data.NearestRankedEntry and data:NearestRankedEntry(link, itemId, suffix)
                 local off = near and data.OffLevelRankPhrase and data:OffLevelRankPhrase(near, suffix)
@@ -23327,7 +23602,7 @@ function GQ.Log:WeaponTrueRank(entry)
     for i = 1, #list do
         local row = list[i]
         if row == entry or row.id == entry.id
-            or (row.itemId == entry.itemId and (row.suffix or "") == suffix and row.minLevel == entry.minLevel) then
+            or (row.itemId == entry.itemId and (row.suffix or "") == suffix) then
             return i
         end
     end
@@ -24013,6 +24288,7 @@ function GQ.Log:Refresh()
     end
 
     for i = rowIndex + 1, #self.listRows do
+        self.listRows[i].gqRowHover = nil
         self.listRows[i]:Hide()
     end
 
@@ -24142,10 +24418,16 @@ function GQ.Log:ClampListRowMouse()
         if row:IsShown() and row.EnableMouse then
             local rowTop = row:GetTop()
             local rowBottom = row:GetBottom()
-            local overlaps = rowTop and rowBottom and rowBottom < scrollTop and rowTop > scrollBottom
-            row:EnableMouse(overlaps and true or false)
-            if overlaps and row.SetHitRectInsets then
-                row:SetHitRectInsets(0, 0, math.max(0, rowTop - scrollTop), math.max(0, scrollBottom - rowBottom))
+            if not rowTop or not rowBottom then
+                row:EnableMouse(true)
+            else
+                local overlaps = rowBottom < scrollTop and rowTop > scrollBottom
+                row:EnableMouse(overlaps and true or false)
+                if overlaps and row.SetHitRectInsets then
+                    row:SetHitRectInsets(0, 0, math.max(0, rowTop - scrollTop), math.max(0, scrollBottom - rowBottom))
+                elseif row.SetHitRectInsets then
+                    row:SetHitRectInsets(0, 0, 0, 0)
+                end
             end
         end
     end
@@ -24500,24 +24782,43 @@ function GQ.Log:LookupDetailEntry(item)
         return nil
     end
     local faction = GQ.GetEffectiveFaction and GQ:GetEffectiveFaction()
+    local spec = GQ.GetEffectiveSpec and GQ:GetEffectiveSpec()
     local best = GQ.Data:ResolveCatalogReference(entries[1])
     if not best then
         return nil
     end
+    local function sideOk(entry)
+        return entry.factions and faction and entry.factions[faction]
+    end
+    local function specOk(entry)
+        return not spec or not entry.specs or entry.specs[spec]
+    end
+    local function currentOk(entry)
+        return GQ.Data.EntryMatchesPlayerBand and GQ.Data:EntryMatchesPlayerBand(entry)
+    end
     for i = 2, #entries do
         local entry = GQ.Data:ResolveCatalogReference(entries[i]) or best
-        local bestSide = best.factions and faction and best.factions[faction]
-        local side = entry.factions and faction and entry.factions[faction]
         local take = false
+        local side, bestSide = sideOk(entry), sideOk(best)
         if side and not bestSide then
             take = true
         elseif side == bestSide then
-            local rank = entry.curatedRank or 99
-            local bestRank = best.curatedRank or 99
-            if rank < bestRank then
+            local cur, bestCur = currentOk(entry), currentOk(best)
+            if cur and not bestCur then
                 take = true
-            elseif rank == bestRank and (entry.minLevel or 0) < (best.minLevel or 0) then
-                take = true
+            elseif cur == bestCur then
+                local specHit, bestSpec = specOk(entry), specOk(best)
+                if specHit and not bestSpec then
+                    take = true
+                elseif specHit == bestSpec then
+                    local rank = entry.curatedRank or 99
+                    local bestRank = best.curatedRank or 99
+                    if rank < bestRank then
+                        take = true
+                    elseif rank == bestRank and (entry.minLevel or 0) < (best.minLevel or 0) then
+                        take = true
+                    end
+                end
             end
         end
         if take then
@@ -24716,17 +25017,46 @@ function GQ.Log:EnsureLookupRow(frame, i)
     row.info.icon:SetTexture("Interface\\FriendsFrame\\InformationIcon")
     row.info:SetScript("OnEnter", function(self)
         local parent = self:GetParent()
+        if parent then
+            parent.gqRowHover = true
+            if parent.highlight and parent.lookupItem then
+                parent.highlight:Show()
+            end
+        end
         HideItemTooltip()
         if parent and parent.lookupItem and GQ.Log then
             GQ.Log:ShowLookupRankTooltip(self, parent.lookupItem)
         end
     end)
-    row.info:SetScript("OnLeave", function()
+    row.info:SetScript("OnLeave", function(self)
         GameTooltip:Hide()
+        local parent = self:GetParent()
+        if parent and GQ.Log and GQ.Log.ListRowUnderMouse and GQ.Log:ListRowUnderMouse(parent) then
+            parent.gqRowHover = true
+            if parent.highlight and parent.lookupItem then
+                parent.highlight:Show()
+            end
+            if parent.entry then
+                ShowItemTooltipForRow(parent)
+            end
+            return
+        end
+        if parent then
+            parent.gqRowHover = nil
+            local selected = GQ.Log and parent.lookupItem and parent.lookupItem.key == GQ.Log.lookupItemKey
+            if parent.highlight then
+                if selected then
+                    parent.highlight:Show()
+                else
+                    parent.highlight:Hide()
+                end
+            end
+        end
     end)
     row.info:SetScript("OnClick", function()
     end)
     row:SetScript("OnEnter", function(self)
+        self.gqRowHover = true
         if self.entry then
             ShowItemTooltipForRow(self)
         end
@@ -24735,9 +25065,14 @@ function GQ.Log:EnsureLookupRow(frame, i)
         end
     end)
     row:SetScript("OnLeave", function(self)
-        if self.info and self.info:IsMouseOver() then
+        if GQ.Log and GQ.Log.ListRowUnderMouse and GQ.Log:ListRowUnderMouse(self) then
+            self.gqRowHover = true
+            if self.highlight and self.lookupItem then
+                self.highlight:Show()
+            end
             return
         end
+        self.gqRowHover = nil
         HideItemTooltip()
         local selected = GQ.Log and self.lookupItem and self.lookupItem.key == GQ.Log.lookupItemKey
         if self.highlight then
@@ -24902,6 +25237,19 @@ function GQ.Log:EnsureLookupWidgets(frame)
     frame.lookupScrollChild = resultsChild
     WireMouseWheel(resultsScroll, resultsScroll)
     WireMouseWheel(resultsChild, resultsScroll)
+    if resultsScroll.HookScript then
+        resultsScroll:HookScript("OnUpdate", function()
+            if GQ.Log and GQ.Log.RefreshListRowHovers then
+                GQ.Log:RefreshListRowHovers()
+            end
+        end)
+    else
+        resultsScroll:SetScript("OnUpdate", function()
+            if GQ.Log and GQ.Log.RefreshListRowHovers then
+                GQ.Log:RefreshListRowHovers()
+            end
+        end)
+    end
 
     local empty = resultsScroll:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
     empty:SetJustifyH("LEFT")
@@ -25166,14 +25514,17 @@ function GQ.Log:PaintLookupRows()
                 row.text:SetText(item.name or "")
             end
             row.text:SetTextColor(r, g, b)
-            if item.key == self.lookupItemKey then
+            local over = GQ.Log.ListRowUnderMouse and GQ.Log:ListRowUnderMouse(row)
+            row.gqRowHover = over and true or nil
+            if item.key == self.lookupItemKey or over then
                 row.highlight:Show()
-            elseif not row:IsMouseOver() then
+            else
                 row.highlight:Hide()
             end
         else
             row.lookupItem = nil
             row.entry = nil
+            row.gqRowHover = nil
             row.highlight:Hide()
             row:EnableMouse(false)
             row:Hide()
@@ -25401,6 +25752,7 @@ function GQ.Log:ReleaseLookupIndex()
             local row = self.frame.lookupRows[i]
             row.lookupItem = nil
             row.entry = nil
+            row.gqRowHover = nil
             row:Hide()
         end
     end

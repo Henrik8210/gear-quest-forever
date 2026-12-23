@@ -15027,6 +15027,544 @@
       "wowheadSays": "No Requires Level line. Requires Engineering (150). Item level 30. Head, Cloth, 35 armor, +8 stamina, +7 spirit. Binds when equipped.",
       "kept": "Stats as stored. The hunt starts at level 10, the level Engineering 150 can be reached, because the tooltip states no required level. No level is locked, because the item has none. The old start of 25 was a guess from the item level.",
       "lock": {}
+    },
+    "227935": {
+      "name": "Hammer of the Fallen Thane",
+      "reportedBy": "mr_butterbear",
+      "date": "2026-12-22",
+      "where": "Discord missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "Reward from A Thane's Gratitude (quest 84332). Side Both. Class Paladin. Requires level 54. The item page says Side None and has no Classes line.",
+      "kept": "Paladin only, both factions. questClasses 2. The pin stays the start of that chain in Eastern Plaguelands.",
+      "lock": {
+        "questClasses": 2
+      }
+    },
+    "25": {
+      "name": "Worn Shortsword",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Sold by Brammold Deepmine in Alterac Mountains and the City of Dalaran. React A. Cost 36. Side None. The tooltip has no bind line. The stored source was Crazed Murkblood Miner in Netherwing Ledge.",
+      "kept": "Vendor Brammold Deepmine, City of Dalaran, Alliance only. Horde cannot buy from him. The sword does not bind, and an auction purchase is not the hunt source.",
+      "lock": {
+        "sourceType": "vendor",
+        "npc": "Brammold Deepmine",
+        "zone": "City of Dalaran"
+      }
+    },
+    "22383": {
+      "name": "Sageblade",
+      "reportedBy": "bagel1133",
+      "date": "2026-12-22",
+      "where": "Discord paladin",
+      "verifiedInGame": false,
+      "wowheadSays": "Plans: Sageblade (22389) drop from open content. Highest open rates: Tyranosaur in Shaper's Terrace 0.3%, Onyxia 0.2%. World bosses and closed raids also drop it. The sword binds when equipped, requires level 59, and needs Blacksmithing 300 and Master Swordsmith.",
+      "kept": "Boss drop. The plan drops from Onyxia in Onyxia's Lair, and from Tyranosaur in Shaper's Terrace. Profession stays Blacksmithing so the recipe and skill line stay. World bosses stay off the hunt. The old lock that the plan drops only in closed raids is gone.",
+      "lock": {
+        "sourceType": "boss_drop",
+        "npc": "Onyxia",
+        "zone": "Onyxia's Lair",
+        "profession": "Blacksmithing"
+      }
+    },
+    "22384": {
+      "name": "Persuader",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Plans: Persuader (22390) drop from Onyxia, Barrow Deeps, Mount Hyjal, world bosses, and closed raids. The mace binds when equipped and requires level 58. Blacksmithing 300 and Master Hammersmith.",
+      "kept": "Boss drop. The plan drops from Onyxia in Onyxia's Lair. The pin is that lair entrance. Profession stays Blacksmithing so the recipe and skill line stay. World bosses stay off the hunt. The old lock that the plan drops only in Zul'Gurub and Ahn'Qiraj is gone.",
+      "lock": {
+        "sourceType": "boss_drop",
+        "npc": "Onyxia",
+        "zone": "Onyxia's Lair",
+        "profession": "Blacksmithing"
+      }
+    },
+    "15909": {
+      "name": "Left-Handed Blades",
+      "reportedBy": "Henrik",
+      "date": "2026-12-23",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Sold by Ariyell Skyshadow in Darnassus, Thalgus Thunderfist in Ironforge, Shoma in Orgrimmar, and Bartram Haller in Alterac Mountains and the City of Dalaran. Ariyell, Thalgus, and Shoma sell it for 1g 98s 96c. Bartram Haller sells it for 2g 21s 7c.",
+      "kept": "Vendor. Alliance pins: Ariyell Skyshadow in Darnassus 58.6, 44.8; Thalgus Thunderfist in Ironforge 61.6, 89.0; Bartram Haller in Alterac Mountains 14.6, 71.2. Horde pin: Shoma in Orgrimmar 81.6, 19.0. Zone stays empty so both factions keep the hunt. The three city weapon merchants cost 19896 copper. Bartram Haller costs 22107 copper.",
+      "lock": {
+        "npc": "Ariyell Skyshadow",
+        "zone": null,
+        "instructions": "Bought from Ariyell Skyshadow in Darnassus (Alliance) or Shoma in Orgrimmar (Horde).",
+        "pin": [
+          {
+            "map": "Darnassus",
+            "x": 58.6,
+            "y": 44.8,
+            "faction": "Alliance",
+            "npc": "Ariyell Skyshadow"
+          },
+          {
+            "map": "Ironforge",
+            "x": 61.6,
+            "y": 89.0,
+            "faction": "Alliance",
+            "npc": "Thalgus Thunderfist"
+          },
+          {
+            "map": "Alterac Mountains",
+            "x": 14.6,
+            "y": 71.2,
+            "faction": "Alliance",
+            "npc": "Bartram Haller"
+          },
+          {
+            "map": "Orgrimmar",
+            "x": 81.6,
+            "y": 19.0,
+            "faction": "Horde",
+            "npc": "Shoma"
+          }
+        ]
+      }
+    },
+    "287010": {
+      "name": "Outrider's Gloves",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Dropped by Twilight Outrider, Elite, Krol'dok Stronghold, 4.32%.",
+      "kept": "Dungeon trash. Twilight Outrider in Krol'dok Stronghold. Both factions. The Outrider's name is not a Horde lock.",
+      "lock": {
+        "sourceType": "raid_trash",
+        "npc": "Twilight Outrider",
+        "zone": "Krol'dok Stronghold"
+      }
+    },
+    "250490": {
+      "name": "Protector's Chain Shirt",
+      "reportedBy": "nexim5764",
+      "date": "2026-12-22",
+      "where": "Discord warrior",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Both factions can loot or craft this piece. The name starts with a rank title.",
+      "kept": "Both factions. The stored source stays. A rank title in the name does not lock a drop or a craft to one faction.",
+      "lock": {
+        "sourceType": "boss_drop"
+      }
+    },
+    "250495": {
+      "name": "Protector's Chain Leggings",
+      "reportedBy": "nexim5764",
+      "date": "2026-12-22",
+      "where": "Discord warrior",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Both factions can loot or craft this piece. The name starts with a rank title.",
+      "kept": "Both factions. The stored source stays. A rank title in the name does not lock a drop or a craft to one faction.",
+      "lock": {
+        "sourceType": "raid_trash"
+      }
+    },
+    "250500": {
+      "name": "Protector's Chain Helm",
+      "reportedBy": "nexim5764",
+      "date": "2026-12-22",
+      "where": "Discord warrior",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Both factions can loot or craft this piece. The name starts with a rank title.",
+      "kept": "Both factions. The stored source stays. A rank title in the name does not lock a drop or a craft to one faction.",
+      "lock": {
+        "sourceType": "boss_drop"
+      }
+    },
+    "250547": {
+      "name": "Sentinel's Boots",
+      "reportedBy": "nexim5764",
+      "date": "2026-12-22",
+      "where": "Discord warrior",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Both factions can loot or craft this piece. The name starts with a rank title.",
+      "kept": "Both factions. The stored source stays. A rank title in the name does not lock a drop or a craft to one faction.",
+      "lock": {
+        "sourceType": "boss_drop"
+      }
+    },
+    "250552": {
+      "name": "Sentinel's Gloves",
+      "reportedBy": "nexim5764",
+      "date": "2026-12-22",
+      "where": "Discord warrior",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Both factions can loot or craft this piece. The name starts with a rank title.",
+      "kept": "Both factions. The stored source stays. A rank title in the name does not lock a drop or a craft to one faction.",
+      "lock": {
+        "sourceType": "raid_trash"
+      }
+    },
+    "22232": {
+      "name": "Marksman's Girdle",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Both factions can loot or craft this piece. The name starts with a rank title.",
+      "kept": "Both factions. The stored source stays. A rank title in the name does not lock a drop or a craft to one faction.",
+      "lock": {
+        "sourceType": "boss_drop"
+      }
+    },
+    "15238": {
+      "name": "Warlord's Axe",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Both factions can loot or craft this piece. The name starts with a rank title.",
+      "kept": "Both factions. The stored source stays. A rank title in the name does not lock a drop or a craft to one faction.",
+      "lock": {
+        "sourceType": "world_drop"
+      }
+    },
+    "7536": {
+      "name": "Champion's Wall Shield",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Both factions can loot or craft this piece. The name starts with a rank title.",
+      "kept": "Both factions. The stored source stays. A rank title in the name does not lock a drop or a craft to one faction.",
+      "lock": {
+        "sourceType": "world_drop"
+      }
+    },
+    "7538": {
+      "name": "Champion's Armor",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Both factions can loot or craft this piece. The name starts with a rank title.",
+      "kept": "Both factions. The stored source stays. A rank title in the name does not lock a drop or a craft to one faction.",
+      "lock": {
+        "sourceType": "world_drop"
+      }
+    },
+    "7539": {
+      "name": "Champion's Leggings",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Both factions can loot or craft this piece. The name starts with a rank title.",
+      "kept": "Both factions. The stored source stays. A rank title in the name does not lock a drop or a craft to one faction.",
+      "lock": {
+        "sourceType": "world_drop"
+      }
+    },
+    "7540": {
+      "name": "Champion's Helmet",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Both factions can loot or craft this piece. The name starts with a rank title.",
+      "kept": "Both factions. The stored source stays. A rank title in the name does not lock a drop or a craft to one faction.",
+      "lock": {
+        "sourceType": "world_drop"
+      }
+    },
+    "7541": {
+      "name": "Champion's Gauntlets",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Both factions can loot or craft this piece. The name starts with a rank title.",
+      "kept": "Both factions. The stored source stays. A rank title in the name does not lock a drop or a craft to one faction.",
+      "lock": {
+        "sourceType": "world_drop"
+      }
+    },
+    "7542": {
+      "name": "Champion's Greaves",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Both factions can loot or craft this piece. The name starts with a rank title.",
+      "kept": "Both factions. The stored source stays. A rank title in the name does not lock a drop or a craft to one faction.",
+      "lock": {
+        "sourceType": "world_drop"
+      }
+    },
+    "7543": {
+      "name": "Champion's Pauldrons",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Both factions can loot or craft this piece. The name starts with a rank title.",
+      "kept": "Both factions. The stored source stays. A rank title in the name does not lock a drop or a craft to one faction.",
+      "lock": {
+        "sourceType": "world_drop"
+      }
+    },
+    "7544": {
+      "name": "Champion's Cape",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Both factions can loot or craft this piece. The name starts with a rank title.",
+      "kept": "Both factions. The stored source stays. A rank title in the name does not lock a drop or a craft to one faction.",
+      "lock": {
+        "sourceType": "world_drop"
+      }
+    },
+    "7545": {
+      "name": "Champion's Bracers",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Both factions can loot or craft this piece. The name starts with a rank title.",
+      "kept": "Both factions. The stored source stays. A rank title in the name does not lock a drop or a craft to one faction.",
+      "lock": {
+        "sourceType": "world_drop"
+      }
+    },
+    "7546": {
+      "name": "Champion's Girdle",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Both factions can loot or craft this piece. The name starts with a rank title.",
+      "kept": "Both factions. The stored source stays. A rank title in the name does not lock a drop or a craft to one faction.",
+      "lock": {
+        "sourceType": "world_drop"
+      }
+    },
+    "15506": {
+      "name": "Grunt's AnkleWraps",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Both factions can loot or craft this piece. The name starts with a rank title.",
+      "kept": "Both factions. The stored source stays. A rank title in the name does not lock a drop or a craft to one faction.",
+      "lock": {
+        "sourceType": "world_drop"
+      }
+    },
+    "15507": {
+      "name": "Grunt's Bracers",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Both factions can loot or craft this piece. The name starts with a rank title.",
+      "kept": "Both factions. The stored source stays. A rank title in the name does not lock a drop or a craft to one faction.",
+      "lock": {
+        "sourceType": "world_drop"
+      }
+    },
+    "15508": {
+      "name": "Grunt's Cape",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Both factions can loot or craft this piece. The name starts with a rank title.",
+      "kept": "Both factions. The stored source stays. A rank title in the name does not lock a drop or a craft to one faction.",
+      "lock": {
+        "sourceType": "world_drop"
+      }
+    },
+    "15509": {
+      "name": "Grunt's Handwraps",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Both factions can loot or craft this piece. The name starts with a rank title.",
+      "kept": "Both factions. The stored source stays. A rank title in the name does not lock a drop or a craft to one faction.",
+      "lock": {
+        "sourceType": "world_drop"
+      }
+    },
+    "15510": {
+      "name": "Grunt's Belt",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Both factions can loot or craft this piece. The name starts with a rank title.",
+      "kept": "Both factions. The stored source stays. A rank title in the name does not lock a drop or a craft to one faction.",
+      "lock": {
+        "sourceType": "world_drop"
+      }
+    },
+    "15511": {
+      "name": "Grunt's Legguards",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Both factions can loot or craft this piece. The name starts with a rank title.",
+      "kept": "Both factions. The stored source stays. A rank title in the name does not lock a drop or a craft to one faction.",
+      "lock": {
+        "sourceType": "world_drop"
+      }
+    },
+    "15512": {
+      "name": "Grunt's Shield",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Both factions can loot or craft this piece. The name starts with a rank title.",
+      "kept": "Both factions. The stored source stays. A rank title in the name does not lock a drop or a craft to one faction.",
+      "lock": {
+        "sourceType": "world_drop"
+      }
+    },
+    "15513": {
+      "name": "Grunt's Pauldrons",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Both factions can loot or craft this piece. The name starts with a rank title.",
+      "kept": "Both factions. The stored source stays. A rank title in the name does not lock a drop or a craft to one faction.",
+      "lock": {
+        "sourceType": "world_drop"
+      }
+    },
+    "15514": {
+      "name": "Grunt's Chestpiece",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Both factions can loot or craft this piece. The name starts with a rank title.",
+      "kept": "Both factions. The stored source stays. A rank title in the name does not lock a drop or a craft to one faction.",
+      "lock": {
+        "sourceType": "world_drop"
+      }
+    },
+    "270104": {
+      "name": "Stonewalker's Slippers",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Dark Heart (3062) is Side: Horde.",
+      "kept": "Horde only. The quest Side decides the faction. The rank title in the name does not.",
+      "lock": {
+        "questFaction": "Horde"
+      }
+    },
+    "270105": {
+      "name": "Protector's Armguards",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Dark Heart (3062) is Side: Horde. The Protector's name is an Alliance rank title.",
+      "kept": "Horde only. The quest Side decides the faction. The rank title in the name does not.",
+      "lock": {
+        "questFaction": "Horde"
+      }
+    },
+    "260180": {
+      "name": "Scout's Dagger",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Murloc Thieves (89037) is Side: Alliance. The Scout's name is a Horde rank title.",
+      "kept": "Alliance only. The quest Side decides the faction. The rank title in the name does not.",
+      "lock": {
+        "questFaction": "Alliance"
+      }
+    },
+    "260181": {
+      "name": "Sentinel's Plate",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Murloc Thieves (89037) is Side: Alliance.",
+      "kept": "Alliance only. The quest Side decides the faction. The rank title in the name does not.",
+      "lock": {
+        "questFaction": "Alliance"
+      }
+    },
+    "260182": {
+      "name": "Elunar Belt",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Murloc Thieves (89037) is Side: Alliance.",
+      "kept": "Alliance only. The quest Side decides the faction. The rank title in the name does not.",
+      "lock": {
+        "questFaction": "Alliance"
+      }
+    },
+    "5618": {
+      "name": "Scout's Cloak",
+      "reportedBy": "Henrik",
+      "date": "2026-12-22",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Mist is Side: Alliance. The Scout's name is a Horde rank title.",
+      "kept": "Alliance only. The quest Side decides the faction. The rank title in the name does not.",
+      "lock": {
+        "questFaction": "Alliance"
+      }
+    },
+    "4816": {
+      "name": "Legionnaire's Leggings",
+      "reportedBy": "Henrik",
+      "date": "2026-12-23",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Side None. Sold by Vrang Wildgore in the Barrens, Robert Aebischer in Hillsbrad Foothills, Grazlix in the Barrens, and Morg Gnarltree in Duskwood. React A H on the first three. Morg reacts Alliance. No rank requirement.",
+      "kept": "Both factions. Vendor Grazlix in Ratchet, so the Barrens pin stays open to Alliance. The Legionnaire's name is not a Horde lock. The old sentence named Stormwind and Orgrimmar.",
+      "lock": {
+        "sourceType": "vendor",
+        "npc": "Grazlix",
+        "zone": "The Barrens"
+      }
+    },
+    "22149": {
+      "name": "Beads of Ogre Mojo",
+      "reportedBy": "bunmun",
+      "date": "2026-12-23",
+      "where": "Discord bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "Falrin's Vendetta is Side: Both. The item page Side is None. Reward choice with Beads of Ogre Might.",
+      "kept": "Both factions. The Horde lock is removed. The chain starts at An Earnest Proposition, Deliana in Ironforge or Mokvar in Orgrimmar.",
+      "lock": {
+        "questFaction": "Both",
+        "pin": "Alliance Deliana, Ironforge 42.2, 52.6. Horde Mokvar, Orgrimmar 34.4, 37.4."
+      }
+    },
+    "22150": {
+      "name": "Beads of Ogre Might",
+      "reportedBy": "bunmun",
+      "date": "2026-12-23",
+      "where": "Discord bug-report",
+      "verifiedInGame": false,
+      "wowheadSays": "Falrin's Vendetta is Side: Both. The item page Side is None. Reward choice with Beads of Ogre Mojo.",
+      "kept": "Both factions. The Horde lock is removed. The chain starts at An Earnest Proposition, Deliana in Ironforge or Mokvar in Orgrimmar.",
+      "lock": {
+        "questFaction": "Both",
+        "pin": "Alliance Deliana, Ironforge 42.2, 52.6. Horde Mokvar, Orgrimmar 34.4, 37.4."
+      }
     }
   }
 }

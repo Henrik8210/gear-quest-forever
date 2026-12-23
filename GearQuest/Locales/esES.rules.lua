@@ -44,6 +44,7 @@ GQ.AddPhraseRules({
     drops_from_in = "Botín de {1} ({2}).",
     drops_from = "Botín de {1}.",
     pattern_drops = "El patrón de {1} cae de: {2}.",
+    plans_drop = "Los planos de {1} caen de: {2}.",
     pattern_dropped = "El patrón de {1} lo suelta: {2}.",
     pattern_is_drop = "El botín es el patrón de {1}.",
     world_drop_range = "Botín del mundo hacia los niveles {1}-{2}.",

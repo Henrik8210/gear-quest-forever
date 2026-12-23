@@ -1,0 +1,22 @@
+{
+  "about": "Chance on hit and Use effects, and how each listed effect is scored. A row is added when that effect gets its own scoring decision. Other procs stay on the uptime model in procs.py until they are listed here.",
+  "items": {
+    "18348": {
+      "name": "Quel'Serrar",
+      "effects": [
+        {
+          "line": "Chance on hit: Grants the wielder 13 Defense, 300 Armor, 30 Attack Power, and 36 additional Attack Power against Dragonkin for 10 sec.",
+          "kind": "chance_on_hit",
+          "scoreAs": "permanent",
+          "stats": {
+            "defense": 13,
+            "armor": 300,
+            "ap": 30,
+            "apVs": 36
+          },
+          "why": "Henrik, 23 Dec 2026. Count this chance on hit as a permanent stat for this item, so protection warrior and protection paladin rank the sword at 60. The dragonkin attack power stays conditional, at one third of attack power."
+        }
+      ]
+    }
+  }
+}

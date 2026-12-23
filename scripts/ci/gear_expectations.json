@@ -128,7 +128,15 @@
    "why": "Engineering 215 is reached from level 20, and the tooltip has no Requires Level"},
   {"name": "Legwraps of Gathering Flame", "class": "Mage", "specs": ["frost"], "slot": "Legs", "levels": [60], "item": 278970, "rank": 9,
    "why": "15 spell damage is damageDone. Stored as sp_from_heal it read as healing only and left every damage caster"},
-  {"name": "Legwraps of Gathering Flame", "class": "Priest", "specs": ["holy"], "slot": "Legs", "levels": [60], "item": 278970, "rank": 8,
-   "why": "44 healing. The doubled-after-5-sec sentence is a condition, not a proc"}
+  {"name": "Legwraps of Gathering Flame", "class": "Priest", "specs": ["holy"], "slot": "Legs", "levels": [60], "item": 278970, "rank": 3,
+   "why": "44 healing. Holy Priest heal 0.85, spirit 0.73, stamina 0.45. The doubled-after-5-sec sentence is a condition, not a proc"},
+  {"name": "Quel'Serrar", "class": "Warrior", "specs": ["protection"], "slot": "MainHand", "levels": [60], "item": 18348, "rank": 1,
+   "why": "The chance on hit is scored as permanent defense, armor, and attack power for this item"},
+  {"name": "Quel'Serrar", "class": "Paladin", "specs": ["protection"], "slot": "MainHand", "levels": [60], "item": 18348, "rank": 1,
+   "why": "The chance on hit is scored as permanent defense, armor, and attack power for this item"},
+  {"name": "Protector's Chain Leggings", "class": "Paladin", "specs": ["protection"], "slot": "Legs", "levels": [20], "item": 250495, "rank": 1,
+   "why": "Defense and spell power. Protection paladin prices the spell power"},
+  {"name": "Protector's Chain Leggings", "class": "Warrior", "specs": ["protection"], "slot": "Legs", "levels": [20, 25], "item": 250495, "maxRank": 30,
+   "why": "Defense keeps the legs on the protection warrior list past the top 8. Spell power alone used to drop them at 25"}
  ]
 }
