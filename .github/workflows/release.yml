@@ -43,6 +43,11 @@ jobs:
       - name: Class-locked gear stays on its class
         run: python3 scripts/ci/check_gear.py --class-locks-only
 
+      # A plain name with " of " is not a random roll. v1.5.7 formatted a nil
+      # suffix and then hid later tooltip lines. Do not remove this step.
+      - name: Plain " of " names are not random rolls
+        run: python3 scripts/ci/check_tooltip_roll.py
+
       - name: Zip GearQuestForever
         run: |
           set -euo pipefail

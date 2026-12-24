@@ -928,8 +928,16 @@ local function ShowItemTooltipForRow(row)
         GQ.Data:ApplyImbueTooltipLines(GameTooltip, row.entry.itemId)
     end
     if GQ.Data.AppendGearScoreLine then
-        GQ.Data:AppendGearScoreLine(GameTooltip, row.entry)
-        GQ.Data:AppendOtherSpecRanksForEntry(GameTooltip, row.entry)
+        local ok, err = pcall(function()
+            GQ.Data:AppendGearScoreLine(GameTooltip, row.entry)
+            GQ.Data:AppendOtherSpecRanksForEntry(GameTooltip, row.entry)
+        end)
+        if not ok then
+            local handler = geterrorhandler and geterrorhandler()
+            if handler then
+                handler(err)
+            end
+        end
     end
     GameTooltip:Show()
     if GQ.Data.SolidItemTooltip then
@@ -20208,6 +20216,17 @@ function GQ.Log:BuildDetailLines(entry)
         end
     end
 
+    -- The token piece and the crafted piece share a name. The hunt keeps the
+    -- token. The crafted copy sits on the same row a recipe uses, so the
+    -- hover is that item's own tooltip.
+    local twin = not lines.recipeAt and entry.itemId and GQ.Data and GQ.Data.craftedTwin
+        and GQ.Data.craftedTwin[entry.itemId]
+    if twin then
+        table.insert(lines, L["\nA crafted version of this item also exists:"])
+        lines.recipeAt = #lines + 1
+        lines.recipe = twin
+    end
+
     table.insert(lines, L["\nSource: "] .. GQ:GetSourceLabel(self:SourceIconKind(entry)))
 
     local record = GetHuntRecord(entry.id)
@@ -20607,6 +20626,11 @@ function GQ.Log:CurrentSpecRankLine(link, baseEntry)
     if phrase then
         return "|cffd9bf73" .. string.format(L["%s: %s"], label, phrase) .. "|r"
     end
+    -- This spec never ranked the item. Another spec can still have a last
+    -- ranked level, and that line is not "not ranked for your level".
+    if not self:ItemHasSpecRow(itemId, classFile, spec) then
+        return "|cff9d9d9d" .. string.format(L["%s: %s"], label, string.format(L["Not ranked for %s."], label)) .. "|r"
+    end
     return "|cff9d9d9d" .. string.format(L["%s: Not ranked for your level"], label) .. "|r"
 end
 
@@ -20706,8 +20730,10 @@ function GQ.Log:OtherSpecRankLines(link, baseEntry)
             end
         elseif phrase then
             lines[#lines + 1] = "|cffd9bf73" .. string.format(L["%s: %s"], label, phrase) .. "|r"
-        elseif spec ~= current then
+        elseif spec ~= current and hasRow then
             lines[#lines + 1] = "|cff9d9d9d" .. string.format(L["%s: Not ranked for your level"], label) .. "|r"
+        elseif spec ~= current then
+            lines[#lines + 1] = "|cff9d9d9d" .. string.format(L["%s: %s"], label, string.format(L["Not ranked for %s."], label)) .. "|r"
         end
     end
     if not classRanks then
@@ -20804,32 +20830,9 @@ function GQ.Log:HuntDisplayRank(entry)
     if not entry then
         return nil
     end
-    -- Place on the list this level can see. A curated rank from a band the
-    -- character has left is not that place, and it disagrees with the score.
-    local visible = self:VisibleSlotRank(entry)
-    if visible then
-        return visible
-    end
-    if type(entry.pipelineScore) ~= "number" or not entry.slot then
-        return nil
-    end
-    local slotName = entry.slot
-    if GQ.Data and GQ.Data.NormalizeSlotName then
-        slotName = GQ.Data:NormalizeSlotName(slotName) or slotName
-    end
-    local _, handKind = self:RankListContext(entry)
-    local list = self:GetSlotRankList(slotName, handKind)
-    if not list then
-        return nil
-    end
-    local better = 0
-    for i = 1, #list do
-        local row = list[i]
-        if row.itemId ~= entry.itemId and (row.pipelineScore or 0) > entry.pipelineScore then
-            better = better + 1
-        end
-    end
-    return better + 1
+    -- The rank is the place on this level's unfiltered list. A piece that
+    -- list left out has no number here, the same as the item tooltip.
+    return self:VisibleSlotRank(entry)
 end
 
 function GQ.Log:RankListContext(entry)

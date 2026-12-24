@@ -138,6 +138,7 @@ RELEASE_WIRING = [
     ("GearQuest/Data.lua", "function GQ.Data:VendorCostLine(", "Seal costs "),
     ("GearQuest/Log.lua", "function GQ.Log:BuildDetailLines(", "sealUpgrade"),
     ("GearQuest/Log.lua", "function GQ.Log:BuildDetailLines(", "RequiredItemHaveLine"),
+    ("GearQuest/Log.lua", "function GQ.Log:BuildDetailLines(", "craftedTwin"),
     # Tooltip rank is this level's rank list. An item with no rank here names
     # the other level only, and the score is this level's link score.
     ("GearQuest/Data.lua", "function GQ.Data:EntryForItemLink(", "RankListEntryForLink"),
@@ -156,6 +157,24 @@ RELEASE_WIRING = [
     ("GearQuest/Log.lua", "function GQ.Log:LookupDetailEntry(", "EntryMatchesPlayerBand"),
     ("GearQuest/Log.lua", "function GQ.Log:CurrentSpecRankLine(", "RankListRoll"),
     ("GearQuest/Data.lua", "function GQ.Data:GearScoreTooltipLine(", "RankListRoll"),
+    # A name with " of " is a random roll only when that item has a ranked
+    # suffix. Rune of the Guard Captain is a plain item, and formatting its
+    # missing suffix threw, then left GameTooltip.gqScoreBusy set so later
+    # bag hovers skipped the GearQuest lines until /reload.
+    ("GearQuest/Data.lua", "function GQ.Data:LinkHasRandomRoll(", "GetEntriesByItemId"),
+    ("GearQuest/Data.lua", "function GQ.Data:GearScoreTooltipLine(", "listed.suffix and listed.suffix"),
+    ("GearQuest/Data.lua", "function GQ.Data:AddGearScoreToItemTooltip(", "PaintItemScoreTooltip"),
+    ("GearQuest/Data.lua", "function GQ.Data:HookItemScoreTooltips(", "gqScoreBusy"),
+    ("GearQuest/Data.lua", "function GQ.Data:HookOneShoppingTip(", "gqScoreBusy"),
+    ("GearQuest/Log.lua", "function GQ.Log:CurrentSpecRankLine(", "Not ranked for %s."),
+    ("GearQuest/Log.lua", "function GQ.Log:OtherSpecRankLines(", "Not ranked for %s."),
+    # Forever tooltips can hand over only the item id. Scoring that bare
+    # id drops a random roll, and a rank list built before the class
+    # catalog opened stays empty until the band changes.
+    ("GearQuest/Data.lua", "function GQ.Data:AddGearScoreToItemTooltip(", "ScoreTooltipLink"),
+    ("GearQuest/Data.lua", "function GQ.Data:AddGearScoreToItemTooltip(", "EnsureClassLoaded"),
+    ("GearQuest/Data.lua", "function GQ.Data:ScoreTooltipLink(", "OwnedLinkForItem"),
+    ("GearQuest/Log.lua", "function GQ.Log:HuntDisplayRank(", "VisibleSlotRank"),
     # A bag roll the hunt does not rank is scored from the link. The hunt
     # row's jackpot score on that tooltip made both pieces look like upgrades.
     ("GearQuest/Data.lua", "function GQ.Data:GearScoreTooltipLine(", "LinkRollMatchesEntry"),

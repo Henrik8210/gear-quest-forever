@@ -389,6 +389,10 @@ function Data:EnsureClassLoaded(classFile)
     if GQ.Custom and GQ.Custom.OnClassExpanded then
         GQ.Custom:OnClassExpanded(classFile)
     end
+    -- A hover or rank list built before this catalog opened must not stay.
+    if self.InvalidateQueryCache then
+        self:InvalidateQueryCache()
+    end
     return true
 end
 

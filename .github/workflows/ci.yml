@@ -1,8 +1,9 @@
 # Checks every push to main and every pull request (forks included; the
 # workflow gets a read-only token and no secrets). The release workflow runs
-# the same release metadata check on the tag, then check_gear.py --banned-only
-# and check_gear.py --class-locks-only. A banned hunt, or a piece whose
-# tooltip names another class, fails that job before the zip is built.
+# the same release metadata check on the tag, then check_gear.py --banned-only,
+# check_gear.py --class-locks-only, and check_tooltip_roll.py. A banned hunt, a
+# piece whose tooltip names another class, or a plain " of " name treated as a
+# random roll, fails that job before the zip is built.
 #
 # Run any step locally with the same command. lupa is the only dependency:
 #   pip install lupa
@@ -60,6 +61,11 @@ jobs:
 
       - name: Code rules
         run: python scripts/ci/check_rules.py
+
+      # A plain name with " of " is not a random roll. v1.5.7 formatted a nil
+      # suffix on Rune of the Guard Captain and then hid later tooltip lines.
+      - name: Plain " of " names are not random rolls
+        run: python scripts/ci/check_tooltip_roll.py
 
       # Also fails when a language file lost a key that the base commit had.
       - name: Translations

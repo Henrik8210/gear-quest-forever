@@ -563,6 +563,9 @@ function GQ.Data:EnsureClassLoaded(classFile)
     if self.WarmUnitGearTooltipCache then
         self:WarmUnitGearTooltipCache()
     end
+    if self.InvalidateQueryCache then
+        self:InvalidateQueryCache()
+    end
     return true
 end
 

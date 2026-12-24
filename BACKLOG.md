@@ -2,6 +2,38 @@
 
 Ideas that are worth doing later. This file is the list to pull up when choosing the next piece of work.
 
+## Priest sheet suggestions
+
+Henrik, 23 Dec 2026. The Priest tab of [GearQuest Forever - Class Stat Weights](https://docs.google.com/spreadsheets/d/1jMC89KgzHpPZHYgcjOq6ef7lENhh8OGgypG2rC2m0Ok/edit) has new rows from Suibee. Review them and implement the accepted ones next. A suggestion does not change the addon until Henrik accepts the row.
+
+Already in v1.5.7, marked Implementing on the sheet: Holy healing 0.85, Holy stamina 0.45, Holy spirit 0.73.
+
+Still open, with no note yet:
+
+- Holy, Ranged weapon damage, suggested 0.2. The live weight is 7. Suibee says a level 60 priest barely uses the wand, and that the wand is for leveling.
+- Holy, Haste, suggested 0.1. The live weight is 4. Suibee says haste is close to a dead stat for Holy.
+- Discipline, Stamina, suggested 0.45. The live weight is 0.08. Same reason as Holy.
+- Discipline, Healing, suggested 0.85. The live weight is 1. Suibee says Discipline should mirror Holy, and that Power Word: Shield barely scales with healing.
+
+The wand and haste rows are about level 60. The current sheet is the score at every level, including 60. Read those two against the level-60 scoring sheet below before copying a 60 number onto the leveling row. An accepted leveling change goes into `weights.json`, then `python scripts/sync_shipped_weights.py`, `node scripts/generate-stat-weights-lua.mjs`, and a priest rescore. Next.
+
+## Level 60 scoring sheet
+
+Henrik, 23 Dec 2026. At level 60 the hunt should use stat weights for raiding, not the leveling weights. Today `weights.json` is the score at every level, including 60, and the Google Sheet says the same. A second sheet, used only at 60, would hold the raid weights. Levels 1-59 stay on the current sheet.
+
+This needs a decision on where the 60 row lives, how the addon and the scorer pick it at 60, a tab or a sheet the community can read, and a rescore of every class at 60. The level-60 guide marks stay on the scored list. Only Guide Gear still shows the page. SuiBee's priest wand and haste suggestions, and the older note that a green with no stamina should not lead a raiding healer, belong on this sheet if the 60 weights are the ones that change. Later, after the priest sheet review.
+
+## Token tier pieces missing from four spec lists
+
+Henrik, 24 Dec 2026. Forever has two items with the same name: the token tier piece and the crafted Bind-on-Equip copy. The hunt list keeps one name. The token hunt parchment now names the crafted copy. Four lists still show the crafted piece and leave the token off:
+
+- Restoration druid, Grovekeeper Mitts. The token is 280997. The crafted copy is 273889. Bear and feral already list the token.
+- Restoration shaman, Spiritcaller Gloves. The token is 280958. The crafted copy is 276539. Elemental, enhancement, and enhancement tank already list the token.
+- Enhancement shaman, Spiritcaller Epaulets. The token is 280944. The crafted copy is 273938. Elemental, restoration, and enhancement tank already list the token.
+- Enhancement shaman, Spiritcaller Greaves. The token is 280945. The crafted copy is 273939. Elemental, restoration, and enhancement tank already list the token.
+
+Both copies are eligible. At level 60 the token scores higher than the crafted copy, so a rescore of druid and shaman should put the token on those lists and drop the crafted copy, the same as the other specs. Check the emitted catalogs after that pass. The other classes already list the token on every spec that ranks the piece. Later.
+
 ## When a rank changes
 
 cowboybenalman, 28 Nov 2026, #feature-ideas. On a hunt, show the next level where that piece's rank changes, and list the later changes on the hover. Bow of Searing Arrows is rank 1 at 37, rank 2 at 43, and only worth replacing at 48. Today the player simulates one level at a time. Later.
@@ -27,10 +59,6 @@ Status: later. Not in the current build.
 The custom spec editor has Import stat weights from Pawn. The button stays hidden until Pawn is loaded and a shipped spec is selected. The click matches that class and spec to a Pawn scale and fills the weight boxes. Saving is still the player's step. The button is 190 wide.
 
 Still later: copy the current spec's weights back out, and a Forever Leveling BiS string in either direction.
-
-## Stat caps in the score
-
-The hide half of this request shipped in v1.5.2. A player types a cap after a stat in the Filter window, and hunts with that stat hide once the Character Stats panel reaches it. What is still open: the score itself still pays for hit past the cap, so the rank number, the (i) list, the tooltip index, and the green arrow still count it. Scoring a capped stat at 0 needs the live total at score time, and the stored ranks are built without the character's gear. Later.
 
 ## Named boss drops stored as unobtainable
 
@@ -58,10 +86,6 @@ Pifto (pifto), 16 Dec 2026, #feature-ideas thread "Filter item pairings to respe
 
 Thrayne thinks Thrash Blade is the best Protection warrior weapon until 60. Its only bonus is a chance on hit for an extra attack, and the scorer leaves extra-attack procs unscored, so it ranks on DPS alone. Scoring it needs a proc rate and a weight that fits beside the weapon DPS weight. Later.
 
-## "Only show the top 5 item slots"
-
-PUG asked for this in December 2026. It is not clear whether that means five hunts per slot (Hunts per gear slot already goes from 3 to 10) or only the five slots with the biggest upgrades. Ask before building it.
-
 ## Resolved in v1.5.7
 
 These shipped. The detail is in `CHANGELOG.md` and `pipeline/docs/FOREVER-SCORING.md`, "23 Dec 2026".
@@ -87,27 +111,23 @@ Determined Bun (bunmun), 22 Dec 2026, #bug-report. A setting that puts tier sets
 
 CookiesShorts, 27 Nov 2026, #feature-ideas. Filter, Stats, and Play style are one Filter window. CookiesShorts also asked that every play style be something you can build from the plain boxes. The play styles are still their own cards in that window. Later.
 
-## Stamina for healers in raids
+## Store and score the Forever effect lines
 
-SuiBee (thesuibee_), 22 Dec 2026, #priest. A green with no stamina should not be a top piece for a raiding healer. Weber will consider the level-60 weights. It needs an accepted number on the sheet before anything changes. Later.
+Henrik, December 2026. Three jobs that wait on the same stored facts. Scoring stays as it is until the storage exists.
 
-## Unscored Forever stat lines
-
-Some Forever tooltip lines are stored as `unscored:` flags and have no weight, so an item that carries one ranks without it. Henrik chose to leave them out in December 2026, during the spell piercing pass, and pick them up later:
+Some Forever tooltip lines are stored as `unscored:` flags and have no weight, so an item that carries one ranks without it. Henrik left them out during the spell piercing pass:
 
 - Weapon skill, such as `Increased Axes +5` (rating ids 90 to 103). It is worth the most to a melee spec below its weapon skill cap and needs a weight per weapon type.
 - `+N Weapon Damage` (rating id 83). It adds to each swing, so it is worth more on a slow weapon.
 - Spell damage against a creature type, such as `Increases damage done to Undead by magical spells and effects by up to N` (rating ids 133 to 139). Attack power against a creature type is already scored at a third of attack power (`apVs`). This would be the caster half of that.
 
-Each one is a new key in `weights.json`, a row on every class tab of the sheet, a pattern in `parse_tooltip` and in `ParseTooltipStatLine`, a label in every locale, and a rescore. The table in `docs/DATA_RULES.md` ("Forever tooltip lines and the stat they become") lists them as unscored until then.
+The table in `docs/DATA_RULES.md` ("Forever tooltip lines and the stat they become") lists them as unscored until then.
 
-## Store weapon skill and on-hit or on-use effects
+Before those lines can be scored, the stored item needs a place for them. Today a weapon-skill line such as `Increased Two-Handed Maces +1` stays only as effect text. Taran Icebreaker (2915) is that case: the stored stats are 14 stamina, and the +1 is not a stored key. A chance-on-hit line is kept on `procs`, and a Use line is kept on `effects`, but neither is a stored fact the way stamina or hit is. The stored form is weapon skill, `+N Weapon Damage`, spell damage against a creature type, chance on hit, and Use, so a weight or a proc rule can read the same fact the tooltip shows.
 
-Henrik, 22 Dec 2026. Before those lines can be scored, the stored item needs a place for them. Today a weapon-skill line such as `Increased Two-Handed Maces +1` stays only as effect text. Taran Icebreaker (2915) is that case: the stored stats are 14 stamina, and the +1 is not a stored key. A chance-on-hit line is kept on `procs`, and a Use line is kept on `effects`, but neither is a stored fact the way stamina or hit is. The later job is a stored form for weapon skill, chance on hit, and Use, so a weight or a proc rule can read the same fact the tooltip shows. Scoring stays as it is until that storage exists. Later.
+Lentash (lentash), 17 Dec 2026, #missing-or-wrong-items, asked for an item with a Use effect to be scored for her Restoration shaman. The effect also reaches party members. Weber answered that Use effects are hard to score, that a party effect raises the question of how to count the others, and that some items would rank much higher. Today `procs.py` prices only some Use lines, and a Use line that says by up to N is not read at all. Blessed Prayer Beads (19990) store that Use line and no passive stats, so the hunt score stays 0.
 
-## Tooltip specs the player chooses
-
-breeezx wants the item tooltip to list only the specs they care about (tank and retribution, for example) instead of every spec of the class. The current lines stay. A picker for which specs appear is later.
+Each scored line is a new key in `weights.json`, a row on every class tab of the sheet, a pattern in `parse_tooltip` and in `ParseTooltipStatLine`, a label in every locale, and a rescore. Later.
 
 ## Bag upgrade arrows
 
@@ -117,9 +137,11 @@ Status: later.
 
 ## Stevestock's three greens
 
-Reported by stevestock on 27 Nov 2026 in #missing-or-wrong-items. Horde discipline priest at 22. Dervish Cape of Healing (6604), Clay Ring of Concentration (11993), and Zircon Band of Concentration (11967). The stored rows have no suffix stats, so they are not ranked. Do not invent the rolls.
+Reported by stevestock on 27 Nov 2026 in #missing-or-wrong-items. Horde discipline priest at 22. Dervish Cape of Healing (6604), Clay Ring of Concentration (11993), and Zircon Band of Concentration (11967).
 
-Status: later.
+Dervish Cape now has stored suffix rows, including of Healing, and that roll is on the priest lists. At 22 it is back rank 2 for Horde Discipline. Clay Ring has stored suffixes (Bear, Gorilla, Boar, Strength, Stamina) and ranks on those rolls. It is on the priest list at 17 and off it at 22. of Concentration is not one of the stored rolls. Zircon Band stores only the resistance suffixes, and it is off every hunt list. of Concentration is missing there too. Do not invent a Concentration roll. A later pass stores that suffix only from a Forever source that lists it.
+
+Status: later. The cape is ranked. The two Concentration rolls are not stored.
 
 ## Quest pickup ahead of the item level
 
@@ -143,11 +165,11 @@ These sixteen were given a vendor in that same pass and are marked unobtainable 
 
 Still to read, one Forever page at a time, and only fill a hunt when that page names a seller, a drop, or a quest that is in the game:
 
-- The stored seller was not opened before Wowhead returned 405. Lovingly Crafted Boomstick (Fradd Swiftgear, Jinky Twizzlefixxit), Turtle Scale Gloves (Pratt McGrubben, Jangdor Swiftstrider), Nightscape Shoulders (Jangdor Swiftstrider, Nioma), Stormcloth Gloves (Molkar, Gorhak), Runecloth Gloves (Qia), Felcloth Pants (Lorelae Wintersong), Green Dragonscale Breastplate (Masat T'andr), Blue Dragonscale Breastplate (Blimo Gadgetspring), Black Dragonscale Breastplate (Plugger Spazzring, Blackrock Depths), Ironfeather Shoulders (Gigget Zipcoil), Wicked Leather Gauntlets (Leonard Porter, Werg Thickblade), Runic Leather Headband (Jase Farlane), Shadowskin Gloves (Rikqiz), Barbaric Bracers (Saenorion, Joseph Moore), Black Whelp Tunic (Amy Davenport), Phoenix Bindings (Elaine Compton, Jornah, Dokimi, Gishah, Tamelyn Aldridge, Marcy Baker), Iron Morningstar (Gorhak, Molkar), Mithril Warhammer (Martha Wellsworth, Hamur).
-- Satchel of Iron Bombs is the same Fizzlefuse and Fritz Fizzle camp already on the other engineering patterns.
-- About 400 crafted hunts still have a recipe and no seller on the stored scrape. Read the pattern page. Fill the vendor, the drop, or the quest, including the reputation when the tooltip has one. Stormshroud Pants (pattern 15741) are sold by Leonard Porter in Western Plaguelands and Werg Thickblade in Tirisfal Glades. The Forever sold-by list names them. Pattern: Stormshroud Armor (15753) drops from Arkkoran Oracle. Black Dragonscale Helm (252605) is done: pattern 252939 drops from Blackhand Assassin in Blackrock Spire.
+- The stored seller was not opened before Wowhead returned 405. Lovingly Crafted Boomstick (Fradd Swiftgear, Jinky Twizzlefixxit), Nightscape Shoulders (Jangdor Swiftstrider, Nioma), Stormcloth Gloves (Molkar, Gorhak), Runecloth Gloves (Qia), Felcloth Pants (Lorelae Wintersong), Green Dragonscale Breastplate (Masat T'andr), Blue Dragonscale Breastplate (Blimo Gadgetspring), Black Dragonscale Breastplate (Plugger Spazzring, Blackrock Depths), Ironfeather Shoulders (Gigget Zipcoil), Wicked Leather Gauntlets (Leonard Porter, Werg Thickblade), Runic Leather Headband (Jase Farlane), Shadowskin Gloves (Rikqiz), Barbaric Bracers (Saenorion, Joseph Moore), Black Whelp Tunic (Amy Davenport), Phoenix Bindings (Elaine Compton, Jornah, Dokimi, Gishah, Tamelyn Aldridge, Marcy Baker), Iron Morningstar (Gorhak, Molkar), Mithril Warhammer (Martha Wellsworth, Hamur). Turtle Scale Gloves (217270) already name Pratt McGrubben and Jangdor Swiftstrider.
+- Satchel of Iron Bombs still prints only Crafted with Engineering (requires skill 230). The camp is the same Fizzlefuse and Fritz Fizzle stall already on the other engineering patterns.
+- 369 recipe hunts on the current catalogs still print only the craft line, with no seller, drop, or recipe sentence. Lovingly Crafted Boomstick (4372) is one of them: the hunt says Crafted with Engineering (requires skill 120), and no seller. Read the pattern page. Fill the vendor, the drop, or the quest, including the reputation when the tooltip has one. Stormshroud Pants (pattern 15741) already name Leonard Porter in Western Plaguelands and Werg Thickblade in Tirisfal Glades. Pattern: Stormshroud Armor (15753) drops from Arkkoran Oracle. Black Dragonscale Helm (252605) is done: pattern 252939 drops from Blackhand Assassin in Blackrock Spire.
 - About 128 outdoor vendors already named on a hunt still have no map pin. The coordinate cache does not have them, and the page pass stopped on 405.
-- Fifteen crafted pieces name a vendor and have no profession skill number yet: Storm Gauntlets, Primal Batskin Gloves, Bloodsoul Breastplate, Bloodvine Lens, Bloodvine Goggles, Dark Iron Boots, Turtle Scale Gloves (217270), Shining Gown, Radiant Waistcord, Radiant Sandals, Whimsical Waistwrap, Gizmo Girdle, Clanking Cord, Bent Goggles, Stuckbutton Goggles. The Zandalar and Bloodvine names in that list come off with the sixteen above. Do not invent a skill of 1. Look the spell up.
+- Every recipe hunt on the catalogs now has a CraftSkills row. These pieces still name a seller and have no profession skill number: Turtle Scale Gloves (217270), Shining Gown, Radiant Waistcord, Radiant Sandals, Whimsical Waistwrap, Gizmo Girdle, Clanking Cord, Bent Goggles, Stuckbutton Goggles. Storm Gauntlets (12632) are bought from Magnus Frostwake, so they are a vendor hunt. Primal Batskin Gloves, Bloodsoul Breastplate, Bloodvine Lens, Bloodvine Goggles, and Dark Iron Boots are off the catalogs. Do not invent a skill of 1. Look the spell up.
 - Camp recipes are bought with Soft Patches of Fur. The count is different on each pattern, so no single price was written.
 
 Status: later. The in-game vendor hunts are in the current catalogs. The sixteen Zandalar and Ahn'Qiraj pieces are marked unobtainable and are off the lists. This pass is not.
@@ -183,10 +205,6 @@ GODBANE (godbane), 18 Dec 2026, #general. A burst build wants a weight for a wea
 ## Import a custom Pawn scale
 
 GODBANE (godbane), 18 Dec 2026, #general. Import stat weights from Pawn only matches the class and spec to Pawn's default scale. A scale the player built in Pawn, such as his max damage scale, cannot be imported. A picker for which Pawn scale to read would cover it. Later.
-
-## Score Use effects
-
-Lentash (lentash), 17 Dec 2026, #missing-or-wrong-items. She asked again for an item with a Use effect to be scored for her Restoration shaman. Her screenshot shows which one. The effect also reaches party members. Weber answered that Use effects are hard to score, that a party effect raises the question of how to count the others, and that it is really important because some items would rank much higher. He asked for a site that simulates these effects. Today `procs.py` prices only some Use lines, and a Use line that says by up to N is not read at all (Blessed Prayer Beads scores 0). Later.
 
 ## Inspect profile with that player's item ranks
 
@@ -227,4 +245,4 @@ Dreamer, 12 and 16 Dec 2026, Discord chat with Weber. While the auction house is
 - Dire Maul: Phasing Boots (18295), Fervent Helm (18319), Huntsman's Harpoon (22314), Tome of Divine Right (22319), Belt of the Trickster (22325), Totem of Tides (22345), Libram of Hope (22401).
 - World drops and containers: Runed Ring (862), Unearthed Bands (9428), Ribsplitter (12527), Elemental Plate Girdle (18529), Scepter of Interminable Focus (22329).
 
-Each one needs `refresh_forever_tips.py --ids`, a check that the Forever page still names that source, the audit emitted again, and a rescore of the classes that can wear it. The Lord Valthalak pieces need the Valthalak summoning quest checked first. Henrik decides. Later.
+The shipped audit still marks these ids `http 404`, and none of them is a hunt row. A live dataEnv 16 tooltip for Revelosh's Boots (9387) and Scepter of Interminable Focus (22329) returns the item. Each one needs `refresh_forever_tips.py --ids`, a check that the Forever page still names that source, the audit emitted again, and a rescore of the classes that can wear it. The Lord Valthalak pieces need the Valthalak summoning quest checked first. Do not clear a 404 and rescore from the stored stats. Henrik decides. Later.

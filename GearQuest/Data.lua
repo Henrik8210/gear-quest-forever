@@ -3738,7 +3738,11 @@ function GQ.Data:EntrySuffixMatchesLink(entry, link)
 end
 
 -- A bag or equipped link carries the rolled suffix. A hunt tooltip can show
--- the base piece, and that link has no roll.
+-- the base piece, and that link has no roll. The suffix id is the roll.
+-- Forever can drop that id and leave the roll in the name, so a name with
+-- " of " counts only when this item has a ranked suffix. Rune of the Guard
+-- Captain and Emblem of Slamming have none, and treating those names as a
+-- roll made the rank line format a nil suffix.
 function GQ.Data:LinkHasRandomRoll(link)
     if not link or link == "" then
         return false
@@ -3747,10 +3751,25 @@ function GQ.Data:LinkHasRandomRoll(link)
         return true
     end
     local fullName = self:ItemLinkFullName(link)
-    return fullName ~= nil and string.find(fullName, " of ", 1, true) ~= nil
+    if not fullName or not string.find(fullName, " of ", 1, true) then
+        return false
+    end
+    local itemId = self:ItemLinkToId(link)
+    if not itemId then
+        return false
+    end
+    for _, entry in ipairs(self:GetEntriesByItemId(itemId) or {}) do
+        if entry.suffix and entry.suffix ~= "" then
+            return true
+        end
+    end
+    return false
 end
 
 function GQ.Data:LinkSuffixName(link)
+    if not self:LinkHasRandomRoll(link) then
+        return nil
+    end
     local fullName = self:ItemLinkFullName(link)
     if not fullName then
         return nil
@@ -4412,8 +4431,16 @@ function GQ.Data:ShowEntryItemTooltip(tooltip, owner, entry, anchor, ...)
     tooltip:SetOwner(owner, anchor or "ANCHOR_RIGHT", ...)
     self:PopulateEntryItemTooltip(tooltip, entry)
     self:ApplyImbueTooltipLines(tooltip, entry.itemId)
-    self:AppendGearScoreLine(tooltip, entry)
-    self:AppendOtherSpecRanksForEntry(tooltip, entry)
+    local ok, err = pcall(function()
+        self:AppendGearScoreLine(tooltip, entry)
+        self:AppendOtherSpecRanksForEntry(tooltip, entry)
+    end)
+    if not ok then
+        local handler = geterrorhandler and geterrorhandler()
+        if handler then
+            handler(err)
+        end
+    end
     tooltip:Show()
     self:SolidItemTooltip(tooltip)
     tooltip.gqSkipScoreHook = nil
@@ -6792,7 +6819,7 @@ function GQ.Data:GearScoreTooltipLine(entry, link, tooltip)
             listed, place, otherRoll = GQ.Log:RankListRoll(entry.itemId, rankSuffix)
         end
         local listedPlace = listed and GQ.Log.VisibleSlotRank and GQ.Log:VisibleSlotRank(listed)
-        if listed and listedPlace and (otherRoll or not rollMatches) then
+        if listed and listedPlace and (otherRoll or not rollMatches) and listed.suffix and listed.suffix ~= "" then
             namedRoll = listed.suffix
             rankText = string.format(L["Rank #%d for your level (%s)"], listedPlace, L[namedRoll] or namedRoll)
         elseif listed and listedPlace then
@@ -6802,6 +6829,9 @@ function GQ.Data:GearScoreTooltipLine(entry, link, tooltip)
             rankText = L["Not ranked for your level."]
         else
             rankText = self:OffLevelRankPhrase(entry, rollMatches and entry.suffix or self:LinkSuffixName(link))
+            if not rankText then
+                rankText = L["Not ranked for your level."]
+            end
         end
     end
     local specName
@@ -6895,7 +6925,12 @@ function GQ.Data:AppendOtherSpecRanks(tooltip, link, entry)
     local itemId = (entry and entry.itemId) or (link and self:ItemLinkToId(link))
     local currentLine
     if not (shownId and itemId and shownId == itemId) then
-        currentLine = GQ.Log.CurrentSpecRankLine and GQ.Log:CurrentSpecRankLine(link, entry)
+        local ok, line = pcall(function()
+            return GQ.Log.CurrentSpecRankLine and GQ.Log:CurrentSpecRankLine(link, entry)
+        end)
+        if ok then
+            currentLine = line
+        end
     end
     local lines
     if self:OtherSpecRanksEnabled() then
@@ -7251,6 +7286,119 @@ function GQ.Data:WornLinkForItemName(text)
     return nil
 end
 
+-- A hyperlink or a suffix id is the piece the player is looking at.
+-- "item:123" is only the base id, and a random roll scored from that
+-- link loses the suffix, the rank, and the bag score.
+function GQ.Data:LinkHasScoreDetail(link)
+    link = self:PublicItemLink(link)
+    if not link then
+        return false
+    end
+    if link:find("|H", 1, true) then
+        return true
+    end
+    return self:SuffixIdFromLink(link) ~= nil
+end
+
+function GQ.Data:TooltipShownName(tooltip)
+    if not tooltip then
+        return nil
+    end
+    local frameName = tooltip.GetName and tooltip:GetName()
+    local line = frameName and _G[frameName .. "TextLeft1"]
+    local text = line and line.GetText and line:GetText()
+    text = GQ.PublicText and GQ.PublicText(text) or nil
+    if not text then
+        return nil
+    end
+    local plain = text:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
+    local bracket = plain:match("%[(.-)%]")
+    if bracket and bracket ~= "" then
+        return bracket
+    end
+    if plain ~= "" then
+        return plain
+    end
+    return nil
+end
+
+-- Bags and equipped slots keep the rolled link. A tooltip that only
+-- handed over the item id can take that link back by name, or by id
+-- when this character has only one copy.
+function GQ.Data:OwnedLinkForItem(itemId, wantName)
+    itemId = tonumber(itemId)
+    if not itemId then
+        return nil
+    end
+    wantName = wantName and wantName:lower() or nil
+    local named, only, copies = nil, nil, 0
+    local function consider(link)
+        link = self:PublicItemLink(link)
+        if not link or self:ItemLinkToId(link) ~= itemId then
+            return
+        end
+        copies = copies + 1
+        only = only or link
+        if wantName then
+            local worn = link:match("%[(.-)%]")
+            if worn and worn:lower() == wantName then
+                named = link
+            end
+        end
+    end
+    if GetInventoryItemLink then
+        for slot = 1, 19 do
+            consider(GetInventoryItemLink("player", slot))
+        end
+    end
+    local numBags = NUM_BAG_SLOTS or 4
+    for bag = 0, numBags do
+        local numSlots = 0
+        if C_Container and C_Container.GetContainerNumSlots then
+            numSlots = C_Container.GetContainerNumSlots(bag) or 0
+        elseif GetContainerNumSlots then
+            numSlots = GetContainerNumSlots(bag) or 0
+        end
+        for slot = 1, numSlots do
+            local link
+            if C_Container and C_Container.GetContainerItemLink then
+                link = C_Container.GetContainerItemLink(bag, slot)
+            elseif GetContainerItemLink then
+                link = GetContainerItemLink(bag, slot)
+            end
+            consider(link)
+        end
+    end
+    if named then
+        return named
+    end
+    if copies == 1 then
+        return only
+    end
+    return nil
+end
+
+function GQ.Data:ScoreTooltipLink(tooltip, explicitLink)
+    local explicit = self:PublicItemLink(explicitLink)
+    local shown = tooltip and self:TooltipItemLink(tooltip) or nil
+    local best = explicit or shown
+    if shown and explicit and self:ItemLinkToId(shown) == self:ItemLinkToId(explicit)
+        and not self:LinkHasScoreDetail(explicit) and self:LinkHasScoreDetail(shown) then
+        best = shown
+    elseif shown and not explicit then
+        best = shown
+    end
+    if best and self:LinkHasScoreDetail(best) then
+        return best
+    end
+    local itemId = self:ItemLinkToId(best)
+    local owned = itemId and self:OwnedLinkForItem(itemId, self:TooltipShownName(tooltip))
+    if owned then
+        return owned
+    end
+    return best
+end
+
 function GQ.Data:IsShoppingTooltip(tooltip)
     if not tooltip then
         return false
@@ -7306,7 +7454,13 @@ function GQ.Data:AddGearScoreToItemTooltip(tooltip, explicitLink)
     if not tooltip or tooltip.gqSkipScoreHook or tooltip.gqScoreLineAdded or tooltip.gqScoreBusy then
         return
     end
-    local link = self:PublicItemLink(explicitLink) or self:TooltipItemLink(tooltip)
+    -- Hunt ranks come from the class catalog. A hover before that catalog
+    -- is open would cache an empty rank list for this level and spec.
+    local classFile = GQ.GetEffectiveClass and GQ:GetEffectiveClass()
+    if classFile and self.EnsureClassLoaded then
+        self:EnsureClassLoaded(classFile)
+    end
+    local link = self:ScoreTooltipLink(tooltip, explicitLink)
     if not link then
         return
     end
@@ -7321,10 +7475,27 @@ function GQ.Data:AddGearScoreToItemTooltip(tooltip, explicitLink)
                 GQ.Enchant:AddLines(tooltip, enchant)
             end
         end
-        self:AppendOtherSpecRanks(tooltip, link)
+        local ok, err = pcall(self.AppendOtherSpecRanks, self, tooltip, link)
+        if not ok then
+            local handler = geterrorhandler and geterrorhandler()
+            if handler then
+                handler(err)
+            end
+        end
         return
     end
     tooltip.gqScoreBusy = true
+    local ok, err = pcall(self.PaintItemScoreTooltip, self, tooltip, link)
+    tooltip.gqScoreBusy = nil
+    if not ok then
+        local handler = geterrorhandler and geterrorhandler()
+        if handler then
+            handler(err)
+        end
+    end
+end
+
+function GQ.Data:PaintItemScoreTooltip(tooltip, link)
     local entry = self:EntryForItemLink(link)
     if not entry then
         entry = self:NearestRankedEntry(link)
@@ -7693,6 +7864,7 @@ function GQ.Data:HookOneShoppingTip(tip)
         self.gqCompareNoted = nil
         self.gqMissLine = nil
         self.gqScoreWaiting = nil
+        self.gqScoreBusy = nil
     end)
 end
 
@@ -7882,6 +8054,7 @@ function GQ.Data:HookItemScoreTooltips()
             self.gqCompareNoted = nil
             self.gqMissLine = nil
             self.gqScoreWaiting = nil
+            self.gqScoreBusy = nil
         end)
     end
 
@@ -7906,11 +8079,14 @@ function GQ.Data:HookItemScoreTooltips()
                 -- An inspect slot can hand over a secret link. Reading it
                 -- throws, and the tooltip refresh repeats that error.
                 pcall(function()
-                    local link = GQ.Data:LinkFromTooltipData(data)
+                    local link = GQ.Data:ScoreTooltipLink(tooltip, GQ.Data:LinkFromTooltipData(data))
                     if GQ.Data:IsShoppingTooltip(tooltip) then
                         local slot
-                        if not link then
-                            link, slot = GQ.Data:LinkForShoppingTip(tooltip)
+                        if not link or not GQ.Data:LinkHasScoreDetail(link) then
+                            local recovered, recoveredSlot = GQ.Data:LinkForShoppingTip(tooltip)
+                            if recovered then
+                                link, slot = recovered, recoveredSlot
+                            end
                         end
                         if link and not slot then
                             slot = GQ.Data:MatchEquippedSlot(link)
@@ -7974,6 +8150,12 @@ function GQ.Data:HookItemScoreTooltips()
             end
             retry(GameTooltip)
             retry(ItemRefTooltip)
+            if GQ.Data.ShownShoppingTips then
+                local tips = GQ.Data:ShownShoppingTips()
+                for i = 1, #tips do
+                    retry(tips[i])
+                end
+            end
         end)
         self._scoreWaitingListener = waiter
     end

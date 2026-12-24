@@ -88,6 +88,11 @@ At **runtime**, a generated hunt with `curatedRank` keeps that pipeline order. `
 - Tooltip settings read the saved checks after the boxes are built. Closing and opening that menu must not paint every box checked.
 - Bugri is on the donators list, under Gabriyel. Jerome is under Bugri.
 
+**24 Dec 2026 (v1.5.8) — do not undo these.** The detail is in `pipeline/docs/FOREVER-SCORING.md`, "24 Dec 2026".
+
+- A name with ` of ` is a random roll only when that item has a ranked suffix. `LinkHasRandomRoll` reads the suffix id first, then looks up `GetEntriesByItemId`. Rune of the Guard Captain (19120), Emblem of Slamming (275009), and Pauldrons of Conviction (280917) have no ranked suffix. Treating those names as a roll made the rank line format a nil suffix, and `GameTooltip.gqScoreBusy` stayed set, so later bag and character-panel hovers skipped the GearQuest lines until `/reload`. `LinkSuffixName` returns nothing unless `LinkHasRandomRoll` is true. A rank line formats a roll name only when that suffix is non-empty. `AddGearScoreToItemTooltip` paints inside `pcall` and always clears `gqScoreBusy`. `scripts/ci/check_tooltip_roll.py` fails when that path comes back. CI and the release job both run it.
+- A token tier piece and its crafted copy share a name. The hunt keeps the token. The parchment names the crafted copy from `GQ.Data.craftedTwin`. Four lists still show the crafted piece: restoration druid Grovekeeper Mitts, restoration shaman Spiritcaller Gloves, and enhancement shaman Spiritcaller Epaulets and Greaves. That is in `BACKLOG.md`.
+
 **23 Dec 2026 (v1.5.7) — do not undo these.** The detail is in `pipeline/docs/FOREVER-SCORING.md`, "23 Dec 2026".
 
 - Sageblade (22383) and The Persuader (22384) are off `forever_absent.json`. Their plans drop in open content. Sageblade's plan drops from Onyxia and from Tyranosaur in Shaper's Terrace. The Persuader's plan drops from Onyxia. A later `apply_forever_absent.py` must not put either id back.

@@ -2,93 +2,35 @@
 
 Forked from [GearQuest](https://github.com/Henrik8210/gear-quest) `v0.1.1-beta.3-bcc` for **World of Warcraft: Forever**.
 
-## v1.5.7
+## v1.5.8
 
-The log header reads **GearQuest Forever v1.5.7**. `/reload` after the update.
+The log header reads **GearQuest Forever v1.5.8**. `/reload` after the update.
 
-This release puts Sageblade, The Persuader, and Quel'Serrar on the lists they belong on, takes Hammer of the Fallen Thane off the classes that cannot take its quest, and opens rank-titled dungeon drops to both factions. The rank on a hunt, the (i) list, and the item tooltip are the same unfiltered place. All nine classes were scored again, so other ranks can move. Most of it comes from your Discord reports.
+This is a hotfix for v1.5.7. Hovering an item whose name has " of " and no random roll could throw an error and then hide GearQuest's lines on later bag and character-panel tooltips until you reloaded. Hunt lists and scores are the same as v1.5.7.
 
-### Sageblade and The Persuader
+### Tooltips stay after a plain " of " name
 
-**Who:** Paladin, warrior, rogue, and mage, both factions, from level 58. Reported by **Bagel** (Sageblade).
+**Who:** Every class. Reported by **Cowboy** (cowboybenalman), **SwiftSaint**, **Promethel**, and **OleSchweaty**.
 
-**What was wrong:** Both swords were locked out because an old note said their plans dropped only in closed raids. The plans now drop in open content.
+**What was wrong:** v1.5.7 treated any item name with " of " as a random roll. Rune of the Guard Captain (19120), Emblem of Slamming (275009), and Pauldrons of Conviction (280917) have no ranked suffix. The rank line then tried to print a missing roll name, the tooltip paint stopped, and later hovers on bags and the character panel skipped the GearQuest score, rank, and upgrade arrow until `/reload`. The compare tooltip is a separate window, so its lines stayed. Cowboy saw the error after hovering those two trinkets. Promethel hovered Pauldrons of Conviction on a Holy priest at 60 and lost the ranks on later item tooltips. OleSchweaty saw the same gap on the character panel after `/reload`.
 
-**What you see now:** Sageblade is on the lists from level 59. The plan drops from Onyxia in Onyxia's Lair, and from Tyranosaur in Shaper's Terrace. It needs Blacksmithing 300 and Master Swordsmith, binds when equipped, and requires level 59.
+**What you see now:** A name with " of " is a random roll only when that item has a ranked suffix. Those plain names keep their GearQuest lines. A later hover on a bag or the character panel still shows the score, the rank, and the upgrade arrow. If a tooltip paint fails, the next hover still tries again.
 
-- **Protection paladin and Shockadin:** main hand rank 1 at 59. At 60 Protection has it at rank 2, behind Quel'Serrar.
-- **Protection warrior:** main hand rank 6 at 59.
-- **Frost, Fire, Arcane, and Battle Mage:** main hand rank 2 at 59.
+### Crafted copy on a token tier hunt
 
-The Persuader is on the lists from level 58. The plan drops from Onyxia. It needs Blacksmithing 300 and Master Hammersmith, and requires level 58.
+**Who:** Every class that ranks a Tier 1 token piece, both factions, at level 60.
 
-- **Protection warrior:** main hand rank 1 at 58 and 59.
-- **Fury warrior:** rank 2 in both hands at 58 and 59.
-- **Combat and Subtlety:** rank 4 in both hands at 58 and 59.
+**What you see now:** Forever has two items with the same name: the token piece from the raid, and the crafted Bind-on-Equip copy. Open a token hunt, and the parchment names the crafted copy on the same row a recipe uses. Hover it for that item's own tooltip. Wildstalker's Gauntlets is that case: the hunt is 280893, and the crafted copy is 273901.
 
-### Quel'Serrar
+### Rank lines that match the list
 
-**Who:** Warrior and paladin, both factions, at level 60.
+**Who:** Every class.
 
-**What was wrong:** The sword was already a hunt, and its chance on hit was left unscored. A Protection tank ranked it below swords with printed defense.
+**What you see now:** The hunt row number is this level's unfiltered rank list, the same place as the item tooltip. A spec that never ranked the item says **Not ranked for** that spec, instead of borrowing another spec's last ranked level.
 
-**What you see now:** For this sword only, the chance on hit counts as 13 defense, 300 armor, 30 attack power, and 36 attack power against dragonkin. Protection warrior, Fury warrior, and Protection paladin have it at main hand rank 1 at 60. The chain still starts from Nostro's Compendium of Dragon Slaying in Dire Maul, and the blade is tempered on Onyxia.
+### v1.5.7
 
-### Hammer of the Fallen Thane
-
-**Who:** Paladin, both factions, from level 54. Reported by **mr_butterbear**.
-
-**What was wrong:** A Thane's Gratitude is a paladin quest. The hammer was also on the priest, druid, and shaman lists, up to rank 2 for a Shadow priest at 54.
-
-**What you see now:** Hammer of the Fallen Thane is a paladin hunt only. Protection and Shockadin have it at main hand rank 1 at 54. Holy has it at rank 3 at 54.
-
-### Rank-titled dungeon and world drops
-
-**Who:** Warrior and paladin, both factions. Reported by **Nexim**.
-
-**What was wrong:** A name that starts with a rank title was treated as one faction's PvP gear. Sentinel's Gloves drop in Zul'Farrak, Blackrock Depths, and Maraudon, and both factions can loot them. Horde saw **Not ranked for your faction**.
-
-**What you see now:** A dungeon, trash, or world drop keeps both factions when both can loot it. Sentinel's Gloves are on both lists. Protection warrior has them at Hands rank 3 at 50. The same pass opened Sentinel's Boots, Protector's Chain Shirt, Protector's Chain Leggings, Protector's Chain Helm, Marksman's Girdle, Outrider's Gloves, Warlord's Axe, the green Champion's pieces, and the Grunt's pieces. A vendor with a rank title stays one faction.
-
-Protector's Chain Leggings are Protection paladin legs rank 1 from 20 through 24, both factions, and stay on the Protection warrior list through 25.
-
-### The rank matches the list
-
-**Who:** Every class. Reported by **Determined Bun**, **Nexim**, and **Blue-Yoshi2015**.
-
-**What was wrong:** A hunt, the (i) list, and the item tooltip could disagree. Nexim wore Emerald Gauntlets of the Bear on a Horde Protection warrior at 55. The Hands list ranked them, and the tooltip said Last ranked at level 52. A random roll that was not the listed roll could show a green arrow both ways.
-
-**What you see now:** Rank #N is this level's unfiltered rank list for the spec on screen. Emerald Gauntlets of the Bear are Horde Protection hands rank 22 at 55. A piece the list left out says it is not ranked for your level. A different random roll is scored from the item you have, and the tooltip names the roll the hunt is ranked on. A filter still hides rows. It does not change the rank number.
-
-### Holy priest weights
-
-**Who:** Holy priest, both factions.
-
-**What you see now:** Healing is 0.85, spirit is 0.73, and stamina is 0.45. Legwraps of Gathering Flame are Holy legs rank 3 at 60.
-
-### Beads of Ogre Mojo
-
-**Who:** Healers and the other classes that can wear the neck, both factions, from level 58. Reported by **Determined Bun**.
-
-**What was wrong:** The neck was locked to one faction, and the pin was Ironforge only.
-
-**What you see now:** Beads of Ogre Mojo are on both faction lists. Holy priest has them at neck rank 8 Alliance and rank 7 Horde at 58. The reward is Falrin's Vendetta. The pin is the chain start, An Earnest Proposition: Deliana in Ironforge, Mokvar in Orgrimmar.
-
-### Two sources that were still in Outland
-
-**Who:** Alliance at levels 1 and 2 for the sword. Both factions for the blades.
-
-**What was wrong:** Worn Shortsword said it dropped in Netherwing Ledge. Left-Handed Blades still named an Outland seller.
-
-**What you see now:** Worn Shortsword is bought from Brammold Deepmine in the City of Dalaran, Alliance only. Left-Handed Blades have four pins: Ariyell Skyshadow in Darnassus 58.6, 44.8; Thalgus Thunderfist in Ironforge 61.6, 89.0; Bartram Haller in Alterac Mountains 14.6, 71.2; and Shoma in Orgrimmar 81.6, 19.0. The three city sellers cost 1 gold 98 silver 96 copper. Bartram Haller costs 2 gold 21 silver 7 copper.
-
-### Tooltips, inspect, and hover
-
-**Who:** Every class. Reported by **eveningchill**.
-
-**What was wrong:** Hovering a player could throw an error on a hidden name. Inspecting an item could throw on a hidden item link. A hunt row did not always highlight under the cursor.
-
-**What you see now:** Those errors stay off the screen. The hunt row and the Lookup row highlight under the cursor.
+Sageblade, The Persuader, and Quel'Serrar are on the lists they belong on. Hammer of the Fallen Thane is paladin only. Rank-titled dungeon drops stay on both factions when both can loot them. The rank on a hunt, the (i) list, and the item tooltip are the same unfiltered place. Holy priest healing is 0.85, spirit 0.73, and stamina 0.45. All nine classes were scored again.
 
 ### v1.5.6
 

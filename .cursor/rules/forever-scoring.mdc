@@ -220,3 +220,8 @@ Dungeon upgrade sets are level **60** quests, not level 1. The Forever copies of
 - Holy Priest weights are heal 0.85, spirit 0.73, stamina 0.45. Legwraps of Gathering Flame (278970) are Holy legs rank 3 at 60. Do not put the old 1.0, 0.65, and 0.08 back unless the sheet says so.
 - A secret player name and a secret inspect item link do not throw. The hunt row and the Lookup row highlight under the cursor. eveningchill reported the secret-string error.
 
+## 24 Dec 2026 (v1.5.8) — plain " of " names, crafted twin
+
+- A name with ` of ` is a random roll only when that item has a ranked suffix. `LinkHasRandomRoll` reads the suffix id, then `GetEntriesByItemId`. Rune of the Guard Captain (19120), Emblem of Slamming (275009), and Pauldrons of Conviction (280917) have no ranked suffix. v1.5.7 treated those names as a roll, the rank line formatted a nil suffix, and `GameTooltip.gqScoreBusy` stayed set, so later bag and character-panel hovers skipped the GearQuest lines until `/reload`. `LinkSuffixName` returns nothing unless `LinkHasRandomRoll` is true. A rank line formats a roll name only when that suffix is non-empty. `AddGearScoreToItemTooltip` paints inside `pcall` and always clears `gqScoreBusy`. `scripts/ci/check_tooltip_roll.py` fails when that path comes back. CI and the release job both run it. Cowboy, SwiftSaint, Promethel, and OleSchweaty reported it.
+- A token tier piece and its crafted copy share a name. The hunt keeps the token. The parchment names the crafted copy from `GQ.Data.craftedTwin`. Four lists still show the crafted piece: restoration druid Grovekeeper Mitts, restoration shaman Spiritcaller Gloves, and enhancement shaman Spiritcaller Epaulets and Greaves. That is in `BACKLOG.md`.
+
