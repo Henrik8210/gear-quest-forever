@@ -114,7 +114,7 @@ local function WireMinimapButton(button)
     button:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
         GameTooltip:SetText("GearQuest", 0.90, 0.75, 0.28)
-        GameTooltip:AddLine(L["Click to open GearQuest"], 1, 1, 1)
+        GQ.AddTooltipLine(GameTooltip, L["Click to open GearQuest"], 1, 1, 1)
         GameTooltip:Show()
     end)
     button:SetScript("OnLeave", function()
@@ -199,7 +199,7 @@ local function RegisterLauncher()
                 return
             end
             tooltip:SetText("GearQuest", 0.90, 0.75, 0.28)
-            tooltip:AddLine(L["Click to open GearQuest"], 1, 1, 1)
+            GQ.AddTooltipLine(tooltip, L["Click to open GearQuest"], 1, 1, 1)
         end,
     })
     return true
@@ -381,7 +381,7 @@ function GQ.Minimap:RegisterCompartment()
             end
             GameTooltip:SetOwner(button, "ANCHOR_LEFT")
             GameTooltip:SetText("GearQuest", 0.90, 0.75, 0.28)
-            GameTooltip:AddLine(L["Click to open GearQuest"], 1, 1, 1)
+            GQ.AddTooltipLine(GameTooltip, L["Click to open GearQuest"], 1, 1, 1)
             GameTooltip:Show()
         end,
         funcOnLeave = function()

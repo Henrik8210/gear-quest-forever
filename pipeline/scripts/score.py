@@ -127,6 +127,9 @@ for _it in items.values():
 rand   = json.load(open(G+"items_random.json"))
 srcs   = json.load(open(G+"sources.json"))
 W      = json.load(open(G+"weights.json"))
+# Level 60 uses its own copy. It starts identical to weights.json, and a
+# later 60 retune stays in this file. Levels 1-59 keep reading weights.json.
+W60    = json.load(open(G+"weights_60.json"))
 
 CLASS_BIT={"WARRIOR":1,"PALADIN":2,"HUNTER":4,"ROGUE":8,"PRIEST":16,"SHAMAN":64,
            "MAGE":128,"WARLOCK":256,"DRUID":1024}
@@ -173,6 +176,28 @@ if os.path.exists(_TIPS_PATH):
                 break
         if names:
             TIP_CLASS_LOCK[int(_id)] = set(names)
+
+# Forever tier and dungeon-set pieces exist in more than one spec version.
+# The Classes: line is the same for every version, so the hunt keeps only
+# the version for that spec. Hyjal crafts share the token itemset. Dungeon
+# set versions share one itemset and one set name, so those locks are ids.
+TIER_SET_LOCK = {}
+TIER_ITEM_LOCK = {}
+_TIER_LOCK_PATH = os.path.join(G, "tier_spec_locks.json")
+if os.path.exists(_TIER_LOCK_PATH):
+    _tier_locks = json.load(open(_TIER_LOCK_PATH, encoding="utf-8"))
+    for _sid, _row in (_tier_locks.get("itemsets") or {}).items():
+        TIER_SET_LOCK[int(_sid)] = (_row["class"], set(_row["specs"]))
+    for _iid, _row in (_tier_locks.get("items") or {}).items():
+        TIER_ITEM_LOCK[int(_iid)] = (_row["class"], set(_row["specs"]))
+
+def tier_spec_ok(it, cls, spec):
+    lock = TIER_ITEM_LOCK.get(it["id"])
+    if not lock:
+        lock = TIER_SET_LOCK.get(it.get("itemset") or 0)
+    if not lock:
+        return True
+    return cls == lock[0] and spec in lock[1]
 
 # The hand line on the Forever tooltip. The stored slot can lag it: Bloodrazor,
 # Ironfoe, and Krol Blade were stored One-Hand while the client says Main Hand,
@@ -666,6 +691,10 @@ def eligible(it, cls, spec, level, faction, prof, wsubs):
             if CLASS_BIT.get(str(n).upper()):
                 locked.add(str(n).upper())
     if locked and cls not in locked: return False
+    # Grovekeeper Raiment is restoration. Grovekeeper Ferocity is feral.
+    # The same split holds for the other classes that turn in more than one
+    # version, and for the dungeon-set copies chosen at the turn-in.
+    if not tier_spec_ok(it, cls, spec): return False
     # Class lock carried by the quest that grants the item, not by the item itself.
     # Vanilla tier-3 pieces have AllowableClass 32767 ("anyone") but each is handed
     # over by a class-locked quest, so without this a paladin's list happily picked
@@ -806,8 +835,15 @@ CHANCE_FLOOR=1.0             # used by chanceFloor policy (% for the whole suffi
 # intellect, spirit, mp5, or mana by level. A hidden x3 / x2 made the hunt
 # disagree with the Google Sheet. scripts/ci/check_no_leveling_multipliers.py
 # fails if this function stops returning the sheet row.
+# Levels 1-59 pass the weights.json row. Level 60 passes the weights_60.json
+# row. This function copies whichever row it is given.
 def weights_at_level(base_w, level):
     return dict(base_w)
+
+def spec_row(cls, spec_key, level):
+    """The spec block for this level. 60 reads weights_60.json."""
+    table = W60 if level >= 60 else W
+    return table[cls][spec_key]
 
 # Forever combat: one Hit, one Crit, one Haste. Spell hit, spell crit, and
 # spell haste fold into those three, and so do the ranged keys. The stored
@@ -1286,26 +1322,27 @@ def apply_rotmender_package(per, faction, level, cls, spec_key, wl, found):
 
 def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
     cfg=W[cls][spec_key]
-    w=dict(cfg["weights"]); style=cfg["weaponStyle"]; dpsW=cfg.get("dpsWeight",0.0)
-    w["apVs"]=w.get("ap",0.0)*CONDITIONAL_SHARE
-    # Defaults to 0, NOT to the melee weight. Warrior carried no dpsWeightRanged key,
-    # so it silently inherited dpsWeight -- a warrior's gun was scored as though its
-    # damage mattered as much as its axe's. A ranged weapon is a stat stick for every
-    # class but the hunter, so a class that really fights with it must say so.
-    dpsWRanged=cfg.get("dpsWeightRanged", 0.0)
-    # Points per swing per second. Seal specs want a faster weapon because
-    # the seal lands on each hit. DPS already pays for damage per second, so
-    # this is only the extra swings. Zero for every spec that does not set it.
-    speedW=cfg.get("speedWeight", 0.0)
-    mhKinds=set(cfg["mainHandKinds"]) if cfg.get("mainHandKinds") else None
     prof=ARMOR_PROF[cls]; wsubs=set(W[cls]["_weaponSubclasses"])
     notable={}; full60={}; source_alts={}
-    armorClass=cfg.get("armorClass") or {}
     pool=[it for it in items.values() if slot_for(it,cls) and it['id'] not in EXCLUDED and it['id'] not in BETA_COPIES and not hidden_spell_item(it)]
     pool=[it for it in pool if (it["id"] in CLASSIC_IDS or it["id"] in FOREVER_SCORE_IDS) and it["id"] not in TBC_ONLY]
     per={}
     for faction in factions:
         for level in levels:
+            row=spec_row(cls, spec_key, level)
+            w=dict(row["weights"]); style=row["weaponStyle"]; dpsW=row.get("dpsWeight",0.0)
+            w["apVs"]=w.get("ap",0.0)*CONDITIONAL_SHARE
+            # Defaults to 0, NOT to the melee weight. Warrior carried no dpsWeightRanged key,
+            # so it silently inherited dpsWeight -- a warrior's gun was scored as though its
+            # damage mattered as much as its axe's. A ranged weapon is a stat stick for every
+            # class but the hunter, so a class that really fights with it must say so.
+            dpsWRanged=row.get("dpsWeightRanged", 0.0)
+            # Points per swing per second. Seal specs want a faster weapon because
+            # the seal lands on each hit. DPS already pays for damage per second, so
+            # this is only the extra swings. Zero for every spec that does not set it.
+            speedW=row.get("speedWeight", 0.0)
+            mhKinds=set(row["mainHandKinds"]) if row.get("mainHandKinds") else None
+            armorClass=row.get("armorClass") or {}
             rscale=70.0/max(1,level)
             wl=weights_at_level(w, level)
             if cls == "SHAMAN" and spec_key == "enhancement_tank":
@@ -1670,6 +1707,9 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
                     rows = head + tail
                 rows = keep_missing_weapon_types(
                     rows, ranked_all, sl, cls, spec_key, level, dw_level)
+                # A token piece and its crafted copy share a name. The source
+                # cap can skip the higher token and then keep the weaker craft.
+                rows = prefer_higher_same_name(rows, ranked_all)
                 per[(faction,level,sl)]=rows
                 # Alternates for the source filter. The shipped top stays as
                 # ranked above. The tail is weapons kept through their item
@@ -1718,6 +1758,11 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
                     counts[src]=counts.get(src,0)+1
                     held_ids.add(it["id"]); held_names.add(hunt_name_key(it))
                     extra.append(r)
+                extra = prefer_higher_same_name(extra, ranked_all)
+                held_ids = {r[1]["id"] for r in rows}
+                held_names = {hunt_name_key(r[1]) for r in rows}
+                extra = [r for r in extra
+                         if r[1]["id"] not in held_ids and hunt_name_key(r[1]) not in held_names]
                 source_alts[(faction,level,sl)]=extra
             apply_embrace_package(per, faction, level, cls, spec_key, wl, dpsW, embrace_found)
             apply_rotmender_package(per, faction, level, cls, spec_key, wl, rotmender_found)
@@ -2092,6 +2137,45 @@ def hunt_name_key(it):
     st = it.get("stats") or {}
     frozen = tuple(sorted((k, st[k]) for k in st))
     return (name, frozen)
+
+def prefer_higher_same_name(rows, ranked_all):
+    """Keep the higher score when two ids share a hunt name.
+
+    The source-alternate cap counts each source on its own. A token boss drop
+    can be skipped because that source already has three pieces, and the
+    weaker crafted copy can still enter because profession has room. The list
+    keeps one name, and that name is the higher score.
+    """
+    best = {}
+    for r in ranked_all or []:
+        it = r[1]
+        if it["id"] in FOREVER_MISSING:
+            continue
+        key = hunt_name_key(it)
+        prev = best.get(key)
+        if prev is None or r[0] > prev[0]:
+            best[key] = r
+    out = []
+    seen_ids = set()
+    seen_names = set()
+    for r in rows:
+        it = r[1]
+        key = hunt_name_key(it)
+        winner = best.get(key)
+        if winner is not None and winner[1]["id"] != it["id"] and winner[0] > r[0]:
+            r = winner
+            it = r[1]
+            key = hunt_name_key(it)
+        if it["id"] in seen_ids or key in seen_names:
+            continue
+        seen_ids.add(it["id"])
+        seen_names.add(key)
+        out.append(r)
+    # The replacement keeps the old place. Crusader's Boots 250507 score 7.75
+    # and used to stay under Shieldplate Sabatons at 7.11, because the world
+    # drop they replaced scored 7.1. Rank order follows the score again.
+    out.sort(key=rank_order)
+    return out
 
 def unique_name_rows(rows, n=3):
     """Keep the best-scoring id per display name so PvP rank twins do not eat the list."""

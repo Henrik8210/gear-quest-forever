@@ -13,8 +13,36 @@ if GQ.LoadLocalePack then
     GQ:LoadLocalePack()
 end
 
-GQ.VERSION = "1.5.8"
+GQ.VERSION = "1.5.9"
 GQ.ADDON_NAME = ADDON_NAME
+
+-- Levels 1-59 score from GQ.ScoringWeights. Level 60 scores from
+-- GQ.ScoringWeights60. The viewed level decides, so a 60 hunt uses the 60 row.
+function GQ:ScoringClassTable(classFile, level)
+    if not classFile then
+        return nil
+    end
+    level = level or (self.GetEffectiveLevel and self:GetEffectiveLevel()) or 1
+    local tables = GQ.ScoringWeights
+    if level >= 60 and GQ.ScoringWeights60 then
+        tables = GQ.ScoringWeights60
+    end
+    return tables and tables[classFile]
+end
+
+-- Blizzard wraps a tooltip row when AddLine's last flag is true. The break
+-- is the tooltip's current width, the same edge the item lines already use.
+-- A GearQuest row without that flag stays on one line and stretches the tip.
+function GQ.AddTooltipLine(tooltip, text, r, g, b)
+    if not tooltip or not tooltip.AddLine then
+        return
+    end
+    if text == nil or text == "" or text == " " then
+        tooltip:AddLine(text or " ")
+        return
+    end
+    tooltip:AddLine(text, r or 1, g or 1, b or 1, true)
+end
 
 -- General -> Hide chat messages. On until the player unchecks it.
 function GQ:Chat(...)

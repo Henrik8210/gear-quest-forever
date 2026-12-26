@@ -4,35 +4,19 @@ Ideas that are worth doing later. This file is the list to pull up when choosing
 
 ## Priest sheet suggestions
 
-Henrik, 23 Dec 2026. The Priest tab of [GearQuest Forever - Class Stat Weights](https://docs.google.com/spreadsheets/d/1jMC89KgzHpPZHYgcjOq6ef7lENhh8OGgypG2rC2m0Ok/edit) has new rows from Suibee. Review them and implement the accepted ones next. A suggestion does not change the addon until Henrik accepts the row.
-
-Already in v1.5.7, marked Implementing on the sheet: Holy healing 0.85, Holy stamina 0.45, Holy spirit 0.73.
-
-Still open, with no note yet:
-
-- Holy, Ranged weapon damage, suggested 0.2. The live weight is 7. Suibee says a level 60 priest barely uses the wand, and that the wand is for leveling.
-- Holy, Haste, suggested 0.1. The live weight is 4. Suibee says haste is close to a dead stat for Holy.
-- Discipline, Stamina, suggested 0.45. The live weight is 0.08. Same reason as Holy.
-- Discipline, Healing, suggested 0.85. The live weight is 1. Suibee says Discipline should mirror Holy, and that Power Word: Shield barely scales with healing.
-
-The wand and haste rows are about level 60. The current sheet is the score at every level, including 60. Read those two against the level-60 scoring sheet below before copying a 60 number onto the leveling row. An accepted leveling change goes into `weights.json`, then `python scripts/sync_shipped_weights.py`, `node scripts/generate-stat-weights-lua.mjs`, and a priest rescore. Next.
+Henrik, 26 Dec 2026. Suibee's open Priest suggestions were applied. Levels 1–59: Holy haste 0.1, Discipline stamina 0.45, Discipline healing 0.85, Shadow ranged weapon damage 0.2, Discipline ranged weapon damage 0.1. Level 60: Holy ranged weapon damage 0.1. Holy 1–59 ranged stays 7. Discipline and Shadow 60 stay on the previous 60 row. The sheet rows are marked Implemented.
 
 ## Level 60 scoring sheet
 
-Henrik, 23 Dec 2026. At level 60 the hunt should use stat weights for raiding, not the leveling weights. Today `weights.json` is the score at every level, including 60, and the Google Sheet says the same. A second sheet, used only at 60, would hold the raid weights. Levels 1-59 stay on the current sheet.
-
-This needs a decision on where the 60 row lives, how the addon and the scorer pick it at 60, a tab or a sheet the community can read, and a rescore of every class at 60. The level-60 guide marks stay on the scored list. Only Guide Gear still shows the page. SuiBee's priest wand and haste suggestions, and the older note that a green with no stamina should not lead a raiding healer, belong on this sheet if the 60 weights are the ones that change. Later, after the priest sheet review.
+Henrik, 23 Dec 2026. At level 60 the hunt should use stat weights for raiding, not the leveling weights. Applied 26 Dec 2026 in v1.5.9. Levels 1-59 stay on `weights.json` and the class tabs. Level 60 reads `weights_60.json` and the `{Class} 60` tabs. A 60 suggestion is written on the 60 tab. An accepted 60 change goes into `weights_60.json`, then a rescore of that class. The level-60 guide marks stay on the scored list. Only Guide Gear still shows the page. The older note that a green with no stamina should not lead a raiding healer still belongs on the 60 tabs.
 
 ## Token tier pieces missing from four spec lists
 
-Henrik, 24 Dec 2026. Forever has two items with the same name: the token tier piece and the crafted Bind-on-Equip copy. The hunt list keeps one name. The token hunt parchment now names the crafted copy. Four lists still show the crafted piece and leave the token off:
+Henrik, 24 Dec 2026. Forever has two items with the same name: the token tier piece and the crafted Bind-on-Equip copy. The hunt list keeps one name. The token hunt parchment names the crafted copy. Applied 26 Dec 2026. A rescore alone left the crafted copy on four lists, because the source-alternate cap skipped the token boss drop and then kept the weaker craft. The hunt now keeps the higher score of a shared name. The later spec lock put each class on its own set version. Restoration druid hands are Grovekeeper Handguards 280965. Restoration shaman hands are Spiritcaller Gauntlets 280949. Enhancement shaman shoulders and feet are Spiritcaller Spaulders 280956 and Spiritcaller Treads 280953. The crafted copies stay off those hunts.
 
-- Restoration druid, Grovekeeper Mitts. The token is 280997. The crafted copy is 273889. Bear and feral already list the token.
-- Restoration shaman, Spiritcaller Gloves. The token is 280958. The crafted copy is 276539. Elemental, enhancement, and enhancement tank already list the token.
-- Enhancement shaman, Spiritcaller Epaulets. The token is 280944. The crafted copy is 273938. Elemental, restoration, and enhancement tank already list the token.
-- Enhancement shaman, Spiritcaller Greaves. The token is 280945. The crafted copy is 273939. Elemental, restoration, and enhancement tank already list the token.
+## Spec versions of tier and dungeon sets
 
-Both copies are eligible. At level 60 the token scores higher than the crafted copy, so a rescore of druid and shaman should put the token on those lists and drop the crafted copy, the same as the other specs. Check the emitted catalogs after that pass. The other classes already list the token on every spec that ranks the piece. Later.
+Henrik, 26 Dec 2026. Restoration druid was ranking Grovekeeper Mitts, the feral Ferocity hands, beside the restoration Handguards. Classes that turn in more than one version of a set now keep only that spec's version. Druid: Raiment restoration, Eclipse balance, Ferocity feral, Rage bear. Shaman: The Spiritcaller restoration, Storm elemental, Rage enhancement and enhancement tank. Paladin: Justice Armor holy, Battlegear retribution and shockadin, Battleplate protection. Warrior: Battlegear of Glory arms and fury, Battleplate of Glory protection. Priest: Vestments of Conviction holy and discipline, Raiments of Conviction shadow. The dungeon-set copies chosen at the turn-in follow the same split. Hunter, rogue, mage, and warlock have one version each.
 
 ## When a rank changes
 

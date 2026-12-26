@@ -26,6 +26,64 @@ class LevelingWeights(unittest.TestCase):
         score.weights_at_level(BASE, 30)
         self.assertEqual(BASE, before)
 
+    def test_level_60_reads_the_sixty_table(self):
+        self.assertIs(score.spec_row("MAGE", "arcane", 59), score.W["MAGE"]["arcane"])
+        self.assertIs(score.spec_row("MAGE", "arcane", 60), score.W60["MAGE"]["arcane"])
+
+
+class SameNameTwin(unittest.TestCase):
+    def test_higher_token_replaces_the_crafted_copy(self):
+        craft = (8.62, {"id": 273889, "name": "Grovekeeper Mitts"})
+        token = (10.07, {"id": 280997, "name": "Grovekeeper Mitts"})
+        other = (9.0, {"id": 1, "name": "Other Gloves"})
+        kept = score.prefer_higher_same_name([craft], [token, other, craft])
+        self.assertEqual([r[1]["id"] for r in kept], [280997])
+
+    def test_the_higher_piece_already_kept_stays(self):
+        craft = (8.62, {"id": 273889, "name": "Grovekeeper Mitts"})
+        token = (10.07, {"id": 280997, "name": "Grovekeeper Mitts"})
+        kept = score.prefer_higher_same_name([token], [token, craft])
+        self.assertEqual([r[1]["id"] for r in kept], [280997])
+
+    def test_a_higher_replacement_moves_up_the_list(self):
+        shield = (7.11, {"id": 12021, "name": "Shieldplate Sabatons", "quality": 3})
+        world = (7.1, {"id": 10192, "name": "Crusader's Boots", "quality": 2})
+        craft = (7.75, {"id": 250507, "name": "Crusader's Boots", "quality": 3})
+        kept = score.prefer_higher_same_name([shield, world], [craft, shield, world])
+        self.assertEqual([r[1]["id"] for r in kept], [250507, 12021])
+
+
+class TierSpecLock(unittest.TestCase):
+    def test_restoration_druid_keeps_handguards(self):
+        handguards = {"id": 280965, "itemset": 2112}
+        mitts = {"id": 280997, "itemset": 2115}
+        self.assertTrue(score.tier_spec_ok(handguards, "DRUID", "restoration"))
+        self.assertFalse(score.tier_spec_ok(mitts, "DRUID", "restoration"))
+        self.assertTrue(score.tier_spec_ok(mitts, "DRUID", "feral"))
+
+    def test_crafted_copy_follows_the_token_set(self):
+        craft = {"id": 273893, "itemset": 2112}
+        self.assertTrue(score.tier_spec_ok(craft, "DRUID", "restoration"))
+        self.assertFalse(score.tier_spec_ok(craft, "DRUID", "feral"))
+
+    def test_shaman_versions_stay_on_their_specs(self):
+        healer = {"id": 280949, "itemset": 2109}
+        storm = {"id": 280958, "itemset": 2111}
+        rage = {"id": 280956, "itemset": 2110}
+        self.assertTrue(score.tier_spec_ok(healer, "SHAMAN", "restoration"))
+        self.assertFalse(score.tier_spec_ok(storm, "SHAMAN", "restoration"))
+        self.assertTrue(score.tier_spec_ok(storm, "SHAMAN", "elemental"))
+        self.assertTrue(score.tier_spec_ok(rage, "SHAMAN", "enhancement"))
+        self.assertTrue(score.tier_spec_ok(rage, "SHAMAN", "enhancement_tank"))
+        self.assertFalse(score.tier_spec_ok(rage, "SHAMAN", "elemental"))
+
+    def test_dungeon_set_versions_are_locked_by_id(self):
+        healer = {"id": 226784, "itemset": 1667}
+        caster = {"id": 226777, "itemset": 1667}
+        self.assertTrue(score.tier_spec_ok(healer, "DRUID", "restoration"))
+        self.assertFalse(score.tier_spec_ok(caster, "DRUID", "restoration"))
+        self.assertTrue(score.tier_spec_ok(caster, "DRUID", "balance"))
+
 
 class SetNameLock(unittest.TestCase):
     def test_redemption_staff_is_not_the_paladin_set(self):

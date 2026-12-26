@@ -52,7 +52,7 @@ The minimap button sits on the rim of the minimap.
 
 **General settings → Window size** runs from 100% to 150%, one percent at a time. 100% is the normal log. 150% is half again as tall and wide. The window changes when you let go of the slider. The hunt list, the parchment, the weapon and armor menus, and the spec menu follow that size. The **100%** and **150%** labels are black, the same as the rest of that page. The knight's bubble grows with the window, and the tail stays on the portrait. The tracker, the guide arrow, the toast, the map pins, and item tooltips stay the normal size.
 
-The spec menu ends with **+ custom stat weights**. Name it (20 characters), pick the premade spec it starts from, and type over any weight. Hovering a **premade** spec shows the raw grid (same as the Google Sheet). In the **custom** editor, an empty box shows the leveled baseline that spec uses when rescoring hunts through 60. A number you type replaces it, including 0, and is not multiplied again. **Save and score items!** reorders that spec's hunts. The portrait spins on the GearQuest window, not over the whole screen, and stays until the list is on screen and can scroll. The weights are saved on the account. The selected spec stays on the character. Right-click a custom spec to edit it. Delete removes it. The list only reorders pieces that spec already hunts. Weapon style and pins stay the base spec's. Embrace of the Viper and Rotmender's Raiment still count when the base spec uses them. A proc such as Thunderfury stays on the printed stats.
+The spec menu ends with **+ custom stat weights**. Name it (20 characters), pick the premade spec it starts from, and type over any weight. Hovering a **premade** spec shows the raw grid for the level on screen (the class tab from 1 through 59, and the class 60 tab at 60). In the **custom** editor, an empty box shows that spec's weight for the level on screen. A number you type replaces it, including 0, and is not multiplied again. **Save and score items!** reorders that spec's hunts. The portrait spins on the GearQuest window, not over the whole screen, and stays until the list is on screen and can scroll. The weights are saved on the account. The selected spec stays on the character. Right-click a custom spec to edit it. Delete removes it. The list only reorders pieces that spec already hunts. Weapon style and pins stay the base spec's. Embrace of the Viper and Rotmender's Raiment still count when the base spec uses them. A proc such as Thunderfury stays on the printed stats.
 
 A Spell power number you type scores the Spell Power stat. The Equip line **Increases damage and healing done by magical spells and effects by up to N** stays on Healing. Leave Spell power empty and that line's damage half still counts as spell power, the same as the premade list. **Healing as spell power** is the box for a heal-only line.
 
@@ -64,7 +64,7 @@ A vendor line names the standing this character has. **Ratchet Wristwraps** says
 
 If Auctionator is enabled, a hunt hover adds Auctionator's price lines under the item tooltip. The GearQuest score stays underneath. Nothing is added when Auctionator is off.
 
-Eight starter drops that used to be white are green, and all nine classes were scored again. **Wispy Cloak** requires level 5. **Wendigo Fur Cloak** is +1 Strength. **Ratty Old Belt** drops from Narg the Taskmaster. **The GearQuest Community** lists Eao, MainWon, Stikmyre, Click, Vaniron, Thrayne, Alteredigor, Deadlybrew, TheWawan, Bart2137, moosetraxftw, kaeldrin, CookiesShorts, Goadah, and Shengjie.
+Eight starter drops that used to be white are green, and all nine classes were scored again. **Wispy Cloak** requires level 5. **Wendigo Fur Cloak** is +1 Strength. **Ratty Old Belt** drops from Narg the Taskmaster. **The GearQuest Community** lists Eao, MainWon, Stikmyre, Click, Vaniron, Thrayne, Alteredigor, Deadlybrew, TheWawan, Bart2137, moosetraxftw, kaeldrin, CookiesShorts, Goadah, Shengjie, Dreamer, and Suibee.
 
 ## GearQuest score
 
@@ -184,7 +184,7 @@ When a hunt or an item is added, or its name, description, or story changes, tha
 - Project brief: [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md)
 - Data rules: [docs/DATA_RULES.md](docs/DATA_RULES.md)
 - Addon data layout, staging, and memory: [docs/ADDON-DATA-LAYOUT.md](docs/ADDON-DATA-LAYOUT.md)
-- Changelog: [CHANGELOG.md](CHANGELOG.md) (current release **v1.5.8** — tooltip lines stay after a hover on a plain name with " of ", and a token tier hunt names the crafted copy)
+- Changelog: [CHANGELOG.md](CHANGELOG.md) (current release **v1.5.9** — level 60 scores from its own stat weights, priest 60 lists follow Suibee's suggestions, and each spec keeps its own tier version)
 - BiS scorer (authors only, not in CurseForge zip): [pipeline/README.md](pipeline/README.md) — adding Forever items: [pipeline/docs/FOREVER-SCORING.md](pipeline/docs/FOREVER-SCORING.md)
 - CurseForge: [RELEASE.md](RELEASE.md)
 

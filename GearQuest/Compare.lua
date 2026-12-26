@@ -312,7 +312,7 @@ function GQ.Compare:GetStatWeight(statName)
     if key then
         local weights = customWeights
         if not weights then
-            local scoring = GQ.ScoringWeights and GQ.ScoringWeights[classFile]
+            local scoring = GQ.ScoringClassTable and GQ:ScoringClassTable(classFile, playerLevel)
             local specRow = scoring and specId and scoring[specId]
             weights = specRow and specRow.weights
         end
@@ -896,7 +896,7 @@ local function WeaponDpsWeight(slotName)
         local _, dw, dr = GQ.Custom:Weights(classFile, custom, level)
         dps, dpsRanged = dw or 0, dr or 0
     else
-        local classTable = GQ.ScoringWeights and classFile and GQ.ScoringWeights[classFile]
+        local classTable = GQ.ScoringClassTable and classFile and GQ:ScoringClassTable(classFile, level)
         local specRow = classTable and specId and classTable[specId]
         if specRow then
             dps = specRow.dpsWeight or 0
@@ -1206,12 +1206,12 @@ function GQ.Compare:GetEffectiveScoringRows(classFile, specId, playerLevel)
     local custom = GQ.Custom and classFile and specId and GQ.Custom.Get and GQ.Custom:Get(classFile, specId)
     if custom then
         local weights, dpsWeight, dpsRanged, speedWeight =
-            GQ.Custom:SheetWeights(classFile, custom)
+            GQ.Custom:SheetWeights(classFile, custom, playerLevel)
         local rows = ScoringRowsFromWeights(weights, dpsWeight, dpsRanged, speedWeight)
         return rows, custom.name, false, true
     end
 
-    local classTable = GQ.ScoringWeights and GQ.ScoringWeights[classFile]
+    local classTable = GQ.ScoringClassTable and GQ:ScoringClassTable(classFile, playerLevel)
     local specRow = classTable and specId and classTable[specId]
     if not specRow or not specRow.weights then
         return nil
@@ -1250,12 +1250,12 @@ function GQ.Compare:ShowScoringWeightTooltip(owner)
     GameTooltip:SetText(title or L["Specialization"], 1, 0.82, 0)
 
     if not rows then
-        GameTooltip:AddLine(L["Click to change specialization."], 1, 1, 1, true)
+        GQ.AddTooltipLine(GameTooltip, L["Click to change specialization."], 1, 1, 1)
         GameTooltip:Show()
         return
     end
 
-    GameTooltip:AddLine(L["How GearQuest ranks gear for this spec."], 1, 1, 1, true)
+    GQ.AddTooltipLine(GameTooltip, L["How GearQuest ranks gear for this spec."], 1, 1, 1)
     GameTooltip:AddLine(" ")
 
     for i = 1, #rows do

@@ -41,7 +41,7 @@ Verified before archiving: re-running the scorer on mage reproduced the shipped
 | Folder | What it is |
 |---|---|
 | `scripts/` | The pipeline. 41 Python files. |
-| `data/` | Inputs the scripts read — item tables, sources, stat weights, lore. |
+| `data/` | Inputs the scripts read — item tables, sources, stat weights (`weights.json` for 1–59, `weights_60.json` for 60), lore. |
 | `data/dbc/` | Raw client DBC extracts (TBC 2.4.3 and 2.5.4) as CSV. |
 | `guides/` | Level-60 BiS guide overrides per class, plus the raw text they were parsed from. |
 | `exports/` | Per-class guide/weight copies as handed to Cursor. |

@@ -1047,7 +1047,7 @@ end
 
 local function AddLines(tooltip, picks, header)
     header = header or (MOB_KINDS[picks[1].kind] and "Your top items from this mob:" or "Your top items from this npc:")
-    tooltip:AddLine(L[header] or header, 1, 0.82, 0, true)
+    GQ.AddTooltipLine(tooltip, L[header] or header, 1, 0.82, 0)
     local shown = 0
     for i = 1, #picks do
         local entry = picks[i].entry
@@ -1077,7 +1077,7 @@ local function AddLines(tooltip, picks, header)
                     line = line .. string.format(" |cff888888(%s%%)|r", pct)
                 end
             end
-            tooltip:AddLine(line, 1, 1, 1, true)
+            GQ.AddTooltipLine(tooltip, line, 1, 1, 1)
         end
     end
 end
@@ -1577,7 +1577,7 @@ function GQ.Data:AddUnitGearHint(tooltip, data)
         return
     end
     tooltip.gqUnitShiftHint = true
-    tooltip:AddLine(L["Hold Shift to see BiS items from this NPC"], 0.6, 0.6, 0.6, true)
+    GQ.AddTooltipLine(tooltip, L["Hold Shift to see BiS items from this NPC"], 0.6, 0.6, 0.6)
 end
 
 function GQ.Data:AddUnitGearLines(tooltip, unit, hintedName, dataGuid, data)
@@ -1654,7 +1654,7 @@ function GQ.Data:AddUnitGearLines(tooltip, unit, hintedName, dataGuid, data)
         tooltip.gqUnitGearPending = nil
         if may then
             tooltip.gqUnitShiftHint = true
-            tooltip:AddLine(L["Hold Shift to see BiS items from this NPC"], 0.6, 0.6, 0.6, true)
+            GQ.AddTooltipLine(tooltip, L["Hold Shift to see BiS items from this NPC"], 0.6, 0.6, 0.6)
         else
             tooltip.gqUnitShiftHint = nil
         end
@@ -1730,12 +1730,12 @@ function GQ.Data:AddUnitGearLines(tooltip, unit, hintedName, dataGuid, data)
     if not picks and not drops then
         if minDropEmpty then
             tooltip.gqUnitGear = guid
-            tooltip:AddLine(
+            GQ.AddTooltipLine(
+                tooltip,
                 L["Your minimum drop chance hid every upgrade line. Lower it on the Tooltips page, under Minimum drop chance on unit gear."],
                 0.6,
                 0.6,
-                0.6,
-                true
+                0.6
             )
         end
         return

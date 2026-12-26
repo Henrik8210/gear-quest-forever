@@ -1,0 +1,1037 @@
+{
+  "_note": "Forever tier and dungeon-set pieces that exist in more than one spec version. A hunt list keeps only the version for that spec. Crafted copies share the Hyjal itemset. Dungeon-set versions share one itemset and one set name, so those locks are per item id. Shockadin uses Justice Battlegear, the retribution set. Enhancement tank uses The Spiritcaller's Rage and the strength version of The Five Thunders.",
+  "itemsets": {
+    "2112": {
+      "class": "DRUID",
+      "specs": [
+        "restoration"
+      ],
+      "set": "Grovekeeper Raiment"
+    },
+    "2113": {
+      "class": "DRUID",
+      "specs": [
+        "bear"
+      ],
+      "set": "Grovekeeper Rage"
+    },
+    "2114": {
+      "class": "DRUID",
+      "specs": [
+        "balance"
+      ],
+      "set": "Grovekeeper Eclipse"
+    },
+    "2115": {
+      "class": "DRUID",
+      "specs": [
+        "feral"
+      ],
+      "set": "Grovekeeper Ferocity"
+    },
+    "2109": {
+      "class": "SHAMAN",
+      "specs": [
+        "restoration"
+      ],
+      "set": "The Spiritcaller"
+    },
+    "2110": {
+      "class": "SHAMAN",
+      "specs": [
+        "enhancement",
+        "enhancement_tank"
+      ],
+      "set": "The Spiritcaller's Rage"
+    },
+    "2111": {
+      "class": "SHAMAN",
+      "specs": [
+        "elemental"
+      ],
+      "set": "The Spiritcaller's Storm"
+    },
+    "2107": {
+      "class": "PALADIN",
+      "specs": [
+        "holy"
+      ],
+      "set": "Justice Armor"
+    },
+    "2106": {
+      "class": "PALADIN",
+      "specs": [
+        "retribution",
+        "shockadin"
+      ],
+      "set": "Justice Battlegear"
+    },
+    "2108": {
+      "class": "PALADIN",
+      "specs": [
+        "protection"
+      ],
+      "set": "Justice Battleplate"
+    },
+    "2102": {
+      "class": "WARRIOR",
+      "specs": [
+        "arms",
+        "fury"
+      ],
+      "set": "Battlegear of Glory"
+    },
+    "2103": {
+      "class": "WARRIOR",
+      "specs": [
+        "protection"
+      ],
+      "set": "Battleplate of Glory"
+    },
+    "2104": {
+      "class": "PRIEST",
+      "specs": [
+        "holy",
+        "discipline"
+      ],
+      "set": "Vestments of Conviction"
+    },
+    "2105": {
+      "class": "PRIEST",
+      "specs": [
+        "shadow"
+      ],
+      "set": "Raiments of Conviction"
+    }
+  },
+  "items": {
+    "226772": {
+      "class": "DRUID",
+      "specs": [
+        "balance"
+      ],
+      "name": "Feralheart Sash",
+      "role": "caster"
+    },
+    "226773": {
+      "class": "DRUID",
+      "specs": [
+        "balance"
+      ],
+      "name": "Feralheart Cowl",
+      "role": "caster"
+    },
+    "226774": {
+      "class": "DRUID",
+      "specs": [
+        "balance"
+      ],
+      "name": "Feralheart Galoshes",
+      "role": "caster"
+    },
+    "226775": {
+      "class": "DRUID",
+      "specs": [
+        "balance"
+      ],
+      "name": "Feralheart Wraps",
+      "role": "caster"
+    },
+    "226776": {
+      "class": "DRUID",
+      "specs": [
+        "balance"
+      ],
+      "name": "Feralheart Vest",
+      "role": "caster"
+    },
+    "226777": {
+      "class": "DRUID",
+      "specs": [
+        "balance"
+      ],
+      "name": "Feralheart Hands",
+      "role": "caster"
+    },
+    "226778": {
+      "class": "DRUID",
+      "specs": [
+        "balance"
+      ],
+      "name": "Feralheart Spaulders",
+      "role": "caster"
+    },
+    "226779": {
+      "class": "DRUID",
+      "specs": [
+        "balance"
+      ],
+      "name": "Feralheart Kilt",
+      "role": "caster"
+    },
+    "226780": {
+      "class": "DRUID",
+      "specs": [
+        "restoration"
+      ],
+      "name": "Feralheart Cord",
+      "role": "healer"
+    },
+    "226781": {
+      "class": "DRUID",
+      "specs": [
+        "restoration"
+      ],
+      "name": "Feralheart Sandals",
+      "role": "healer"
+    },
+    "226782": {
+      "class": "DRUID",
+      "specs": [
+        "restoration"
+      ],
+      "name": "Feralheart Bindings",
+      "role": "healer"
+    },
+    "226783": {
+      "class": "DRUID",
+      "specs": [
+        "restoration"
+      ],
+      "name": "Feralheart Embrace",
+      "role": "healer"
+    },
+    "226784": {
+      "class": "DRUID",
+      "specs": [
+        "restoration"
+      ],
+      "name": "Feralheart Gauntlets",
+      "role": "healer"
+    },
+    "226785": {
+      "class": "DRUID",
+      "specs": [
+        "restoration"
+      ],
+      "name": "Feralheart Mantle",
+      "role": "healer"
+    },
+    "226786": {
+      "class": "DRUID",
+      "specs": [
+        "restoration"
+      ],
+      "name": "Feralheart Headdress",
+      "role": "healer"
+    },
+    "226787": {
+      "class": "DRUID",
+      "specs": [
+        "restoration"
+      ],
+      "name": "Feralheart Pants",
+      "role": "healer"
+    },
+    "226788": {
+      "class": "DRUID",
+      "specs": [
+        "feral"
+      ],
+      "name": "Feralheart Bands",
+      "role": "melee"
+    },
+    "226789": {
+      "class": "DRUID",
+      "specs": [
+        "feral"
+      ],
+      "name": "Feralheart Girdle",
+      "role": "melee"
+    },
+    "226790": {
+      "class": "DRUID",
+      "specs": [
+        "feral"
+      ],
+      "name": "Feralheart Epaulets",
+      "role": "melee"
+    },
+    "226791": {
+      "class": "DRUID",
+      "specs": [
+        "feral"
+      ],
+      "name": "Feralheart Trousers",
+      "role": "melee"
+    },
+    "226792": {
+      "class": "DRUID",
+      "specs": [
+        "feral"
+      ],
+      "name": "Feralheart Cap",
+      "role": "melee"
+    },
+    "226793": {
+      "class": "DRUID",
+      "specs": [
+        "feral"
+      ],
+      "name": "Feralheart Fists",
+      "role": "melee"
+    },
+    "226794": {
+      "class": "DRUID",
+      "specs": [
+        "feral"
+      ],
+      "name": "Feralheart Walkers",
+      "role": "melee"
+    },
+    "226795": {
+      "class": "DRUID",
+      "specs": [
+        "feral"
+      ],
+      "name": "Feralheart Tunic",
+      "role": "melee"
+    },
+    "226796": {
+      "class": "DRUID",
+      "specs": [
+        "bear"
+      ],
+      "name": "Feralheart Wristguards",
+      "role": "tank"
+    },
+    "226797": {
+      "class": "DRUID",
+      "specs": [
+        "bear"
+      ],
+      "name": "Feralheart Waistguard",
+      "role": "tank"
+    },
+    "226798": {
+      "class": "DRUID",
+      "specs": [
+        "bear"
+      ],
+      "name": "Feralheart Pauldrons",
+      "role": "tank"
+    },
+    "226799": {
+      "class": "DRUID",
+      "specs": [
+        "bear"
+      ],
+      "name": "Feralheart Legguards",
+      "role": "tank"
+    },
+    "226801": {
+      "class": "DRUID",
+      "specs": [
+        "bear"
+      ],
+      "name": "Feralheart Faceguard",
+      "role": "tank"
+    },
+    "226802": {
+      "class": "DRUID",
+      "specs": [
+        "bear"
+      ],
+      "name": "Feralheart Grips",
+      "role": "tank"
+    },
+    "226803": {
+      "class": "DRUID",
+      "specs": [
+        "bear"
+      ],
+      "name": "Feralheart Treads",
+      "role": "tank"
+    },
+    "226804": {
+      "class": "DRUID",
+      "specs": [
+        "bear"
+      ],
+      "name": "Feralheart Armor",
+      "role": "tank"
+    },
+    "227001": {
+      "class": "SHAMAN",
+      "specs": [
+        "elemental"
+      ],
+      "name": "Bindings of The Five Thunders",
+      "role": "caster"
+    },
+    "227002": {
+      "class": "SHAMAN",
+      "specs": [
+        "elemental"
+      ],
+      "name": "Coif of The Five Thunders",
+      "role": "caster"
+    },
+    "227003": {
+      "class": "SHAMAN",
+      "specs": [
+        "elemental"
+      ],
+      "name": "Pauldrons of The Five Thunders",
+      "role": "caster"
+    },
+    "227004": {
+      "class": "SHAMAN",
+      "specs": [
+        "elemental"
+      ],
+      "name": "Vest of The Five Thunders",
+      "role": "caster"
+    },
+    "227005": {
+      "class": "SHAMAN",
+      "specs": [
+        "elemental"
+      ],
+      "name": "Kilt of The Five Thunders",
+      "role": "caster"
+    },
+    "227006": {
+      "class": "SHAMAN",
+      "specs": [
+        "elemental"
+      ],
+      "name": "Gauntlets of The Five Thunders",
+      "role": "caster"
+    },
+    "227007": {
+      "class": "SHAMAN",
+      "specs": [
+        "elemental"
+      ],
+      "name": "Slippers of The Five Thunders",
+      "role": "caster"
+    },
+    "227008": {
+      "class": "SHAMAN",
+      "specs": [
+        "elemental"
+      ],
+      "name": "Cord of The Five Thunders",
+      "role": "caster"
+    },
+    "227009": {
+      "class": "SHAMAN",
+      "specs": [
+        "restoration"
+      ],
+      "name": "Bracers of The Five Thunders",
+      "role": "healer"
+    },
+    "227010": {
+      "class": "SHAMAN",
+      "specs": [
+        "restoration"
+      ],
+      "name": "Sash of The Five Thunders",
+      "role": "healer"
+    },
+    "227011": {
+      "class": "SHAMAN",
+      "specs": [
+        "restoration"
+      ],
+      "name": "Mantle of The Five Thunders",
+      "role": "healer"
+    },
+    "227012": {
+      "class": "SHAMAN",
+      "specs": [
+        "restoration"
+      ],
+      "name": "Leggings of The Five Thunders",
+      "role": "healer"
+    },
+    "227013": {
+      "class": "SHAMAN",
+      "specs": [
+        "restoration"
+      ],
+      "name": "Crown of The Five Thunders",
+      "role": "healer"
+    },
+    "227014": {
+      "class": "SHAMAN",
+      "specs": [
+        "restoration"
+      ],
+      "name": "Grasp of The Five Thunders",
+      "role": "healer"
+    },
+    "227015": {
+      "class": "SHAMAN",
+      "specs": [
+        "restoration"
+      ],
+      "name": "Greaves of The Five Thunders",
+      "role": "healer"
+    },
+    "227016": {
+      "class": "SHAMAN",
+      "specs": [
+        "restoration"
+      ],
+      "name": "Tunic of The Five Thunders",
+      "role": "healer"
+    },
+    "227017": {
+      "class": "SHAMAN",
+      "specs": [
+        "enhancement",
+        "enhancement_tank"
+      ],
+      "name": "Bands of The Five Thunders",
+      "role": "melee_caster"
+    },
+    "227018": {
+      "class": "SHAMAN",
+      "specs": [
+        "enhancement",
+        "enhancement_tank"
+      ],
+      "name": "Girdle of The Five Thunders",
+      "role": "melee_caster"
+    },
+    "227019": {
+      "class": "SHAMAN",
+      "specs": [
+        "enhancement",
+        "enhancement_tank"
+      ],
+      "name": "Spaulders of The Five Thunders",
+      "role": "melee_caster"
+    },
+    "227020": {
+      "class": "SHAMAN",
+      "specs": [
+        "enhancement",
+        "enhancement_tank"
+      ],
+      "name": "Legplates of The Five Thunders",
+      "role": "melee_caster"
+    },
+    "227021": {
+      "class": "SHAMAN",
+      "specs": [
+        "enhancement",
+        "enhancement_tank"
+      ],
+      "name": "Face of The Five Thunders",
+      "role": "melee_caster"
+    },
+    "227022": {
+      "class": "SHAMAN",
+      "specs": [
+        "enhancement",
+        "enhancement_tank"
+      ],
+      "name": "Fists of The Five Thunders",
+      "role": "melee_caster"
+    },
+    "227023": {
+      "class": "SHAMAN",
+      "specs": [
+        "enhancement",
+        "enhancement_tank"
+      ],
+      "name": "Treads of The Five Thunders",
+      "role": "melee_caster"
+    },
+    "227024": {
+      "class": "SHAMAN",
+      "specs": [
+        "enhancement",
+        "enhancement_tank"
+      ],
+      "name": "Chain of The Five Thunders",
+      "role": "melee_caster"
+    },
+    "226969": {
+      "class": "PALADIN",
+      "specs": [
+        "retribution",
+        "shockadin"
+      ],
+      "name": "Soulforge Spaulders",
+      "role": "caster"
+    },
+    "226970": {
+      "class": "PALADIN",
+      "specs": [
+        "retribution",
+        "shockadin"
+      ],
+      "name": "Soulforge Bracers",
+      "role": "caster"
+    },
+    "226971": {
+      "class": "PALADIN",
+      "specs": [
+        "retribution",
+        "shockadin"
+      ],
+      "name": "Soulforge Belt",
+      "role": "caster"
+    },
+    "226972": {
+      "class": "PALADIN",
+      "specs": [
+        "retribution",
+        "shockadin"
+      ],
+      "name": "Soulforge Legplates",
+      "role": "caster"
+    },
+    "226973": {
+      "class": "PALADIN",
+      "specs": [
+        "retribution",
+        "shockadin"
+      ],
+      "name": "Soulforge Breastplate",
+      "role": "caster"
+    },
+    "226974": {
+      "class": "PALADIN",
+      "specs": [
+        "retribution",
+        "shockadin"
+      ],
+      "name": "Soulforge Warboots",
+      "role": "caster"
+    },
+    "226975": {
+      "class": "PALADIN",
+      "specs": [
+        "retribution",
+        "shockadin"
+      ],
+      "name": "Soulforge Gauntlets",
+      "role": "caster"
+    },
+    "226976": {
+      "class": "PALADIN",
+      "specs": [
+        "retribution",
+        "shockadin"
+      ],
+      "name": "Soulforge Greathelm",
+      "role": "caster"
+    },
+    "226977": {
+      "class": "PALADIN",
+      "specs": [
+        "holy"
+      ],
+      "name": "Soulforge Bindings",
+      "role": "healer"
+    },
+    "226978": {
+      "class": "PALADIN",
+      "specs": [
+        "holy"
+      ],
+      "name": "Soulforge Cord",
+      "role": "healer"
+    },
+    "226979": {
+      "class": "PALADIN",
+      "specs": [
+        "holy"
+      ],
+      "name": "Soulforge Epaulets",
+      "role": "healer"
+    },
+    "226980": {
+      "class": "PALADIN",
+      "specs": [
+        "holy"
+      ],
+      "name": "Soulforge Leggings",
+      "role": "healer"
+    },
+    "226981": {
+      "class": "PALADIN",
+      "specs": [
+        "holy"
+      ],
+      "name": "Soulforge Crown",
+      "role": "healer"
+    },
+    "226982": {
+      "class": "PALADIN",
+      "specs": [
+        "holy"
+      ],
+      "name": "Soulforge Fists",
+      "role": "healer"
+    },
+    "226983": {
+      "class": "PALADIN",
+      "specs": [
+        "holy"
+      ],
+      "name": "Soulforge Treads",
+      "role": "healer"
+    },
+    "226984": {
+      "class": "PALADIN",
+      "specs": [
+        "holy"
+      ],
+      "name": "Soulforge Embrace",
+      "role": "healer"
+    },
+    "226985": {
+      "class": "PALADIN",
+      "specs": [
+        "protection"
+      ],
+      "name": "Soulforge Wristguards",
+      "role": "tank"
+    },
+    "226986": {
+      "class": "PALADIN",
+      "specs": [
+        "protection"
+      ],
+      "name": "Soulforge Waistguard",
+      "role": "tank"
+    },
+    "226987": {
+      "class": "PALADIN",
+      "specs": [
+        "protection"
+      ],
+      "name": "Soulforge Pauldrons",
+      "role": "tank"
+    },
+    "226988": {
+      "class": "PALADIN",
+      "specs": [
+        "protection"
+      ],
+      "name": "Soulforge Legguards",
+      "role": "tank"
+    },
+    "226989": {
+      "class": "PALADIN",
+      "specs": [
+        "protection"
+      ],
+      "name": "Soulforge Faceguard",
+      "role": "tank"
+    },
+    "226990": {
+      "class": "PALADIN",
+      "specs": [
+        "protection"
+      ],
+      "name": "Soulforge Handguards",
+      "role": "tank"
+    },
+    "226991": {
+      "class": "PALADIN",
+      "specs": [
+        "protection"
+      ],
+      "name": "Soulforge Sabatons",
+      "role": "tank"
+    },
+    "226992": {
+      "class": "PALADIN",
+      "specs": [
+        "protection"
+      ],
+      "name": "Soulforge Chestguards",
+      "role": "tank"
+    },
+    "226857": {
+      "class": "WARRIOR",
+      "specs": [
+        "arms",
+        "fury"
+      ],
+      "name": "Battleboots of Heroism",
+      "role": "melee"
+    },
+    "226858": {
+      "class": "WARRIOR",
+      "specs": [
+        "arms",
+        "fury"
+      ],
+      "name": "Spaulders of Heroism",
+      "role": "melee"
+    },
+    "226859": {
+      "class": "WARRIOR",
+      "specs": [
+        "arms",
+        "fury"
+      ],
+      "name": "Legplates of Heroism",
+      "role": "melee"
+    },
+    "226860": {
+      "class": "WARRIOR",
+      "specs": [
+        "arms",
+        "fury"
+      ],
+      "name": "Crown of Heroism",
+      "role": "melee"
+    },
+    "226861": {
+      "class": "WARRIOR",
+      "specs": [
+        "arms",
+        "fury"
+      ],
+      "name": "Gauntlets of Heroism",
+      "role": "melee"
+    },
+    "226862": {
+      "class": "WARRIOR",
+      "specs": [
+        "arms",
+        "fury"
+      ],
+      "name": "Breastplate of Heroism",
+      "role": "melee"
+    },
+    "226863": {
+      "class": "WARRIOR",
+      "specs": [
+        "arms",
+        "fury"
+      ],
+      "name": "Bracers of Heroism",
+      "role": "melee"
+    },
+    "226864": {
+      "class": "WARRIOR",
+      "specs": [
+        "arms",
+        "fury"
+      ],
+      "name": "Belt of Heroism",
+      "role": "melee"
+    },
+    "226865": {
+      "class": "WARRIOR",
+      "specs": [
+        "protection"
+      ],
+      "name": "Wristguards of Heroism",
+      "role": "tank"
+    },
+    "226866": {
+      "class": "WARRIOR",
+      "specs": [
+        "protection"
+      ],
+      "name": "Waistguard of Heroism",
+      "role": "tank"
+    },
+    "226867": {
+      "class": "WARRIOR",
+      "specs": [
+        "protection"
+      ],
+      "name": "Pauldrons of Heroism",
+      "role": "tank"
+    },
+    "226868": {
+      "class": "WARRIOR",
+      "specs": [
+        "protection"
+      ],
+      "name": "Legguards of Heroism",
+      "role": "tank"
+    },
+    "226869": {
+      "class": "WARRIOR",
+      "specs": [
+        "protection"
+      ],
+      "name": "Faceguard of Heroism",
+      "role": "tank"
+    },
+    "226870": {
+      "class": "WARRIOR",
+      "specs": [
+        "protection"
+      ],
+      "name": "Handguards of Heroism",
+      "role": "tank"
+    },
+    "226871": {
+      "class": "WARRIOR",
+      "specs": [
+        "protection"
+      ],
+      "name": "Sabatons of Heroism",
+      "role": "tank"
+    },
+    "226872": {
+      "class": "WARRIOR",
+      "specs": [
+        "protection"
+      ],
+      "name": "Chestguard of Heroism",
+      "role": "tank"
+    },
+    "226945": {
+      "class": "PRIEST",
+      "specs": [
+        "holy",
+        "discipline"
+      ],
+      "name": "Virtuous Robe",
+      "role": "healer"
+    },
+    "226946": {
+      "class": "PRIEST",
+      "specs": [
+        "holy",
+        "discipline"
+      ],
+      "name": "Virtuous Skirt",
+      "role": "healer"
+    },
+    "226947": {
+      "class": "PRIEST",
+      "specs": [
+        "holy",
+        "discipline"
+      ],
+      "name": "Virtuous Crown",
+      "role": "healer"
+    },
+    "226948": {
+      "class": "PRIEST",
+      "specs": [
+        "holy",
+        "discipline"
+      ],
+      "name": "Virtuous Belt",
+      "role": "healer"
+    },
+    "226949": {
+      "class": "PRIEST",
+      "specs": [
+        "holy",
+        "discipline"
+      ],
+      "name": "Virtuous Bracers",
+      "role": "healer"
+    },
+    "226950": {
+      "class": "PRIEST",
+      "specs": [
+        "holy",
+        "discipline"
+      ],
+      "name": "Virtuous Mitts",
+      "role": "healer"
+    },
+    "226951": {
+      "class": "PRIEST",
+      "specs": [
+        "holy",
+        "discipline"
+      ],
+      "name": "Virtuous Mantle",
+      "role": "healer"
+    },
+    "226952": {
+      "class": "PRIEST",
+      "specs": [
+        "holy",
+        "discipline"
+      ],
+      "name": "Virtuous Sandals",
+      "role": "healer"
+    },
+    "226953": {
+      "class": "PRIEST",
+      "specs": [
+        "shadow"
+      ],
+      "name": "Virtuous Wraps",
+      "role": "caster"
+    },
+    "226954": {
+      "class": "PRIEST",
+      "specs": [
+        "shadow"
+      ],
+      "name": "Virtuous Cord",
+      "role": "caster"
+    },
+    "226955": {
+      "class": "PRIEST",
+      "specs": [
+        "shadow"
+      ],
+      "name": "Virtuous Epaulets",
+      "role": "caster"
+    },
+    "226956": {
+      "class": "PRIEST",
+      "specs": [
+        "shadow"
+      ],
+      "name": "Virtuous Leggings",
+      "role": "caster"
+    },
+    "226957": {
+      "class": "PRIEST",
+      "specs": [
+        "shadow"
+      ],
+      "name": "Virtuous Cowl",
+      "role": "caster"
+    },
+    "226958": {
+      "class": "PRIEST",
+      "specs": [
+        "shadow"
+      ],
+      "name": "Virtuous Hands",
+      "role": "caster"
+    },
+    "226959": {
+      "class": "PRIEST",
+      "specs": [
+        "shadow"
+      ],
+      "name": "Virtuous Slippers",
+      "role": "caster"
+    },
+    "226960": {
+      "class": "PRIEST",
+      "specs": [
+        "shadow"
+      ],
+      "name": "Virtuous Gown",
+      "role": "caster"
+    }
+  }
+}

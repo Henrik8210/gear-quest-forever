@@ -1704,7 +1704,7 @@
     "feralAp": 0.0,
     "crit": 5.6,
     "hit": 0.0,
-    "haste": 4,
+    "haste": 0.1,
     "expertise": 0.0,
     "armorPen": 0.0,
     "wpnDmg": 0.0,
@@ -1779,7 +1779,7 @@
     "resFrost": 0.03,
     "resShadow": 0.03,
     "resArcane": 0.03,
-    "heal": 1.0,
+    "heal": 0.85,
     "sp": 0.3,
     "sp_from_heal": 0.3,
     "int": 0.58,
@@ -1788,7 +1788,7 @@
     "spellCrit": 0.0,
     "spellHaste": 0.0,
     "mana": 0.02,
-    "sta": 0.08,
+    "sta": 0.45,
     "spShadow": 0.0,
     "spFire": 0.0,
     "spFrost": 0.0,
@@ -1799,7 +1799,7 @@
     "spellHit": 0.0,
     "spellPen": 0.0
    },
-   "dpsWeightRanged": 7.0
+   "dpsWeightRanged": 0.1
   },
   "shadow": {
    "label": "Shadow",
@@ -1855,7 +1855,7 @@
     "spellHit": 0.0,
     "spellPen": 0.8
    },
-   "dpsWeightRanged": 7.0
+   "dpsWeightRanged": 0.2
   },
   "levelling_1_9": {
    "label": "Levels 1–9",

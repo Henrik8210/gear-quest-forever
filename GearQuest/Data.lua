@@ -201,7 +201,7 @@ function GQ.Data:AppendDatamineNotice(tooltip, entry)
     if not tooltip or not self:NeedsDatamineNotice(entry) then
         return
     end
-    tooltip:AddLine(L["Has not been datamined yet"], 1, 0.82, 0)
+    GQ.AddTooltipLine(tooltip, L["Has not been datamined yet"], 1, 0.82, 0)
 end
 
 function GQ.Data:PruneMissingForever()
@@ -1135,25 +1135,8 @@ function GQ.Data:AddForeverTooltipLines(tooltip, lines, displayName, auditName)
         tooltip:SetMinimumWidth(wrapWidth)
     end
 
-    local function addText(text, r, g, b, wrap)
-        if not wrap or not text or tooltip.SetMinimumWidth then
-            tooltip:AddLine(text, r, g, b, wrap and true or false)
-            return
-        end
-        local current = ""
-        for word in text:gmatch("%S+") do
-            if current ~= "" and (#current + 1 + #word) > 72 then
-                tooltip:AddLine(current, r, g, b, false)
-                current = word
-            elseif current == "" then
-                current = word
-            else
-                current = current .. " " .. word
-            end
-        end
-        if current ~= "" then
-            tooltip:AddLine(current, r, g, b, false)
-        end
+    local function addText(text, r, g, b)
+        GQ.AddTooltipLine(tooltip, text, r, g, b)
     end
 
     for _, line in ipairs(lines) do
@@ -1199,13 +1182,12 @@ function GQ.Data:AddForeverTooltipLines(tooltip, lines, displayName, auditName)
                     lr, lg, lb = self:ForeverLineColor(line)
                 end
 
-                local wrap = isBonus or (not isHeader and setPhase ~= "pieces" and not isTail)
                 if setPhase == "pieces" and not isHeader then
                     text = text:gsub("^(%s*)(.-)$", function(pad, name) return pad .. GQ.TN("item", name) end)
                 else
                     text = GQ.TL(text)
                 end
-                addText(text, lr, lg, lb, wrap)
+                addText(text, lr, lg, lb)
                 lastBlank = false
             end
         end
@@ -1567,13 +1549,13 @@ function GQ.Data:AppendImbueOrProc(tooltip, entry)
         local line = self:ImbueCombineLine(info)
         if line and not self:TooltipAlreadySays(tooltip, line) then
             tooltip:AddLine(" ")
-            tooltip:AddLine(line, 0, 1, 0, true)
+            GQ.AddTooltipLine(tooltip, line, 0, 1, 0)
         end
         return
     end
     if entry.proc and entry.proc ~= "" and not self:TooltipAlreadySays(tooltip, entry.proc) then
         tooltip:AddLine(" ")
-        tooltip:AddLine(GQ.TL(entry.proc), 1, 1, 1, true)
+        GQ.AddTooltipLine(tooltip, GQ.TL(entry.proc), 1, 1, 1)
     end
 end
 
@@ -1658,7 +1640,7 @@ function GQ.Data:ShowForeverItemTooltip(tooltip, entry)
     tooltip:SetText(displayName, r, g, b)
 
     if audit.status == "missing" then
-        tooltip:AddLine(L["Not found on Wowhead Forever"], 1, 0.2, 0.2)
+        GQ.AddTooltipLine(tooltip, L["Not found on Wowhead Forever"], 1, 0.2, 0.2)
     end
 
     local lines = self:ForeverTooltipLines(audit.tip)
@@ -1679,7 +1661,7 @@ function GQ.Data:ShowForeverItemTooltip(tooltip, entry)
     local suffixHint = self:GetSuffixHint(entry)
     if suffixHint then
         tooltip:AddLine(" ")
-        tooltip:AddLine(L["Target random enchant: "] .. suffixHint, 0.7, 0.9, 1, true)
+        GQ.AddTooltipLine(tooltip, L["Target random enchant: "] .. suffixHint, 0.7, 0.9, 1)
     end
     self:AppendDatamineNotice(tooltip, entry)
     self:ApplyImbueTooltipLines(tooltip, entry.itemId)
@@ -3827,7 +3809,7 @@ function GQ.Data:AppendSuffixRangeLines(tooltip, entry)
     for part in string.gmatch(entry.suffixRange, "[^,]+") do
         local text = self:FormatSuffixRangeText(part)
         if text and text ~= "" then
-            tooltip:AddLine(text, 0, 1, 0)
+            GQ.AddTooltipLine(tooltip, text, 0, 1, 0)
         end
     end
 end
@@ -3899,7 +3881,7 @@ function GQ.Data:ShowFactFallbackTooltip(tooltip, entry)
     local fact = self:GetItemFact(entry.itemId)
     local audit = self:GetForeverAudit(entry.itemId)
     if audit and audit.status == "missing" then
-        tooltip:AddLine(L["Not found on Wowhead Forever"], 1, 0.2, 0.2)
+        GQ.AddTooltipLine(tooltip, L["Not found on Wowhead Forever"], 1, 0.2, 0.2)
     end
     if audit and audit.tip and audit.tip ~= "" then
         local lines = self:ForeverTooltipLines(audit.tip)
@@ -3912,19 +3894,19 @@ function GQ.Data:ShowFactFallbackTooltip(tooltip, entry)
         self:AddForeverTooltipLines(tooltip, lines, displayName, audit.name)
     else
         if entry.slot then
-            tooltip:AddLine(entry.slot, 1, 1, 1)
+            GQ.AddTooltipLine(tooltip, entry.slot, 1, 1, 1)
         end
         if fact and fact.kind then
-            tooltip:AddLine(fact.kind, 0.8, 0.8, 0.8)
+            GQ.AddTooltipLine(tooltip, fact.kind, 0.8, 0.8, 0.8)
         end
         local reqLevel = fact and fact.reqLevel
         if reqLevel and reqLevel > 0 then
-            tooltip:AddLine(string.format(L["Requires Level %s"], tostring(reqLevel)), 1, 1, 1)
+            GQ.AddTooltipLine(tooltip, string.format(L["Requires Level %s"], tostring(reqLevel)), 1, 1, 1)
         end
         if fact and fact.stats then
             for stat, value in pairs(fact.stats) do
                 if type(value) == "number" and value ~= 0 then
-                    tooltip:AddLine(string.format("+%s %s", tostring(value), tostring(stat)), 0, 1, 0)
+                    GQ.AddTooltipLine(tooltip, string.format("+%s %s", tostring(value), tostring(stat)), 0, 1, 0)
                 end
             end
         end
@@ -3933,7 +3915,7 @@ function GQ.Data:ShowFactFallbackTooltip(tooltip, entry)
             instructions = self:SanitizeText(GQ.TL(instructions)) or instructions
 
             tooltip:AddLine(" ")
-            tooltip:AddLine(instructions, 0.8, 0.8, 0.8, true)
+            GQ.AddTooltipLine(tooltip, instructions, 0.8, 0.8, 0.8)
         end
     end
     self:AppendImbueOrProc(tooltip, entry)
@@ -4136,10 +4118,10 @@ function GQ.Data:CopyTooltipLinesFromScanner(tooltip, scanner, skipTitle)
                         local rr, rg, rb = right:GetTextColor()
                         tooltip:AddDoubleLine(text, rightText, lr, lg, lb, rr, rg, rb)
                     else
-                        tooltip:AddLine(text, lr, lg, lb)
+                        GQ.AddTooltipLine(tooltip, text, lr, lg, lb)
                     end
                 else
-                    tooltip:AddLine(text, lr, lg, lb)
+                    GQ.AddTooltipLine(tooltip, text, lr, lg, lb)
                 end
             end
         end
@@ -4165,7 +4147,7 @@ function GQ.Data:ShowSuffixFallbackTooltip(tooltip, entry)
     local suffixHint = self:GetSuffixHint(entry)
     if suffixHint then
         tooltip:AddLine(" ")
-        tooltip:AddLine(L["Target random enchant: "] .. suffixHint, 0.7, 0.9, 1, true)
+        GQ.AddTooltipLine(tooltip, L["Target random enchant: "] .. suffixHint, 0.7, 0.9, 1)
     end
     self:AppendDatamineNotice(tooltip, entry)
 
@@ -4218,7 +4200,7 @@ function GQ.Data:AppendRandomEnchantLine(tooltip, entry)
         return
     end
     tooltip:AddLine(" ")
-    tooltip:AddLine(L["Target random enchant: "] .. suffixHint, 0.7, 0.9, 1, true)
+    GQ.AddTooltipLine(tooltip, L["Target random enchant: "] .. suffixHint, 0.7, 0.9, 1)
 end
 
 function GQ.Data:EntryUsesRebuiltTooltip(entry)
@@ -4252,7 +4234,7 @@ function GQ.Data:AppendImbueCombineLine(tooltip, entry)
         return
     end
     tooltip:AddLine(" ")
-    tooltip:AddLine(line, 0, 1, 0, true)
+    GQ.AddTooltipLine(tooltip, line, 0, 1, 0)
 end
 
 function GQ.Data:AppendClientMissingLines(tooltip)
@@ -4260,8 +4242,8 @@ function GQ.Data:AppendClientMissingLines(tooltip)
         return
     end
     tooltip:AddLine(" ")
-    tooltip:AddLine(L["Wowhead Forever lists this item."], 1, 0.2, 0.2)
-    tooltip:AddLine(L["This game client does not have it yet."], 1, 0.2, 0.2)
+    GQ.AddTooltipLine(tooltip, L["Wowhead Forever lists this item."], 1, 0.2, 0.2)
+    GQ.AddTooltipLine(tooltip, L["This game client does not have it yet."], 1, 0.2, 0.2)
 end
 
 -- The stored Wowhead tip, without the GearQuest rank lines. Used when the
@@ -4326,10 +4308,10 @@ function GQ.Data:ShowClientWaitTooltip(tooltip, entry, missing)
     tooltip:ClearLines()
     tooltip:SetText(displayName, r, g, b)
     if missing then
-        tooltip:AddLine(L["Wowhead Forever lists this item."], 1, 0.2, 0.2)
-        tooltip:AddLine(L["This game client does not have it yet."], 1, 0.2, 0.2)
+        GQ.AddTooltipLine(tooltip, L["Wowhead Forever lists this item."], 1, 0.2, 0.2)
+        GQ.AddTooltipLine(tooltip, L["This game client does not have it yet."], 1, 0.2, 0.2)
     else
-        tooltip:AddLine(RETRIEVING_ITEM_INFO or "Retrieving item information", 1, 1, 1)
+        GQ.AddTooltipLine(tooltip, RETRIEVING_ITEM_INFO or "Retrieving item information", 1, 1, 1)
     end
 end
 
@@ -4385,7 +4367,7 @@ function GQ.Data:AppendScoredStatLines(tooltip, itemId)
             if value < 0 then
                 r, g, b = 1, 0.2, 0.2
             end
-            tooltip:AddLine(line, r, g, b)
+            GQ.AddTooltipLine(tooltip, line, r, g, b)
             body = body .. "\n" .. spec.label:lower()
         end
     end
@@ -6948,14 +6930,14 @@ function GQ.Data:AppendOtherSpecRanks(tooltip, link, entry)
     end
     if not tooltip.gqGearQuestHeader then
         tooltip.gqGearQuestHeader = true
-        tooltip:AddLine("|cffffd100" .. L["GearQuest"] .. "|r")
+        GQ.AddTooltipLine(tooltip, "|cffffd100" .. L["GearQuest"] .. "|r")
     end
     if currentLine then
-        tooltip:AddLine(currentLine, 1, 1, 1)
+        GQ.AddTooltipLine(tooltip, currentLine, 1, 1, 1)
     end
     if lines then
         for i = 1, #lines do
-            tooltip:AddLine("|cffd9bf73" .. lines[i] .. "|r", 1, 1, 1)
+            GQ.AddTooltipLine(tooltip, "|cffd9bf73" .. lines[i] .. "|r", 1, 1, 1)
         end
     end
 end
@@ -7001,16 +6983,16 @@ function GQ.Data:AppendGearScoreLine(tooltip, entry, explicitLink)
     tooltip:AddLine(" ")
     if not tooltip.gqGearQuestHeader then
         tooltip.gqGearQuestHeader = true
-        tooltip:AddLine("|cffffd100" .. L["GearQuest"] .. "|r")
+        GQ.AddTooltipLine(tooltip, "|cffffd100" .. L["GearQuest"] .. "|r")
     end
     if enchant then
         tooltip.gqEnchantAdded = true
         GQ.Enchant:AddLines(tooltip, enchant)
     end
     if line then
-        tooltip:AddLine(line, 1, 1, 1)
+        GQ.AddTooltipLine(tooltip, line, 1, 1, 1)
         if note then
-            tooltip:AddLine(note, 1, 1, 1)
+            GQ.AddTooltipLine(tooltip, note, 1, 1, 1)
         end
         if hasRank then
             tooltip.gqSpecRankItem = entry.itemId
@@ -7516,7 +7498,7 @@ function GQ.Data:PaintItemScoreTooltip(tooltip, link)
             GQ.Enchant:AddLines(tooltip, enchant)
         end
         if miss then
-            tooltip:AddLine(miss, 0.69, 0.69, 0.69)
+            GQ.AddTooltipLine(tooltip, miss, 0.69, 0.69, 0.69)
             tooltip.gqMissLine = miss
         end
         self:AppendOtherSpecRanks(tooltip, link)
@@ -7536,7 +7518,7 @@ function GQ.Data:PaintItemScoreTooltip(tooltip, link)
                 GQ.Enchant:AddLines(tooltip, enchant)
             end
             if miss then
-                tooltip:AddLine(miss, 0.69, 0.69, 0.69)
+                GQ.AddTooltipLine(tooltip, miss, 0.69, 0.69, 0.69)
                 tooltip.gqMissLine = miss
             end
         end
@@ -7829,7 +7811,7 @@ function GQ.Data:NoteEquippedCompareTips(rows)
                 else
                     line = L["Currently equipped"]
                 end
-                tip:AddLine(line, 1, 0.82, 0)
+                GQ.AddTooltipLine(tip, line, 1, 0.82, 0)
                 tip.gqCompareNoted = true
             end
             -- A second Show rebuilds the comparison tooltip and drops the

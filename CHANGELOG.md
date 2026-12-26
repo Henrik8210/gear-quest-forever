@@ -2,31 +2,41 @@
 
 Forked from [GearQuest](https://github.com/Henrik8210/gear-quest) `v0.1.1-beta.3-bcc` for **World of Warcraft: Forever**.
 
-## v1.5.8
+## v1.5.9
 
-The log header reads **GearQuest Forever v1.5.8**. `/reload` after the update.
+The log header reads **GearQuest Forever v1.5.9**. `/reload` after the update.
 
-This is a hotfix for v1.5.7. Hovering an item whose name has " of " and no random roll could throw an error and then hide GearQuest's lines on later bag and character-panel tooltips until you reloaded. Hunt lists and scores are the same as v1.5.7.
+Level 60 now scores from its own stat weights, so a raiding list can be tuned without changing the leveling lists. Priest is the first class whose 60 row differs, from Suibee's suggestions. Each spec keeps its own tier and dungeon-set version. GearQuest tooltip rows wrap instead of stretching the tip.
 
-### Tooltips stay after a plain " of " name
+### Level 60 has its own stat weights
 
-**Who:** Every class. Reported by **Cowboy** (cowboybenalman), **SwiftSaint**, **Promethel**, and **OleSchweaty**.
+**Who:** Every class, both factions, at level 60. Levels 1–59 keep the class tabs.
 
-**What was wrong:** v1.5.7 treated any item name with " of " as a random roll. Rune of the Guard Captain (19120), Emblem of Slamming (275009), and Pauldrons of Conviction (280917) have no ranked suffix. The rank line then tried to print a missing roll name, the tooltip paint stopped, and later hovers on bags and the character panel skipped the GearQuest score, rank, and upgrade arrow until `/reload`. The compare tooltip is a separate window, so its lines stayed. Cowboy saw the error after hovering those two trinkets. Promethel hovered Pauldrons of Conviction on a Holy priest at 60 and lost the ranks on later item tooltips. OleSchweaty saw the same gap on the character panel after `/reload`.
+**What you see now:** Hover a premade spec at 60 and the weights are the **Priest 60**, **Druid 60**, and other `{Class} 60` rows. Below 60 the hover is still the class tab. The hunt list, the live tooltip score, the recommended enchantment, and a custom spec's empty box all follow that same split. A suggestion for raiding goes on the 60 tab. A suggestion for leveling stays on the class tab.
 
-**What you see now:** A name with " of " is a random roll only when that item has a ranked suffix. Those plain names keep their GearQuest lines. A later hover on a bag or the character panel still shows the score, the rank, and the upgrade arrow. If a tooltip paint fails, the next hover still tries again.
+### Priest weights at 60, and while leveling
 
-### Crafted copy on a token tier hunt
+**Who:** Priest, both factions. Suggested by **Suibee**.
 
-**Who:** Every class that ranks a Tier 1 token piece, both factions, at level 60.
+**What you see now:** From 1 through 59, Holy still prices a wand at 7, so White Obsidian Wand stays ranged rank 1 at 39. Holy haste while leveling is 0.1. Discipline prices a wand at 0.1, healing at 0.85, and stamina at 0.45. Shadow prices a wand at 0.2. White Obsidian is Discipline rank 5 at 39 and Shadow rank 1 at 39.
 
-**What you see now:** Forever has two items with the same name: the token piece from the raid, and the crafted Bind-on-Equip copy. Open a token hunt, and the parchment names the crafted copy on the same row a recipe uses. Hover it for that item's own tooltip. Wildstalker's Gauntlets is that case: the hunt is 280893, and the crafted copy is 273901.
+At 60, Holy prices a wand at 0.1 and haste at 4, so White Obsidian leaves that list and Wand of Pale Light is ranged rank 1. Discipline prices a wand at 7, healing at 1.0, and stamina at 0.08. Shadow prices a wand at 7. Ritssyn's Wand of Bad Mojo and the other high-damage wands move up those 60 lists.
 
-### Rank lines that match the list
+### Each spec keeps its own tier version
+
+**Who:** Druid, shaman, paladin, warrior, and priest, both factions, at level 60. Hunter, rogue, mage, and warlock already had one version of each set. Reported by Henrik after restoration druid was ranking the feral Grovekeeper hands.
+
+**What you see now:** Restoration druid hands are Grovekeeper Handguards, rank 26. Grovekeeper Mitts stay on the feral list, rank 6. Restoration shaman hands are Spiritcaller Gauntlets, rank 23. Elemental hands are Spiritcaller Gloves, rank 10. Enhancement shoulders and feet are Spiritcaller Spaulders and Spiritcaller Treads, both rank 3. Holy paladin uses Justice Armor. Retribution and Shockadin use Justice Battlegear. Protection paladin uses Justice Battleplate. Arms and fury use Battlegear of Glory. Protection warrior uses Battleplate of Glory. Holy and Discipline use Vestments of Conviction. Shadow uses Raiments of Conviction. The dungeon-set copies follow the same split: Feralheart, The Five Thunders, Soulforge, Battlegear of Heroism, and Vestments of the Virtuous.
+
+### Tooltip rows wrap
 
 **Who:** Every class.
 
-**What you see now:** The hunt row number is this level's unfiltered rank list, the same place as the item tooltip. A spec that never ranked the item says **Not ranked for** that spec, instead of borrowing another spec's last ranked level.
+**What you see now:** A long GearQuest line on an item tooltip, a rank hover, or a unit tooltip wraps at the tooltip's width. A warlock rank line that names the off-hand pair no longer stretches the tip across the screen.
+
+### v1.5.8
+
+Hovering a plain name with " of " and no random roll no longer hides later GearQuest tooltip lines. A token tier hunt names the crafted copy. The hunt row number matches the rank list.
 
 ### v1.5.7
 

@@ -1,9 +1,12 @@
 # Checks every push to main and every pull request (forks included; the
 # workflow gets a read-only token and no secrets). The release workflow runs
 # the same release metadata check on the tag, then check_gear.py --banned-only,
-# check_gear.py --class-locks-only, and check_tooltip_roll.py. A banned hunt, a
-# piece whose tooltip names another class, or a plain " of " name treated as a
-# random roll, fails that job before the zip is built.
+# check_gear.py --class-locks-only, check_tooltip_roll.py,
+# check_tooltip_wrap.py, and check_level_weight_tables.py. A banned hunt, a
+# piece whose tooltip names another class, a plain " of " name treated as a
+# random roll, a GearQuest tooltip row that does not wrap, or a hunt list
+# scored from the wrong 1-59 or 60 weight table, fails that job before the
+# zip is built.
 #
 # Run any step locally with the same command. lupa is the only dependency:
 #   pip install lupa
@@ -67,6 +70,11 @@ jobs:
       - name: Plain " of " names are not random rolls
         run: python scripts/ci/check_tooltip_roll.py
 
+      # A GearQuest tooltip row wraps at Blizzard's width. An unwrapped rank
+      # line stretches the item tooltip across the screen.
+      - name: Tooltip rows wrap at Blizzard's width
+        run: python scripts/ci/check_tooltip_wrap.py
+
       # Also fails when a language file lost a key that the base commit had.
       - name: Translations
         env:
@@ -88,6 +96,10 @@ jobs:
 
       - name: Scoring vs tooltip weights
         run: python scripts/ci/check_scoring_weights_parity.py
+
+      # 1-59 hunts read the class tabs. Level 60 hunts read the 60 tabs.
+      - name: Level 1-59 and 60 weight tables
+        run: python scripts/ci/check_level_weight_tables.py
 
       - name: No level multipliers
         run: python scripts/ci/check_no_leveling_multipliers.py

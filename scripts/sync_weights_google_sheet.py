@@ -7,6 +7,7 @@ First run opens a browser for OAuth (Desktop client). Tokens live in scripts/.go
   pip install gspread google-auth-oauthlib
   python scripts/sync_weights_google_sheet.py SHAMAN
   python scripts/sync_weights_google_sheet.py --all
+  python scripts/sync_weights_google_sheet.py --all --layout-only
 """
 from __future__ import annotations
 
@@ -19,7 +20,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 WEIGHTS_PATH = ROOT / "pipeline" / "data" / "weights.json"
+WEIGHTS_60_PATH = ROOT / "pipeline" / "data" / "weights_60.json"
+BIS_PATH = ROOT / "pipeline" / "guides" / "forever_bis.json"
 SPREADSHEET_ID = "1jMC89KgzHpPZHYgcjOq6ef7lENhh8OGgypG2rC2m0Ok"
+NO_GUIDE = "No guide yet. Scored from the weights."
 GOOGLE_DIR = ROOT / "scripts" / ".google"
 CLIENT_SECRET = GOOGLE_DIR / "client_secret.json"
 TOKEN_PATH = GOOGLE_DIR / "authorized_user.json"
@@ -125,13 +129,16 @@ def sync_class(ws, class_file: str, class_data: dict) -> list[str]:
         stat_end = i + 1
 
     weapon_row = None
+    ranged_row = None
     for i in range(header_row, min(stat_end + 8, len(values))):
         row = values[i]
         if row and row[0] == "Melee weapon damage" and len(row) > 1 and row[1] == "dpsWeight":
             weapon_row = i
-            break
+        if row and row[0] == "Ranged weapon damage" and len(row) > 1 and row[1] == "dpsWeightRanged":
+            ranged_row = i
 
-    grid_end = (weapon_row + 1) if weapon_row is not None else stat_end
+    last_weapon = ranged_row if ranged_row is not None else weapon_row
+    grid_end = (last_weapon + 1) if last_weapon is not None else stat_end
     cols = sorted(col_by_label.values())
     if not cols:
         return updates
@@ -168,6 +175,17 @@ def sync_class(ws, class_file: str, class_data: dict) -> list[str]:
                 if val is not None:
                     row[col - 1] = val
                     updates.append(f"{label} dpsWeight={val}")
+        if ranged_row is not None and row_idx == ranged_row:
+            for label, col in col_by_label.items():
+                spec_id = SPEC_COLUMNS.get(label)
+                if not spec_id or spec_id not in class_data:
+                    continue
+                val = class_data[spec_id].get("dpsWeightRanged")
+                if val is not None:
+                    old = row[col - 1]
+                    if str(old).replace(",", ".") != str(val):
+                        updates.append(f"{label} dpsWeightRanged={val}")
+                    row[col - 1] = val
 
     out_rows = [values[i][col_min - 1 : col_max] for i in range(header_row - 1, grid_end)]
     top_left = gspread.utils.rowcol_to_a1(header_row, col_min)
@@ -248,12 +266,22 @@ def delete_stat_row(ws, stat_key: str) -> bool:
 # The sheet says what the addon does. Every sync writes these three cells, so a
 # tab cannot keep an old sentence about a level multiplier or a guide-only list.
 SHEET_INTRO = (
-    "These are the live stat weights the addon scores with. 1.00 is one point of that spec's main stat. "
-    "The addon scores the number in each cell at every level, including 60. Nothing is multiplied by level, "
-    "and no weight is changed behind this sheet. A 0 means the addon does not score that stat for that spec, "
+    "These are the live stat weights the addon scores with from level 1 through 59. "
+    "1.00 is one point of that spec's main stat. "
+    "Nothing is multiplied by level, and no weight is changed behind this sheet. "
+    "A 0 means the addon does not score that stat for that spec, "
     "so Healing is 0 for every spec that is not a healer. "
     "The cells above the suggestion box are locked. Add a row in the suggestion box if a weight should change. "
-    "A suggestion does not change the addon."
+    "A suggestion does not change the addon. Level 60 uses the matching class 60 tab."
+)
+SHEET_INTRO_60 = (
+    "These are the live stat weights the addon scores with at level 60. "
+    "1.00 is one point of that spec's main stat. "
+    "Nothing is multiplied by level, and no weight is changed behind this sheet. "
+    "A 0 means the addon does not score that stat for that spec, "
+    "so Healing is 0 for every spec that is not a healer. "
+    "The cells above the suggestion box are locked. Add a row in the suggestion box if a weight should change. "
+    "A suggestion does not change the addon. Levels 1 through 59 use the class tab without 60 in the name."
 )
 SHEET_INTRO_EXTRA = {
     "SHAMAN": (
@@ -262,7 +290,10 @@ SHEET_INTRO_EXTRA = {
     ),
 }
 SHEET_GUIDE = (
-    "At level 60 the hunt list is scored with these same weights. A piece on this Wowhead Forever guide "
+    "Levels 1 through 59 score the hunt list with these weights. At 60 the hunt uses the class 60 tab."
+)
+SHEET_GUIDE_60 = (
+    "At level 60 the hunt list is scored with these weights. A piece on this Wowhead Forever guide "
     "is marked (Guide). The Only Guide Gear! play style shows only the guide pieces, in the guide's order."
 )
 SHEET_SUGGEST = (
@@ -271,11 +302,14 @@ SHEET_SUGGEST = (
 )
 
 
-def write_sheet_notes(ws, class_file: str) -> int:
-    """Rewrite the intro, the level-60 guide note, and the suggestion note."""
+def write_sheet_notes(ws, class_file: str, level_60: bool = False) -> int:
+    """Rewrite the intro, the level note, and the suggestion note."""
+    intro = SHEET_INTRO_60 if level_60 else SHEET_INTRO
+    guide = SHEET_GUIDE_60 if level_60 else SHEET_GUIDE
     want = {
-        "These are the live stat weights": SHEET_INTRO + SHEET_INTRO_EXTRA.get(class_file, ""),
-        "At level 60": SHEET_GUIDE,
+        "These are the live stat weights": intro + SHEET_INTRO_EXTRA.get(class_file, ""),
+        "At level 60": guide,
+        "Levels 1 through 59": guide,
         "Anyone can add a row here.": SHEET_SUGGEST,
     }
     column = ws.col_values(1)
@@ -326,13 +360,349 @@ def mark_suggestions_implemented(ws, name: str, rows: list[tuple[str, str]]) -> 
     return count
 
 
+def bis_urls() -> dict[tuple[str, str], str]:
+    """Wowhead Forever guide URL for each spec that has a stored Season 1 set."""
+    tree = json.loads(BIS_PATH.read_text(encoding="utf-8"))
+    out: dict[tuple[str, str], str] = {}
+    for class_file, specs in tree.items():
+        if not isinstance(specs, dict):
+            continue
+        for spec_id, page in specs.items():
+            if isinstance(page, dict) and page.get("slots") and page.get("url"):
+                out[(class_file, spec_id)] = page["url"]
+    return out
+
+
+def drop_guide_row(ws) -> bool:
+    """The 1-59 tab does not carry the level-60 guide links."""
+    for i, cell in enumerate(ws.col_values(1), start=1):
+        if cell.strip() == "Level 60 guide":
+            ws.delete_rows(i)
+            return True
+    return False
+
+
+def drop_leveling_column(ws) -> bool:
+    """Level 60 has talents. The Levels 1-9 column stays on the 1-59 tab."""
+    header_row, _ = find_live_header(ws)
+    header = ws.row_values(header_row)
+    for i, label in enumerate(header, start=1):
+        if label.strip() == "Levels 1-9":
+            ws.delete_columns(i)
+            return True
+    return False
+
+
+def suggestion_header_row(ws) -> int | None:
+    for i, cell in enumerate(ws.col_values(1), start=1):
+        if cell.strip() == "Your name":
+            return i
+    return None
+
+
+def match_60_suggestion_look(ws60, ws159) -> list[str]:
+    """Copy the 1-59 suggestion column widths and header format onto the 60 tab.
+
+    Removing Levels 1-9 shifts the remaining column widths. Suggested weight
+    then sits in the wide Why column, and the note header loses its fill.
+    """
+    notes: list[str] = []
+    header_60 = suggestion_header_row(ws60)
+    header_159 = suggestion_header_row(ws159)
+    if not header_60 or not header_159:
+        return notes
+    meta = ws60.spreadsheet.fetch_sheet_metadata(
+        {
+            "includeGridData": True,
+            "ranges": [
+                f"'{ws159.title}'!A{header_159}:F{header_159}",
+                f"'{ws60.title}'!A{header_60}:F{header_60}",
+            ],
+            "fields": "sheets(properties(sheetId,title),data(columnMetadata(pixelSize),rowData(values(userEnteredFormat))))",
+        }
+    )
+    src = next(s for s in meta["sheets"] if s["properties"]["title"] == ws159.title)
+    dst = next(s for s in meta["sheets"] if s["properties"]["title"] == ws60.title)
+    src_data = (src.get("data") or [{}])[0]
+    dst_data = (dst.get("data") or [{}])[0]
+    src_widths = [c.get("pixelSize") for c in src_data.get("columnMetadata") or []]
+    dst_widths = [c.get("pixelSize") for c in dst_data.get("columnMetadata") or []]
+    src_cells = ((src_data.get("rowData") or [{}])[0].get("values") or [])
+    dst_cells = ((dst_data.get("rowData") or [{}])[0].get("values") or [])
+    requests = []
+    for i, width in enumerate(src_widths[:6]):
+        if not width:
+            continue
+        current = dst_widths[i] if i < len(dst_widths) else None
+        if current == width:
+            continue
+        requests.append(
+            {
+                "updateDimensionProperties": {
+                    "range": {
+                        "sheetId": ws60.id,
+                        "dimension": "COLUMNS",
+                        "startIndex": i,
+                        "endIndex": i + 1,
+                    },
+                    "properties": {"pixelSize": width},
+                    "fields": "pixelSize",
+                }
+            }
+        )
+    for i in range(6):
+        src_fmt = (src_cells[i].get("userEnteredFormat") if i < len(src_cells) else None) or {}
+        dst_fmt = (dst_cells[i].get("userEnteredFormat") if i < len(dst_cells) else None) or {}
+        if src_fmt == dst_fmt:
+            continue
+        requests.append(
+            {
+                "repeatCell": {
+                    "range": {
+                        "sheetId": ws60.id,
+                        "startRowIndex": header_60 - 1,
+                        "endRowIndex": header_60,
+                        "startColumnIndex": i,
+                        "endColumnIndex": i + 1,
+                    },
+                    "cell": {"userEnteredFormat": src_fmt},
+                    "fields": "userEnteredFormat",
+                }
+            }
+        )
+    if requests:
+        ws60.spreadsheet.batch_update({"requests": requests})
+        notes.append(f"{ws60.title}: suggestion columns match {ws159.title}")
+    return notes
+
+
+def restore_60_suggestion_box(ws60, ws159) -> list[str]:
+    """Put the Stat column back after Levels 1-9 was removed, and drop that
+    spec from the 60 dropdown. The 60 suggestion boxes were empty."""
+    notes: list[str] = []
+    header_row = suggestion_header_row(ws60)
+    src_header = suggestion_header_row(ws159)
+    if not header_row or not src_header:
+        return notes
+    header = ws60.row_values(header_row)
+    if len(header) < 3 or header[2].strip() != "Stat":
+        # Shift Suggested weight / Why / note one column right, suggestion rows only.
+        last = max(header_row + 40, len(ws60.col_values(1)))
+        block = ws60.get(f"A{header_row}:F{last}")
+        new_block = []
+        for i, row in enumerate(block):
+            row = list(row) + [""] * (6 - len(row))
+            if i == 0:
+                new_block.append(["Your name", "Spec", "Stat", "Suggested weight", "Why", "Weber8210's note"])
+            else:
+                new_block.append([row[0], row[1], "", row[2], row[3], row[4]])
+        ws60.update(values=new_block, range_name=f"A{header_row}:F{header_row + len(new_block) - 1}")
+        notes.append(f"{ws60.title}: restored the suggestion Stat column")
+
+    src = ws159.spreadsheet.fetch_sheet_metadata(
+        {
+            "includeGridData": True,
+            "ranges": [f"'{ws159.title}'!B{src_header}:C{src_header + 1}"],
+        }
+    )
+    src_sheet = next(s for s in src["sheets"] if s["properties"]["title"] == ws159.title)
+    spec_values = []
+    stat_values = []
+    for grid in src_sheet.get("data", []):
+        rows = grid.get("rowData") or []
+        if not rows:
+            continue
+        data_cells = (rows[1].get("values") or []) if len(rows) > 1 else (rows[0].get("values") or [])
+        if data_cells:
+            spec_dv = (data_cells[0].get("dataValidation") or {}).get("condition") or {}
+            spec_values = [
+                v.get("userEnteredValue")
+                for v in spec_dv.get("values") or []
+                if v.get("userEnteredValue") and v.get("userEnteredValue") != "Levels 1-9"
+            ]
+        if len(data_cells) > 1:
+            stat_dv = (data_cells[1].get("dataValidation") or {}).get("condition") or {}
+            stat_values = [
+                v.get("userEnteredValue")
+                for v in stat_dv.get("values") or []
+                if v.get("userEnteredValue")
+            ]
+        break
+
+    requests = [
+        {
+            "setDataValidation": {
+                "range": {
+                    "sheetId": ws60.id,
+                    "startRowIndex": header_row - 1,
+                    "endRowIndex": header_row,
+                    "startColumnIndex": 1,
+                    "endColumnIndex": 2,
+                }
+            }
+        }
+    ]
+    end_row = header_row + 40
+    if spec_values:
+        requests.append(
+            {
+                "setDataValidation": {
+                    "range": {
+                        "sheetId": ws60.id,
+                        "startRowIndex": header_row,
+                        "endRowIndex": end_row,
+                        "startColumnIndex": 1,
+                        "endColumnIndex": 2,
+                    },
+                    "rule": {
+                        "condition": {
+                            "type": "ONE_OF_LIST",
+                            "values": [{"userEnteredValue": v} for v in spec_values],
+                        },
+                        "strict": True,
+                        "showCustomUi": True,
+                    },
+                }
+            }
+        )
+    if stat_values:
+        requests.append(
+            {
+                "setDataValidation": {
+                    "range": {
+                        "sheetId": ws60.id,
+                        "startRowIndex": header_row,
+                        "endRowIndex": end_row,
+                        "startColumnIndex": 2,
+                        "endColumnIndex": 3,
+                    },
+                    "rule": {
+                        "condition": {
+                            "type": "ONE_OF_LIST",
+                            "values": [{"userEnteredValue": v} for v in stat_values],
+                        },
+                        "strict": True,
+                        "showCustomUi": True,
+                    },
+                }
+            }
+        )
+
+    meta = ws60.spreadsheet.fetch_sheet_metadata()
+    sheet_meta = next(s for s in meta["sheets"] if s["properties"]["title"] == ws60.title)
+    if not sheet_meta.get("protectedRanges"):
+        src_meta = next(s for s in meta["sheets"] if s["properties"]["title"] == ws159.title)
+        editors = {"users": ["henrikjg2@hotmail.com"]}
+        desc = "Live GearQuest Forever weights. Only Henrik edits these. Suggestions stay in the open box."
+        if src_meta.get("protectedRanges"):
+            prot = src_meta["protectedRanges"][0]
+            editors = prot.get("editors") or editors
+            desc = prot.get("description") or desc
+        requests.append(
+            {
+                "addProtectedRange": {
+                    "protectedRange": {
+                        "range": {"sheetId": ws60.id},
+                        "description": desc,
+                        "editors": editors,
+                        "unprotectedRanges": [
+                            {
+                                "sheetId": ws60.id,
+                                "startRowIndex": header_row,
+                                "endRowIndex": end_row,
+                                "startColumnIndex": 0,
+                                "endColumnIndex": 5,
+                            }
+                        ],
+                    }
+                }
+            }
+        )
+        notes.append(f"{ws60.title}: locked the live weights")
+    if requests:
+        ws60.spreadsheet.batch_update({"requests": requests})
+        if spec_values:
+            notes.append(f"{ws60.title}: suggestion specs exclude Levels 1-9")
+    notes.extend(match_60_suggestion_look(ws60, ws159))
+    return notes
+
+
+def write_guide_row_60(ws, class_file: str, urls: dict[tuple[str, str], str]) -> bool:
+    """Write the Wowhead Forever guide link under each spec on a 60 tab.
+
+    The sheet locale uses ';' in HYPERLINK. A spec with no stored page stays
+    'No guide yet'.
+    """
+    header_row, cols = find_live_header(ws)
+    guide_row = None
+    for i, cell in enumerate(ws.col_values(1), start=1):
+        if cell.strip() == "Level 60 guide":
+            guide_row = i
+            break
+    if guide_row is None:
+        return False
+    header = ws.row_values(header_row)
+    width = max(len(header), max(cols.values()) if cols else 2)
+    row = [""] * width
+    row[0] = "Level 60 guide"
+    changed = False
+    current = ws.row_values(guide_row)
+    for label, col in cols.items():
+        spec_id = SPEC_COLUMNS.get(label)
+        if not spec_id or spec_id == "levelling_1_9":
+            continue
+        url = urls.get((class_file, spec_id))
+        if url:
+            cell = f'=HYPERLINK("{url}";"{label}")'
+        else:
+            cell = NO_GUIDE
+        while len(row) < col:
+            row.append("")
+        row[col - 1] = cell
+    # Keep the row as wide as the live header.
+    while len(current) < width:
+        current.append("")
+    if current[:width] != row[:width]:
+        end = gspread_a1(guide_row, width)
+        ws.update(values=[row], range_name=f"A{guide_row}:{end}", value_input_option="USER_ENTERED")
+        changed = True
+    return changed
+
+
+def gspread_a1(row: int, col: int) -> str:
+    import gspread.utils
+
+    return gspread.utils.rowcol_to_a1(row, col)
+
+
+def layout_class_tabs(ws, ws60, class_file: str, urls: dict[tuple[str, str], str]) -> list[str]:
+    """1-59 tabs keep Levels 1-9 and drop the guide row. 60 tabs do the reverse."""
+    notes = []
+    if drop_guide_row(ws):
+        notes.append(f"{ws.title}: removed the Level 60 guide row")
+    if ws60 is None:
+        return notes
+    if drop_leveling_column(ws60):
+        notes.append(f"{ws60.title}: removed the Levels 1-9 column")
+    if write_guide_row_60(ws60, class_file, urls):
+        notes.append(f"{ws60.title}: wrote the guide links")
+    notes.extend(restore_60_suggestion_box(ws60, ws))
+    return notes
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Sync weights.json live grid to Google Sheets")
     parser.add_argument("classes", nargs="*", help="Class keys e.g. SHAMAN (default: SHAMAN)")
     parser.add_argument("--all", action="store_true", help="Sync every class in weights.json")
+    parser.add_argument(
+        "--layout-only",
+        action="store_true",
+        help="Fix 1-59 / 60 tab layout and guide links without rewriting weights",
+    )
     args = parser.parse_args()
 
     weights = json.loads(WEIGHTS_PATH.read_text(encoding="utf-8"))
+    weights_60 = json.loads(WEIGHTS_60_PATH.read_text(encoding="utf-8"))
     if args.all:
         classes = [
             k
@@ -344,6 +714,7 @@ def main() -> int:
 
     gc = get_client()
     sh = gc.open_by_key(SPREADSHEET_ID)
+    urls = bis_urls()
 
     for class_file in classes:
         title = CLASS_WORKSHEETS.get(class_file)
@@ -355,6 +726,23 @@ def main() -> int:
         except Exception:
             # fallback: title case of class name
             ws = sh.worksheet(title)
+        title_60 = f"{title} 60"
+        try:
+            ws60 = sh.worksheet(title_60)
+        except Exception:
+            ws60 = None
+            print(f"  missing tab {title_60}")
+        if args.layout_only:
+            for line in layout_class_tabs(ws, ws60, class_file, urls):
+                print(" ", line)
+            notes = write_sheet_notes(ws, class_file)
+            if ws60 is not None:
+                notes += write_sheet_notes(ws60, class_file, level_60=True)
+            if notes:
+                print(f"  rewrote {notes} note cell(s)")
+            if len(classes) > 1:
+                time.sleep(15)
+            continue
         block = weights[class_file]
         added = ensure_stat_rows(ws)
         if added:
@@ -365,6 +753,19 @@ def main() -> int:
         if removed:
             print("  removed the Ranged attack power row")
         notes = write_sheet_notes(ws, class_file)
+        if ws60 is not None:
+            block_60 = weights_60[class_file]
+            added_60 = ensure_stat_rows(ws60)
+            if added_60:
+                print(f"  {title_60} added rows: {', '.join(added_60)}")
+            n60 = sync_class(ws60, class_file, block_60)
+            print(f"{class_file}: updated {len(n60)} cells on tab {ws60.title}")
+            removed_60 = delete_stat_row(ws60, "rap")
+            if removed_60:
+                print(f"  {title_60} removed the Ranged attack power row")
+            notes += write_sheet_notes(ws60, class_file, level_60=True)
+        for line in layout_class_tabs(ws, ws60, class_file, urls):
+            print(" ", line)
         if notes:
             print(f"  rewrote {notes} note cell(s)")
         marks = {

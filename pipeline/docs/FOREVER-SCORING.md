@@ -5,6 +5,52 @@ Player-edited stat weights (not built): [CURSOR-NOTE-PLAYER-WEIGHTS.md](CURSOR-N
 This folder is the **authoring asset**. Players never see it. CurseForge zips
 ignore `pipeline/` (`.pkgmeta`). The addon ships `GearQuest/_generated/*.lua`.
 
+### Level 60 stat weights (26 Dec 2026)
+
+Levels 1–59 and level 60 use two weight tables. They started as the same
+numbers. A later 60 retune stays on the 60 table.
+
+| Level on screen | Pipeline file | Google Sheet tab | Addon table |
+|---|---|---|---|
+| 1–59 | `pipeline/data/weights.json` | `Druid`, `Mage`, … | `GQ.ScoringWeights` |
+| 60 | `pipeline/data/weights_60.json` | `Druid 60`, `Mage 60`, … | `GQ.ScoringWeights60` |
+
+`score.py` `spec_row(cls, spec, level)` reads `weights.json` below 60 and
+`weights_60.json` at 60. `weights_at_level()` copies that row. It does not
+multiply a stat by level.
+
+In the addon, `GQ:ScoringClassTable(classFile, level)` picks the table from
+the level on screen. Hovering the spec name or icon beside the spec picker
+calls `GQ.Compare:ShowScoringWeightTooltip`, which reads that table through
+`GetEffectiveScoringRows`. At 60 the hover shows the 60 row. The hunt list,
+the live item score, the enchant line, and a custom spec's empty box use
+the same switch. A custom spec still starts from its base spec's row for
+that level. A typed override stays the typed number.
+
+The sheet is
+[GearQuest Forever - Class Stat Weights](https://docs.google.com/spreadsheets/d/1jMC89KgzHpPZHYgcjOq6ef7lENhh8OGgypG2rC2m0Ok/edit).
+Each class has two tabs. A suggestion on `Priest` is a 1–59 change. A
+suggestion on `Priest 60` is a 60 change. Do not copy a 60 number onto the
+1–59 row. The 1–59 tab keeps the Levels 1–9 column and has no guide row.
+The 60 tab has no Levels 1–9 column. Its Level 60 guide row is the only
+place the sheet stores the Wowhead Forever links.
+`scripts/sync_weights_google_sheet.py` writes those links from
+`pipeline/guides/forever_bis.json`. A spec with no stored page says
+"No guide yet. Scored from the weights."
+
+When Henrik accepts a 1–59 suggestion, copy it into `weights.json`. When he
+accepts a 60 suggestion, copy it into `weights_60.json`. Then run
+`python scripts/sync_shipped_weights.py`,
+`node scripts/generate-stat-weights-lua.mjs`,
+`python scripts/sync_weights_google_sheet.py CLASS`, and re-score that
+class only. After `score_all.py` or a class rescore, run
+`python pipeline/scripts/emit_item_stats.py`. CI
+`scripts/ci/check_scoring_weights_parity.py` fails when either Lua table
+drifts from its JSON file. `scripts/ci/check_level_weight_tables.py` fails
+when a 1-59 hunt was scored from the 60 row, or a 60 hunt from the 1-59 row.
+
+Do not change either weight file unless asked.
+
 ### 3 Dec 2026 — read this before a rescore
 
 The same rules are written again in [DATA_RULES.md](../../docs/DATA_RULES.md)
@@ -140,8 +186,9 @@ order of importance. Do not invert them.
 3. **Endurance third.** Intellect, spirit, mana per 5, and mana matter when
    the sheet gives them a weight. They are not doubled.
 
-The sheet number is the score at every level, including 60. Hit, crit, and
-weapon damage are the sheet numbers too. Do not put a hidden multiplier back.
+The sheet number for that level is the score: `weights.json` from 1 through
+59, and `weights_60.json` at 60. Hit, crit, and weapon damage are the sheet
+numbers too. Do not put a hidden multiplier back.
 `scripts/ci/check_no_leveling_multipliers.py` fails when one returns.
 
 **Level 60 guardrail.** A spec with a page in `guides/forever_bis.json` keeps
@@ -164,7 +211,7 @@ paper-doll upgrade list follow the same card. A slot the page leaves empty
 stays the scored list, including a retribution shield when the page has no
 off-hand piece. A faction with none of that slot's pieces, and a spec with
 no page, stay on the scorer. Those specs today are Feral, Bear, Battle Mage
-(frost, fire, and arcane), Shockadin, Enhancement Tank, and Assassination.
+(frost, fire, and arcane), Shockadin, and Enhancement Tank.
 Levels 1–59 always stay on the scorer.
 
 Do not put the page order back into the stored band. That is the bug this
@@ -280,13 +327,17 @@ The other faction's page piece does not hold a rank. With the card off,
 
 `GQ.ScoringLeveling` in `GearQuest/_generated/ScoringWeights.generated.lua`
 is identity (every stat is 1). It is not applied. Hunt scoring, enchant
-scoring, and a custom spec's empty box use the `weights.json` row
-(`score.py` `weights_at_level()`, `GQ.Enchant:Weights`, `GQ.Custom:Weights`).
-**Hovering the spec name or icon shows that same row** — the Google Sheet
-live grid. Do not multiply stamina, intellect, armor, or mana on the hunt
-or on the tooltip. `GQ.StatWeights` is still the Compare.lua reorder table;
-the spec tooltip does not read it. CI:
-`scripts/ci/check_scoring_weights_parity.py` and
+scoring, a custom spec's empty box, and the spec-name hover use the row
+for the level on screen: `weights.json` / `GQ.ScoringWeights` from 1
+through 59, and `weights_60.json` / `GQ.ScoringWeights60` at 60
+(`score.py` `spec_row()`, `GQ:ScoringClassTable()`,
+`GQ.Enchant:Weights`, `GQ.Custom:Weights`).
+**Hovering the spec name or icon shows that same row** — the matching
+Google Sheet tab. Do not multiply stamina, intellect, armor, or mana on
+the hunt or on the tooltip. `GQ.StatWeights` is still the Compare.lua
+reorder table; the spec tooltip does not read it. CI:
+`scripts/ci/check_scoring_weights_parity.py`,
+`scripts/ci/check_level_weight_tables.py`, and
 `scripts/ci/check_no_leveling_multipliers.py`.
 
 **Jackpot greens are BiS, not an average.** Rank a random-enchant on the
@@ -339,8 +390,9 @@ the maps. Disable the language addon to keep GearQuest in English.
 
 ## Rules that stay unless you ask
 
-**Do not change weights unless asked.** `pipeline/data/weights.json`, the
-numbers in `score.py` `weights_at_level()`, and
+**Do not change weights unless asked.** `pipeline/data/weights.json`,
+`pipeline/data/weights_60.json`, the numbers in `score.py`
+`weights_at_level()`, and
 `GearQuest/_generated/ScoringWeights.generated.lua` stay as they are until
 you explicitly ask for a retune. A piece ranking first because of an
 existing weight is the model working.
@@ -404,23 +456,24 @@ Unsourced.
 
 **Where to look up a weight change.** The community sheet is
 [GearQuest Forever - Class Stat Weights](https://docs.google.com/spreadsheets/d/1jMC89KgzHpPZHYgcjOq6ef7lENhh8OGgypG2rC2m0Ok/edit).
-One tab per class (Druid, Hunter, Mage, Paladin, Priest, Rogue, Shaman,
-Warlock, Warrior), themed with that class's log scene from
-`GearQuest/Art/GQ-LogScene-*.png`. The live grid is the raw `weights.json`
-row. Do not pre-multiply the leveling bonuses into it. Those cells are
-locked so only Henrik can edit them. Anyone with the link can add a row
-under **Suggest a change** (name, spec, stat, suggested weight, and why).
-Henrik's note column stays locked. A suggestion does not change the addon.
-When a suggestion is accepted, copy it into `weights.json` and re-score
-that class. Do not retune from the sheet unless asked.
+Each class has two tabs: the class name for levels 1–59, and `{Class} 60`
+for level 60 (`Druid` and `Druid 60`, and the same for Hunter, Mage,
+Paladin, Priest, Rogue, Shaman, Warlock, and Warrior). The live grid is
+the raw row from `weights.json` or `weights_60.json`. Do not pre-multiply
+the leveling bonuses into it. Those cells are locked so only Henrik can
+edit them. Anyone with the link can add a row under **Suggest a change**
+(name, spec, stat, suggested weight, and why). Henrik's note column stays
+locked. A suggestion does not change the addon. When a 1–59 suggestion is
+accepted, copy it into `weights.json` and re-score that class. When a 60
+suggestion is accepted, copy it into `weights_60.json` and re-score that
+class. Do not retune from the sheet unless asked.
 
 **Custom spec.** The spec menu has a divider, then any custom specs for this
 class, then **+ custom stat weights**. The window sits on the log. The name
 is at most 20 characters. The player picks which premade spec it is based on,
-and the right side lists that spec's weights. The grey number in an empty box
-is the **leveled** baseline that spec uses when rescoring hunts below 61
-(same multipliers as the scorer). That placeholder is **not** the premade
-spec weight tooltip, which stays the raw grid. A typed number replaces the
+and the right side lists that spec's weights. The grey number in an empty box is the base spec's row for the level on
+screen: `weights.json` from 1 through 59, and `weights_60.json` at 60.
+That placeholder is the same raw grid as the premade spec weight tooltip. A typed number replaces the
 grey baseline, including 0, with no extra multiplier. A typed Spell power
 weight scores the Spell Power
 stat only. The line "Increases damage and healing done" stays on Healing.
@@ -452,12 +505,16 @@ character's saved spec when that spec is custom. After a reload on a
 simulated premade spec, a left click on a custom spec selects it. The
 header and the spec button use the custom name.
 
-Priest, mage, and warlock ranged damage (`dpsWeightRanged`) is **7**, the
+Mage and warlock ranged damage (`dpsWeightRanged`) is **7**, the
 same scale as a warrior's melee weapon. These classes cast, then wand. A
 higher-DPS wand is the ranged hunt. **White Obsidian Wand** (274425) is
-rank 1 ranged at 39 for mage (including Battle Mage), priest, and warlock
-because 7 × 41.47 DPS dominates the slot. Do not lower that weight to bury
-the wand. Greater Magic Wand stays the client **17.5** DPS (22–41 Arcane,
+rank 1 ranged at 39 for mage (including Battle Mage) and warlock
+because 7 × 41.47 DPS dominates the slot. Priest 1-59 Holy stays **7**
+and White Obsidian stays rank 1 at 39. Shadow is **0.2** and White
+Obsidian stays rank 1 at 39. Discipline is **0.1** and White Obsidian is
+rank 5 at 39. Priest 60 Holy is **0.1**, so White Obsidian leaves that
+list and Wand of Pale Light is rank 1. Discipline and Shadow stay **7**
+at 60. Greater Magic Wand stays the client **17.5** DPS (22–41 Arcane,
 +2 spell power, requires 13). Warlock school weights stay as written under
 Stat weights: Affliction is shadow, Destruction is fire, Demonology is
 generic spell power, and a healing-only line scores as nothing for those
@@ -1648,7 +1705,7 @@ Retribution Alliance main hand: **Northshire Hammer** (248005) is rank 1 from 1 
 
 ## v0.6.1 facts
 
-Premade spec hover shows the `weights.json` row (Google Sheet grid). Hunt lists use that same row. Do not multiply the sheet, the tooltip, or the hunt.
+Premade spec hover shows the weight row for the level on screen: the class tab from 1 through 59, and the `{Class} 60` tab at 60. Hunt lists use that same row. Do not multiply the sheet, the tooltip, or the hunt.
 
 `drop_faction.json` keeps a drop on the side that can attack the dropper when every Wowhead reaction is friendly to one faction and hostile to the other. Dun Garok Rifle (282710), Humbert's Helm, Humbert's Chestpiece, and Circlet of the Order are Horde only. Opportunistic Education is Horde, so Solid Gold Band (279845) and Larcenist's Belt (279846) stay off the Alliance list. Friend of the Library is 10 books and Greater Friend of the Library is 20. Both factions turn them in: Garion Wendell in Stormwind, Owen Thadd in Undercity.
 
@@ -1758,7 +1815,7 @@ Hunt-id probe (`pipeline/scripts/probe_forever_hunt_tooltips.py`) labels 200 vs 
 
 **28 Sep 2026 (v0.2.17-beta).**
 
-- **Spec weight tooltip.** Hover the spec name or icon. `GQ.Compare:GetEffectiveScoringRows` reads `GQ.ScoringWeights` (pipeline `weights.json`) **without** `GQ.ScoringLeveling` — raw grid only, same as the sheet. Custom specs on the tooltip use `GQ.Custom:SheetWeights`. Do not show `GQ.StatWeights` (Compare.lua reorder table). Weapon `dpsWeight` / `dpsWeightRanged` are extra rows. Regenerate with `node scripts/generate-stat-weights-lua.mjs` after a weight edit. `sources.json` must stay ASCII JSON (`ensure_ascii=True`); `score.py` opens it with the Windows default encoding and rejects raw UTF-8.
+- **Spec weight tooltip.** Hover the spec name or icon. `GQ.Compare:GetEffectiveScoringRows` reads `GQ:ScoringClassTable` for the level on screen: `GQ.ScoringWeights` (`weights.json`) from 1 through 59, and `GQ.ScoringWeights60` (`weights_60.json`) at 60. It does **not** apply `GQ.ScoringLeveling`. The hover is the raw grid, same as that level's Google Sheet tab. Custom specs on the tooltip use `GQ.Custom:SheetWeights`. Do not show `GQ.StatWeights` (Compare.lua reorder table). Weapon `dpsWeight` / `dpsWeightRanged` are extra rows. Regenerate with `node scripts/generate-stat-weights-lua.mjs` after a weight edit. `sources.json` must stay ASCII JSON (`ensure_ascii=True`); `score.py` opens it with the Windows default encoding and rejects raw UTF-8.
 - **Enhancement intellect.** `weights.json` Enhancement `int` was **0.6** in this pass. An older scorer multiplied intellect below 60. That multiply is gone, and the sheet number is the score. The scorer does not turn intellect into attack power; Mental Dexterity lives only in this weight. Enhancement Tank `int` stays the sheet number. Shaman was re-scored and `Data.Shaman.generated.lua` plus the early 1–9 file were copied. Do not `reemit_all.py` for this. Superseded 11 Nov 2026: intellect is **0.7**. See v1.1.4. Later the live row is **0.75**.
 - **Wolfsbane (267369).** Horde Retribution main hand rank 1 from level **20 through 26** (score 124 vs Hammerbone 103 at 20). Pin in `client_item_overrides.json`: `rlvl` 20, `tipClasses` Paladin, Holystorm proc text. Source is Diplomatic Incident, Danitha Morr, Bandarion Keep, Tirisfal Glades (`sources.json` `gateLevel` 20). Tirisfal is a Horde zone, so Alliance never sees it. Warrior was re-scored after the class lock so Arms/Fury/Protection no longer list it. The paladin hunt file is `Data.Paladin.generated.lua`. Levels 1–9 are `Data.Paladin.Early.1to9.generated.lua` and do not include Wolfsbane.
 - **Memory.** The full layout, the packed format, the functions that read the other faction, and a change checklist are in [docs/ADDON-DATA-LAYOUT.md](../../docs/ADDON-DATA-LAYOUT.md). Do not list class hunt files in `GearQuestForever.toc`, and do not put those class addons in `## OptionalDeps` (that loads every class before `Core.lua` sets `_G.GearQuest`, so each file errors and the hunt list stays empty). Each class is a load-on-demand addon `GearQuestForever_<CLASS>` (`scripts/stage-class-addons.py` copies the lua and writes `AuditTips.lua`). Login loads the player's class only. `Preview:SetClass` expands the simulated class. Your class and the class on screen keep their expanded rows. Switching to another sim class drops the previous one's expanded rows (`ReleaseIdleHuntClasses`). The addon stays in the memory list until `/reload` (WoW cannot unload it). The repo class files keep the row arrays. Staging (`scripts/stage_pack.py`) writes each pick table as `<picks>Packed`: one text line per row, grouped by faction, with the slot, spec, and named fields as indexes into small shared tables. The score token is copied as written, so it reads back as the same number. Staging fails if unpacking does not give back every row exactly. The adapter still reads a raw row array, so an unstaged copy works. Only the faction on screen is expanded (`HuntFactionFor`): the class on screen uses the Simulator faction, and your own class, while another class is simulated, keeps your faction. Every Simulator change calls `SyncEffectiveHuntData`, which expands the class on screen for that faction, drops the other faction's rows, drops idle classes, and rebuilds the index. Custom-spec copies follow the rows they were made from. Hunt ids stay `gen:<class>:<item>:<slot>:<minLevel>:<spec>:<faction>`, so saved progress keeps its ids. Code that needs the other faction reads the packed text: Lookup reads it in 2000-row slices while its tab is open and holds those entries for `GetEntryById` (`HoldDetachedEntries`), so Track works from Lookup; `GearScoreMissText` still says Not ranked for your faction (`UnexpandedRowSpecs`); `LinkIsGear` counts those rows; dismissing a completed hunt also dismisses the other faction's ids (`UnexpandedItemEntries`); `IsItemIdObtained` reads the item id from a saved id of that faction. The Completed prune does not delete a saved id of the faction that is not expanded (`IsUnexpandedHuntId`), and it waits while a custom spec is still scoring. The generated files are sorted by spec, then faction, then slot, level, and rank, so Lookup's item rows list the same pieces as before and its slot header is the same. Hunt rows share one fact table per item (`CopyEntry` copies the fields a later write must clear). `Expand` does not fill a second pipeline-score table, and `BuildIndex` does not build `byClass`. `byClassSlot` stays. Custom spec weights and `ScorePiece` were not changed. The repo `Data.Coordinates.generated.lua` stays one spot list per item. Only the staged copy shares them: identical spots become one table and identical spot lists one list (`share_coordinates`), and staging fails if any item's spots read back different from the repo file. Every reader of a spot list is read-only. Do not write into a spot or a spot list at runtime, because another item shares it. Do not intern coordinates at runtime. That pass was tried and removed after world-drop pins looked gone. The main `foreverAudit` keeps `status` / `name` / `quality` for every item. The long Wowhead `tip` for a class item ships in that class's `AuditTips.lua` and is applied when the class loads, so hunt tooltips stay the Forever text. Curated Data.lua items that are not in a class file keep their tip on the main audit.
@@ -2296,12 +2353,13 @@ Armour pen and resilience stay 0. Ranged attack power uses the same weight as at
 **0.34** Survival. Shamans do not dual wield. Melee specs score expertise.
 Casters leave expertise at 0.
 
-**One weight table for every score.** The hunt list, the spec tooltip, the enchant line, a custom spec's empty box, and the live tooltip score all read the `weights.json` row. In the addon that row is `GQ.ScoringWeights` (`ScoringWeights.generated.lua`). `GQ.Compare:GetStatWeight` reads it first. A stat the row leaves out is 0 when `GQ.ScoringWeightLabels` knows that stat, so the 0.5 fallback never prices block value, spell piercing, or a resistance. `GearQuest/_generated/<CLASS>.weights.json` and `GQ.StatWeights` are the older per-class table the live score fell back to. In December 2026 `WARRIOR.weights.json` still had Protection hit at 2.5 and crit at 3.5 after the sheet said 25 and 42, and every class had drifted (128 numbers). After any edit to `weights.json`, run `python scripts/sync_shipped_weights.py`, then `node scripts/generate-stat-weights-lua.mjs`. `scripts/ci/check_scoring_weights_parity.py` fails when a shipped number differs from the sheet. A spec with no shipped row (the Battle Mage specs and Shockadin) is a warning, because it scores from `GQ.ScoringWeights`.
+**One weight table for every score at that level.** From level 1 through 59 the hunt list, the spec tooltip, the enchant line, a custom spec's empty box, and the live tooltip score all read the `weights.json` row. At level 60 they read `weights_60.json`. In the addon those rows are `GQ.ScoringWeights` and `GQ.ScoringWeights60` (`ScoringWeights.generated.lua`). `GQ:ScoringClassTable` picks the table from the level on screen. `GQ.Compare:GetStatWeight` reads it first. A stat the row leaves out is 0 when `GQ.ScoringWeightLabels` knows that stat, so the 0.5 fallback never prices block value, spell piercing, or a resistance. `GearQuest/_generated/<CLASS>.weights.json` and `GQ.StatWeights` are the older per-class table the live score fell back to. In December 2026 `WARRIOR.weights.json` still had Protection hit at 2.5 and crit at 3.5 after the sheet said 25 and 42, and every class had drifted (128 numbers). After any edit to `weights.json` or `weights_60.json`, run `python scripts/sync_shipped_weights.py`, then `node scripts/generate-stat-weights-lua.mjs`. `scripts/ci/check_scoring_weights_parity.py` fails when a shipped number differs from either file. A spec with no shipped row (the Battle Mage specs and Shockadin) is a warning, because it scores from `GQ.ScoringWeights` or `GQ.ScoringWeights60`.
 
 **Resistance is five stats.** `resFire`, `resNature`, `resFrost`, `resShadow`, and `resArcane` replaced the one `resist` key, which only kept the school printed first. An All Resistances line adds to all five. A custom spec saved with the old Resistance box keeps that number on each school until a school is typed (`CarryOldResist` in `CustomSpec.lua`). The Rotmender two-piece bonus is 5 Shadow resistance. Holy resistance has no key. `pipeline/scripts/split_resistances.py` is the one-time conversion of stored rows. `tests/pipeline/test_score.py` (`StoredFacts`) fails when an item still stores `resist`.
 
-The spec tooltip, the Google Sheet, and the hunt use this table. A blank
-cell is 0 and stays off the tooltip. These are the v1.3.9 numbers.
+The spec tooltip, the Google Sheet, and the hunt use the table for the
+level on screen. A blank cell is 0 and stays off the tooltip. These are
+the v1.3.9 numbers, and the 60 tabs started as the same numbers.
 
 | Class | Spec | Hit | Crit | Haste | Dodge | Parry | Expertise | Attack power |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -2350,9 +2408,10 @@ cell is 0 and stays off the tooltip. These are the v1.3.9 numbers.
 
 At level 60, a spec with a page in `guides/forever_bis.json` keeps the scored
 list, and **Only Guide Gear** shows just that page. Specs with no page
-(Feral, Battle Mage, Shockadin, Enhancement Tank, Assassination) stay on the
+(Feral, Bear, Battle Mage, Shockadin, Enhancement Tank) stay on the
 model, and so does every level below 60. `GQ_NO_GUIDES=1` keeps the old
-Classic guide files out and does not skip that Forever list.
+Classic guide files out and does not skip that Forever list. The sheet
+stores those Wowhead links on the class 60 tab only.
 
 `check_roles.py` enforces the role split: casters carry no str/ap/rap;
 physical specs carry no sp/heal except Ret, Enhance, Enhancement Tank,
@@ -2361,9 +2420,11 @@ Shockadin is spell Retribution: spell power and holy spell power, healing 0.
 
 ### Wand damage
 
-Priest, mage, and warlock `dpsWeightRanged` is **7**, the same scale as a
+Mage and warlock `dpsWeightRanged` is **7**, the same scale as a
 warrior's melee weapon. These classes cast, then wand. A higher-DPS wand
-is the ranged hunt. Greater Magic Wand is the client **17.5** DPS
+is the ranged hunt. Priest 1-59 Holy stays **7**. Shadow is **0.2**.
+Discipline is **0.1**. Priest 60 Holy is **0.1**. Discipline and Shadow
+stay **7** at 60. Greater Magic Wand is the client **17.5** DPS
 (22–41 Arcane), not the older 11.39 Wowhead line.
 
 ### Warlock schools
@@ -2387,9 +2448,11 @@ crit by hand.
 ### Holy paladin
 
 Holy levels in melee, then wears mail and, from 40, plate. The row in
-`weights.json` is what the **spec weight tooltip** and the Google Sheet
-show. Hunt scoring uses that same row. Do not multiply those stats by level,
-on the hunt or on the tooltip.
+The Holy row for the level on screen is what the **spec weight tooltip**
+and the matching Google Sheet tab show: `weights.json` / Paladin from 1
+through 59, and `weights_60.json` / Paladin 60 at 60. Hunt scoring uses
+that same row. Do not multiply those stats by level, on the hunt or on
+the tooltip.
 
 | Stat | Weight (`weights.json` / tooltip / sheet) |
 |---|---|
@@ -2475,7 +2538,8 @@ polearms stay beside the shield. Paladins do not dual wield. The off-hand
 slot stays the shield. Relics that count are Holy Shock, Exorcism, Holy
 Wrath, Consecration, Seal, Judgement, and Holy Strike. Shockadin is not in
 `ROTMENDER_SPECS`. The Paladin sheet column is the raw row. A suggestion
-there does not change the addon until it is copied into `weights.json`.
+there does not change the addon until it is copied into `weights.json`
+or `weights_60.json`, depending on the tab.
 
 ### Hunt instructions
 
@@ -2972,10 +3036,17 @@ enforced.
 - **A cancelled arrow rebuild calls back (v1.5.6).** `RebuildCacheAsync` keeps its callbacks, so a replaced rebuild hands them to the next one, and a cleared cache releases them on the next frame. Without that `RefreshUI` stayed queued and the custom spec spinner never closed. `tests/addon/test_refresh_queue.py` covers it.
 - **Language files.** `build-locale-names.py` and `build-locale-db2.py` keep every key already in the file, including `GQ.LocaleQuestTitle`, and an existing translation wins over a generated one. `check_locales.py` fails when a key in the committed file is gone.
 
+## 26 Dec 2026 (v1.5.9)
+
+- **Level 60 has its own weight table.** Levels 1–59 read `pipeline/data/weights.json` and the class sheet tabs. Level 60 reads `pipeline/data/weights_60.json` and the `{Class} 60` tabs. `score.py` `spec_row()` picks the file from the level being scored. The addon reads `GQ.ScoringWeights` below 60 and `GQ.ScoringWeights60` at 60 through `GQ:ScoringClassTable`. Hovering a premade spec shows the row for the level on screen. A 60 suggestion is written on the 60 tab. An accepted 60 change goes into `weights_60.json`, then that class is re-scored. `scripts/ci/check_scoring_weights_parity.py` fails when either Lua table drifts from its JSON file. `scripts/ci/check_level_weight_tables.py` fails when a 1–59 hunt was scored from the 60 row, or a 60 hunt from the 1–59 row. CI and the release job both run it.
+- **Priest 1–59 and 60 rows.** Suibee's suggestions. Levels 1–59: Holy wand 7 and haste 0.1, Discipline wand 0.1, healing 0.85, and stamina 0.45, Shadow wand 0.2. Level 60: Holy wand 0.1 and haste 4, Discipline wand 7, healing 1.0, and stamina 0.08, Shadow wand 7. White Obsidian Wand (274425) stays Holy rank 1 at 39. At 60 Holy ranged rank 1 is Wand of Pale Light (278305). Priest was re-scored.
+- **Each spec keeps its own tier version.** Henrik reported on 26 Dec 2026 that restoration druid was using the DPS Grovekeeper hands. Grovekeeper Handguards (280965) are Grovekeeper Raiment. Grovekeeper Mitts (280997) are Grovekeeper Ferocity. The Classes: line is the same on every version, so scoring used to put every version on every spec of that class. `tier_spec_ok` reads `pipeline/data/tier_spec_locks.json`. Hyjal crafts share the token itemset. Dungeon-set copies share one itemset and one set name, so those locks are item ids. Restoration druid: Raiment, and the healer Feralheart pieces. Balance: Eclipse and the caster Feralheart pieces. Feral: Ferocity and the melee Feralheart pieces. Bear: Rage and the defense Feralheart pieces. Restoration shaman: The Spiritcaller and the healer Five Thunders pieces. Elemental: The Spiritcaller's Storm and the caster Five Thunders pieces. Enhancement and enhancement tank: The Spiritcaller's Rage and the strength Five Thunders pieces. Holy paladin: Justice Armor and the healer Soulforge pieces. Retribution and shockadin: Justice Battlegear and the strength Soulforge pieces. Protection paladin: Justice Battleplate and the defense Soulforge pieces. Arms and fury: Battlegear of Glory and the melee Heroism pieces. Protection warrior: Battleplate of Glory and the defense Heroism pieces. Holy and discipline: Vestments of Conviction and the healer Virtuous pieces. Shadow: Raiments of Conviction and the caster Virtuous pieces. After the 26 Dec 2026 rescore, restoration druid Handguards are hands rank 26, feral Mitts are hands rank 6, restoration shaman Gauntlets are hands rank 23, elemental Gloves are hands rank 10, and enhancement Spaulders and Treads are rank 3. `check_gear.py` fails when a locked piece is on another spec. Hunter, rogue, mage, and warlock have one version each. Druid, shaman, paladin, warrior, and priest were re-scored.
+- **GearQuest tooltip rows wrap.** A row added with `AddLine` and no wrap flag stayed on one line and stretched the tip. Stenotic's warlock hover grew to fit a long rank line. Every GearQuest row goes through `GQ.AddTooltipLine`, which passes wrap true. `scripts/ci/check_tooltip_wrap.py` fails when a row can stretch the tip. CI and the release job both run it.
+
 ## 24 Dec 2026 (v1.5.8)
 
 - **A plain name with " of " is not a random roll.** Cowboy (cowboybenalman) hovered Rune of the Guard Captain (19120) and Emblem of Slamming (275009) on 23 Dec 2026 in #bug-report. SwiftSaint saw the same error. Promethel hovered Pauldrons of Conviction (280917) on a Holy priest at 60. OleSchweaty saw character-panel tooltips disappear after `/reload`. v1.5.7 `LinkHasRandomRoll` returned true for any name containing ` of `. Those items have no ranked suffix, so `GearScoreTooltipLine` formatted a nil suffix (`Data.lua` bad argument #3 to `format`). The paint threw, `GameTooltip.gqScoreBusy` stayed set, and later bag and character-panel hovers skipped the GearQuest lines until `/reload`. The compare tooltip is a different frame, so its lines stayed. Greater Insignia of the Horde (274444) did not trigger it, because that hunter catalog had no ranked row for the format path. `LinkHasRandomRoll` now counts a name with ` of ` only when `GetEntriesByItemId` has a ranked suffix. `LinkSuffixName` returns nothing unless that test is true. The rank line formats a roll name only when `listed.suffix` is non-empty. `AddGearScoreToItemTooltip` paints inside `pcall` and always clears `gqScoreBusy`. `scripts/ci/check_tooltip_roll.py` runs those functions in Lua 5.1 and fails when a plain ` of ` name is treated as a roll. CI and the release job both run it. Do not put the name-only test back.
-- **The token hunt names the crafted copy.** Forever has two items with the same name and set: the token piece (boss drop, item level 70-72, binds when picked up) and the crafted copy (profession, item level 60, binds when equipped). `hunt_name_key` keeps one display name, so the hunt list keeps the higher score, which is the token on the lists checked. The parchment reads `GQ.Data.craftedTwin`, written by `pipeline/scripts/build_crafted_twins.py` into `GearQuest/_generated/Data.CraftedTwins.generated.lua`. Wildstalker's Gauntlets: token 280893, crafted 273901. Four lists still show the crafted piece and leave the token off: restoration druid Grovekeeper Mitts (280997 / 273889), restoration shaman Spiritcaller Gloves (280958 / 276539), enhancement shaman Spiritcaller Epaulets (280944 / 273938), and enhancement shaman Spiritcaller Greaves (280945 / 273939). Both copies are eligible, and at level 60 the token scores higher. That is in `BACKLOG.md`. A druid and shaman rescore should put the token on those lists. Check the emitted catalogs after that pass.
+- **The token hunt names the crafted copy.** Forever has two items with the same name and set: the token piece (boss drop, item level 70-72, binds when picked up) and the crafted copy (profession, item level 60, binds when equipped). `hunt_name_key` keeps one display name. The parchment reads `GQ.Data.craftedTwin`, written by `pipeline/scripts/build_crafted_twins.py` into `GearQuest/_generated/Data.CraftedTwins.generated.lua`. Wildstalker's Gauntlets: token 280893, crafted 273901. The source-alternate cap counts each source on its own. On four lists the token sat below the viable floor, the boss-drop cap skipped it, and the weaker craft then entered because profession still had room. `prefer_higher_same_name` keeps the higher score of that shared name. The crafted copies stay off those hunts.
 - **The hunt row number is the rank list.** `HuntDisplayRank` returns only `VisibleSlotRank`. A spec that never ranked the item says `Not ranked for` that spec, and does not borrow another spec's last ranked level.
 
 ## 23 Dec 2026 (v1.5.7)

@@ -313,7 +313,7 @@ function Orders:AddScanLine()
     if not when or not date then
         return
     end
-    GameTooltip:AddLine(string.format(L["Last full scan: %s"], date("%Y-%m-%d %H:%M", when)), 0.7, 0.7, 0.7, true)
+    GQ.AddTooltipLine(GameTooltip, string.format(L["Last full scan: %s"], date("%Y-%m-%d %H:%M", when)), 0.7, 0.7, 0.7)
 end
 
 -- The parchment shows a price only after a full scan, and only when every
@@ -485,7 +485,7 @@ function Orders:Ensure(frame)
     info:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText(L["Material costs"], 1, 0.82, 0)
-        GameTooltip:AddLine(L["Material costs adds Auctionator's price for every material. Hover the total, or the dash, to see each material. Scan the auction house with Auctionator before a price can be shown."], 1, 1, 1, true)
+        GQ.AddTooltipLine(GameTooltip, L["Material costs adds Auctionator's price for every material. Hover the total, or the dash, to see each material. Scan the auction house with Auctionator before a price can be shown."], 1, 1, 1)
         Orders:AddScanLine()
         GameTooltip:Show()
     end)
@@ -649,7 +649,7 @@ function Orders:EnsureRow(index)
         else
             GameTooltip:SetHyperlink("item:" .. self.itemId)
         end
-        GameTooltip:AddLine(L["Opens this hunt on the log."], 1, 0.82, 0, true)
+        GQ.AddTooltipLine(GameTooltip, L["Opens this hunt on the log."], 1, 0.82, 0)
         GameTooltip:Show()
     end)
     row:SetScript("OnLeave", function()
@@ -667,7 +667,7 @@ function Orders:ShowPriceTip(button, withScan)
     GameTooltip:SetOwner(button, "ANCHOR_RIGHT")
     GameTooltip:SetText("Auctionator", 1, 0.82, 0)
     if not cost.any then
-        GameTooltip:AddLine(L["Materials are not listed for this craft."], 1, 0.82, 0.4, true)
+        GQ.AddTooltipLine(GameTooltip, L["Materials are not listed for this craft."], 1, 0.82, 0.4)
     else
         for i = 1, #cost.lines do
             local line = cost.lines[i]

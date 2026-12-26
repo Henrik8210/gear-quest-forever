@@ -56,7 +56,7 @@ local function tip(owner, title, body)
     GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
     GameTooltip:SetText(title, 1, 0.82, 0)
     if body and body ~= "" then
-        GameTooltip:AddLine(body, 1, 1, 1, true)
+        GQ.AddTooltipLine(GameTooltip, body, 1, 1, 1)
     end
     GameTooltip:Show()
 end
@@ -1159,9 +1159,9 @@ function GQ.Log:RefreshFilterStats(panel)
                 local key = self.statKey
                 GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
                 GameTooltip:SetText(row.label:GetText() or L["Stat filters"], GOLD[1], GOLD[2], GOLD[3])
-                GameTooltip:AddLine(L["A cap hides hunts with this stat once your character stats reach the number. Leave it empty for no cap."], 1, 1, 1, true)
+                GQ.AddTooltipLine(GameTooltip, L["A cap hides hunts with this stat once your character stats reach the number. Leave it empty for no cap."], 1, 1, 1)
                 local worn = key and log:WornStatTotals()[key] or 0
-                GameTooltip:AddLine(string.format(L["Your character stats show %s now."], formatAmount(worn, key and GQ.Log.StatCapPercent[key])), 0.5, 0.85, 1, true)
+                GQ.AddTooltipLine(GameTooltip, string.format(L["Your character stats show %s now."], formatAmount(worn, key and GQ.Log.StatCapPercent[key])), 0.5, 0.85, 1)
                 GameTooltip:Show()
             end
             box:SetScript("OnTextChanged", function(self, user)

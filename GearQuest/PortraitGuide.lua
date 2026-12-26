@@ -1252,7 +1252,7 @@ function GUIDE:Ensure(frame)
         end
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText(L["GearQuest guide"], 1, 0.82, 0)
-        GameTooltip:AddLine(L["Click the portrait to hear him again."], 1, 1, 1, true)
+        GQ.AddTooltipLine(GameTooltip, L["Click the portrait to hear him again."], 1, 1, 1)
         GameTooltip:Show()
     end)
     hit:SetScript("OnLeave", function(self)

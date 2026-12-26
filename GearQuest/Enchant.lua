@@ -350,7 +350,7 @@ function GQ.Enchant:Weights()
         local weights, dps, dpsRanged = GQ.Custom:Weights(classFile, custom, level)
         return weights, dps or 0, dpsRanged or 0, level, classFile, specId
     end
-    local classTable = GQ.ScoringWeights and GQ.ScoringWeights[classFile]
+    local classTable = GQ.ScoringClassTable and GQ:ScoringClassTable(classFile, level)
     local specRow = classTable and classTable[specId]
     if not specRow or not specRow.weights then
         return nil
@@ -604,7 +604,7 @@ function GQ.Enchant:AddLines(tooltip, text)
     local function paint(lines)
         for i = 1, #lines do
             if lines[i] ~= "" then
-                tooltip:AddLine(lines[i], 1, 1, 1, true)
+                GQ.AddTooltipLine(tooltip, lines[i], 1, 1, 1)
             end
         end
     end
@@ -613,7 +613,7 @@ function GQ.Enchant:AddLines(tooltip, text)
         paint(WrapEnchantLines(text, 50))
         return
     end
-    tooltip:AddLine(text:sub(1, breakAt - 1), 1, 1, 1, true)
+    GQ.AddTooltipLine(tooltip, text:sub(1, breakAt - 1), 1, 1, 1)
     paint(WrapEnchantLines(text:sub(breakAt + 1), 50))
 end
 

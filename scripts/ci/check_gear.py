@@ -49,6 +49,8 @@ Gone zones
 Class locks
 - A Wowhead Forever tooltip that says Classes: is only a hunt for those
   classes. The line ends at a newline, the same way score.py reads it.
+- A tier or dungeon-set piece with more than one spec version is only a
+  hunt for the specs in pipeline/data/tier_spec_locks.json.
 PvP seal upgrades
 - A Premier epic on a list has a source. Rank-titled Premier armor (the 240
   pairs in pvp_seal_upgrades.json) is a vendor hunt with that slot's seal
@@ -70,10 +72,10 @@ Usage: python scripts/ci/check_gear.py [--banned-only] [--class-locks-only]
 --banned-only loads the class catalogs and runs the banned-item check alone.
 The release workflow does that before it zips, so a tag cannot upload while a
 banned item is still a hunt.
---class-locks-only loads the catalogs and runs the Classes: lock alone. CI
-runs that lock inside the full gear check. The release workflow runs this
-flag before it zips, so a tag cannot upload a piece whose tooltip names
-another class.
+--class-locks-only loads the catalogs and runs the Classes: lock and the
+spec-version lock. CI runs those locks inside the full gear check. The
+release workflow runs this flag before it zips, so a tag cannot upload a
+piece whose tooltip names another class, or a tier version for the wrong spec.
 """
 from __future__ import annotations
 
@@ -482,6 +484,43 @@ def check_class_locks(cat: Catalog, fail) -> None:
             fail(f"{cls}: {item} {name} says Classes: {who} and is on the {cls} list")
 
 
+def check_spec_locks(cat: Catalog, fail) -> None:
+    path = DATA / "tier_spec_locks.json"
+    if not path.is_file():
+        fail(f"missing {path.name}")
+        return
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    items = json.loads((DATA / "items.json").read_text(encoding="utf-8"))
+    set_locks = {
+        int(sid): (row["class"], set(row["specs"]), row.get("set") or sid)
+        for sid, row in (raw.get("itemsets") or {}).items()
+    }
+    item_locks = {
+        int(iid): (row["class"], set(row["specs"]), row.get("name") or iid)
+        for iid, row in (raw.get("items") or {}).items()
+    }
+    for cls in CLASSES:
+        key = cls.upper()
+        seen: set[tuple] = set()
+        for item, slot, lo, hi, rank, spec, faction, score, *_ in cat.rows[cls]:
+            lock = item_locks.get(item)
+            if not lock:
+                itemset = (items.get(str(item)) or {}).get("itemset") or 0
+                lock = set_locks.get(int(itemset))
+            if not lock:
+                continue
+            want_class, specs, label = lock
+            if key == want_class and spec in specs:
+                continue
+            mark = (item, spec, faction)
+            if mark in seen:
+                continue
+            seen.add(mark)
+            name = (cat.item[cls].get(item) or (None,))[0]
+            who = ", ".join(sorted(specs))
+            fail(f"{cls} {spec} {faction}: {item} {name} is {label} for {who}")
+
+
 def check_factions(cat: Catalog, fail) -> None:
     locks: dict[int, tuple[str, str]] = {}
     for name in ("quest_faction.json", "vendor_side.json", "drop_faction.json"):
@@ -749,6 +788,7 @@ def main() -> int:
         check_banned(cat, failures.append)
     if args.class_locks_only or not args.banned_only:
         check_class_locks(cat, failures.append)
+        check_spec_locks(cat, failures.append)
     if not args.banned_only and not args.class_locks_only:
         check_structure(cat, failures.append)
         check_unfiltered_ranks(cat, failures.append)

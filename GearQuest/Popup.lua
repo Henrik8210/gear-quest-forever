@@ -25,8 +25,8 @@ local function ShowUpgradeTooltip(button)
 
     if gq then
         GameTooltip:AddLine(" ")
-        GameTooltip:AddLine(gq:GetSourceLabel(button.entry.sourceType), 1, 1, 1)
-        GameTooltip:AddLine(L["Left-click to see more details."], 0.7, 0.7, 0.7)
+        GQ.AddTooltipLine(GameTooltip, gq:GetSourceLabel(button.entry.sourceType), 1, 1, 1)
+        GQ.AddTooltipLine(GameTooltip, L["Left-click to see more details."], 0.7, 0.7, 0.7)
         GameTooltip:Show()
     end
 end

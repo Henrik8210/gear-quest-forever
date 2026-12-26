@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Spec tooltip and hunt score both use the weights.json row. No level multiplier.
+"""Spec tooltip and hunt score both use the sheet row for that level.
 
-A spec that is not a healer scores Healing and Healing as spell power at 0, so
-its weights.json row, and the Google Sheet written from it, must say 0.
+Levels 1-59 read weights.json (the class tabs). Level 60 reads weights_60.json
+(the 60 tabs). ScoringWeights.generated.lua must match those files. A spec
+that is not a healer scores Healing and Healing as spell power at 0, so that
+row, and the Google Sheet written from it, must say 0. Hunt lists scored from
+the other file are check_level_weight_tables.py.
 
 Usage: python scripts/ci/check_scoring_weights_parity.py
 """
@@ -15,6 +18,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 WEIGHTS_PATH = REPO / "pipeline" / "data" / "weights.json"
+WEIGHTS_60_PATH = REPO / "pipeline" / "data" / "weights_60.json"
 SCORING_LUA = REPO / "GearQuest" / "_generated" / "ScoringWeights.generated.lua"
 GEN = REPO / "GearQuest" / "_generated"
 
@@ -114,65 +118,18 @@ def load_scoring_weights_lua():
     )
     runtime = lupa.LuaRuntime()
     runtime.execute(text)
-    return runtime.globals()["GQ"]["ScoringWeights"]
+    gq = runtime.globals()["GQ"]
+    return gq["ScoringWeights"], gq["ScoringWeights60"]
 
 
-def main() -> int:
-    weights = json.loads(WEIGHTS_PATH.read_text(encoding="utf-8"))
-    failures: list[str] = []
-    warnings: list[str] = []
-    levels = [1, 9, 30, 60, 61]
-    spec_count = 0
-
-    for cls, block in sorted(weights.items()):
-        if cls.startswith("_") or not isinstance(block, dict):
-            continue
-        for spec, cfg in sorted(block.items()):
-            if spec.startswith("_") or not isinstance(cfg, dict):
-                continue
-            base = cfg.get("weights") or {}
-            if not base:
-                continue
-            spec_count += 1
-            if not spec_wants_heal(cls, spec):
-                # The scorer does not use healing on this spec, so the sheet
-                # has to say 0. A number here would be a weight the addon ignores.
-                for hk in ("heal", "sp_from_heal"):
-                    if base.get(hk, 0):
-                        failures.append(
-                            f"{cls}/{spec} {hk}={base[hk]}: not a healer, the sheet must show 0"
-                        )
-            d = display_effective(cls, spec, 30, base)
-            for key, raw in base.items():
-                if not isinstance(raw, (int, float)):
-                    continue
-                want = d.get(key, 0.0)
-                if key in ("heal", "sp_from_heal") and not spec_wants_heal(cls, spec):
-                    raw_show = 0.0
-                else:
-                    raw_show = float(raw)
-                if abs(want - raw_show) > 1e-6:
-                    failures.append(
-                        f"{cls}/{spec} tooltip {key}: grid={raw_show} display={want}"
-                    )
-            for level in levels:
-                s = score_effective(cls, spec, level, base)
-                for key in SHEET_STATS:
-                    if key not in base:
-                        continue
-                    if abs(float(s.get(key, 0)) - float(base.get(key, 0))) > 1e-6:
-                        failures.append(
-                            f"{cls}/{spec} L{level} score {key}: sheet={base[key]} scored={s.get(key)}"
-                        )
-
-    generated = load_scoring_weights_lua()
+def compare_generated(weights: dict, generated, label: str, failures: list[str]) -> None:
     gen_classes = {k: v for k, v in lua_pairs(generated)}
     for cls, block in weights.items():
         if cls.startswith("_") or not isinstance(block, dict):
             continue
         gen_cls = gen_classes.get(cls)
         if not gen_cls:
-            failures.append(f"{cls} missing from ScoringWeights.generated.lua")
+            failures.append(f"{cls} missing from {label}")
             continue
         gen_specs = {k: v for k, v in lua_pairs(gen_cls)}
         for spec, cfg in block.items():
@@ -181,7 +138,7 @@ def main() -> int:
             base = cfg.get("weights") or {}
             gen_spec = gen_specs.get(spec)
             if not gen_spec:
-                failures.append(f"{cls}/{spec} missing from ScoringWeights.generated.lua")
+                failures.append(f"{cls}/{spec} missing from {label}")
                 continue
             gen_w_tbl = lua_get(gen_spec, "weights") or {}
             gen_w = {k: float(v) for k, v in lua_pairs(gen_w_tbl)}
@@ -189,7 +146,7 @@ def main() -> int:
                 if key not in SCORING_LABELS or not isinstance(val, (int, float)) or val == 0:
                     continue
                 if key not in gen_w:
-                    failures.append(f"{cls}/{spec} missing in ScoringWeights: {key}")
+                    failures.append(f"{cls}/{spec} missing in {label}: {key}")
                 elif abs(float(gen_w[key]) - float(val)) > 1e-6:
                     failures.append(
                         f"{cls}/{spec} raw {key}: json={val} lua={gen_w[key]}"
@@ -203,6 +160,69 @@ def main() -> int:
                     failures.append(
                         f"{cls}/{spec} {field}: json={jv} lua={lv}"
                     )
+
+
+def main() -> int:
+    weights = json.loads(WEIGHTS_PATH.read_text(encoding="utf-8"))
+    weights_60 = json.loads(WEIGHTS_60_PATH.read_text(encoding="utf-8"))
+    failures: list[str] = []
+    warnings: list[str] = []
+    levels = [1, 9, 30, 59, 60, 61]
+    spec_count = 0
+
+    for table_name, table in (("weights.json", weights), ("weights_60.json", weights_60)):
+        for cls, block in sorted(table.items()):
+            if cls.startswith("_") or not isinstance(block, dict):
+                continue
+            for spec, cfg in sorted(block.items()):
+                if spec.startswith("_") or not isinstance(cfg, dict):
+                    continue
+                base = cfg.get("weights") or {}
+                if not base:
+                    continue
+                spec_count += 1
+                if not spec_wants_heal(cls, spec):
+                    # The scorer does not use healing on this spec, so the sheet
+                    # has to say 0. A number here would be a weight the addon ignores.
+                    for hk in ("heal", "sp_from_heal"):
+                        if base.get(hk, 0):
+                            failures.append(
+                                f"{table_name} {cls}/{spec} {hk}={base[hk]}: not a healer, the sheet must show 0"
+                            )
+                d = display_effective(cls, spec, 30, base)
+                for key, raw in base.items():
+                    if not isinstance(raw, (int, float)):
+                        continue
+                    want = d.get(key, 0.0)
+                    if key in ("heal", "sp_from_heal") and not spec_wants_heal(cls, spec):
+                        raw_show = 0.0
+                    else:
+                        raw_show = float(raw)
+                    if abs(want - raw_show) > 1e-6:
+                        failures.append(
+                            f"{table_name} {cls}/{spec} tooltip {key}: grid={raw_show} display={want}"
+                        )
+                for level in levels:
+                    use_60 = table_name == "weights_60.json"
+                    if use_60 and level < 60:
+                        continue
+                    if not use_60 and level >= 60:
+                        continue
+                    row = base
+                    if level >= 60:
+                        row = ((weights_60.get(cls) or {}).get(spec) or {}).get("weights") or base
+                    s = score_effective(cls, spec, level, row)
+                    for key in SHEET_STATS:
+                        if key not in row:
+                            continue
+                        if abs(float(s.get(key, 0)) - float(row.get(key, 0))) > 1e-6:
+                            failures.append(
+                                f"{cls}/{spec} L{level} score {key}: sheet={row[key]} scored={s.get(key)}"
+                            )
+
+    generated, generated_60 = load_scoring_weights_lua()
+    compare_generated(weights, generated, "ScoringWeights", failures)
+    compare_generated(weights_60, generated_60, "ScoringWeights60", failures)
 
     pick_keys = set(STAT_KEYS_COMPARE) & SCORING_LABELS
     for path in sorted(GEN.glob("*.weights.json")):
@@ -248,7 +268,7 @@ def main() -> int:
 
     print(
         f"OK: tooltip and hunt score use the sheet row ({spec_count} specs); "
-        f"ScoringWeights.generated.lua matches pipeline."
+        f"ScoringWeights and ScoringWeights60 match the pipeline files."
     )
     seen = set()
     for w in warnings:

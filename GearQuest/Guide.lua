@@ -851,7 +851,7 @@ function GQ.Guide:Init()
         GameTooltip:SetText(name, GOLD_R, GOLD_G, GOLD_B)
         local spot = self.spot
         if spot and spot.map then
-            GameTooltip:AddLine(string.format("%s %.1f, %.1f", GQ.TN("zone", spot.map), spot.x or 0, spot.y or 0), 1, 1, 1)
+            GQ.AddTooltipLine(GameTooltip, string.format("%s %.1f, %.1f", GQ.TN("zone", spot.map), spot.x or 0, spot.y or 0), 1, 1, 1)
         end
         if self.crossing then
             local depart = self.crossing
@@ -860,9 +860,9 @@ function GQ.Guide:Init()
             if dest and dest.place and dest.id ~= depart.id then
                 line = string.format(L["%s to %s"], line, GQ.TN("zone", dest.place))
             end
-            GameTooltip:AddLine(line, 1, 1, 1)
+            GQ.AddTooltipLine(GameTooltip, line, 1, 1, 1)
         end
-        GameTooltip:AddLine(L["Drag to move"], 0.75, 0.75, 0.75)
+        GQ.AddTooltipLine(GameTooltip, L["Drag to move"], 0.75, 0.75, 0.75)
 
         GameTooltip:Show()
     end)

@@ -40,7 +40,7 @@ def pvp_pick_side(pick):
         if name.startswith(title):
             return PVP_PREFIX[title]
     return None
-rand=json.load(open(G+"items_random.json", encoding="utf-8")); W=json.load(open(G+"weights.json", encoding="utf-8"))
+rand=json.load(open(G+"items_random.json", encoding="utf-8")); W=json.load(open(G+"weights.json", encoding="utf-8")); W60=json.load(open(G+"weights_60.json", encoding="utf-8"))
 srcs=json.load(open(G+"sources.json", encoding="utf-8"))
 _REV = json.load(open(G+"hunt_revisions.json", encoding="utf-8"))
 LOCKED_SOURCE = {
@@ -250,13 +250,13 @@ for iid in used:
       # priced Venomstrike's ranged proc at a rogue's 15.0 melee weight (and, in the
       # mirror, gave a hunter zero for the same proc on the weapon it lives by).
       "pp":{sp:round(PROCS.value(it.get("procs") or [], it, sp,
-              W[CLS][sp]["weights"], W[CLS][sp].get("dpsWeight",0), 60)[0],1)
+              W60[CLS][sp]["weights"], W60[CLS][sp].get("dpsWeight",0), 60)[0],1)
             for sp in gen} if it.get("procs") else 0,
       "ppr":{sp:round(PROCS.value(it.get("procs") or [], it, sp,
-              W[CLS][sp]["weights"], W[CLS][sp].get("dpsWeightRanged",0), 60)[0],1)
+              W60[CLS][sp]["weights"], W60[CLS][sp].get("dpsWeightRanged",0), 60)[0],1)
             for sp in gen} if it.get("procs") else 0,
       "ppu":{sp:round(PROCS.value(it.get("procs") or [], it, sp,
-              W[CLS][sp]["weights"], 0.0, 60, onUseOnly=True)[0],1)
+              W60[CLS][sp]["weights"], 0.0, 60, onUseOnly=True)[0],1)
             for sp in gen} if it.get("procs") else 0,
       "pw":[e[:150] for e in (it.get("procs") or [])[:2]]}
 

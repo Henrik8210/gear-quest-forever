@@ -193,8 +193,8 @@ local function NextId(list)
     return "c:" .. tostring(highest + 1)
 end
 
-function GQ.Custom:Shipped(classFile, baseSpec)
-    local block = GQ.ScoringWeights and GQ.ScoringWeights[classFile]
+function GQ.Custom:Shipped(classFile, baseSpec, level)
+    local block = GQ.ScoringClassTable and GQ:ScoringClassTable(classFile, level)
     local spec = block and block[baseSpec]
     if not spec then
         return nil
@@ -231,7 +231,7 @@ local function CarryOldResist(weights, overrides, typed)
 end
 
 function GQ.Custom:Weights(classFile, record, level)
-    local shipped = self:Shipped(classFile, record.base)
+    local shipped = self:Shipped(classFile, record.base, level)
     if not shipped then
         return {}, 0, 0, 0
     end
@@ -285,8 +285,8 @@ function GQ.Custom:Weights(classFile, record, level)
 end
 
 -- Raw grid weights for the spec tooltip (matches pipeline / Google Sheet).
-function GQ.Custom:SheetWeights(classFile, record)
-    local shipped = self:Shipped(classFile, record.base)
+function GQ.Custom:SheetWeights(classFile, record, level)
+    local shipped = self:Shipped(classFile, record.base, level)
     if not shipped then
         return {}, 0, 0, 0
     end
@@ -2074,7 +2074,8 @@ local function EmptyBoxWeight(classFile, baseId, key, overrides)
             end
         end
     end
-    local weights, dps, dpsRanged, speed = GQ.Custom:Weights(classFile, record, 1)
+    local level = GQ.GetEffectiveLevel and GQ:GetEffectiveLevel() or 1
+    local weights, dps, dpsRanged, speed = GQ.Custom:Weights(classFile, record, level)
     if key == "dpsWeight" then
         return dps or 0
     end
@@ -2103,7 +2104,8 @@ function GQ.Custom:RefreshFields()
     if not panel then
         return
     end
-    local shipped = panel.baseId and self:Shipped(panel.classFile, panel.baseId)
+    local level = GQ.GetEffectiveLevel and GQ:GetEffectiveLevel() or 1
+    local shipped = panel.baseId and self:Shipped(panel.classFile, panel.baseId, level)
     local overrides = panel.overrides or {}
     local pawnOn = shipped and self:PawnInstalled()
     if panel.pawnButton then

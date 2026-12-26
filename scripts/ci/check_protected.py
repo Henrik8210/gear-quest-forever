@@ -22,6 +22,7 @@ import sys
 
 WEIGHT_FILES = [
     "pipeline/data/weights.json",
+    "pipeline/data/weights_60.json",
     "GearQuest/_generated/ScoringWeights.generated.lua",
     "GearQuest/_generated/StatWeights.generated.lua",
 ]

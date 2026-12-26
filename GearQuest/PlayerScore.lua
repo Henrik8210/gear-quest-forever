@@ -391,10 +391,10 @@ local function Paint(tooltip, score, spec)
         return
     end
     if type(spec) == "string" and spec ~= "" then
-        tooltip:AddLine(string.format(L["GearQuest Index Score: %d/100 (%s)"], score, SpecText(spec)), 0.4, 0.75, 1)
+        GQ.AddTooltipLine(tooltip, string.format(L["GearQuest Index Score: %d/100 (%s)"], score, SpecText(spec)), 0.4, 0.75, 1)
         return
     end
-    tooltip:AddLine(string.format(L["GearQuest Index Score: %d/100"], score), 0.4, 0.75, 1)
+    GQ.AddTooltipLine(tooltip, string.format(L["GearQuest Index Score: %d/100"], score), 0.4, 0.75, 1)
 end
 
 function PS:AddToTooltip(tooltip, data)
@@ -547,8 +547,8 @@ function PS:EnsureStatsRow()
             return
         end
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
-        GameTooltip:AddLine(L["GearQuest Score"], 1, 0.82, 0)
-        GameTooltip:AddLine(L["The GearQuest Index Score bar from the log: the average of your worn slots, where 100 is the best piece for your level and spec."], 1, 1, 1, true)
+        GQ.AddTooltipLine(GameTooltip, L["GearQuest Score"], 1, 0.82, 0)
+        GQ.AddTooltipLine(GameTooltip, L["The GearQuest Index Score bar from the log: the average of your worn slots, where 100 is the best piece for your level and spec."], 1, 1, 1)
         GameTooltip:Show()
     end)
     row:SetScript("OnLeave", function()

@@ -28,7 +28,11 @@ UA = "GearQuestForever-data/1.0"
 BASE = "https://www.wowhead.com/forever/guide/classes/%s/bis-gear"
 
 # Addon spec key, Wowhead slug. Specs with no Forever page are omitted on purpose
-# (feral, battle mage, shockadin, enhancement tank) so level 60 stays scored.
+# (feral, guardian/bear, battle mage, shockadin, enhancement tank) so level 60
+# stays scored. The Forever feral and guardian URLs still redirect to retail.
+# Assassination has a Forever page and is listed below. After a fetch, run
+# python scripts/sync_weights_google_sheet.py --all --layout-only so the
+# class 60 tabs pick up the new links.
 PAGES = [
     ("MAGE", "arcane", "mage/arcane"),
     ("MAGE", "fire", "mage/fire"),

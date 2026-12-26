@@ -48,6 +48,16 @@ jobs:
       - name: Plain " of " names are not random rolls
         run: python3 scripts/ci/check_tooltip_roll.py
 
+      # A GearQuest tooltip row wraps at Blizzard's width. Do not remove this step.
+      - name: Tooltip rows wrap at Blizzard's width
+        run: python3 scripts/ci/check_tooltip_wrap.py
+
+      # Levels 1-59 score from the class tabs. Level 60 scores from the 60
+      # tabs. A hunt list scored from the other file fails here, so a tag
+      # cannot upload it. Do not remove this step.
+      - name: Level 1-59 and 60 weight tables
+        run: python3 scripts/ci/check_level_weight_tables.py
+
       - name: Zip GearQuestForever
         run: |
           set -euo pipefail

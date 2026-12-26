@@ -9659,8 +9659,8 @@ function GQ.Log:EnsureGearScoreBar(frame)
         local hex = string.format("%02x%02x%02x", (r or 1) * 255, (g or 1) * 255, (b or 1) * 255)
         GameTooltip:SetOwner(self, "ANCHOR_BOTTOM")
         GameTooltip:SetText(L["GearQuest Score"], 1, 0.82, 0)
-        GameTooltip:AddLine(string.format(L["%d / 100 · |cff%s%s|r"], shown, hex, word), 1, 1, 1)
-        GameTooltip:AddLine(L["The average GearQuest index of the gear you are wearing."], 0.9, 0.9, 0.9, true)
+        GQ.AddTooltipLine(GameTooltip, string.format(L["%d / 100 · |cff%s%s|r"], shown, hex, word), 1, 1, 1)
+        GQ.AddTooltipLine(GameTooltip, L["The average GearQuest index of the gear you are wearing."], 0.9, 0.9, 0.9)
         local worn = self.rows
         if worn and #worn > 0 then
             GameTooltip:AddLine(" ")
@@ -9669,11 +9669,11 @@ function GQ.Log:EnsureGearScoreBar(frame)
                 local n = math.floor((row.index or 0) + 0.5)
                 local scoreText = string.format("|cffffffff%d|r", n)
                 if row.empty or not row.name then
-                    GameTooltip:AddLine(string.format(L["|cffffd100%s|r  |cff999999Empty|r  %s |cff999999(empty slot)|r"], row.slot or "", scoreText))
+                    GQ.AddTooltipLine(GameTooltip, string.format(L["|cffffd100%s|r  |cff999999Empty|r  %s |cff999999(empty slot)|r"], row.slot or "", scoreText))
                 else
                     local qr, qg, qb = GetListItemQualityColor(row.itemId)
                     local qhex = string.format("%02x%02x%02x", math.floor((qr or 1) * 255 + 0.5), math.floor((qg or 1) * 255 + 0.5), math.floor((qb or 1) * 255 + 0.5))
-                    GameTooltip:AddLine(string.format("|cffffd100%s|r  |cff%s%s|r  %s", row.slot or "", qhex, row.name, scoreText))
+                    GQ.AddTooltipLine(GameTooltip, string.format("|cffffd100%s|r  |cff%s%s|r  %s", row.slot or "", qhex, row.name, scoreText))
                 end
             end
         end
@@ -10114,10 +10114,10 @@ function GQ.Log:UpdateOrderButton()
             GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
             if ordered then
                 GameTooltip:SetText(L["Remove order"], 1, 1, 1)
-                GameTooltip:AddLine(L["Takes this craft off your orders."], 1, 0.82, 0, true)
+                GQ.AddTooltipLine(GameTooltip, L["Takes this craft off your orders."], 1, 0.82, 0)
             else
                 GameTooltip:SetText(L["Add order"], 1, 1, 1)
-                GameTooltip:AddLine(L["Saves this craft for any character on the account. Alt-click a crafted hunt does the same."], 1, 0.82, 0, true)
+                GQ.AddTooltipLine(GameTooltip, L["Saves this craft for any character on the account. Alt-click a crafted hunt does the same."], 1, 0.82, 0)
             end
             GameTooltip:Show()
         end)
@@ -10652,7 +10652,7 @@ function GQ.Log:EnsureHuntsPerSlot(frame)
     local function ShowHuntsTip(owner)
         GameTooltip:SetOwner(owner, "ANCHOR_TOP")
         GameTooltip:SetText(L["Hunts per gear slot"])
-        GameTooltip:AddLine(L["The list updates when you let go. Rank 1, 2, and 3 stay the best in slot."], 1, 1, 1, true)
+        GQ.AddTooltipLine(GameTooltip, L["The list updates when you let go. Rank 1, 2, and 3 stay the best in slot."], 1, 1, 1)
         GameTooltip:Show()
     end
     info:SetScript("OnEnter", function(self)
@@ -10784,8 +10784,8 @@ function GQ.Log:EnsureArmorTypeButton(frame)
     btn:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_TOP")
         GameTooltip:SetText(L["Armor types"])
-        GameTooltip:AddLine(L["Choose which armor types stay on the hunt list."], 1, 1, 1, true)
-        GameTooltip:AddLine(L["Weapons, shields, cloaks, and jewelry stay."], 1, 1, 1, true)
+        GQ.AddTooltipLine(GameTooltip, L["Choose which armor types stay on the hunt list."], 1, 1, 1)
+        GQ.AddTooltipLine(GameTooltip, L["Weapons, shields, cloaks, and jewelry stay."], 1, 1, 1)
         GameTooltip:Show()
     end)
     btn:SetScript("OnLeave", function()
@@ -11194,8 +11194,8 @@ function GQ.Log:EnsureStatFilter(frame)
     btn:SetScript("OnEnter", function(self)
         GameTooltip:SetOwner(self, "ANCHOR_TOP")
         GameTooltip:SetText(L["Stats"])
-        GameTooltip:AddLine(L["Choose which stats stay on the hunt list."], 1, 1, 1, true)
-        GameTooltip:AddLine(L["Turning a stat off hides hunts that have it. Rank numbers stay."], 1, 1, 1, true)
+        GQ.AddTooltipLine(GameTooltip, L["Choose which stats stay on the hunt list."], 1, 1, 1)
+        GQ.AddTooltipLine(GameTooltip, L["Turning a stat off hides hunts that have it. Rank numbers stay."], 1, 1, 1)
         GameTooltip:Show()
     end)
     btn:SetScript("OnLeave", function()
@@ -11336,7 +11336,7 @@ function GQ.Log:EnsurePlayStyle(frame)
     local function cardTip(owner, heading, body)
         GameTooltip:SetOwner(owner, "ANCHOR_RIGHT")
         GameTooltip:SetText(heading, 1, 0.82, 0)
-        GameTooltip:AddLine(body, 1, 1, 1, true)
+        GQ.AddTooltipLine(GameTooltip, body, 1, 1, 1)
         GameTooltip:SetFrameStrata("TOOLTIP")
         GameTooltip:Show()
         GameTooltip:SetFrameLevel(400)
@@ -16731,7 +16731,7 @@ function GQ.Log:EnsureSettingsPage(frame)
     creditsBody:SetPoint("TOPLEFT", creditsTitle, "BOTTOMLEFT", 0, -6)
     creditsBody:SetPoint("RIGHT", detail, "RIGHT", -16, 0)
     creditsBody:SetJustifyH("LEFT")
-    creditsBody:SetText("Eao\nMainWon\nStikmyre\nClick\nVaniron\nThrayne\nAlteredigor\nDeadlybrew\nTheWawan\nBart2137\nmoosetraxftw\nkaeldrin\nCookiesShorts\nGoadah\nShengjie\nDreamer")
+    creditsBody:SetText("Eao\nMainWon\nStikmyre\nClick\nVaniron\nThrayne\nAlteredigor\nDeadlybrew\nTheWawan\nBart2137\nmoosetraxftw\nkaeldrin\nCookiesShorts\nGoadah\nShengjie\nDreamer\nSuibee")
     creditsBody:SetTextColor(DETAIL_TEXT_COLOR[1], DETAIL_TEXT_COLOR[2], DETAIL_TEXT_COLOR[3])
     creditsBody:Hide()
     frame.settingsCreditsBody = creditsBody
@@ -19143,7 +19143,7 @@ function GQ.Log:EnsureRecommendWidgets(row)
         HideItemTooltip()
         GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
         GameTooltip:SetText(L["GearQuest Recommends"], 1, 0.82, 0)
-        GameTooltip:AddLine(L["One of the best upgrades for your level. GearQuest marks up to three rank #1 pieces, the ones that improve what you are wearing the most."], 1, 1, 1, true)
+        GQ.AddTooltipLine(GameTooltip, L["One of the best upgrades for your level. GearQuest marks up to three rank #1 pieces, the ones that improve what you are wearing the most."], 1, 1, 1)
         GameTooltip:Show()
     end)
     info:SetScript("OnLeave", function(self)
@@ -21568,10 +21568,10 @@ function GQ.Log:ShowRankBoxTooltip(box)
     GameTooltip:SetText(statement, 1, 1, 1, 1, true)
     local pairNote = self:OffHandPairNote(entry)
     if pairNote then
-        GameTooltip:AddLine(pairNote, 1, 1, 1, true)
+        GQ.AddTooltipLine(GameTooltip, pairNote, 1, 1, 1)
     end
     if extra then
-        GameTooltip:AddLine(extra, 1, 1, 1, true)
+        GQ.AddTooltipLine(GameTooltip, extra, 1, 1, 1)
     end
     GameTooltip:SetFrameStrata("TOOLTIP")
     GameTooltip:Show()
@@ -21760,10 +21760,10 @@ function GQ.Log:ShowCoordinateTooltip(button)
     end
     for i = 1, limit do
         local spot = spots[i]
-        GameTooltip:AddLine(string.format("%s %.1f, %.1f", GQ.TN("zone", spot.map or ""), spot.x or 0, spot.y or 0), 1, 1, 1, true)
+        GQ.AddTooltipLine(GameTooltip, string.format("%s %.1f, %.1f", GQ.TN("zone", spot.map or ""), spot.x or 0, spot.y or 0), 1, 1, 1)
     end
     if #spots > 10 then
-        GameTooltip:AddLine(string.format(L["And %d more."], #spots - 10), 0.75, 0.75, 0.75, true)
+        GQ.AddTooltipLine(GameTooltip, string.format(L["And %d more."], #spots - 10), 0.75, 0.75, 0.75)
     end
     GameTooltip:SetFrameStrata("TOOLTIP")
     GameTooltip:Show()
@@ -22019,7 +22019,7 @@ function GQ.Log:LayoutDetailAuction(copper, restBody)
         button:SetScript("OnEnter", function()
             GameTooltip:SetOwner(button, "ANCHOR_RIGHT")
             GameTooltip:SetText("Auctionator", 1, 0.82, 0)
-            GameTooltip:AddLine(L["Scan the auction house with Auctionator before a price can be shown."], 1, 1, 1, true)
+            GQ.AddTooltipLine(GameTooltip, L["Scan the auction house with Auctionator before a price can be shown."], 1, 1, 1)
             if GQ.Orders and GQ.Orders.AddScanLine then
                 GQ.Orders:AddScanLine()
             end
@@ -24958,18 +24958,18 @@ function GQ.Log:ShowLookupRankTooltip(button, item)
     GameTooltip:SetText(item.name or L["Item"], 1, 0.82, 0)
     local entry = item.entries and GQ.Data:ResolveCatalogReference(item.entries[1])
     if entry and entry.slot and GQ.Data and GQ.Data.SlotHeaderLabel then
-        GameTooltip:AddLine(GQ.Data:SlotHeaderLabel(entry.slot), 0.8, 0.8, 0.8, true)
+        GQ.AddTooltipLine(GameTooltip, GQ.Data:SlotHeaderLabel(entry.slot), 0.8, 0.8, 0.8)
     end
     if #lines == 0 then
-        GameTooltip:AddLine(L["Not ranked in this class database."], 0.7, 0.7, 0.7, true)
+        GQ.AddTooltipLine(GameTooltip, L["Not ranked in this class database."], 0.7, 0.7, 0.7)
     else
         for i = 1, #lines do
             local row = lines[i]
             if i > 1 then
                 GameTooltip:AddLine(" ")
             end
-            GameTooltip:AddLine(row.header, 0.9, 0.75, 0.28, true)
-            GameTooltip:AddLine(row.body, 1, 1, 1, true)
+            GQ.AddTooltipLine(GameTooltip, row.header, 0.9, 0.75, 0.28)
+            GQ.AddTooltipLine(GameTooltip, row.body, 1, 1, 1)
         end
     end
     GameTooltip:Show()

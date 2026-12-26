@@ -62,6 +62,7 @@ LIVE_DOCS = (
     REPO / "pipeline" / "docs" / "FOREVER-SCORING.md",
     REPO / "pipeline" / "docs" / "CURSOR-NOTE-PLAYER-WEIGHTS.md",
     REPO / "pipeline" / "data" / "weights.json",
+    REPO / "pipeline" / "data" / "weights_60.json",
     REPO / "RELEASE.md",
     REPO / "pipeline" / "scripts" / "score.py",
     REPO / "pipeline" / "scripts" / "relic_score.py",
