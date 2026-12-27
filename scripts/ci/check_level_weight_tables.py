@@ -28,10 +28,14 @@ ENCHANT_LUA = REPO / "GearQuest" / "Enchant.lua"
 CUSTOM_LUA = REPO / "GearQuest" / "CustomSpec.lua"
 GEN_LUA = REPO / "scripts" / "generate-stat-weights-lua.mjs"
 ITEM_STATS = REPO / "GearQuest" / "_generated" / "Data.ItemStats.generated.lua"
+ITEMS = REPO / "pipeline" / "data" / "items.json"
 
 # Main hand and off hand can rank a one-hander with its partner, so the
 # stored score is not the piece alone. Those slots stay out of the delta.
 SKIP_SLOTS = {"MainHand", "SecondaryHand"}
+# score.py multiplies armor class only on these slots. A cloak is Cloth
+# and still scores without that multiplier.
+AC_SLOTS = {"Head", "Shoulder", "Chest", "Wrist", "Hands", "Waist", "Legs", "Feet"}
 # A stored score is rounded to two decimals. A larger gap is the other row.
 DELTA_TOLERANCE = 0.2
 # Below this, the two rows score the piece the same and it proves nothing.
@@ -101,8 +105,11 @@ def raw_delta(stats: dict, slot: str, cfg59: dict, cfg60: dict) -> float:
         else:
             delta += dps * (float(cfg60.get("dpsWeight") or 0) - float(cfg59.get("dpsWeight") or 0))
     kind = stats.get("kind")
-    ac59 = armor_mult(cfg59, kind if isinstance(kind, str) else None)
-    ac60 = armor_mult(cfg60, kind if isinstance(kind, str) else None)
+    if slot in AC_SLOTS:
+        ac59 = armor_mult(cfg59, kind if isinstance(kind, str) else None)
+        ac60 = armor_mult(cfg60, kind if isinstance(kind, str) else None)
+    else:
+        ac59 = ac60 = 1.0
     # The catalog stores the score after the armor multiplier. With the same
     # multiplier the delta scales with it. A changed multiplier needs the
     # unscaled score, which the catalog does not store, so that case is
@@ -110,6 +117,19 @@ def raw_delta(stats: dict, slot: str, cfg59: dict, cfg60: dict) -> float:
     if abs(ac59 - ac60) > 1e-9:
         return 0.0
     return delta * ac59
+
+
+def effect_item_ids() -> set[int]:
+    """A Use or a proc is priced outside the stat row, and some of those
+    points follow the stamina weight. The stat delta cannot see them."""
+    raw = json.loads(ITEMS.read_text(encoding="utf-8"))
+    found = set()
+    for key, row in raw.items():
+        if not isinstance(row, dict):
+            continue
+        if row.get("effects") or row.get("procs") or row.get("effectDriven"):
+            found.add(int(key))
+    return found
 
 
 def load_item_stats() -> dict[int, dict]:
@@ -200,6 +220,7 @@ def check_files(weights: dict, weights_60: dict, fail) -> None:
 
 def check_catalogs(weights: dict, weights_60: dict, fail) -> int:
     stats = load_item_stats()
+    effect_ids = effect_item_ids()
     cat = Catalog()
     proofs = 0
     for cls_name in CLASSES:
@@ -259,7 +280,7 @@ def check_catalogs(weights: dict, weights_60: dict, fail) -> int:
                     if fact and fact[2]:
                         continue
                     item_stats = stats.get(item)
-                    if not item_stats:
+                    if not item_stats or item in effect_ids:
                         continue
                     expect = raw_delta(item_stats, slot, cfg59, cfg60)
                     if abs(expect) < PROOF_DELTA:

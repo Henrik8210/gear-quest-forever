@@ -17,7 +17,7 @@ GQ.ScoringLeveling = {
     mana = 1,
 }
 
-GQ.SCORING_WEIGHTS_REVISION = "b6d0c07f60"
+GQ.SCORING_WEIGHTS_REVISION = "a12efc49b6"
 
 GQ.ScoringWeights = {
     DRUID = {
@@ -1372,7 +1372,7 @@ GQ.ScoringWeights60 = {
             label = "Restoration",
             weights = {
                 agi = 0.05,
-                crit = 4.9,
+                crit = 9.2,
                 haste = 4,
                 defense = 0.02,
                 dodge = 0.6,
@@ -1387,11 +1387,11 @@ GQ.ScoringWeights60 = {
                 heal = 1,
                 sp = 0.3,
                 sp_from_heal = 0.3,
-                int = 0.55,
-                mp5 = 2.2,
-                spi = 0.4,
+                int = 1.5,
+                mp5 = 2.6,
+                spi = 2.6,
                 mana = 0.02,
-                sta = 0.08,
+                sta = 0.6,
             },
         },
     },

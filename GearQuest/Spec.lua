@@ -221,6 +221,9 @@ function GQ.Spec:GetSpecLabel(specId, classFile)
 
     for _, opt in ipairs(options) do
         if opt.id == specId then
+            if opt.en then
+                return L[opt.en]
+            end
             return opt.label
         end
     end

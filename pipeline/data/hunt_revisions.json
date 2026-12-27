@@ -15565,6 +15565,90 @@
         "questFaction": "Both",
         "pin": "Alliance Deliana, Ironforge 42.2, 52.6. Horde Mokvar, Orgrimmar 34.4, 37.4."
       }
+    },
+    "278452": {
+      "name": "Warplate of Burden",
+      "reportedBy": "Henrik",
+      "date": "2026-12-27",
+      "where": "Wowhead Forever item page and Dreambound Cache object page",
+      "verifiedInGame": false,
+      "wowheadSays": "The item page lists Dreambound Cache. The object page lists Warplate of Burden. The object location is unknown. The Dungeon Journal files the chest on Nythus the Dreambound.",
+      "kept": "Found in Dreambound Cache in Hyjal Summit. The pin is the Hyjal Summit entrance, Mount Hyjal 85.0, 33.0. Required level 60.",
+      "lock": {
+        "sourceType": "object_drop",
+        "npc": "Dreambound Cache",
+        "zone": "Hyjal Summit",
+        "instructions": "Found in Dreambound Cache.",
+        "pin": "Hyjal Summit entrance, Mount Hyjal 85.0, 33.0",
+        "rlvl": 60
+      }
+    },
+    "278944": {
+      "name": "Waistguard of the Inexorable",
+      "reportedBy": "Henrik",
+      "date": "2026-12-27",
+      "where": "Wowhead Forever item page and Cache of the Warden object page",
+      "verifiedInGame": false,
+      "wowheadSays": "The item page lists Cache of the Warden. The object page lists Waistguard of the Inexorable. The object location is unknown. The Dungeon Journal files the belt on Sonya Darkhallow.",
+      "kept": "Found in Cache of the Warden in Barrow Deeps. The pin is the Barrow Deeps entrances, Mount Hyjal 70.0, 62.0 and Winterspring 49.8, 47.2. Required level 60.",
+      "lock": {
+        "sourceType": "object_drop",
+        "npc": "Cache of the Warden",
+        "zone": "Barrow Deeps",
+        "instructions": "Found in Cache of the Warden.",
+        "pin": "Barrow Deeps entrances, Mount Hyjal 70.0, 62.0 and Winterspring 49.8, 47.2",
+        "rlvl": 60
+      }
+    },
+    "278978": {
+      "name": "Bracers of Unending Watch",
+      "reportedBy": "Henrik",
+      "date": "2026-12-27",
+      "where": "Wowhead Forever item page and Cache of the Warden object page",
+      "verifiedInGame": false,
+      "wowheadSays": "The item page lists Cache of the Warden. The object page lists Bracers of Unending Watch. The object location is unknown. The Dungeon Journal files the bracers on Sonya Darkhallow.",
+      "kept": "Found in Cache of the Warden in Barrow Deeps. The pin is the Barrow Deeps entrances, Mount Hyjal 70.0, 62.0 and Winterspring 49.8, 47.2. Required level 60.",
+      "lock": {
+        "sourceType": "object_drop",
+        "npc": "Cache of the Warden",
+        "zone": "Barrow Deeps",
+        "instructions": "Found in Cache of the Warden.",
+        "pin": "Barrow Deeps entrances, Mount Hyjal 70.0, 62.0 and Winterspring 49.8, 47.2",
+        "rlvl": 60
+      }
+    },
+    "279503": {
+      "name": "Talons of the Iron Raven",
+      "reportedBy": "Henrik",
+      "date": "2026-12-27",
+      "where": "Wowhead Forever item page and Cache of the Warden object page",
+      "verifiedInGame": false,
+      "wowheadSays": "The item page lists Cache of the Warden. The object page lists Talons of the Iron Raven. The object location is unknown. The Dungeon Journal files the gloves on Sonya Darkhallow.",
+      "kept": "Found in Cache of the Warden in Barrow Deeps. The pin is the Barrow Deeps entrances, Mount Hyjal 70.0, 62.0 and Winterspring 49.8, 47.2. Required level 60.",
+      "lock": {
+        "sourceType": "object_drop",
+        "npc": "Cache of the Warden",
+        "zone": "Barrow Deeps",
+        "instructions": "Found in Cache of the Warden.",
+        "pin": "Barrow Deeps entrances, Mount Hyjal 70.0, 62.0 and Winterspring 49.8, 47.2",
+        "rlvl": 60
+      }
+    },
+    "276786": {
+      "name": "Quel'Shalla, the Perfect Darkness",
+      "reportedBy": "Henrik",
+      "date": "2026-12-27",
+      "where": "Wowhead Forever item page, quest 97273, and the Quel'Shalla walkthrough",
+      "verifiedInGame": false,
+      "wowheadSays": "Reward from The Darkened Glaive (97273). Side None. Requires level 60. The series is four steps named The Darkened Glaive. The walkthrough starts the chain by looting Sonya's Darkened Glaive, then Maerion Thaelemaches in Mount Hyjal, Lorekeeper Lydros, and Umbrinoth.",
+      "kept": "Quest reward from The Darkened Glaive. Both factions. Required level 60. The chain starts with Sonya's Darkened Glaive in Barrow Deeps, so the pin is the Barrow Deeps entrances.",
+      "lock": {
+        "sourceType": "quest_reward",
+        "questName": "The Darkened Glaive",
+        "questFaction": "Both",
+        "pin": "Barrow Deeps entrances, Mount Hyjal 70.0, 62.0 and Winterspring 49.8, 47.2",
+        "rlvl": 60
+      }
     }
   }
 }

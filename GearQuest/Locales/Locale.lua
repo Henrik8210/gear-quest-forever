@@ -38,6 +38,7 @@ GQ.LocalePacks = {
     { id = "esMX", name = "Español (AL)" },
     { id = "ptBR", name = "Português" },
     { id = "ruRU", name = "Русский" },
+    { id = "ukUA", name = "Українська" },
     { id = "koKR", name = "한국어" },
     { id = "zhCN", name = "简体中文" },
     { id = "zhTW", name = "繁體中文" },
@@ -169,6 +170,26 @@ local function RestoreEnglish(tbl, english, depth)
     end
 end
 
+-- Slot labels, spec names, and filter labels are copied into tables while the
+-- files load. Saved settings, and the language pack, can arrive after that, so
+-- those tables still hold English. Put the selected language back on them.
+local KEEP_ENGLISH_FIELD = { en = true, icon = true, id = true, key = true }
+local function TranslateCaptured(tbl, depth)
+    for key, value in pairs(tbl) do
+        if type(value) == "string" and not KEEP_ENGLISH_FIELD[key] then
+            local translated = GQ.L[value]
+            if type(translated) == "string" and translated ~= value then
+                if loadTimeKeys[translated] == nil then
+                    loadTimeKeys[translated] = value
+                end
+                tbl[key] = translated
+            end
+        elseif type(value) == "table" and depth < 3 then
+            TranslateCaptured(value, depth + 1)
+        end
+    end
+end
+
 -- Called once the saved settings exist. English keeps the client's own names
 -- (items, zones) that the game itself hands back in its language.
 function GQ.ApplyLanguageSetting(settings)
@@ -180,6 +201,11 @@ function GQ.ApplyLanguageSetting(settings)
             GQ.ActiveLocale = id
             GQ.LocaleActive = true
             GQ:LoadLocalePack()
+        end
+        if GQ.LocaleActive then
+            for i = 1, #loadTimeTables do
+                TranslateCaptured(loadTimeTables[i], 1)
+            end
         end
         return
     end

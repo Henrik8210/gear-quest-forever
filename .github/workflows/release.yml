@@ -38,6 +38,11 @@ jobs:
       - name: Banned items are not hunts
         run: python3 scripts/ci/check_gear.py --banned-only
 
+      # Honor Hold, Kurenai, Thrallmar, The Mag'har, and Tranquillien
+      # rewards must not be stored, and must not be a hunt.
+      - name: Outland reputation items stay out
+        run: python3 scripts/ci/check_forever_items.py
+
       # A Classes: line is only a hunt for those classes. A class name at the
       # end of the line counts. Do not remove this step.
       - name: Class-locked gear stays on its class

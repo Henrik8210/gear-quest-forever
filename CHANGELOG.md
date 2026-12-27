@@ -2,37 +2,76 @@
 
 Forked from [GearQuest](https://github.com/Henrik8210/gear-quest) `v0.1.1-beta.3-bcc` for **World of Warcraft: Forever**.
 
-## v1.5.9
+## v1.6.0
 
-The log header reads **GearQuest Forever v1.5.9**. `/reload` after the update.
+The log header reads **GearQuest Forever v1.6.0**. `/reload` after the update.
 
-Level 60 now scores from its own stat weights, so a raiding list can be tuned without changing the leveling lists. Priest is the first class whose 60 row differs, from Suibee's suggestions. Each spec keeps its own tier and dungeon-set version. GearQuest tooltip rows wrap instead of stretching the tip.
+Ukrainian is in the language menu, and hunt names that were still English are translated in every language. Restoration druid at 60 uses Ben's healing weights. New Barrow Deeps and Hyjal Summit pieces are on the level 60 lists. Horde can hunt the Watchers rings. A custom spec can pick a Pawn scale or paste a Pawn string, and an item tooltip shows that custom spec's rank even when another spec is selected.
 
-### Level 60 has its own stat weights
+### Ukrainian, and hunt names in every language
 
-**Who:** Every class, both factions, at level 60. Levels 1–59 keep the class tabs.
+**Who:** Every class. Ukrainian is in Settings, General settings, Language, including on an English client, because the Forever client itself has no Ukrainian.
 
-**What you see now:** Hover a premade spec at 60 and the weights are the **Priest 60**, **Druid 60**, and other `{Class} 60` rows. Below 60 the hover is still the class tab. The hunt list, the live tooltip score, the recommended enchantment, and a custom spec's empty box all follow that same split. A suggestion for raiding goes on the 60 tab. A suggestion for leveling stays on the class tab.
+**What you see now:** The window, the slot headers, the spec names, and the source tags use the selected language. A hunt name that was still English is translated. Hunter's Trophy is Трофей мисливця in Ukrainian, Трофей охотника in Russian, and the matching name in German, French, Spanish, Portuguese, Korean, Simplified Chinese, and Traditional Chinese. Mount Hyjal is Гора Хіджал. Onyxia Tooth Pendant is Підвіска зуба Оніксії. Russian and Ukrainian use the Cyrillic face, so those letters draw on the hunt rows.
 
-### Priest weights at 60, and while leveling
+The item tooltip that comes from the game stays in the installed client's language.
 
-**Who:** Priest, both factions. Suggested by **Suibee**.
+### Restoration druid at 60
 
-**What you see now:** From 1 through 59, Holy still prices a wand at 7, so White Obsidian Wand stays ranged rank 1 at 39. Holy haste while leveling is 0.1. Discipline prices a wand at 0.1, healing at 0.85, and stamina at 0.45. Shadow prices a wand at 0.2. White Obsidian is Discipline rank 5 at 39 and Shadow rank 1 at 39.
+**Who:** Restoration druid, both factions, at level 60. Suggested by **Ben**. Levels 1–59 stay on the old row.
 
-At 60, Holy prices a wand at 0.1 and haste at 4, so White Obsidian leaves that list and Wand of Pale Light is ranged rank 1. Discipline prices a wand at 7, healing at 1.0, and stamina at 0.08. Shadow prices a wand at 7. Ritssyn's Wand of Bad Mojo and the other high-damage wands move up those 60 lists.
+**What you see now:** Hover Restoration at 60 and the weights are healing 1, spirit 2.6, mana per 5 2.6, intellect 1.5, crit 9.2, haste 4, and stamina 0.6. Spell power stays 0.3. Ben's own stamina suggestion was 1.3. The shipped row uses 0.6.
 
-### Each spec keeps its own tier version
+Grovekeeper Handguards are restoration hands rank 4. They were rank 26. Umbrinoth's Heart is restoration neck rank 1.
 
-**Who:** Druid, shaman, paladin, warrior, and priest, both factions, at level 60. Hunter, rogue, mage, and warlock already had one version of each set. Reported by Henrik after restoration druid was ranking the feral Grovekeeper hands.
+### New level 60 hunts from Barrow Deeps and Hyjal Summit
 
-**What you see now:** Restoration druid hands are Grovekeeper Handguards, rank 26. Grovekeeper Mitts stay on the feral list, rank 6. Restoration shaman hands are Spiritcaller Gauntlets, rank 23. Elemental hands are Spiritcaller Gloves, rank 10. Enhancement shoulders and feet are Spiritcaller Spaulders and Spiritcaller Treads, both rank 3. Holy paladin uses Justice Armor. Retribution and Shockadin use Justice Battlegear. Protection paladin uses Justice Battleplate. Arms and fury use Battlegear of Glory. Protection warrior uses Battleplate of Glory. Holy and Discipline use Vestments of Conviction. Shadow uses Raiments of Conviction. The dungeon-set copies follow the same split: Feralheart, The Five Thunders, Soulforge, Battlegear of Heroism, and Vestments of the Virtuous.
+**Who:** Every class that can wear the piece, both factions, at level 60.
 
-### Tooltip rows wrap
+**What you see now:** Umbrinoth's drops are boss hunts in Barrow Deeps. The pin is the dungeon entrance. After Sonya Darkhallow is defeated, resurrecting her opens the door to Umbrinoth.
+
+- Umbrinoth's Heart is neck rank 1 for restoration druid, holy paladin, holy priest, discipline priest, and restoration shaman.
+- Deepburn Mantle is shoulder rank 1 for balance druid, every mage spec, shadow priest, elemental shaman, and all three warlock specs.
+- Warplate of Burden is found in Dreambound Cache in Hyjal Summit. It is chest rank 1 for retribution paladin, arms warrior, and fury warrior.
+- Quel'Shalla, the Perfect Darkness is the reward from The Darkened Glaive. The chain starts by looting Sonya's Darkened Glaive in Barrow Deeps. It is off-hand rank 1 for Beast Mastery, Marksmanship, and fury warrior, and fury main-hand rank 2.
+- Waistguard of the Inexorable, Bracers of Unending Watch, and Talons of the Iron Raven are found in Cache of the Warden in Barrow Deeps. The bracers are wrist rank 2 for holy paladin and restoration shaman. The waist is rank 4 for arms and fury. The talons are hands rank 7 for feral and bear.
+- Armplates of Dominion are wrist rank 1 for arms and fury. Pauldrons of Shattered Summits are shoulder rank 1 for arms, fury, and protection warrior. Felbrand is holy paladin main-hand rank 1. Worldbreaker Belt is retribution waist rank 1.
+
+Wowhead Forever still lists no dropper for Felclaw Gauntlets, Drape of the Black March, Doomseer Breastplate, Doomwarden Spaulders, Left Tusk of Umbrinoth, Right Tusk of Umbrinoth, and Ravenlock's War Horn. Those stay Unsourced and start hidden. Turn Unsourced on to see them. Drape of the Black March is back rank 1 for destruction warlock, and Felclaw Gauntlets are hands rank 4 for Beast Mastery and Marksmanship, once that filter is on.
+
+A physical spec now ranks a spell-power piece on the stamina, armor, crit, and haste it has. Drape of the Black March is on the Beast Mastery, warrior, and hunter cloak lists for that reason.
+
+### The Watchers rings are on Horde lists
+
+**Who:** Every class, Horde, at level 60. Henrik saw Initiate's Signet of Ferocity on a Horde Survival hunter and the tooltip said it was not ranked for his faction.
+
+**What you see now:** Nelanna Keeneye in Winterspring sells the Watchers signets to Alliance and Horde. A Horde hunter at 60 has Initiate's Signet of Ferocity at finger rank 12, the same place as Alliance. The rings require Friendly, Honored, Revered, or Exalted with The Watchers, and level 60.
+
+### Outland reputation items are gone
 
 **Who:** Every class.
 
-**What you see now:** A long GearQuest line on an item tooltip, a rank hover, or a unit tooltip wraps at the tooltip's width. A warlock rank line that names the off-hand pair no longer stretches the tip across the screen.
+**What you see now:** Pieces that require Honor Hold, Kurenai, Thrallmar, The Mag'har, or Tranquillien are off the lists. Those factions are not in Forever. Kirin Tor crafts stay Alliance only. Archmage Alvareaux sells the recipes in the City of Dalaran, and Horde has no Kirin Tor vendor. Azure Stormsewn Epaulets stay on Alliance lists.
+
+### Pawn scales, and a clearer custom-spec failure
+
+**Who:** Anyone who builds a custom spec. Ben sent the Pawn patch. GODBANE asked for a custom Pawn scale. Agouha reported the Scoring failed line, and that a custom spec's rank was missing from the item tooltip when another spec was selected.
+
+**What you see now:** After you pick a spec, Import stat weights from Pawn opens the scales you can choose, including a scale you made yourself. Paste a Pawn string works even when Pawn is not loaded. Spell power fills the Spell power box only. Healing stays on Healing. You still save the spec yourself.
+
+If scoring fails because the class addon or Item Stats is off, the editor says which addon to enable, then `/reload`. Hovering an item lists a saved custom spec by the name you gave it, even when that spec is not the one selected. The base spec keeps its own line.
+
+### An alt keeps its own hunts
+
+**Who:** Every class. Deadlybrew saw a chest marked obtained on a rogue who did not have it. His other rogue had the chest.
+
+**What you see now:** Obtained hunts stay on the character who earned them. An alt does not take another character's obtained list, including an alt that is already high enough to have worn those pieces. After the update, a copied row is cleared once, and the login scan marks again whatever this character has in bags or equipped.
+
+Ben is on The GearQuest Community list in Settings.
+
+### v1.5.9
+
+Level 60 scores from its own stat weights. Priest 60 lists follow Suibee's suggestions. Each spec keeps its own tier and dungeon-set version. GearQuest tooltip rows wrap.
 
 ### v1.5.8
 

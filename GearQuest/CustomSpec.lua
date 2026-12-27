@@ -1048,6 +1048,15 @@ function GQ.Custom:Strip(specId)
     GQ.Data.entries = kept
 end
 
+function GQ.Custom:ScoreFailText(classFile)
+    classFile = classFile and string.upper(classFile)
+    if classFile and GQ.Data and GQ.Data.IsClassExpanded and not GQ.Data:IsClassExpanded(classFile) then
+        local label = classFile:sub(1, 1) .. classFile:sub(2):lower()
+        return string.format(L["Scoring failed. Enable GearQuest Forever: %s in the addon list, then /reload. You need that addon before you can create a custom spec and score it."], label)
+    end
+    return L["Scoring failed. Enable GearQuest Forever: Item Stats in the addon list, then /reload. You need that addon before you can create a custom spec and score it."]
+end
+
 function GQ.Custom:Prepare(classFile, specId)
     classFile = classFile and string.upper(classFile)
     local record = self:Get(classFile, specId)
@@ -1379,7 +1388,7 @@ function GQ.Custom:StartBuild(classFile, specId, onDone, modal)
     local job = self:Prepare(classFile, specId)
     if not job then
         if onDone then
-            onDone(false)
+            onDone(false, self:ScoreFailText(classFile))
         end
         return false
     end
@@ -1629,7 +1638,7 @@ function GQ.Custom:EnsureEditor()
     panel:SetFrameLevel(300)
     panel:EnableMouse(true)
     panel:SetClampedToScreen(true)
-    panel:SetSize(700, 480)
+    panel:SetSize(700, 520)
     panel:SetPoint("CENTER", parent, "CENTER", 0, 16)
     panel:SetBackdrop({
         bgFile = "Interface\\Buttons\\WHITE8X8",
@@ -1640,10 +1649,8 @@ function GQ.Custom:EnsureEditor()
     panel:SetBackdropColor(0.07, 0.06, 0.05, 1)
     panel:SetBackdropBorderColor(0.78, 0.72, 0.58, 1)
     panel:Hide()
-    panel:SetScript("OnHide", function(self)
-        if self.baseMenu then
-            self.baseMenu:Hide()
-        end
+    panel:SetScript("OnHide", function()
+        GQ.Custom:HideEditorPopups()
     end)
 
     local title = panel:CreateFontString(nil, "OVERLAY", "GameFontNormalLarge")
@@ -1687,12 +1694,25 @@ function GQ.Custom:EnsureEditor()
     end
     pawnButton:Hide()
     pawnButton:SetScript("OnClick", function()
-        GQ.Custom:ImportFromPawn()
+        GQ.Custom:TogglePawnMenu()
     end)
     panel.pawnButton = pawnButton
 
+    local pasteButton = CreateFrame("Button", "GearQuestCustomPawnPasteButton", panel, "UIPanelButtonTemplate")
+    pasteButton:SetSize(190, 22)
+    pasteButton:SetPoint("TOPLEFT", pawnButton, "BOTTOMLEFT", 0, -6)
+    pasteButton:SetText(L["Paste a Pawn string"])
+    if GQ.FitButton then
+        GQ:FitButton(pasteButton, 190)
+    end
+    pasteButton:Hide()
+    pasteButton:SetScript("OnClick", function()
+        GQ.Custom:ShowPawnPaste()
+    end)
+    panel.pasteButton = pasteButton
+
     local hint = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-    hint:SetPoint("TOPLEFT", pawnButton, "BOTTOMLEFT", 0, -12)
+    hint:SetPoint("TOPLEFT", pasteButton, "BOTTOMLEFT", 0, -12)
     hint:SetPoint("RIGHT", panel, "LEFT", 230, 0)
     hint:SetJustifyH("LEFT")
     hint:SetJustifyV("TOP")
@@ -1823,6 +1843,7 @@ function GQ.Custom:ToggleBaseMenu()
         menu:Hide()
         return
     end
+    self:HideEditorPopups()
     local classFile = panel.classFile
     local options = GQ.Spec and GQ.Spec:GetOptions(classFile) or {}
     for i, row in ipairs(menu.rows) do
@@ -1856,151 +1877,536 @@ function GQ.Custom:ToggleBaseMenu()
     menu:Show()
 end
 
-function GQ.Custom:ImportFromPawn()
+-- Pawn import --------------------------------------------------------------
+
+local PAWN_CLASS_IDS = {
+    WARRIOR = 1, PALADIN = 2, HUNTER = 3, ROGUE = 4, PRIEST = 5,
+    SHAMAN = 7, MAGE = 8, WARLOCK = 9, DRUID = 11,
+}
+
+-- { our weight, Pawn's names for it }. The first name the scale has wins.
+-- SpellPower fills Spell power only. Healing stays on Healing and SpellHealing.
+local PAWN_STATS = {
+    { "str", "Strength" }, { "agi", "Agility" }, { "sta", "Stamina" },
+    { "int", "Intellect" }, { "spi", "Spirit" }, { "armor", "Armor" },
+    { "hit", "HitRating", "Hit", "SpellHitRating" },
+    { "crit", "CritRating", "Crit", "SpellCritRating" },
+    { "haste", "HasteRating", "Haste", "SpellHasteRating" },
+    { "expertise", "ExpertiseRating", "Expertise" },
+    { "ap", "Ap", "AttackPower" }, { "rap", "Rap", "RangedAttackPower" },
+    { "feralAp", "FeralAp" },
+    { "sp", "SpellDamage", "SpellPower" },
+    { "heal", "Healing", "SpellHealing" },
+    { "defense", "DefenseRating" }, { "dodge", "DodgeRating" }, { "parry", "ParryRating" },
+    { "blockRating", "BlockRating" }, { "blockValue", "BlockValue" },
+    { "mp5", "Mp5" }, { "hp5", "Hp5" }, { "spellPen", "SpellPenetration" },
+    { "spHoly", "HolySpellDamage" }, { "spFire", "FireSpellDamage" },
+    { "spFrost", "FrostSpellDamage" }, { "spNature", "NatureSpellDamage" },
+    { "spArcane", "ArcaneSpellDamage" }, { "spShadow", "ShadowSpellDamage" },
+    { "resFire", "FireResist" }, { "resNature", "NatureResist" },
+    { "resFrost", "FrostResist" }, { "resShadow", "ShadowResist" },
+    { "resArcane", "ArcaneResist" },
+}
+-- Written only when the scale has them. Pawn prices weapon damage per point
+-- of DPS, the same unit as ours, and a melee or ranged value wins over the
+-- plain Dps value for that hand.
+local PAWN_OPTIONAL = {
+    { "health", "Health" }, { "mana", "Mana" },
+    { "dpsWeight", "MeleeDps", "Dps" },
+    { "dpsWeightRanged", "RangedDps", "Dps" },
+}
+local PAWN_KNOWN = {}
+for _, list in ipairs({ PAWN_STATS, PAWN_OPTIONAL }) do
+    for i = 1, #list do
+        for n = 2, #list[i] do
+            PAWN_KNOWN[list[i][n]] = true
+        end
+    end
+end
+
+local function ScaleValues(scale)
+    if type(scale) ~= "table" then
+        return nil
+    end
+    if type(scale.Values) == "table" then
+        return scale.Values
+    end
+    if type(scale.values) == "table" then
+        return scale.values
+    end
+end
+
+local function ScaleName(scale, key)
+    if type(scale) == "table" then
+        if scale.Name and scale.Name ~= "" then
+            return scale.Name
+        end
+        if scale.LocalizedName and scale.LocalizedName ~= "" then
+            return scale.LocalizedName
+        end
+    end
+    return key
+end
+
+-- Pawn marks a stat the class cannot use with -1000000. That is not a weight.
+local function PawnAmount(value)
+    value = tonumber(value)
+    if not value or value ~= value or value >= 1000000 then
+        return nil
+    end
+    if value <= -1000000 then
+        return 0
+    end
+    return value
+end
+
+local function PawnValue(values, stat)
+    for n = 2, #stat do
+        local amount = PawnAmount(values[stat[n]])
+        if amount then
+            return amount
+        end
+    end
+end
+
+-- A spec name is limited in bytes. Do not cut a letter in half.
+local function ShortName(name)
+    name = Trim(name)
+    if #name <= NAME_LIMIT then
+        return name
+    end
+    local stop = NAME_LIMIT
+    while stop > 0 do
+        local following = string.byte(name, stop + 1)
+        if following < 128 or following > 191 then
+            break
+        end
+        stop = stop - 1
+    end
+    return Trim(name:sub(1, stop))
+end
+
+function GQ.Custom:ShowImportMessage(text, good)
+    local errorText = self._editor and self._editor.errorText
+    if not errorText then
+        return
+    end
+    if good then
+        errorText:SetTextColor(0.4, 0.85, 0.45)
+    else
+        errorText:SetTextColor(1, 0.35, 0.35)
+    end
+    errorText:SetText(text)
+end
+
+-- ( Pawn: v1: "Name": Intellect=1.1, Healing=1 ) -> name, values
+function GQ.Custom:ParsePawnString(text)
+    if type(text) ~= "string" then
+        return nil
+    end
+    -- Chat apps and web pages turn straight quotes into curly ones.
+    text = text:gsub("\226\128[\156\157\158]", '"'):gsub("\194\160", " "):gsub("%s+", " ")
+    local name, list = text:match('Pawn%s*:%s*v%d+%s*:%s*"([^"]+)"%s*:%s*([^%)]+)')
+    if not name then
+        return nil
+    end
+    local values, found = {}, false
+    for pair in list:gmatch("[^,]+") do
+        local stat, value = pair:match("^%s*(%w+)%s*=%s*(%S+)%s*$")
+        if stat and stat ~= "Class" and stat ~= "Spec" then
+            if value == "X" or value == "x" then
+                value = -1000000
+            else
+                value = PawnAmount(value)
+            end
+            if value then
+                values[stat] = value
+                found = true
+            end
+        end
+    end
+    if not found then
+        return nil
+    end
+    return Trim(name), values
+end
+
+-- Every scale the player could mean, best guesses first. Pawn keeps a custom
+-- scale's name only as its key in PawnCommon.Scales. Scales that Pawn or a
+-- plugin ships carry a LocalizedName and a Provider. A scale that came from a
+-- string often has no class, so a missing class never hides one.
+function GQ.Custom:PawnScaleList(classFile)
+    local pawn = _G.PawnCommon
+    local scales = type(pawn) == "table" and pawn.Scales
+    local out = {}
+    if type(scales) ~= "table" then
+        return out
+    end
+    local classId = PAWN_CLASS_IDS[classFile]
+    for key, scale in pairs(scales) do
+        local values = ScaleValues(scale)
+        if values then
+            local shippedByAddon = scale.Provider ~= nil
+            local mine = scale.ClassID == classId
+            local group
+            if not shippedByAddon then
+                group = (mine or scale.ClassID == nil) and 1 or 3
+            elseif scale.ProviderActive and (mine or scale.ClassID == nil) then
+                group = mine and 2 or 4
+            end
+            if group then
+                out[#out + 1] = {
+                    key = key,
+                    name = tostring(ScaleName(scale, key)),
+                    source = shippedByAddon and tostring(scale.Header or scale.Provider) or L["Custom"],
+                    custom = not shippedByAddon,
+                    group = group,
+                }
+            end
+        end
+    end
+    table.sort(out, function(a, b)
+        if a.group ~= b.group then
+            return a.group < b.group
+        end
+        local an, bn = a.name:lower(), b.name:lower()
+        if an ~= bn then
+            return an < bn
+        end
+        return tostring(a.key) < tostring(b.key)
+    end)
+    return out
+end
+
+-- The scale replaces the whole row of weights. Pawn leaves a stat out when it
+-- is worth 0, so a stat Pawn has and this scale does not is 0, not our shipped
+-- number and not what an earlier import left. Weapon damage the scale leaves
+-- out and the stats Pawn does not have keep what the box held.
+function GQ.Custom:ApplyPawnValues(name, values)
+    local panel = self._editor
+    if not panel or not panel.baseId or type(values) ~= "table" then
+        return false
+    end
+    local wrote = 0
+    local imported = {}
+    for i = 1, #PAWN_STATS do
+        local amount = PawnValue(values, PAWN_STATS[i])
+        if amount then
+            wrote = wrote + 1
+        end
+        imported[PAWN_STATS[i][1]] = amount or 0
+    end
+    for i = 1, #PAWN_OPTIONAL do
+        local amount = PawnValue(values, PAWN_OPTIONAL[i])
+        if amount then
+            wrote = wrote + 1
+            imported[PAWN_OPTIONAL[i][1]] = amount
+        end
+    end
+    if wrote == 0 then
+        self:ShowImportMessage(L["That scale has no stat weights GearQuest can use."])
+        return false
+    end
+    local overrides = self:ReadOverrides() or panel.overrides or {}
+    -- Weapon numbers from the scale imported before this one go, unless the
+    -- player typed over them since.
+    for key, shown in pairs(panel.pawnOptional or {}) do
+        if overrides[key] and FormatWeight(overrides[key]) == shown then
+            overrides[key] = nil
+        end
+    end
+    panel.pawnOptional = {}
+    for i = 1, #PAWN_OPTIONAL do
+        local key = PAWN_OPTIONAL[i][1]
+        if imported[key] then
+            panel.pawnOptional[key] = FormatWeight(imported[key])
+        end
+    end
+    for key, value in pairs(imported) do
+        overrides[key] = value
+    end
+    panel.overrides = overrides
+    self:RefreshFields()
+
+    if name and Trim(panel.nameBox:GetText() or "") == "" then
+        panel.nameBox:SetText(ShortName(name))
+    end
+    local skipped = {}
+    for stat, value in pairs(values) do
+        value = PawnAmount(value)
+        if value and value ~= 0 and not PAWN_KNOWN[stat] and not tostring(stat):match("^Is%u%w*") and not tostring(stat):match("^Is2H") then
+            skipped[#skipped + 1] = tostring(stat)
+        end
+    end
+    local message = string.format(L["Imported %s."], name or "Pawn")
+    if #skipped > 0 then
+        table.sort(skipped)
+        message = message .. " " .. string.format(L["Not used by GearQuest: %s."], table.concat(skipped, ", "))
+    end
+    self:ShowImportMessage(message, true)
+    return true
+end
+
+function GQ.Custom:ImportPawnScale(key)
+    local pawn = _G.PawnCommon
+    local scale = type(pawn) == "table" and type(pawn.Scales) == "table" and pawn.Scales[key]
+    if self._editor and self._editor.pawnMenu then
+        self._editor.pawnMenu:Hide()
+    end
+    local values = ScaleValues(scale)
+    if not values then
+        self:ShowImportMessage(L["Pawn is not loaded."])
+        return false
+    end
+    return self:ApplyPawnValues(ScaleName(scale, key), values)
+end
+
+function GQ.Custom:ImportPawnString(text)
+    local name, values = self:ParsePawnString(text)
+    if not name then
+        return false
+    end
+    return self:ApplyPawnValues(name, values)
+end
+
+local PAWN_ROW = 20
+local PAWN_ROWS_SHOWN = 14
+
+function GQ.Custom:EnsurePawnMenu()
+    local panel = self:EnsureEditor()
+    if panel.pawnMenu then
+        return panel.pawnMenu
+    end
+    local menu = CreateFrame("Frame", "GearQuestCustomPawnMenu", panel, "BackdropTemplate")
+    menu:SetFrameLevel(panel:GetFrameLevel() + 20)
+    menu:SetPoint("TOPLEFT", panel.pawnButton, "BOTTOMLEFT", 0, -2)
+    menu:SetSize(380, 40)
+    menu:EnableMouse(true)
+    menu:SetBackdrop({
+        bgFile = "Interface\\Buttons\\WHITE8X8",
+        edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
+        tile = true, tileSize = 16, edgeSize = 12,
+        insets = { left = 3, right = 3, top = 3, bottom = 3 },
+    })
+    menu:SetBackdropColor(0.07, 0.06, 0.05, 1)
+    menu:SetBackdropBorderColor(0.78, 0.72, 0.58, 1)
+    menu:Hide()
+    local scroll = CreateFrame("ScrollFrame", "GearQuestCustomPawnMenuScroll", menu, "UIPanelScrollFrameTemplate")
+    scroll:SetPoint("TOPLEFT", menu, "TOPLEFT", 6, -6)
+    scroll:SetPoint("BOTTOMRIGHT", menu, "BOTTOMRIGHT", -28, 6)
+    local content = CreateFrame("Frame", nil, scroll)
+    content:SetSize(346, PAWN_ROW)
+    scroll:SetScrollChild(content)
+    menu.scroll = scroll
+    menu.content = content
+    menu.rows = {}
+    panel.pawnMenu = menu
+    return menu
+end
+
+function GQ.Custom:TogglePawnMenu()
     local panel = self._editor
     if not panel or not panel.baseId then
         return
     end
-    local pawn = _G.PawnCommon
-    local scales = pawn and pawn.Scales
-    if type(scales) ~= "table" then
-        if panel.errorText then
-            panel.errorText:SetTextColor(1, 0.35, 0.35)
-            panel.errorText:SetText(L["Pawn is not loaded."])
-        end
+    local menu = self:EnsurePawnMenu()
+    local wasShown = menu:IsShown()
+    self:HideEditorPopups()
+    if wasShown then
         return
     end
-    local classNames = {
-        WARRIOR = "warrior", PALADIN = "paladin", HUNTER = "hunter",
-        ROGUE = "rogue", PRIEST = "priest", SHAMAN = "shaman",
-        MAGE = "mage", WARLOCK = "warlock", DRUID = "druid",
-    }
-    local classIds = {
-        WARRIOR = 1, PALADIN = 2, HUNTER = 3, ROGUE = 4, PRIEST = 5,
-        SHAMAN = 7, MAGE = 8, WARLOCK = 9, DRUID = 11,
-    }
-    local phrases = {
-        arms = { "arms" },
-        fury = { "fury" },
-        protection = { "protection" },
-        retribution = { "retribution" },
-        holy = { "holy" },
-        shockadin = { "shockadin" },
-        beast_mastery = { "beast mastery" },
-        marksmanship = { "marksmanship" },
-        survival = { "survival" },
-        combat = { "combat" },
-        assassination = { "assassination" },
-        subtlety = { "subtlety" },
-        shadow = { "shadow" },
-        discipline = { "discipline" },
-        elemental = { "elemental" },
-        enhancement = { "enhancement" },
-        enhancement_tank = { "enhancement tank", "enhancement (tank)" },
-        restoration = { "restoration" },
-        frost = { "frost" },
-        arcane = { "arcane" },
-        fire = { "fire" },
-        battlemage_frost = { "battle mage (frost)", "battlemage (frost)" },
-        battlemage_fire = { "battle mage (fire)", "battlemage (fire)" },
-        battlemage_arcane = { "battle mage (arcane)", "battlemage (arcane)" },
-        affliction = { "affliction" },
-        demonology = { "demonology" },
-        destruction = { "destruction" },
-        feral = { "feral (damage)", "feral (cat)", ": feral" },
-        bear = { "feral (tank)", "guardian", "bear" },
-        balance = { "balance" },
-    }
-    local keyMap = {
-        Strength = "str", Agility = "agi", Stamina = "sta", Intellect = "int",
-        Spirit = "spi", Armor = "armor",
-        HitRating = "hit", CritRating = "crit", HasteRating = "haste",
-        ExpertiseRating = "expertise",
-        Ap = "ap", Rap = "rap", FeralAp = "feralAp",
-        SpellDamage = "sp", Healing = "heal", SpellHealing = "heal",
-        DefenseRating = "defense", DodgeRating = "dodge", ParryRating = "parry",
-        Hit = "hit", Crit = "crit", Haste = "haste", Expertise = "expertise",
-        AttackPower = "ap", RangedAttackPower = "rap",
-        Mp5 = "mp5", Hp5 = "hp5", BlockRating = "blockRating", BlockValue = "blockValue",
-        SpellPenetration = "spellPen",
-        HolySpellDamage = "spHoly", FireSpellDamage = "spFire", FrostSpellDamage = "spFrost",
-        NatureSpellDamage = "spNature", ArcaneSpellDamage = "spArcane", ShadowSpellDamage = "spShadow",
-        FireResist = "resFire", NatureResist = "resNature", FrostResist = "resFrost",
-        ShadowResist = "resShadow", ArcaneResist = "resArcane",
-    }
-    -- Pawn prices weapon damage per point of DPS, the same unit as ours. A
-    -- melee or ranged value wins over the plain Dps value for that hand.
-    local weaponMap = {
-        { "MeleeDps", "dpsWeight" }, { "Dps", "dpsWeight" },
-        { "RangedDps", "dpsWeightRanged" }, { "Dps", "dpsWeightRanged" },
-    }
-    local want = phrases[panel.baseId] or {}
-    local className = classNames[panel.classFile]
-    local classId = classIds[panel.classFile]
-    local best, bestLen
-    for _, scale in pairs(scales) do
-        if type(scale) == "table" then
-            local name = scale.Name or scale.LocalizedName or ""
-            local lower = string.lower(name)
-            local classOk = (classId and scale.ClassID == classId)
-                or (className and string.find(lower, className, 1, true))
-            if classOk then
-                if panel.baseId == "feral" and string.find(lower, "tank", 1, true) then
-                    classOk = false
-                end
-                if panel.baseId == "enhancement" and string.find(lower, "tank", 1, true) then
-                    classOk = false
-                end
-            end
-            if classOk then
-                for i = 1, #want do
-                    if string.find(lower, want[i], 1, true) then
-                        if not bestLen or #want[i] > bestLen then
-                            best = scale
-                            bestLen = #want[i]
-                        end
-                        break
-                    end
-                end
-            end
-        end
-    end
-    local values = best and (best.Values or best.values)
-    if type(values) ~= "table" then
-        if panel.errorText then
-            panel.errorText:SetTextColor(1, 0.35, 0.35)
-            panel.errorText:SetText(L["Pawn has no scale for this spec."])
-        end
+    if type(_G.PawnCommon) ~= "table" or type(_G.PawnCommon.Scales) ~= "table" then
+        self:ShowImportMessage(L["Pawn is not loaded."])
         return
     end
-    panel.overrides = panel.overrides or {}
-    local wrote = 0
-    for pawnKey, statKey in pairs(keyMap) do
-        local amount = tonumber(values[pawnKey])
-        if amount then
-            panel.overrides[statKey] = amount
-            wrote = wrote + 1
-        end
+    local list = self:PawnScaleList(panel.classFile)
+    if #list == 0 then
+        self:ShowImportMessage(L["Pawn has no scales to import."])
+        return
     end
-    local weaponSet = {}
-    for i = 1, #weaponMap do
-        local pawnKey, statKey = weaponMap[i][1], weaponMap[i][2]
-        local amount = tonumber(values[pawnKey])
-        if amount and not weaponSet[statKey] then
-            panel.overrides[statKey] = amount
-            weaponSet[statKey] = true
-            wrote = wrote + 1
-        end
+    for i = 1, #menu.rows do
+        menu.rows[i]:Hide()
     end
-    self:RefreshFields()
-    if panel.errorText then
-        if wrote > 0 then
-            panel.errorText:SetTextColor(0.4, 0.85, 0.45)
-            panel.errorText:SetText(L["Imported stat weights from Pawn."])
+    for i = 1, #list do
+        local row = menu.rows[i]
+        if not row then
+            row = CreateFrame("Button", nil, menu.content)
+            row:SetSize(346, PAWN_ROW)
+            row:SetPoint("TOPLEFT", menu.content, "TOPLEFT", 0, -((i - 1) * PAWN_ROW))
+            row:SetHighlightTexture("Interface\\QuestFrame\\UI-QuestTitleHighlight", "ADD")
+            row.source = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+            row.source:SetPoint("RIGHT", row, "RIGHT", -6, 0)
+            row.source:SetWidth(116)
+            row.source:SetJustifyH("RIGHT")
+            row.source:SetWordWrap(false)
+            row.source:SetTextColor(0.72, 0.66, 0.5)
+            row.label = row:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+            row.label:SetPoint("LEFT", row, "LEFT", 6, 0)
+            row.label:SetPoint("RIGHT", row.source, "LEFT", -6, 0)
+            row.label:SetJustifyH("LEFT")
+            row.label:SetWordWrap(false)
+            row:SetScript("OnClick", function(button)
+                GQ.Custom:ImportPawnScale(button.scaleKey)
+            end)
+            menu.rows[i] = row
+        end
+        row.scaleKey = list[i].key
+        row.label:SetText(list[i].name)
+        if list[i].custom then
+            row.label:SetTextColor(1, 0.82, 0)
         else
-            panel.errorText:SetTextColor(1, 0.35, 0.35)
-            panel.errorText:SetText(L["Pawn has no scale for this spec."])
+            row.label:SetTextColor(1, 1, 1)
         end
+        row.source:SetText(list[i].source)
+        row:Show()
+    end
+    menu.content:SetHeight(#list * PAWN_ROW)
+    menu:SetHeight(12 + math.min(#list, PAWN_ROWS_SHOWN) * PAWN_ROW)
+    menu.scroll:SetVerticalScroll(0)
+    local bar = menu.scroll.ScrollBar or _G.GearQuestCustomPawnMenuScrollScrollBar
+    if bar and bar.SetShown then
+        bar:SetShown(#list > PAWN_ROWS_SHOWN)
+    end
+    menu:Show()
+end
+
+function GQ.Custom:EnsurePawnPaste()
+    local panel = self:EnsureEditor()
+    if panel.pawnPaste then
+        return panel.pawnPaste
+    end
+    local paste = CreateFrame("Frame", "GearQuestCustomPawnPaste", panel, "BackdropTemplate")
+    paste:SetFrameLevel(panel:GetFrameLevel() + 40)
+    paste:SetPoint("CENTER", panel, "CENTER", 0, 20)
+    paste:SetSize(480, 210)
+    paste:EnableMouse(true)
+    paste:SetBackdrop({
+        bgFile = "Interface\\Buttons\\WHITE8X8",
+        edgeFile = "Interface\\DialogFrame\\UI-DialogBox-Border",
+        tile = true, tileSize = 16, edgeSize = 16,
+        insets = { left = 4, right = 4, top = 4, bottom = 4 },
+    })
+    paste:SetBackdropColor(0.07, 0.06, 0.05, 1)
+    paste:SetBackdropBorderColor(0.78, 0.72, 0.58, 1)
+    paste:Hide()
+
+    local title = paste:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    title:SetPoint("TOPLEFT", paste, "TOPLEFT", 18, -16)
+    title:SetText(L["Paste a Pawn string"])
+
+    local well = CreateFrame("Frame", nil, paste, "BackdropTemplate")
+    well:SetPoint("TOPLEFT", paste, "TOPLEFT", 16, -38)
+    well:SetPoint("BOTTOMRIGHT", paste, "BOTTOMRIGHT", -16, 66)
+    well:EnableMouse(true)
+    well:SetBackdrop({
+        bgFile = "Interface\\Buttons\\WHITE8X8",
+        edgeFile = "Interface\\Buttons\\WHITE8X8",
+        edgeSize = 1,
+    })
+    well:SetBackdropColor(0, 0, 0, 0.6)
+    well:SetBackdropBorderColor(0.4, 0.37, 0.3, 1)
+
+    local scroll = CreateFrame("ScrollFrame", "GearQuestCustomPawnPasteScroll", well, "UIPanelScrollFrameTemplate")
+    scroll:SetPoint("TOPLEFT", well, "TOPLEFT", 6, -6)
+    scroll:SetPoint("BOTTOMRIGHT", well, "BOTTOMRIGHT", -28, 6)
+    local box = CreateFrame("EditBox", "GearQuestCustomPawnPasteBox", scroll)
+    box:SetMultiLine(true)
+    box:SetAutoFocus(false)
+    box:SetMaxLetters(0)
+    box:SetFontObject(GameFontHighlight)
+    if GQ.CalmFont then
+        GQ:CalmFont(box)
+    end
+    box:SetSize(410, 80)
+    scroll:SetScrollChild(box)
+    box:SetScript("OnEscapePressed", function()
+        paste:Hide()
+    end)
+    box:SetScript("OnEnterPressed", function()
+        GQ.Custom:ImportPasted()
+    end)
+    box:SetScript("OnTextChanged", function()
+        paste.errorText:SetText("")
+    end)
+    well:SetScript("OnMouseDown", function()
+        box:SetFocus()
+    end)
+    paste.box = box
+
+    local errorText = paste:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    errorText:SetPoint("TOPLEFT", well, "BOTTOMLEFT", 2, -6)
+    errorText:SetPoint("RIGHT", paste, "RIGHT", -18, 0)
+    errorText:SetJustifyH("LEFT")
+    errorText:SetTextColor(1, 0.35, 0.35)
+    paste.errorText = errorText
+
+    local cancel = CreateFrame("Button", nil, paste, "UIPanelButtonTemplate")
+    cancel:SetSize(80, 24)
+    cancel:SetPoint("BOTTOMRIGHT", paste, "BOTTOMRIGHT", -16, 14)
+    cancel:SetText(L["Cancel"])
+    if GQ.FitButton then
+        GQ:FitButton(cancel, 80)
+    end
+    cancel:SetScript("OnClick", function()
+        paste:Hide()
+    end)
+    local import = CreateFrame("Button", nil, paste, "UIPanelButtonTemplate")
+    import:SetSize(80, 24)
+    import:SetPoint("RIGHT", cancel, "LEFT", -8, 0)
+    import:SetText(L["Import"])
+    if GQ.FitButton then
+        GQ:FitButton(import, 80)
+    end
+    import:SetScript("OnClick", function()
+        GQ.Custom:ImportPasted()
+    end)
+    panel.pawnPaste = paste
+    return paste
+end
+
+function GQ.Custom:ShowPawnPaste()
+    local panel = self._editor
+    if not panel or not panel.baseId then
+        return
+    end
+    local paste = self:EnsurePawnPaste()
+    self:HideEditorPopups()
+    paste.box:SetText("")
+    paste.errorText:SetText("")
+    paste:Show()
+    paste.box:SetFocus()
+end
+
+function GQ.Custom:ImportPasted()
+    local paste = self._editor and self._editor.pawnPaste
+    if not paste then
+        return
+    end
+    local name, values = self:ParsePawnString(paste.box:GetText())
+    if not name then
+        paste.errorText:SetText(L['That is not a Pawn string. It looks like ( Pawn: v1: "Name": Intellect=1, Healing=1 )'])
+        return
+    end
+    if self:ApplyPawnValues(name, values) then
+        paste:Hide()
+    else
+        paste.errorText:SetText(L["That scale has no stat weights GearQuest can use."])
+    end
+end
+
+function GQ.Custom:HideEditorPopups()
+    local panel = self._editor
+    if not panel then
+        return
+    end
+    if panel.baseMenu then
+        panel.baseMenu:Hide()
+    end
+    if panel.pawnMenu then
+        panel.pawnMenu:Hide()
+    end
+    if panel.pawnPaste then
+        panel.pawnPaste:Hide()
     end
 end
 
@@ -2115,10 +2521,24 @@ function GQ.Custom:RefreshFields()
             panel.pawnButton:Hide()
         end
     end
-    if panel.hint and panel.specButton and panel.pawnButton then
-        panel.hint:ClearAllPoints()
+    -- A string needs no Pawn, so that button shows for every picked spec.
+    if panel.pasteButton then
+        panel.pasteButton:ClearAllPoints()
         if pawnOn then
-            panel.hint:SetPoint("TOPLEFT", panel.pawnButton, "BOTTOMLEFT", 0, -12)
+            panel.pasteButton:SetPoint("TOPLEFT", panel.pawnButton, "BOTTOMLEFT", 0, -6)
+        else
+            panel.pasteButton:SetPoint("TOPLEFT", panel.specButton, "BOTTOMLEFT", 0, -8)
+        end
+        if shipped then
+            panel.pasteButton:Show()
+        else
+            panel.pasteButton:Hide()
+        end
+    end
+    if panel.hint and panel.specButton and panel.pasteButton then
+        panel.hint:ClearAllPoints()
+        if shipped then
+            panel.hint:SetPoint("TOPLEFT", panel.pasteButton, "BOTTOMLEFT", 0, -12)
         else
             panel.hint:SetPoint("TOPLEFT", panel.specButton, "BOTTOMLEFT", 0, -12)
         end
@@ -2173,8 +2593,9 @@ function GQ.Custom:ShowEditor(classFile, specId)
     panel:SetFrameStrata("FULLSCREEN_DIALOG")
     panel:SetFrameLevel(300)
     panel.classFile = classFile
+    panel.pawnOptional = nil
     panel.errorText:SetText("")
-    panel.baseMenu:Hide()
+    self:HideEditorPopups()
     local record = specId and self:Get(classFile, specId)
     if record then
         panel.editingId = record.id
@@ -2288,10 +2709,11 @@ function GQ.Custom:SaveAndScore()
             GQ:FitButton(panel.saveButton, 180, 460)
         end
         if not ok then
+            local failText = err or self:ScoreFailText(classFile)
             if panel.errorText then
-                panel.errorText:SetText(L["Scoring failed."])
+                panel.errorText:SetText(failText)
             end
-            GQ:Chat("|cffff0000GearQuest|r: " .. L["custom spec scoring failed: "] .. tostring(err))
+            GQ:Chat("|cffff0000GearQuest|r: " .. failText)
             return
         end
         if GQ.Spec and GQ.Spec.SetSelectedSpec then

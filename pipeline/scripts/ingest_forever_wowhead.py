@@ -163,6 +163,7 @@ SKIP_NAME = re.compile(r"\(DNT\)|\AHidden |\AMonster ", re.I)
 # 24358, 19503, and 19504 are QA test items. 280304 is a hidden spell, not a dagger.
 # Beta copies are the level-30 Molten Core sets and weapons. Never index them.
 SKIP_IDS = {271965, 286140, 217727, 24358, 19503, 19504, 280304, 254679, 287648} | forever_beta_copy_ids()
+OUTLAND_REPS = {"Honor Hold", "Kurenai", "Thrallmar", "The Mag'har", "Tranquillien"}
 UNKNOWN_RTG = {}
 
 
@@ -1061,6 +1062,14 @@ def main():
             skipped += 1
             continue
         if iid in SKIP_IDS or SKIP_NAME.search(item["name"] or ""):
+            skipped += 1
+            continue
+        # Honor Hold, Kurenai, Thrallmar, The Mag'har, and Tranquillien
+        # are not in Forever. A scrape must not put those rewards back.
+        if any(
+            (rep[0] if isinstance(rep, (list, tuple)) else rep) in OUTLAND_REPS
+            for rep in (item.get("reqRep") or [])
+        ):
             skipped += 1
             continue
         if key not in items:

@@ -23,6 +23,7 @@ WEIGHTS_PATH = ROOT / "pipeline" / "data" / "weights.json"
 WEIGHTS_60_PATH = ROOT / "pipeline" / "data" / "weights_60.json"
 BIS_PATH = ROOT / "pipeline" / "guides" / "forever_bis.json"
 SPREADSHEET_ID = "1jMC89KgzHpPZHYgcjOq6ef7lENhh8OGgypG2rC2m0Ok"
+SHEET_EDITORS = ["henrikjg2@hotmail.com", "Henrik.gandlose@gmail.com"]
 NO_GUIDE = "No guide yet. Scored from the weights."
 GOOGLE_DIR = ROOT / "scripts" / ".google"
 CLIENT_SECRET = GOOGLE_DIR / "client_secret.json"
@@ -592,7 +593,7 @@ def restore_60_suggestion_box(ws60, ws159) -> list[str]:
     sheet_meta = next(s for s in meta["sheets"] if s["properties"]["title"] == ws60.title)
     if not sheet_meta.get("protectedRanges"):
         src_meta = next(s for s in meta["sheets"] if s["properties"]["title"] == ws159.title)
-        editors = {"users": ["henrikjg2@hotmail.com"]}
+        editors = {"users": list(SHEET_EDITORS)}
         desc = "Live GearQuest Forever weights. Only Henrik edits these. Suggestions stay in the open box."
         if src_meta.get("protectedRanges"):
             prot = src_meta["protectedRanges"][0]

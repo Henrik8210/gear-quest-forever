@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Every GQ.L sentence in the code has a translation in all eight languages.
+"""Every GQ.L sentence in the code has a translation in all nine languages.
 
 The keys are read by running each language file in Lua 5.1 with that locale
 selected, so escapes and concatenation match what the client sees. A missing
@@ -22,8 +22,8 @@ from lupa.lua51 import LuaRuntime
 
 REPO = Path(__file__).resolve().parents[2]
 ADDON = REPO / "GearQuest"
-LOCALES = ["frFR", "deDE", "esES", "ptBR", "ruRU", "koKR", "zhCN", "zhTW"]
-PACK_FILE = re.compile(r"^(frFR|deDE|esES|esMX|ptBR|ruRU|koKR|zhCN|zhTW)\.")
+LOCALES = ["frFR", "deDE", "esES", "ptBR", "ruRU", "ukUA", "koKR", "zhCN", "zhTW"]
+PACK_FILE = re.compile(r"^(frFR|deDE|esES|esMX|ptBR|ruRU|ukUA|koKR|zhCN|zhTW)\.")
 KEY_USE = re.compile(
     r"""(?<![\w])L\[\s*("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*')\s*\](?!\s*=[^=])"""
 )

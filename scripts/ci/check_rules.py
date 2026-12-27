@@ -127,6 +127,7 @@ RELEASE_WIRING = [
     ("GearQuest/Compare.lua", "local function GetArmorClassMultiplier(", "GQ.Custom:Get"),
     ("GearQuest/Indicator.lua", "function GQ.Indicator:Init(", "RefreshAllSpread"),
     ("GearQuest/Log.lua", "local function CharProgress(", "claimChecked"),
+    ("GearQuest/Log.lua", "local function CharProgress(", "sharedObtainCleared"),
     ("GearQuest/MobDrop.lua", "function GQ.Data:AddUnitGearHint(", "HintKnownEmpty"),
     ("GearQuest/MobDrop.lua", "function GQ.Data:AddUnitGearLines(", "HintKnownEmpty"),
     ("GearQuest/Log.lua", "function GQ.Log:PopulateDungeonBranch(", "PlaceFlyoutHeadings"),

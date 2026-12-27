@@ -339,30 +339,17 @@ GONE_ZONES={"Outland","Netherwing Ledge",
  "Toshley's Station","Allerian Stronghold",
  "Thrallmar","Garadar","Falcon Watch","Shadowmoon Village","Zabra'jin",
  "Thunderlord Stronghold","Mok'Nathal Village"}
-# Faction-exclusive REPUTATIONS. A whole gate class that was missing: Batskin Belt
-# requires "Tranquillien - Honored", Tranquillien is the Horde hub in the Blood Elf
-# Ghostlands, and an Alliance paladin can never earn it -- but the item's allowRace is
-# -1 and its zone string is the sub-zone "Tranquillien", which the zone list did not
-# have. Same shape as R8 and R20: the restriction is one join away from the item row.
-#
-# Which reputations are exclusive is DERIVED by the mirror rule (R24): for each
-# reputation, its best partner by shared (slot, ilvl, kind) keys, accepted only when
-# the pairing is mutual and clearly ahead of the runner-up. That isolates exactly two
-# pairs out of 20 reputations -- Honor Hold <-> Thrallmar at 16 mirrored keys against a
-# next-best of 8, and Kurenai <-> The Mag'har at 5 with no closer partner. Every other
-# Outland reputation is genuinely shared by both factions, which is why it has no
-# strong mirror. Tranquillien has no mirror at all: it is a Horde levelling hub with no
-# Alliance counterpart.
-#
-# The one hand-verified input is which SIDE each of the five is on -- five names, each
-# checkable at a glance, exactly like the PvP quartermaster seed in pvp_prefix_faction.
+# Faction-exclusive reputations. The other side cannot earn these, so the
+# piece must not show up as something they can buy. Honor Hold, Kurenai,
+# Thrallmar, The Mag'har, and Tranquillien are Burning Crusade factions and
+# are not in Forever. GONE_ZONES still keeps leftover Outland rows out.
+# The Watchers is Side: None. Both factions buy the Winterspring rings.
+# Kirin Tor is Side: Alliance. Horde can still earn the standing in the
+# City of Dalaran, and Horde has no Kirin Tor vendor. The seller lock is
+# Archmage Alvareaux, React Alliance, not this reputation map.
 REP_FACTION={
- "Honor Hold":"Alliance", "Kurenai":"Alliance",
- "Thrallmar":"Horde", "The Mag'har":"Horde", "Tranquillien":"Horde",
- # Battleground and Forever faction vendors. The other side cannot earn these,
- # so the piece must not show up as something they can buy.
  "The League of Arathor":"Alliance", "Stormpike Guard":"Alliance",
- "Silverwing Sentinels":"Alliance", "The Watchers":"Alliance",
+ "Silverwing Sentinels":"Alliance",
  "Theramore Expeditionary Force":"Alliance",
  "The Defilers":"Horde", "Frostwolf Clan":"Horde",
  "Warsong Outriders":"Horde", "Darkspear Raiders":"Horde",
@@ -487,11 +474,13 @@ def spec_uses_spell_power(w):
     return max((w.get(k, 0) or 0) for k in SPELL_OFFENSE_KEYS) >= 0.05
 
 def item_is_spell_gear(it):
-    """Caster gloves (SP/heal, no str/agi/ap) are not warrior-tank BiS.
+    """A piece whose offense is spell power or healing, with no str/agi/ap.
 
+    A physical spec still ranks it on the stamina, armor, crit, and haste it
+    has. Dropping it past the top 8 hid Drape of the Black March from warrior
+    and Beast Mastery lists even when that score belonged on the rank list.
     A piece with defense, dodge, parry, or block is tank gear even when it
-    also has spell power. Protector's Chain Leggings are that case: defense
-    and spell power, and protection warrior keeps them past the top 8.
+    also has spell power. Protector's Chain Leggings are that case.
     """
     st = forever_stats(it.get("stats") or {})
     spell = sum((st.get(k, 0) or 0) for k in SPELL_OFFENSE_KEYS)
@@ -1709,7 +1698,11 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
                     rows, ranked_all, sl, cls, spec_key, level, dw_level)
                 # A token piece and its crafted copy share a name. The source
                 # cap can skip the higher token and then keep the weaker craft.
+                # The same-name pass sorts by score, which would put the
+                # staves back in front of the one-hand. Pair again after it.
                 rows = prefer_higher_same_name(rows, ranked_all)
+                if sl == "MainHand" and style == "twohand_or_onehand" and not split_hands:
+                    rows = pair_weapon_styles(rows)
                 per[(faction,level,sl)]=rows
                 # Alternates for the source filter. The shipped top stays as
                 # ranked above. The tail is weapons kept through their item
@@ -1717,7 +1710,6 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
                 # filtered list can still fill three hunts.
                 held_ids={r[1]["id"] for r in rows}
                 held_names={hunt_name_key(r[1]) for r in rows}
-                skip_spell=not spec_uses_spell_power(wl)
                 # A source that already has three pieces in the scored list
                 # does not add weaker ones past them. That cap used to drop
                 # Heavy Woolen Pants and keep a much lower score from a
@@ -1747,8 +1739,6 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
                     if cls == "SHAMAN" and spec_key == "enhancement" and sl == "MainHand" and not is_two_hand_item(it):
                         continue
                     if cls == "SHAMAN" and spec_key == "enhancement" and sl == "SecondaryHand":
-                        continue
-                    if skip_spell and item_is_spell_gear(it):
                         continue
                     if not spec_wants_heal(cls, spec_key) and item_is_heal_only(it):
                         continue
@@ -2042,8 +2032,6 @@ def slot_rejects_item(it, sl, cls, spec_key, level, dw, skip_spell):
     if cls == "SHAMAN" and spec_key == "enhancement" and sl == "SecondaryHand":
         return True
     if cls == "PALADIN" and spec_key == "protection" and sl == "MainHand" and is_two_hand_item(it):
-        return True
-    if skip_spell and item_is_spell_gear(it):
         return True
     if not spec_wants_heal(cls, spec_key) and item_is_heal_only(it):
         return True

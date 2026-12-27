@@ -2966,6 +2966,7 @@ GQ.Data.questChain[276722] = { {446, "Thule Ravenclaw"}, {448, "Report to Hadrec
 GQ.Data.questChain[276723] = { {447, "A Recipe For Death"}, {450, "A Recipe For Death"}, {451, "A Recipe For Death"} }
 GQ.Data.questChain[276724] = 1
 GQ.Data.questChain[276727] = { {509, "Elixir of Agony"}, {513, "Elixir of Agony"}, {515, "Elixir of Agony"} }
+GQ.Data.questChain[276786] = { {97269, "The Darkened Glaive"}, {96769, "The Darkened Glaive"}, {97272, "The Darkened Glaive"}, {97273, "The Darkened Glaive"} }
 GQ.Data.questChain[276898] = 1
 GQ.Data.questChain[276899] = 1
 GQ.Data.questChain[277203] = 1

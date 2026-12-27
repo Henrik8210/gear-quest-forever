@@ -540,4 +540,10 @@ for k, v in pairs({
     ["Alliance: Marshal Maxwell in the Burning Steppes sends you to slay General Drakkisath in Blackrock Spire."] = "Alliance : le maréchal Maxwell, dans les Steppes ardentes, vous envoie tuer le général Drakkisath au pic Rochenoire.",
     ["Horde: Thrall in Orgrimmar sends you to slay Warchief Rend Blackhand in Blackrock Spire and bring back his head."] = "Horde : Thrall, à Orgrimmar, vous envoie tuer le chef de guerre Rend Blackhand au pic Rochenoire et rapporter sa tête.",
     ["This effect is tripled in Forest and Grassland areas."] = "Cet effet est triplé en forêt et dans les prairies.",
+    ["Found in a container."] = "Trouvé dans un conteneur.",
+    ["The belt is crafted afterwards."] = "La ceinture est fabriquée ensuite.",
+    ["You have 5 hours to complete this task."] = "Vous avez 5 heures pour accomplir cette tâche.",
+    ["Collect 4 pieces for the heal and mana, and all 5 for Dream Venom."] = "Rassemblez 4 pièces pour les soins et le mana, et les 5 pour le Venin du rêve.",
+    ["Collect 4 pieces for the heal and mana."] = "Rassemblez 4 pièces pour les soins et le mana.",
+    ["Provided item:."] = "Objet fourni : –",
 }) do sentences[k] = v end

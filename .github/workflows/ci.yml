@@ -1,12 +1,12 @@
 # Checks every push to main and every pull request (forks included; the
 # workflow gets a read-only token and no secrets). The release workflow runs
 # the same release metadata check on the tag, then check_gear.py --banned-only,
-# check_gear.py --class-locks-only, check_tooltip_roll.py,
+# check_forever_items.py, check_gear.py --class-locks-only, check_tooltip_roll.py,
 # check_tooltip_wrap.py, and check_level_weight_tables.py. A banned hunt, a
-# piece whose tooltip names another class, a plain " of " name treated as a
-# random roll, a GearQuest tooltip row that does not wrap, or a hunt list
-# scored from the wrong 1-59 or 60 weight table, fails that job before the
-# zip is built.
+# stored Outland reputation item, a piece whose tooltip names
+# another class, a plain " of " name treated as a random roll, a GearQuest
+# tooltip row that does not wrap, or a hunt list scored from the wrong 1-59
+# or 60 weight table, fails that job before the zip is built.
 #
 # Run any step locally with the same command. lupa is the only dependency:
 #   pip install lupa
@@ -87,6 +87,11 @@ jobs:
       # newline and still locks that class. Premier Dragonhide Helm is Druid.
       - name: Gear lists
         run: python scripts/ci/check_gear.py
+
+      # Honor Hold, Kurenai, Thrallmar, The Mag'har, and Tranquillien
+      # rewards stay out of items.json.
+      - name: Outland reputation items stay out
+        run: python scripts/ci/check_forever_items.py
 
       - name: Ranking export matches the addon
         run: python scripts/ci/check_export_json.py

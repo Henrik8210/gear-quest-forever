@@ -166,11 +166,11 @@ The log shows a line under the **GearQuest** title: **simulation mode** (level, 
 
 ## Languages
 
-Settings → General settings → **Language**. English is the addon language until another one is chosen. A French, German, Spanish, Latin American Spanish, Portuguese, Russian, Korean, Simplified Chinese, or Traditional Chinese client follows that client when **GearQuest Forever: Languages** is enabled. That addon is separate and loads only for a language other than English. Disable it to keep GearQuest in English. The first choice needs one client restart. Later choices need a reload.
+Settings → General settings → **Language**. English is the addon language until another one is chosen. A French, German, Spanish, Latin American Spanish, Portuguese, Russian, Ukrainian, Korean, Simplified Chinese, or Traditional Chinese client follows that client when **GearQuest Forever: Languages** is enabled. Ukrainian is also in the language menu on an English client, because the Forever client itself has no Ukrainian. That addon is separate and loads only for a language other than English. Disable it to keep GearQuest in English. The first choice needs one client restart. Later choices need a reload.
 
 The window, filters, play style, tutorial, and hunt lines use that language. GearQuest's own item name and zone name do too. The item tooltip that comes from the game stays in the installed client's language. A missing translation stays English. The parchment description, the quest name, and each chain step use that language. A step uses the title the Forever client shows for that quest, so it matches the quest log. An Alarming Request is Une requête alarmante in French and Eine alarmierende Bitte in German. A quest the client has not translated stays English. Quest story paragraphs are in the language addon, one entry per English paragraph. Quest steps and objectives stay. Hunt settings can hide map pins, hide the tracker, and hide hunts ranked worse than what you are wearing.
 
-New player-facing text is an English `GQ.L` key in the main addon. The same key is added to every file in `GearQuest/Locales/` in that same change: `frFR.lua`, `deDE.lua`, `esES.lua`, `ptBR.lua`, `ruRU.lua`, `koKR.lua`, `zhCN.lua`, and `zhTW.lua`, plus the names, db2, rules, sentence, and lore files when the new text is a name, a patterned sentence, or a story paragraph. A translated sentence does not leave an English word in the middle. German keeps the word Hunt. French says traque. The other languages use their own word for a hunt. Slash commands stay English.
+New player-facing text is an English `GQ.L` key in the main addon. The same key is added to every file in `GearQuest/Locales/` in that same change: `frFR.lua`, `deDE.lua`, `esES.lua`, `ptBR.lua`, `ruRU.lua`, `ukUA.lua`, `koKR.lua`, `zhCN.lua`, and `zhTW.lua`, plus the names, db2, rules, sentence, and lore files when the new text is a name, a patterned sentence, or a story paragraph. A translated sentence does not leave an English word in the middle. German keeps the word Hunt. French says traque. Ukrainian says полювання. The other languages use their own word for a hunt. Slash commands stay English.
 
 When a hunt or an item is added, or its name, description, or story changes, that same pass fills every locale. The name goes into the names and db2 files. A changed sentence goes into the sentence and rules files. A changed story paragraph goes into the lore file.
 
@@ -184,7 +184,7 @@ When a hunt or an item is added, or its name, description, or story changes, tha
 - Project brief: [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md)
 - Data rules: [docs/DATA_RULES.md](docs/DATA_RULES.md)
 - Addon data layout, staging, and memory: [docs/ADDON-DATA-LAYOUT.md](docs/ADDON-DATA-LAYOUT.md)
-- Changelog: [CHANGELOG.md](CHANGELOG.md) (current release **v1.5.9** — level 60 scores from its own stat weights, priest 60 lists follow Suibee's suggestions, and each spec keeps its own tier version)
+- Changelog: [CHANGELOG.md](CHANGELOG.md) (current release **v1.6.0** — Ukrainian and translated hunt names, restoration druid 60 weights from Ben, new Barrow Deeps and Hyjal hunts, Watchers rings on Horde, and a Pawn scale picker)
 - BiS scorer (authors only, not in CurseForge zip): [pipeline/README.md](pipeline/README.md) — adding Forever items: [pipeline/docs/FOREVER-SCORING.md](pipeline/docs/FOREVER-SCORING.md)
 - CurseForge: [RELEASE.md](RELEASE.md)
 

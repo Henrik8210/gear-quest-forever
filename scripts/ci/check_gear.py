@@ -43,6 +43,9 @@ Faction locks
   title, and that has no faction lock, is on both factions for a class that
   has both lists. A vendor piece with that name stays on the faction the
   title names.
+- The Watchers is Side: None. A Watchers signet on one faction's list is on
+  the other faction's list, unless that faction's rank-30 score is already
+  above the ring.
 Gone zones
 - A hunt's stored zone is not Outland, Netherwing Ledge, or another zone
   Forever does not have.
@@ -619,6 +622,46 @@ def check_pvp_drops(cat: Catalog, fail) -> None:
                 fail(f"{cls}: {item} {name} is a {src.get('sourceType')} with a rank title and is only on the {present} list")
 
 
+WATCHERS_RINGS = {
+    275968, 275969, 275970, 275971,
+    275972, 275973, 275974, 275975,
+    275976, 275977, 275979, 275980,
+    275981, 275982, 275983, 275984,
+}
+
+
+def check_watchers_rings(cat: Catalog, fail) -> None:
+    """The Watchers is Side: None. Nelanna Keeneye sells the rings to both factions."""
+    score_text = (REPO / "pipeline" / "scripts" / "score.py").read_text(encoding="utf-8")
+    match = re.search(r"REP_FACTION=\{(.*?)\}", score_text, re.S)
+    if not match or "The Watchers" in match.group(1):
+        fail("REP_FACTION still files The Watchers as one faction")
+    for cls in CLASSES:
+        factions_seen = {row[6] for row in cat.rows[cls] if row[6]}
+        if factions_seen != {"Alliance", "Horde"}:
+            continue
+        by_item: dict[int, set[str]] = defaultdict(set)
+        placed: dict[int, list] = defaultdict(list)
+        bands = _band_scores(cat, cls)
+        for item, slot, lo, hi, rank, spec, faction, score, *_ in cat.rows[cls]:
+            if item in WATCHERS_RINGS and faction:
+                by_item[item].add(faction)
+                placed[item].append((spec, faction, slot, lo, hi, score))
+        for item, sides in by_item.items():
+            if sides == {"Alliance", "Horde"}:
+                continue
+            present = next(iter(sides))
+            missing = "Alliance" if present == "Horde" else "Horde"
+            rows = [row for row in placed[item] if row[1] == present]
+            if rows and all(
+                _lost_on_score(bands, spec, missing, slot, lo, hi, score)
+                for spec, _faction, slot, lo, hi, score in rows
+            ):
+                continue
+            name = (cat.item[cls].get(item) or (str(item),))[0]
+            fail(f"{cls}: {item} {name} is a Watchers ring and is only on the {present} list")
+
+
 def check_gone_zones(cat: Catalog, fail) -> None:
     gone = _gone_zones()
     sources = json.loads((DATA / "sources.json").read_text(encoding="utf-8"))
@@ -797,6 +840,7 @@ def main() -> int:
         check_weapon_depth(cat, failures.append)
         check_factions(cat, failures.append)
         check_pvp_drops(cat, failures.append)
+        check_watchers_rings(cat, failures.append)
         check_gone_zones(cat, failures.append)
         check_seal_upgrades(cat, failures.append)
         check_expectations(cat, failures.append, warnings.append)

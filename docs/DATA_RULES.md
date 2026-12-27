@@ -63,7 +63,7 @@ Always use `node scripts/verify-generated-bis.mjs` for the live entry count, not
 
 At **runtime**, a generated hunt with `curatedRank` keeps that pipeline order. `Compare.lua` `GetSortScore` sorts those rows as `500000 - curatedRank` for every class, including a Wowhead page piece. Level-60 hand-curated rows (`generated=false`) use `1000000 - curatedRank`. Item level versus what you have equipped is the fallback when a row has no `curatedRank`. The ≥8 ilvl lower-tier armor penalty is that fallback only. Generated picks were chosen by the Forever weights in [`FOREVER-SCORING.md`](../pipeline/docs/FOREVER-SCORING.md).
 
-**Faction gating (pipeline):** wrong-faction rows are stripped at emit time using vendor stock analysis (`npc_faction.json`), PvP prefix rules (`pvp_prefix_faction.json`), reputation exclusivity (mirror pairs + hand-verified names like Tranquillien), and quest/class locks on adjacent rows — **not** sub-zone lists alone (shared camps can host both factions’ vendors).
+**Faction gating (pipeline):** wrong-faction rows are stripped at emit time using vendor stock analysis (`npc_faction.json`), PvP prefix rules (`pvp_prefix_faction.json`), reputation exclusivity (`REP_FACTION` in `score.py`), and quest/class locks on adjacent rows — **not** sub-zone lists alone (shared camps can host both factions’ vendors). Honor Hold, Kurenai, Thrallmar, The Mag'har, and Tranquillien are Burning Crusade factions and are not in that map. Kirin Tor is Side: Alliance on Wowhead Forever. Horde can earn the standing in the City of Dalaran and has no Kirin Tor vendor, so the reputation is not in that map. Archmage Alvareaux is Alliance in `npc_faction.json`. Azure Stormsewn Epaulets (277055) is Alliance in `vendor_side.json`. The 67 stored items that require Honor Hold, Kurenai, Thrallmar, The Mag'har, or Tranquillien are removed. Classic ids below 200000 stay. `scripts/ci/check_forever_items.py` fails when one of those five reputations is stored or hunted.
 
 **18 Dec 2026 (v1.5.1) — do not undo these.** `scripts/ci/check_gear.py`, `scripts/ci/check_rules.py`, and `tests/pipeline/test_score.py` fail when one comes back.
 
@@ -87,6 +87,17 @@ At **runtime**, a generated hunt with `curatedRank` keeps that pipeline order. `
 - The Tracked tab keeps a tracked hunt after the character leaves that level band. Class, faction, and spec still have to match.
 - Tooltip settings read the saved checks after the boxes are built. Closing and opening that menu must not paint every box checked.
 - Bugri is on the donators list, under Gabriyel. Jerome is under Bugri.
+
+**27 Dec 2026 (v1.6.0) — do not undo these.** The detail is in `pipeline/docs/FOREVER-SCORING.md`, "27 Dec 2026".
+
+- The Watchers is Side: None. Nelanna Keeneye sells the Winterspring signets to both factions. `REP_FACTION` does not list The Watchers. Horde and Alliance both rank Initiate's Signet of Ferocity (275968).
+- Honor Hold, Kurenai, Thrallmar, The Mag'har, and Tranquillien items stay out. `scripts/ci/check_forever_items.py` fails when one of those reputations is stored or hunted. Kirin Tor crafts stay Alliance. Azure Stormsewn Epaulets (277055) is Alliance in `vendor_side.json`.
+- Restoration druid at 60: healing 1, spirit 2.6, mana per 5 2.6, intellect 1.5, crit 9.2, haste 4, stamina 0.6, spell power 0.3. Ben suggested stamina 1.3. Do not put 4.9, 0.4, 2.2, 0.55, or 0.08 back unless the sheet says so. Levels 1–59 stay on the old restoration row. Grovekeeper Handguards (280965) are restoration hands rank 4 at 60.
+- A physical spec ranks a spell-power piece on the stamina, armor, crit, and haste it has. Do not drop that piece past the top 8. Drape of the Black March (278917) is on hunter and warrior cloak lists.
+- New 27 Dec hunts: Umbrinoth boss drops in Barrow Deeps, Warplate of Burden (278452) in Dreambound Cache in Hyjal Summit, Cache of the Warden pieces (278944, 278978, 279503), and Quel'Shalla (276786) from The Darkened Glaive. The pin for that chain is the Barrow Deeps entrances. Felclaw Gauntlets, Drape of the Black March, Doomseer Breastplate, Doomwarden Spaulders, both Tusks of Umbrinoth, and Ravenlock's War Horn stay Unsourced until Wowhead Forever names a dropper.
+- Ukrainian is a language. `ukUA` is in every locale pass. Slot headers, spec names, and source tags translate after the language pack loads. Hunt names go into `ukUA.names.lua` and `ukUA.db2.lua` in the same change as every other locale.
+- Import stat weights from Pawn lists the scales. Paste a Pawn string works when Pawn is not loaded. SpellPower fills spell power only. A scoring failure names the class addon or Item Stats. An item tooltip lists a saved custom spec by its own name when another spec is selected.
+- An alt never takes another character's obtained list. `CharProgress` clears a copied account row once (`sharedObtainCleared`).
 
 **26 Dec 2026 (v1.5.9) — do not undo these.** The detail is in `pipeline/docs/FOREVER-SCORING.md`, "26 Dec 2026".
 
@@ -133,6 +144,8 @@ At **runtime**, a generated hunt with `curatedRank` keeps that pipeline order. `
 - Rune of Duty (21567 required level 40, 21568 required level 20) is labeled (PvP). Both Friendly standings stay on `reqRep`: Silverwing Sentinels and Warsong Outriders. Both factions keep the hunt. The pins stay Illiyana Moonblaze and Kelm Hargunth.
 - Champion's Girdle (7546), including of the Falcon, is a green world drop in Stranglethorn Vale, required level 41. The name is not the rank set. It is not labeled (PvP). A world drop does not become Honor because the name starts with Champion's.
 - Relentless Raider's Seal (272062 required level 33, 272060 required level 48) and Darkspear Voodoo Seal (272059 required level 33, 272061 required level 48) are Creeg Bothunk and Darkspear Raiders. They are labeled (PvP).
+- The Watchers is Side: None. The Nelanna Keeneye signets (275968 through 275984, skipping 275978) are on both faction lists. Darkspear Raiders stays Horde.
+- Kirin Tor crafts stay Alliance. Archmage Alvareaux sells the Friendly recipes and reacts Alliance only. Azure Stormsewn Epaulets (277055) is the Tailoring craft of that pattern and stays off the Horde list.
 - New at this level means the piece just entered the hunts shown at the level on screen, inside Hunts per gear slot. It is not the item's required level. Since level N is the first level of that run.
 
 **23 Nov 2026 — do not undo these.** The same rules are the approach for every new item. `scripts/ci/check_gear.py` and `tests/pipeline/test_score.py` fail when a rescore breaks them.

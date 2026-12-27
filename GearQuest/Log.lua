@@ -474,18 +474,19 @@ local function EnsureProgressTables(db)
     return db
 end
 
--- The account tables are the old shared list. A character only keeps a row
--- from that list when this character is high enough to have earned it.
--- An alt below that required level loses the copied rows and does not take
--- the claim, so creating one does not complete the other character's hunts.
--- The check runs once per character. Levelling that alt past the old list
--- later does not take the claim either.
+-- Obtained hunts live on this character. The account tables are the old
+-- shared list. A row whose stamp still matches that list was copied from
+-- another character and is dropped once. The login scan then marks again
+-- whatever this character currently has in bags or equipped.
+-- An alt never takes the old list, including an alt that is already high
+-- enough to have worn those pieces.
 local function CharProgress()
     if type(GearQuestForeverCharDB) ~= "table" then
         GearQuestForeverCharDB = {}
         _G.GearQuestForeverCharDB = GearQuestForeverCharDB
     end
-    if GearQuestForeverCharDB.claimChecked and GearQuestForeverCharDB.claimCheckedLevel then
+    if GearQuestForeverCharDB.claimChecked and GearQuestForeverCharDB.claimCheckedLevel
+        and GearQuestForeverCharDB.sharedObtainCleared then
         return EnsureProgressTables(GearQuestForeverCharDB)
     end
     local level = UnitLevel and UnitLevel("player")
@@ -563,6 +564,8 @@ local function CharProgress()
             end
         end
         stripMap(progress.obtainedItems, db.obtainedItems)
+        local backup = db.settings and db.settings.completedItemBackup
+        stripMap(progress.obtainedItems, backup)
         stripMap(progress.obtained, db.obtained)
         stripMap(progress.crafted, db.crafted)
         if type(progress.hunts) == "table" and type(db.hunts) == "table" then
@@ -581,37 +584,26 @@ local function CharProgress()
             GQ.Log._itemObtainedSignature = nil
             GQ.Log._completedBySlot = nil
             GQ.Log._filteredTopBySlot = nil
+            GQ.Log._obtainedItemIdSet = nil
+            GQ.Log._activeListCachesReady = nil
         end
     end
 
-    local function claimAccountProgress(guid)
-        GearQuestForeverCharDB.hunts = CopyProgressMap(GearQuestForeverDB.hunts)
-        GearQuestForeverCharDB.obtained = CopyProgressMap(GearQuestForeverDB.obtained)
-        GearQuestForeverCharDB.obtainedItems = CopyProgressMap(GearQuestForeverDB.obtainedItems)
-        GearQuestForeverCharDB.crafted = CopyProgressMap(GearQuestForeverDB.crafted)
-        GearQuestForeverDB.settings.completedClaimedBy = guid
+    GearQuestForeverDB.settings = GearQuestForeverDB.settings or {}
+    if not GearQuestForeverCharDB.sharedObtainCleared then
+        stripCopiedAccountProgress(GearQuestForeverCharDB)
+        GearQuestForeverCharDB.sharedObtainCleared = true
+        if GQ.Log and GQ.Log.ScheduleAutoCompletionCheck then
+            GQ.Log:ScheduleAutoCompletionCheck()
+        end
+    end
+    if GearQuestForeverCharDB.claimChecked and GearQuestForeverCharDB.claimCheckedLevel then
+        return EnsureProgressTables(GearQuestForeverCharDB)
     end
 
     local ceiling = accountObtainCeiling()
     if ceiling == nil then
         return EnsureProgressTables(GearQuestForeverCharDB)
-    end
-    GearQuestForeverDB.settings = GearQuestForeverDB.settings or {}
-    local settings = GearQuestForeverDB.settings
-    if ceiling > level then
-        stripCopiedAccountProgress(GearQuestForeverCharDB)
-        if settings.completedClaimedBy == guid then
-            settings.completedClaimedBy = nil
-        end
-        GearQuestForeverCharDB.claimChecked = true
-        GearQuestForeverCharDB.claimCheckedLevel = level
-        GearQuestForeverCharDB.progressReady = true
-        return EnsureProgressTables(GearQuestForeverCharDB)
-    end
-    -- Only a character with no progress of its own takes the old list. The
-    -- copy replaces the tables, so a character already in use keeps its own.
-    if not settings.completedClaimedBy and not GearQuestForeverCharDB.progressReady then
-        claimAccountProgress(guid)
     end
     GearQuestForeverCharDB.claimChecked = true
     GearQuestForeverCharDB.claimCheckedLevel = level
@@ -8486,6 +8478,9 @@ function GQ.Log:CreateListRow(index)
     row.rankMark:SetWordWrap(false)
     row.rankMark:SetTextColor(0.55, 0.55, 0.55)
     row.rankMark:Hide()
+    if GQ.CalmFont then
+        GQ:CalmFont(row.rankMark)
+    end
 
     row.text = row:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     row.text:SetPoint("LEFT", row.icon, "RIGHT", 4, 0)
@@ -8495,6 +8490,9 @@ function GQ.Log:CreateListRow(index)
     if row.text.SetMaxLines then
         row.text:SetMaxLines(1)
     end
+    if GQ.CalmFont then
+        GQ:CalmFont(row.text)
+    end
 
     row.meta = row:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
     row.meta:SetJustifyH("LEFT")
@@ -8502,6 +8500,9 @@ function GQ.Log:CreateListRow(index)
     row.meta:SetWordWrap(false)
     if row.meta.SetMaxLines then
         row.meta:SetMaxLines(1)
+    end
+    if GQ.CalmFont then
+        GQ:CalmFont(row.meta)
     end
     row.meta:Hide()
 
@@ -16731,7 +16732,7 @@ function GQ.Log:EnsureSettingsPage(frame)
     creditsBody:SetPoint("TOPLEFT", creditsTitle, "BOTTOMLEFT", 0, -6)
     creditsBody:SetPoint("RIGHT", detail, "RIGHT", -16, 0)
     creditsBody:SetJustifyH("LEFT")
-    creditsBody:SetText("Eao\nMainWon\nStikmyre\nClick\nVaniron\nThrayne\nAlteredigor\nDeadlybrew\nTheWawan\nBart2137\nmoosetraxftw\nkaeldrin\nCookiesShorts\nGoadah\nShengjie\nDreamer\nSuibee")
+    creditsBody:SetText("Eao\nMainWon\nStikmyre\nClick\nVaniron\nThrayne\nAlteredigor\nDeadlybrew\nTheWawan\nBart2137\nmoosetraxftw\nkaeldrin\nCookiesShorts\nGoadah\nShengjie\nDreamer\nSuibee\nBen")
     creditsBody:SetTextColor(DETAIL_TEXT_COLOR[1], DETAIL_TEXT_COLOR[2], DETAIL_TEXT_COLOR[3])
     creditsBody:Hide()
     frame.settingsCreditsBody = creditsBody
@@ -20658,10 +20659,37 @@ function GQ.Log:OtherSpecRankLines(link, baseEntry)
     if not options then
         return nil
     end
+    local specRows = {}
+    for i = 1, #options do
+        specRows[#specRows + 1] = {
+            id = options[i].id,
+            label = L[options[i].label] or options[i].label,
+        }
+    end
+    local customKey = ""
+    if GQ.Custom and GQ.Custom.List then
+        local customs = GQ.Custom:List(classFile)
+        for i = 1, #customs do
+            local record = customs[i]
+            if record and record.id then
+                if GQ.Custom.EnsureBuilt then
+                    GQ.Custom:EnsureBuilt(classFile, record.id)
+                end
+                local built = GQ.Custom._built and GQ.Custom._built[record.id]
+                customKey = customKey .. record.id .. (built and ":1," or ":0,")
+                if built then
+                    specRows[#specRows + 1] = {
+                        id = record.id,
+                        label = record.name or record.id,
+                    }
+                end
+            end
+        end
+    end
     local band = data:GetActiveBandCacheKey()
     local cache = self._otherSpecRankCache
-    if not cache or cache.band ~= band then
-        cache = { band = band, lines = {} }
+    if not cache or cache.band ~= band or cache.customKey ~= customKey then
+        cache = { band = band, customKey = customKey, lines = {} }
         self._otherSpecRankCache = cache
     end
     local linkKey
@@ -20680,9 +20708,10 @@ function GQ.Log:OtherSpecRankLines(link, baseEntry)
     local lines = {}
     local classRanks = self:ItemHasSpecRow(itemId, classFile, current)
     -- A custom spec is not its base spec. The base spec keeps its own line.
-    for i = 1, #options do
-        local spec = options[i].id
-        local label = L[options[i].label] or options[i].label
+    -- A saved custom spec is listed with the name the player gave it.
+    for i = 1, #specRows do
+        local spec = specRows[i].id
+        local label = specRows[i].label
         local hasRow = spec ~= current and self:ItemHasSpecRow(itemId, classFile, spec)
         if hasRow then
             classRanks = true
@@ -20788,6 +20817,25 @@ function GQ.Log:WarmOtherSpecRanksAsync()
             for s = 1, #slots do
                 if slots[s] ~= "MainHand" and hasRows(slots[s], spec) then
                     jobs[#jobs + 1] = { spec = spec, slot = slots[s] }
+                end
+            end
+        end
+    end
+    if GQ.Custom and GQ.Custom.List then
+        local customs = GQ.Custom:List(classFile)
+        for i = 1, #customs do
+            local spec = customs[i] and customs[i].id
+            if spec and spec ~= current then
+                if GQ.Custom.EnsureBuilt then
+                    GQ.Custom:EnsureBuilt(classFile, spec)
+                end
+                if GQ.Custom._built and GQ.Custom._built[spec] then
+                    jobs[#jobs + 1] = { spec = spec, weapons = true }
+                    for s = 1, #slots do
+                        if slots[s] ~= "MainHand" then
+                            jobs[#jobs + 1] = { spec = spec, slot = slots[s] }
+                        end
+                    end
                 end
             end
         end

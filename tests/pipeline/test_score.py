@@ -52,6 +52,15 @@ class SameNameTwin(unittest.TestCase):
         kept = score.prefer_higher_same_name([shield, world], [craft, shield, world])
         self.assertEqual([r[1]["id"] for r in kept], [250507, 12021])
 
+    def test_same_name_sort_does_not_drop_the_paired_one_hand(self):
+        staff = (314.8, {"id": 266153, "name": "Taldramir", "inv": 17, "slot": "TwoHand", "kind": "Staff"})
+        other = (309.0, {"id": 266152, "name": "Bough", "inv": 17, "slot": "TwoHand", "kind": "Staff"})
+        one = (244.5, {"id": 278223, "name": "Fang", "inv": 21, "slot": "MainHand", "kind": "Mace1H", "cls": 2})
+        paired = score.pair_weapon_styles([staff, other, one])
+        kept = score.prefer_higher_same_name(paired, [staff, other, one])
+        kept = score.pair_weapon_styles(kept)
+        self.assertEqual([r[1]["id"] for r in kept], [266153, 278223, 266152])
+
 
 class TierSpecLock(unittest.TestCase):
     def test_restoration_druid_keeps_handguards(self):
@@ -440,6 +449,16 @@ class StoredFacts(unittest.TestCase):
         self.assertEqual((item.get("stats") or {}).get("defense"), 5)
         self.assertEqual((item.get("stats") or {}).get("damageDone"), 6)
 
+    def test_spell_stat_cloak_still_ranks_for_a_physical_spec(self):
+        item = self.items["278917"]
+        self.assertTrue(score.item_is_spell_gear(item))
+        self.assertFalse(
+            score.slot_rejects_item(item, "Back", "WARRIOR", "protection", 60, None, True)
+        )
+        self.assertFalse(
+            score.slot_rejects_item(item, "Back", "HUNTER", "beast_mastery", 60, 20, True)
+        )
+
     def test_timed_parry_proc_is_not_stored(self):
         from ingest_forever_wowhead import parse_tooltip
         tip = ('<table><tr><td>Item Level 46<br><span class="q2">Equip: Increases your chance '
@@ -491,6 +510,23 @@ class StoredFacts(unittest.TestCase):
         idol = {"id": 220606, "reqRep": reps}
         self.assertTrue(score.rep_ok(idol, "Alliance"))
         self.assertTrue(score.rep_ok(idol, "Horde"))
+
+    def test_watchers_rings_are_both_factions(self):
+        self.assertNotIn("The Watchers", score.REP_FACTION)
+        ring = self.items["275968"]
+        self.assertEqual(ring.get("reqRep"), [["The Watchers", "Friendly"]])
+        both = {"id": 275968, "reqRep": ring.get("reqRep")}
+        self.assertTrue(score.rep_ok(both, "Alliance"))
+        self.assertTrue(score.rep_ok(both, "Horde"))
+        horde = {"id": 272059, "reqRep": [["Darkspear Raiders", "Friendly"]]}
+        self.assertFalse(score.rep_ok(horde, "Alliance"))
+        self.assertTrue(score.rep_ok(horde, "Horde"))
+        for name in ("Honor Hold", "Kurenai", "Thrallmar", "The Mag'har", "Tranquillien"):
+            self.assertNotIn(name, score.REP_FACTION)
+        self.assertNotIn("Kirin Tor", score.REP_FACTION)
+        self.assertEqual(score.VENDOR_SIDE.get(277048), "Alliance")
+        self.assertEqual(score.VENDOR_SIDE.get(277055), "Alliance")
+        self.assertEqual(score.NPC_FACTION.get("Archmage Alvareaux"), "Alliance")
 
 
 class ResistanceSchools(unittest.TestCase):

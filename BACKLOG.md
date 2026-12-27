@@ -2,6 +2,14 @@
 
 Ideas that are worth doing later. This file is the list to pull up when choosing the next piece of work.
 
+## Stored ids below 200000 outside the score pool
+
+Henrik, 27 Dec 2026. `items.json` still holds 8,250 ids below 200000 that are not in `classic_item_ids.json`. `score.py` does not score them. The Forever-new scrape only covers ids at 200000 and above, so a later item with a classic-range id can exist on Wowhead Forever and still sit outside the pool. Spot checks on dataEnv 16: Winter Boots (34086), Red Winter Clothes (34085), and Green Winter Clothes (34087) exist. Mixologist's Gloves (30000), Springpaw Hide Leggings (22951), and 63 green shaman coif (20773) return 404. Recheck the 8,250 later, one Forever tooltip at a time. An id that Forever lists can be ingested and added to the pool. An id that 404s stays stored and unscored. Do not drop a stored row just because it is outside the pool. The 67 items that require Honor Hold, Kurenai, Thrallmar, The Mag'har, or Tranquillien stay out. Later.
+
+## Restoration druid 60 weights
+
+Ben (aesri), 26 Dec 2026, #druid. Healing 1.0, spirit 2.6, mana per 5 2.6, intellect 1.5, crit 9.2, haste 4. He uses stamina 1.3. Applied 27 Dec 2026 in v1.6.0 at stamina 0.6. Levels 1–59 stay on the old restoration row. Grovekeeper Handguards are restoration hands rank 4 at 60.
+
 ## Priest sheet suggestions
 
 Henrik, 26 Dec 2026. Suibee's open Priest suggestions were applied. Levels 1–59: Holy haste 0.1, Discipline stamina 0.45, Discipline healing 0.85, Shadow ranged weapon damage 0.2, Discipline ranged weapon damage 0.1. Level 60: Holy ranged weapon damage 0.1. Holy 1–59 ranged stays 7. Discipline and Shadow 60 stay on the previous 60 row. The sheet rows are marked Implemented.
@@ -40,7 +48,7 @@ Status: later. Not in the current build.
 
 ## Import and export stat weights
 
-The custom spec editor has Import stat weights from Pawn. The button stays hidden until Pawn is loaded and a shipped spec is selected. The click matches that class and spec to a Pawn scale and fills the weight boxes. Saving is still the player's step. The button is 190 wide.
+The custom spec editor has Import stat weights from Pawn. The button stays hidden until Pawn is loaded and a shipped spec is selected. The click opens the scales the player can choose. Paste a Pawn string works after a spec is chosen, even when Pawn is not loaded. Saving is still the player's step. The button is 190 wide.
 
 Still later: copy the current spec's weights back out, and a Forever Leveling BiS string in either direction.
 
@@ -188,7 +196,7 @@ GODBANE (godbane), 18 Dec 2026, #general. A burst build wants a weight for a wea
 
 ## Import a custom Pawn scale
 
-GODBANE (godbane), 18 Dec 2026, #general. Import stat weights from Pawn only matches the class and spec to Pawn's default scale. A scale the player built in Pawn, such as his max damage scale, cannot be imported. A picker for which Pawn scale to read would cover it. Later.
+GODBANE (godbane), 18 Dec 2026, #general. Import stat weights from Pawn only matched the class and spec to Pawn's default scale. Ben asked for a picker and a paste box, and sent a patch. Applied 27 Dec 2026 in v1.6.0. The import lists the scales, and a pasted Pawn string works when Pawn is not loaded. SpellPower fills Spell power only. Healing as spell power stays as the player left it.
 
 ## Inspect profile with that player's item ranks
 

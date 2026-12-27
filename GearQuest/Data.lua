@@ -9403,5 +9403,17 @@ function GQ.Data:SlotLabel(slotName)
             return L["Wand"]
         end
     end
+    -- The stored label can still be English when the language pack loaded
+    -- after this table was built. The slot name is the English key.
+    local key = slotName
+    if slotName == "MainHand" then
+        key = "Main Hand"
+    elseif slotName == "SecondaryHand" then
+        key = "Off Hand"
+    end
+    local translated = L[key]
+    if translated and translated ~= key then
+        return translated
+    end
     return self.SLOT_LABELS[slotName] or slotName
 end

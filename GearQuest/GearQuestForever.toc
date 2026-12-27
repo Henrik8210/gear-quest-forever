@@ -2,8 +2,9 @@
 ## Title: GearQuest Forever
 ## Notes: Leveling gear upgrades for WoW Forever - click a slot, pick a hunt, track it in the log.
 ## Notes-frFR: Améliorations d'équipement pour monter de niveau sur WoW Forever : cliquez sur un emplacement, choisissez une traque, suivez-la dans le journal.
+## Notes-ukUA: Покращення спорядження для прокачування у WoW Forever: натисніть комірку, оберіть полювання і стежте за ним у журналі.
 ## Author: Henrik8210
-## Version: 1.5.9
+## Version: 1.6.0
 ## IconTexture: Interface\AddOns\GearQuestForever\Art\GearQuest-Icon
 ## X-Curse-Project-ID: 1698950
 ## SavedVariables: GearQuestForeverDB

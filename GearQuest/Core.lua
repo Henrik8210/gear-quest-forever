@@ -13,7 +13,7 @@ if GQ.LoadLocalePack then
     GQ:LoadLocalePack()
 end
 
-GQ.VERSION = "1.5.9"
+GQ.VERSION = "1.6.0"
 GQ.ADDON_NAME = ADDON_NAME
 
 -- Levels 1-59 score from GQ.ScoringWeights. Level 60 scores from
@@ -372,6 +372,7 @@ end
 -- one also draws Latin. ElvUI's outline and shadow stay off.
 local CALM_FONT = {
     ruRU = "Fonts\\FRIZQT___CYR.TTF",
+    ukUA = "Fonts\\FRIZQT___CYR.TTF",
     koKR = "Fonts\\2002.TTF",
     zhCN = "Fonts\\ARKai_T.ttf",
     zhTW = "Fonts\\bLEI00D.TTF",
@@ -487,7 +488,11 @@ end
 function GQ:GetSourceTag(sourceType)
     sourceType = self:NormalizeSourceType(sourceType)
     local color = SOURCE_COLORS[sourceType] or "|cffcccccc"
-    return color .. (SOURCE_LABELS[sourceType] or sourceType) .. "|r"
+    local label = SOURCE_LABELS[sourceType] or sourceType
+    if self.L and type(label) == "string" then
+        label = self.L[label]
+    end
+    return color .. label .. "|r"
 end
 
 -- InputDeviceInterfaceStyle is 0 for mouse. The gamepad UI is 1, or a value
