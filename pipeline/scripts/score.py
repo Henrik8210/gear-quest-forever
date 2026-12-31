@@ -17,7 +17,7 @@ import relic_score as RELIC
 # Strength weight keeps the physics ratio intact inside that spec's scale.
 DPS_PER_STR = 4.31
 
-from gq_paths import G, GUIDES_DIR, OUT, forever_missing_ids, tbc_only_ids, forever_beta_copy_ids
+from gq_paths import G, GUIDES_DIR, OUT, forever_missing_ids, tbc_only_ids, forever_beta_copy_ids, write_effect_scores_stamp
 FOREVER_MISSING = forever_missing_ids()
 TBC_ONLY = tbc_only_ids()
 BETA_COPIES = forever_beta_copy_ids()
@@ -105,6 +105,12 @@ NO_GUIDES = os.environ.get("GQ_NO_GUIDES") == "1"
 # so that spec keeps the scored list at 60.
 _FOREVER_BIS_PATH = os.path.join(GUIDES_DIR, "forever_bis.json")
 FOREVER_BIS = json.load(open(_FOREVER_BIS_PATH, encoding="utf-8")) if os.path.exists(_FOREVER_BIS_PATH) else {}
+# The hunter pages name one faction's Premier bow. The other faction's bow
+# is the same page place. Wowhead listed one because the page shows one id.
+GUIDE_FACTION_TWIN = {
+    272594: 272841,  # Premier High Warlord's Recurve / Premier Grand Marshal's Bullseye
+    272841: 272594,
+}
 
 # ilvl -> typical RequiredLevel, median over every item that states one.
 ILVL_FLOOR = json.load(open(G+"ilvl_floor.json"))
@@ -556,12 +562,14 @@ def eff_req(it):
     the addon can show them. For an item with a stated RequiredLevel they no longer
     move it to a later level."""
     r=it["rlvl"]
-    if r>0:
-        return r
-    # An Engineering piece with no Requires Level is worn from the level its
-    # skill can be reached. Keeria wore Green Tinted Goggles at 15.
+    # A profession skill on the tooltip sets the earliest level that skill
+    # can be reached. When the item also states a required level, the later
+    # of those two is the wear level. Keeria wore Green Tinted Goggles at 15.
     wear=engineering_wear_level(it)
-    if wear:
+    if r>0:
+        return max(r, wear) if wear else r
+    # Fishing 1 is not a level gate. A crafting skill of 75 still starts at 1.
+    if wear and not (wear==1 and PROFESSION_NAME.get(it["id"])=="Fishing"):
         return wear
     # No stated requirement. Wowhead agrees these are genuinely unrestricted --
     # 1,369 items of item level 60+ have no "Requires Level" line at all -- so a
@@ -571,27 +579,39 @@ def eff_req(it):
     # rank 1 for level 1. Fall back to the source gate, backstopped by the typical
     # RequiredLevel of items at that item level -- the median over the ~28.5k items
     # that do state one, so it is measured rather than picked.
-    return max(srcs[str(it["id"])].get("gateLevel") or 0, ILVL_FLOOR.get(str(it["ilvl"]), 0))
+    return max(1, srcs[str(it["id"])].get("gateLevel") or 0, ILVL_FLOOR.get(str(it["ilvl"]), 0))
 
-# Engineering ranks in Forever: Journeyman at level 10 takes skill to 150,
+# Profession ranks in Forever: Journeyman at level 10 takes skill to 150,
 # Expert at 20 takes it to 225, Artisan at 35 takes it to 300 (Wowhead's
 # Forever Engineering guide, 26 Nov 2026). The skill is read from the
-# "Requires Engineering (N)" line on the stored tooltip, not from reqSkills:
-# Gnomish Mind Control Cap carries the skill and no such line.
+# "Requires <Profession> (N)" line on the stored tooltip, not from reqSkills:
+# a stored skill can disagree with the live tooltip. Goblin Rocket Boots
+# store Engineering 225, and the Forever tooltip has no such line.
 ENGINEERING_RANK_LEVEL = ((75, 1), (150, 10), (225, 20), (300, 35))
 # Bind on pickup, and the Goblin or Gnomish specialization starts at level 30.
 ENGINEERING_SPECIALIZATION = {10542, 10543, 10545}
+PROFESSION_SKILL = re.compile(
+    r"^Requires (Engineering|Blacksmithing|Leatherworking|Tailoring|Alchemy|"
+    r"Enchanting|Mining|Skinning|Herbalism|Jewelcrafting|Inscription|"
+    r"First Aid|Cooking|Fishing) \((\d+)\)",
+    re.M,
+)
 ENGINEERING_WEAR = {}
+PROFESSION_WEAR = {}
+PROFESSION_NAME = {}
 if os.path.exists(_TIPS_PATH):
     for _id, _row in json.load(open(_TIPS_PATH, encoding="utf-8")).items():
         _tip = _row.get("tip") if isinstance(_row, dict) else _row
-        _m = re.search(r"^Requires Engineering \((\d+)\)", _tip or "", re.M)
+        _m = PROFESSION_SKILL.search(_tip or "")
         if _m and str(_id).isdigit():
-            ENGINEERING_WEAR[int(_id)] = int(_m.group(1))
+            PROFESSION_WEAR[int(_id)] = int(_m.group(2))
+            PROFESSION_NAME[int(_id)] = _m.group(1)
+            if _m.group(1) == "Engineering":
+                ENGINEERING_WEAR[int(_id)] = int(_m.group(2))
 
 def engineering_wear_level(it):
-    """The level an Engineering piece with no required level can be worn, or 0."""
-    skill = ENGINEERING_WEAR.get(it["id"])
+    """The level a profession skill on the tooltip can be reached, or 0."""
+    skill = ENGINEERING_WEAR.get(it["id"]) or PROFESSION_WEAR.get(it["id"])
     if not skill:
         return 0
     level = next((lv for cap, lv in ENGINEERING_RANK_LEVEL if skill <= cap), 35)
@@ -801,7 +821,7 @@ def relic_ok(it, cls, spec):
 STAT_LABEL={"sta":"Stamina","int":"Intellect","str":"Strength","agi":"Agility",
  "spi":"Spirit","ap":"Attack Power","heal":"Healing","sp":"Spell Damage and Healing",
  "sp_from_heal":"Spell Damage","spSchool":"Spell Damage","spHoly":"Holy Damage",
- "crit":"Crit","spellCrit":"Crit","hit":"Hit","haste":"Haste",
+ "crit":"Crit","spellCrit":"Crit","hit":"Hit","spellHit":"Spell Hit","haste":"Haste",
  "defense":"Defense","dodge":"Dodge","blockRating":"Block",
  "mp5":"Mana per 5","resArcane":"Arcane Resistance","resNature":"Nature Resistance",
  "resFire":"Fire Resistance","resFrost":"Frost Resistance","resShadow":"Shadow Resistance",
@@ -834,15 +854,16 @@ def spec_row(cls, spec_key, level):
     table = W60 if level >= 60 else W
     return table[cls][spec_key]
 
-# Forever combat: one Hit, one Crit, one Haste. Spell hit, spell crit, and
-# spell haste fold into those three, and so do the ranged keys. The stored
-# point is the percent. The weight is per 1%. Against the old rating scale
-# that is crit ×14, haste ×10, dodge ×12, parry ×15, expertise ×10, and
-# hit ×5 (the ×10 hit scale was halved). Do not multiply the sheet again.
+# Forever combat: one Hit, one Crit, one Haste. Spell crit and spell haste
+# fold into those, and so do the ranged keys. Spell hit stays its own
+# percent and is scored with the Spell hit weight. The stored point is the
+# percent. The weight is per 1%. Against the old rating scale that is
+# crit ×14, haste ×10, dodge ×12, parry ×15, expertise ×10, and hit ×5
+# (the ×10 hit scale was halved). Do not multiply the sheet again.
 # Armour pen and resilience stay dead.
 # Heal-only tooltips still grant SP at 1/3 (Blizzard rule); combined
 # "healing + damage" lines already carry sp_from_heal -- take the larger.
-UNIFIED_STAT={"spellHit":"hit","hitRanged":"hit",
+UNIFIED_STAT={"hitRanged":"hit",
               "spellCrit":"crit","critRanged":"crit",
               "spellHaste":"haste"}
 DEAD_STATS=("armorPen", "resilience")
@@ -887,37 +908,39 @@ def _effect_score_rows():
     return raw.get("items") or {}
 
 
+# The accepted rows of the "On use & hit effect items" sheet tab.
+# pull_effect_scores.py writes the file.
 EFFECT_SCORES = _effect_score_rows()
 
 
-def permanent_effect_stats(it):
-    """Stats a listed chance-on-hit or Use line is scored as, for that item only."""
-    row = EFFECT_SCORES.get(str(it.get("id"))) or {}
-    out = {}
-    for effect in row.get("effects") or []:
-        if effect.get("scoreAs") != "permanent":
-            continue
-        for key, value in (effect.get("stats") or {}).items():
-            if isinstance(value, (int, float)) and value:
-                out[key] = (out.get(key) or 0) + value
-    return out
+def sheet_effect_points(it, cls, spec_key, level):
+    """This item's effect score from the sheet, or None when it is not accepted.
+
+    An accepted item is scored from the sheet alone. A spec with no number on
+    that row gets 0, never the procs.py points."""
+    row = EFFECT_SCORES.get(str(it.get("id")))
+    if row is None:
+        return None
+    pair = ((row.get("values") or {}).get(cls) or {}).get(spec_key)
+    if not pair:
+        return 0.0
+    return float(pair[1] if level >= 60 else pair[0])
 
 
-def permanent_effect_lines(it):
-    row = EFFECT_SCORES.get(str(it.get("id"))) or {}
-    return {
-        effect.get("line")
-        for effect in row.get("effects") or []
-        if effect.get("scoreAs") == "permanent" and effect.get("line")
-    }
+def effect_points(it, cls, spec_key, wl, proc_dw, level, on_use_only=False):
+    """Points for a Use, chance-on-hit, or when-struck effect. One source, once.
+
+    The effects sheet is the score. An item the sheet does not list scores 0."""
+    listed = sheet_effect_points(it, cls, spec_key, level)
+    if listed is not None:
+        return listed
+    return 0.0
 
 
 def _level60_stats(it, level):
     """Stats the score uses. Percent lines count as that percent at every level."""
     from equip_percents import merge_equip_percents
     base = forever_stats(it.get("stats") or {})
-    for key, value in permanent_effect_stats(it).items():
-        base[key] = (base.get(key) or 0) + value
     effects = it.get("effects") or []
     if level >= 60:
         equip = "\n".join(e for e in effects if e.lower().startswith("equip:")).lower()
@@ -1469,40 +1492,29 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
                 # For anyone but a hunter the ranged slot is a stat stick, so an
                 # on-attack proc there scores zero. A Use: effect still counts:
                 # it fires from the item, not from a shot.
-                # A line listed as a permanent stat is already in the item
-                # stats. Pricing the same line again as a proc would count it twice.
-                scored_lines = permanent_effect_lines(it)
-                pr=[line for line in (it.get("procs") or []) if not _stat_penalty(line) and line not in scored_lines]
-                seen=set(pr)
-                for line in it.get("effects") or []:
-                    # Some Forever lines say "17% chance when struck" and never
-                    # matched the Chance-on-hit filter, so the proc scored 0.
-                    if line in scored_lines:
-                        continue
-                    if line not in seen and PROCS.struck_stat_line(line):
-                        pr.append(line)
-                        seen.add(line)
-                if pr:
-                    procDw = dpsWRanged if sl=="Ranged" else dpsW
-                    # A proc that deals 100 damage deals 100 damage whichever hand
-                    # triggered it, and how often it triggers is already carried
-                    # by the item's speed inside procs.py.
-                    #
-                    # Generalised: if the spec's dps weight for THIS slot is zero,
-                    # the character does not attack with the item at all, so nothing
-                    # that triggers on an attack can fire. That is the ranged slot
-                    # for everyone but a hunter, and an elemental or restoration
-                    # shaman. Cat and bear swing in form, and an on-hit effect
-                    # fires there: a weapon proc and an on-hit enchant both land.
-                    # Beast Mastery and Marksmanship melee dpsWeight is 0.05, so
-                    # their melee procs fire. It matters beyond damage procs: a
-                    # "Chance on hit: +30 Strength for 8 sec" line is priced by
-                    # uptime x stat weight, not by dpsWeight, so it was scoring in
-                    # full on weapons that are never swung.
-                    onUseOnly = (sl in ("Ranged","MainHand","SecondaryHand")
-                                 and not procDw)
-                    pp,_=PROCS.value(pr,it,spec_key,wl,procDw,level,onUseOnly=onUseOnly)
-                    s+=pp
+                #
+                # A row accepted on the "On use & hit effect items" sheet is that
+                # item's effect score, and procs.py is not asked. effect_points
+                # keeps that to one of the two.
+                procDw = dpsWRanged if sl=="Ranged" else dpsW
+                # A proc that deals 100 damage deals 100 damage whichever hand
+                # triggered it, and how often it triggers is already carried
+                # by the item's speed inside procs.py.
+                #
+                # Generalised: if the spec's dps weight for THIS slot is zero,
+                # the character does not attack with the item at all, so nothing
+                # that triggers on an attack can fire. That is the ranged slot
+                # for everyone but a hunter, and an elemental or restoration
+                # shaman. Cat and bear swing in form, and an on-hit effect
+                # fires there: a weapon proc and an on-hit enchant both land.
+                # Beast Mastery and Marksmanship melee dpsWeight is 0.05, so
+                # their melee procs fire. It matters beyond damage procs: a
+                # "Chance on hit: +30 Strength for 8 sec" line is priced by
+                # uptime x stat weight, not by dpsWeight, so it was scoring in
+                # full on weapons that are never swung.
+                onUseOnly = (sl in ("Ranged","MainHand","SecondaryHand")
+                             and not procDw)
+                s+=effect_points(it, cls, spec_key, wl, procDw, level, onUseOnly)
                 # RELICS: Totem, Idol, Libram. 108 of them in the dataset and only
                 # TWO carry a single stat -- their whole value is an effect line
                 # ("Increases healing done by Lesser Healing Wave by up to 80"),
@@ -1518,7 +1530,10 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
                 # value -- and scores are only ever compared inside one slot.
                 if it["cls"]==4 and it["kind"] in ("Totem","Idol","Libram"):
                     if not relic_ok(it,cls,spec_key): continue
-                    rs = RELIC.score_relic(it, cls, spec_key, wl, level)
+                    # The relic formula reads the same effect line, so an
+                    # accepted sheet row keeps its own number instead.
+                    listed = sheet_effect_points(it, cls, spec_key, level) is not None
+                    rs = 0.0 if listed else RELIC.score_relic(it, cls, spec_key, wl, level)
                     if rs > 0:
                         s = rs
                     elif s <= 0:
@@ -1583,9 +1598,9 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
                     rows = []
                     ranked_all = []
                 if cls == "HUNTER" and sl == "SecondaryHand":
-                    # Off hand is the tooltip "One-Hand" (either hand). A "Main Hand"
-                    # weapon and an "Off Hand" weapon do not belong here.
-                    ranked_all = [r for r in ranked_all if is_either_hand(r[1])]
+                    # Off hand is One-Hand or Off Hand. A Main Hand weapon stays
+                    # on the main hand. Same split as a rogue.
+                    ranked_all = [r for r in ranked_all if is_either_hand(r[1]) or is_offhand_only(r[1])]
                     rows = ranked_all
                 if cls == "ROGUE" and sl == "SecondaryHand":
                     # Off hand is One-Hand or Off Hand, at the same weapon damage.
@@ -1608,9 +1623,9 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
                     or (cls == "PALADIN" and spec_key in ("holy", "shockadin"))
                 )
                 if split_hands:
-                    # Two-handers, then one-handers. Before Dual Wield a One-Hand
-                    # weapon is worn in the main hand, so it joins this list from
-                    # the level it can be equipped. After that it is the off hand.
+                    # Two-handers, then one-handers. A One-Hand weapon stays on
+                    # the main hand after Dual Wield, and it is also on the off
+                    # hand. An Off Hand weapon stays off this list.
                     two = unique_name_rows([r for r in ranked_all if is_two_hand_item(r[1])], 4)
                     one = unique_name_rows(
                         [r for r in ranked_all if hunter_main_one_hand(r[1], level, dw_level)], 4)
@@ -1732,7 +1747,7 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
                     ilvl = it.get("ilvl") or 0
                     if ilvl and ilvl < level:
                         continue
-                    if cls == "HUNTER" and sl == "SecondaryHand" and not is_either_hand(it):
+                    if cls == "HUNTER" and sl == "SecondaryHand" and not (is_either_hand(it) or is_offhand_only(it)):
                         continue
                     if cls == "ROGUE" and sl == "SecondaryHand" and not (is_either_hand(it) or is_offhand_only(it)):
                         continue
@@ -1805,6 +1820,55 @@ def guide_tiers(gl):
         return [n for _,n in gl], {n:t for t,n in gl}
     return list(gl), None
 
+def guide_slot_ids(cls, spec, sl):
+    """Page ids for this slot, plus the other faction's Premier bow.
+
+    A hunter Off Hand weapon filed on the Main Hand page belongs on the
+    off-hand list. The page place stays the Main Hand place.
+    """
+    page = (FOREVER_BIS.get(cls) or {}).get(spec) or {}
+    slots = page.get("slots") or {}
+    ids = list(slots.get(sl) or [])
+    if cls == "HUNTER" and sl == "SecondaryHand":
+        for iid in slots.get("MainHand") or []:
+            it = items.get(str(iid)) or items.get(iid)
+            if it and is_offhand_only(it) and iid not in ids:
+                ids.append(iid)
+    if cls == "HUNTER" and sl == "MainHand":
+        ids = [iid for iid in ids if not is_offhand_only(items.get(str(iid)) or items.get(iid) or {})]
+    out = []
+    for iid in ids:
+        if iid not in out:
+            out.append(iid)
+        twin = GUIDE_FACTION_TWIN.get(iid)
+        if twin and twin not in out:
+            out.append(twin)
+    return out
+
+
+def guide_page_places(cls, spec, sl):
+    """Page place for each id on this slot. A faction twin keeps that place."""
+    page = (FOREVER_BIS.get(cls) or {}).get(spec) or {}
+    slots = page.get("slots") or {}
+    places = {}
+    if cls == "HUNTER" and sl == "SecondaryHand" and not (slots.get("SecondaryHand") or []):
+        for index, iid in enumerate(slots.get("MainHand") or [], 1):
+            it = items.get(str(iid)) or items.get(iid) or {}
+            if is_offhand_only(it):
+                places.setdefault(iid, index)
+        return places
+    for index, iid in enumerate(slots.get(sl) or [], 1):
+        if cls == "HUNTER" and sl == "MainHand":
+            it = items.get(str(iid)) or items.get(iid) or {}
+            if is_offhand_only(it):
+                continue
+        places.setdefault(iid, index)
+        twin = GUIDE_FACTION_TWIN.get(iid)
+        if twin:
+            places.setdefault(twin, index)
+    return places
+
+
 def forever_guide_rows(cls, spec, sl, rows):
     """Level-60 Wowhead Forever order for this slot, or None when this spec has no list.
 
@@ -1812,8 +1876,7 @@ def forever_guide_rows(cls, spec, sl, rows):
     Document order is kept. A name the model scored higher does not move up.
     An id that is not eligible for this faction stays out.
     """
-    page = (FOREVER_BIS.get(cls) or {}).get(spec) or {}
-    ids = (page.get("slots") or {}).get(sl)
+    ids = guide_slot_ids(cls, spec, sl)
     if not ids:
         return None
     by = {}
@@ -1910,21 +1973,25 @@ def is_offhand_only(it):
     return it.get("slot") == "OffHand" or it.get("inv") == 22
 
 def hunter_main_one_hand(it, level, dw):
-    """Before Dual Wield, a One-Hand weapon is worn in the main hand."""
+    """A hunter main hand keeps a Main Hand weapon and a One-Hand weapon.
+
+    A One-Hand weapon is also on the off hand after Dual Wield. An Off Hand
+    weapon stays off the main hand. `level` and `dw` stay on the call.
+    """
     if is_mainhand_only(it):
         return True
-    return dw is not None and level < dw and is_either_hand(it)
+    return is_either_hand(it)
 
 def hand_still_legal(it, sl, cls, spec_key, level, dw):
     """The hand this weapon was kept on is still a hand it can use."""
     if cls == "HUNTER" and sl == "MainHand":
         if is_two_hand_item(it) or is_mainhand_only(it):
             return True
-        return is_either_hand(it) and dw is not None and level < dw
+        return is_either_hand(it)
     if sl == "SecondaryHand" and is_mainhand_only(it):
         return False
     if cls == "HUNTER" and sl == "SecondaryHand":
-        return is_either_hand(it)
+        return is_either_hand(it) or is_offhand_only(it)
     if cls == "ROGUE" and spec_key == "assassination" and sl in ("MainHand", "SecondaryHand"):
         if it.get("kind") != "Dagger":
             return False
@@ -2017,7 +2084,7 @@ def slot_rejects_item(it, sl, cls, spec_key, level, dw, skip_spell):
     if cls == "HUNTER" and sl == "MainHand" and not is_two_hand_item(it) and not is_mainhand_only(it):
         if not hunter_main_one_hand(it, level, dw):
             return True
-    if cls == "HUNTER" and sl == "SecondaryHand" and not is_either_hand(it):
+    if cls == "HUNTER" and sl == "SecondaryHand" and not (is_either_hand(it) or is_offhand_only(it)):
         return True
     if cls == "ROGUE" and spec_key == "assassination" and sl in ("MainHand", "SecondaryHand") and it.get("kind") != "Dagger":
         return True
@@ -2236,10 +2303,10 @@ def route_for(per, faction, level, cls=None, dw_level=None):
     off = max([r[0] for r in oh], default=0.0)
     pair = None
     if cls == "HUNTER" and dw_level is not None and level >= dw_level:
-        # After Dual Wield, either-hand one-handers rank on SecondaryHand only,
-        # so main-hand non-two-hand picks are rare; the dual-wield route is the
-        # best pair of one-handers, not one plus a held item.
-        dw_pool = [r for r in oh if is_either_hand(r[1])]
+        # After Dual Wield the off hand holds One-Hand and Off Hand weapons.
+        # Main Hand weapons stay on the main hand. The dual-wield route is the
+        # best pair of those weapons, not one plus a held item.
+        dw_pool = [r for r in oh if is_either_hand(r[1]) or is_offhand_only(r[1])]
         dw_pool += [r for r in mh if not is_two_hand_item(r[1]) and is_mainhand_only(r[1])]
         pair = best_distinct_weapon_pair_score(dw_pool)
         one = None
@@ -2391,6 +2458,12 @@ def cap_weapon_bands(bands, limit=WEAPON_LIST_CAP):
 
         keep = set()
         seen = set()
+        # A page weapon stays even when the shared 30 is already full.
+        # The fill below stops at 30, and the off hand stops at ten, so a
+        # guide weapon past those cuts has to be taken first.
+        for item in ranked:
+            if _pick(item).get("guidePlace"):
+                _take(item, seen, keep)
         # A shield spec that can also swing a two-hander needs those weapons
         # inside the 30. Filling by score alone left the two-hand filter empty.
         # Staves are reserved first so a higher-scoring two-hand mace does not
@@ -2425,8 +2498,8 @@ def cap_weapon_bands(bands, limit=WEAPON_LIST_CAP):
             _take(item, seen, keep)
             off += 1
         for item in ranked:
-            if len(seen) >= limit:
-                break
+            if len(seen) >= limit and not _pick(item).get("guidePlace"):
+                continue
             _take(item, seen, keep)
         for band in blist:
             kept = []
@@ -2556,10 +2629,7 @@ if __name__=="__main__":
                 # stamped with its page place. Only Guide Gear shows that
                 # page, in page order. A slot with no page stays scored.
                 if guided:
-                    page_ids = ((FOREVER_BIS.get(cls) or {}).get(spec) or {}).get("slots", {}).get(sl) or []
-                    places = {}
-                    for index, iid in enumerate(page_ids, 1):
-                        places.setdefault(iid, index)
+                    places = guide_page_places(cls, spec, sl)
                     emit(faction, sl, lo, hi, rows, guide_places=places, guide_rows=guided)
                     continue
                 if NO_GUIDES:
@@ -2580,4 +2650,5 @@ if __name__=="__main__":
         prev[only]=out[only]
         out=prev
     json.dump(out, open(out_path, "w", encoding="utf-8"))
+    write_effect_scores_stamp(os.path.basename(out_path))
     print("wrote "+out_path)

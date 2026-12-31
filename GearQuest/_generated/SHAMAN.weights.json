@@ -49,7 +49,7 @@
     "heal": 0.0,
     "sp_from_heal": 0.0,
     "spellCrit": 0.0,
-    "spellHit": 0.0,
+    "spellHit": 6.25,
     "spellHaste": 0.0,
     "spellPen": 0.8,
     "int": 0.45,

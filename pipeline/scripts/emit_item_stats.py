@@ -17,39 +17,31 @@ EFFECTS = ROOT / "pipeline" / "data" / "effect_scores.json"
 EFFECT_LUA = GEN / "Data.EffectScores.generated.lua"
 
 
-def permanent_effect_stats(item_id):
-    if not EFFECTS.exists():
-        return {}
-    raw = json.loads(EFFECTS.read_text(encoding="utf-8"))
-    row = (raw.get("items") or {}).get(str(item_id)) or {}
-    out = {}
-    for effect in row.get("effects") or []:
-        if effect.get("scoreAs") != "permanent":
-            continue
-        for key, value in (effect.get("stats") or {}).items():
-            if isinstance(value, (int, float)) and value:
-                out[key] = (out.get(key) or 0) + value
-    return out
-
-
 def effect_lua_text():
+    """The accepted effect scores, for the tooltip score and for custom specs."""
     raw = json.loads(EFFECTS.read_text(encoding="utf-8")) if EFFECTS.exists() else {}
     lines = [
         "-- AUTO-GENERATED from pipeline/data/effect_scores.json — do not edit.",
-        "-- Permanent stats for a listed chance-on-hit or Use effect. The hunt score",
-        "-- and the tooltip score both read this table.",
+        "-- What a Use, chance-on-hit, or when-struck effect is worth, from the",
+        "-- accepted rows of the On use & hit effect items sheet. The hunt score, the",
+        "-- tooltip score, and a custom spec read the same number.",
+        "-- [itemId] = { CLASS = { spec = { levels 1-59, level 60 } } }",
         "local _, GQ = ...",
         "GQ.EffectScores = {",
     ]
     for item_id in sorted((raw.get("items") or {}), key=lambda n: int(n)):
-        stats = permanent_effect_stats(item_id)
-        if not stats:
-            continue
-        body = ",".join("%s=%s" % (key, num(stats[key])) for key in sorted(stats))
-        lines.append("    [%s] = { %s }," % (item_id, body))
+        classes = []
+        for cls, specs in sorted((raw["items"][item_id].get("values") or {}).items()):
+            body = ",".join("%s={%s,%s}" % (spec, num(float(pair[0])), num(float(pair[1])))
+                            for spec, pair in sorted(specs.items()))
+            classes.append("%s={%s}" % (cls, body))
+        # An accepted item with no points still has a row, so no proc is added.
+        lines.append("    [%s] = {%s}," % (item_id, ",".join(classes)))
     lines.append("}")
     lines.append("")
     return "\n".join(lines)
+
+
 ROLLS = ROOT / "pipeline" / "data" / "items_random.json"
 OUT = GEN / "Data.ItemStats.generated.lua"
 
@@ -66,7 +58,6 @@ SKIP = {
     "Data.ItemStats.generated.lua",
 }
 UNIFIED = {
-    "spellHit": "hit",
     "hitRanged": "hit",
     "spellCrit": "crit",
     "critRanged": "crit",
@@ -95,6 +86,7 @@ LABEL = {
     "spShadow": "Shadow Spell Power",
     "crit": "Critical Strike",
     "hit": "Hit",
+    "spellHit": "Spell Hit",
     "haste": "Haste",
     "expertise": "Expertise",
     "defense": "Defense",
@@ -202,8 +194,6 @@ def main():
             continue
         folded = forever_stats(it.get("stats") or {})
         merge_equip_percents(folded, it.get("effects") or [])
-        for key, value in permanent_effect_stats(item_id).items():
-            folded[key] = (folded.get(key) or 0) + value
         extra = []
         if it.get("cls") == 2:
             if it.get("dps"):
@@ -257,6 +247,11 @@ def main():
     if "--check" in sys.argv[1:]:
         # Custom specs and the stat filter read this file. It sat at the
         # v1.5.0 stats until 22 Dec 2026 because a rescore does not write it.
+        effect_have = EFFECT_LUA.read_text(encoding="utf-8").splitlines() if EFFECT_LUA.exists() else []
+        if effect_have != effect_lua_text().splitlines():
+            print("FAIL", EFFECT_LUA.name, "does not match effect_scores.json.")
+            print("Run: python pipeline/scripts/emit_item_stats.py")
+            sys.exit(1)
         have = OUT.read_text(encoding="utf-8").splitlines() if OUT.exists() else []
         want = "\n".join(body).splitlines()
         if have == want:

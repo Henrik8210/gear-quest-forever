@@ -1345,7 +1345,22 @@
       "verifiedInGame": false,
       "wowheadSays": "Bought from Gaelden Hammersmith (Stormpike Guard) or Grunnda Wolfheart (Frostwolf Clan). The item requires Exalted with both, because each side buys it from their own quartermaster. Wowhead publishes no outdoor pin for Gaelden.",
       "kept": "Both factions. npc stays empty so Horde is not hidden behind Gaelden. The character needs their own faction's Exalted standing, not both. The same vendor row is The Lobotomizer, the four tomes, Lei of the Lifegiver, Therazane's Touch, The Immovable Object, and The Unstoppable Force.",
-      "lock": {}
+      "lock": {
+        "pin": true
+      },
+      "later": [
+        {
+          "reportedBy": "Henrik",
+          "date": "2026-12-30",
+          "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+          "verifiedInGame": false,
+          "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+          "kept": "The pin is Gaelden Hammersmith in Alterac Valley at 44.3, 18.2 for Alliance and Grunnda Wolfheart at 49.3, 82.5 for Horde, the same spots already used for Don Rodrigo's Band. The parchment names the seller for the character's faction. The reputation line stays that faction's own standing.",
+          "lock": {
+            "pin": true
+          }
+        }
+      ]
     },
     "252483": {
       "name": "Dawn Armor",
@@ -15649,6 +15664,605 @@
         "pin": "Barrow Deeps entrances, Mount Hyjal 70.0, 62.0 and Winterspring 49.8, 47.2",
         "rlvl": 60
       }
+    },
+    "210195": {
+      "name": "Unbalanced Idol",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "effect review",
+      "verifiedInGame": false,
+      "wowheadSays": "Unconfirmed in Forever. Added in Season of Discovery. May not be in WoW: Forever. Use: Balance the Powers of the Moon, Emerald Dream, and Wild to learn a new ability.",
+      "kept": "Banned from every hunt list. The idol is not in Forever.",
+      "lock": {
+        "obtainable": false
+      }
+    },
+    "22678": {
+      "name": "Talisman of Ascendance",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Forever item page lists the trinket and four Epic Armaments of Battle quests from Quartermaster Miranda Breechlock. The page does not print This item is not available to players.",
+      "kept": "Banned. Not yet available in WoW: Forever. The id stays in forever_absent.json, including while it is not on a hunt list.",
+      "lock": {
+        "obtainable": false
+      }
+    },
+    "22656": {
+      "name": "The Purifier",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Reward from Epic Armaments of Battle - Friend of the Dawn, started by Quartermaster Miranda Breechlock in Eastern Plaguelands. The turn-in asks for Insignias of the Dawn and Insignias of the Crusade.",
+      "kept": "Banned. The Epic Armaments of Battle turn-ins and the insignia farm are not active yet. The id stays in forever_absent.json.",
+      "lock": {
+        "obtainable": false
+      }
+    },
+    "22657": {
+      "name": "Amulet of the Dawn",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Reward from Epic Armaments of Battle - Friend of the Dawn, started by Quartermaster Miranda Breechlock in Eastern Plaguelands. The turn-in asks for Insignias of the Dawn and Insignias of the Crusade.",
+      "kept": "Banned. The Epic Armaments of Battle turn-ins and the insignia farm are not active yet. The id stays in forever_absent.json.",
+      "lock": {
+        "obtainable": false
+      }
+    },
+    "22659": {
+      "name": "Medallion of the Dawn",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Reward from Epic Armaments of Battle - Friend of the Dawn, started by Quartermaster Miranda Breechlock in Eastern Plaguelands. The turn-in asks for Insignias of the Dawn and Insignias of the Crusade.",
+      "kept": "Banned. The Epic Armaments of Battle turn-ins and the insignia farm are not active yet. The id stays in forever_absent.json.",
+      "lock": {
+        "obtainable": false
+      }
+    },
+    "22667": {
+      "name": "Bracers of Hope",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Reward from Epic Armaments of Battle - Friend of the Dawn, started by Quartermaster Miranda Breechlock in Eastern Plaguelands. The turn-in asks for Insignias of the Dawn and Insignias of the Crusade.",
+      "kept": "Banned. The Epic Armaments of Battle turn-ins and the insignia farm are not active yet. The id stays in forever_absent.json.",
+      "lock": {
+        "obtainable": false
+      }
+    },
+    "22668": {
+      "name": "Bracers of Subterfuge",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Reward from Epic Armaments of Battle - Friend of the Dawn, started by Quartermaster Miranda Breechlock in Eastern Plaguelands. The turn-in asks for Insignias of the Dawn and Insignias of the Crusade.",
+      "kept": "Banned. The Epic Armaments of Battle turn-ins and the insignia farm are not active yet. The id stays in forever_absent.json.",
+      "lock": {
+        "obtainable": false
+      }
+    },
+    "22680": {
+      "name": "Band of Resolution",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Reward from Superior Armaments of Battle - Friend of the Dawn, started by Quartermaster Miranda Breechlock in Eastern Plaguelands. The turn-in asks for Insignias of the Dawn and Insignias of the Crusade.",
+      "kept": "Banned. The Epic Armaments of Battle turn-ins and the insignia farm are not active yet. The id stays in forever_absent.json.",
+      "lock": {
+        "obtainable": false
+      }
+    },
+    "22681": {
+      "name": "Band of Piety",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Reward from Superior Armaments of Battle - Friend of the Dawn, started by Quartermaster Miranda Breechlock in Eastern Plaguelands. The turn-in asks for Insignias of the Dawn and Insignias of the Crusade.",
+      "kept": "Banned. The Epic Armaments of Battle turn-ins and the insignia farm are not active yet. The id stays in forever_absent.json.",
+      "lock": {
+        "obtainable": false
+      }
+    },
+    "22688": {
+      "name": "Verimonde's Last Resort",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Reward from Superior Armaments of Battle - Friend of the Dawn, started by Quartermaster Miranda Breechlock in Eastern Plaguelands. The turn-in asks for Insignias of the Dawn and Insignias of the Crusade.",
+      "kept": "Banned. The Epic Armaments of Battle turn-ins and the insignia farm are not active yet. The id stays in forever_absent.json.",
+      "lock": {
+        "obtainable": false
+      }
+    },
+    "22689": {
+      "name": "Sanctified Leather Helm",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Reward from Superior Armaments of Battle - Friend of the Dawn, started by Quartermaster Miranda Breechlock in Eastern Plaguelands. The turn-in asks for Insignias of the Dawn and Insignias of the Crusade.",
+      "kept": "Banned. The Epic Armaments of Battle turn-ins and the insignia farm are not active yet. The id stays in forever_absent.json.",
+      "lock": {
+        "obtainable": false
+      }
+    },
+    "22690": {
+      "name": "Leggings of the Plague Hunter",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Reward from Superior Armaments of Battle - Friend of the Dawn, started by Quartermaster Miranda Breechlock in Eastern Plaguelands. The turn-in asks for Insignias of the Dawn and Insignias of the Crusade.",
+      "kept": "Banned. The Epic Armaments of Battle turn-ins and the insignia farm are not active yet. The id stays in forever_absent.json.",
+      "lock": {
+        "obtainable": false
+      }
+    },
+    "12469": {
+      "name": "Mutilator",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "in chat",
+      "verifiedInGame": false,
+      "wowheadSays": "Dropped by Dustwraith, drop chance 47.39%. Dustwraith is a level 45 Rare Elite in Zul'Farrak. The stored row already named Dustwraith, but obtainable was false, the zone was empty, and the instructions said the source was not resolved from the world database.",
+      "kept": "Boss drop. Dustwraith in Zul'Farrak. Both factions. The hunt line is Drops from Dustwraith. The pin is the Zul'Farrak entrance. Gate level 43, the same as Desertwalker Cane from that creature.",
+      "lock": {
+        "sourceType": "boss_drop",
+        "npc": "Dustwraith",
+        "zone": "Zul'Farrak",
+        "instructions": "Drops from Dustwraith.",
+        "obtainable": true,
+        "gateLevel": 43
+      }
+    },
+    "19083": {
+      "name": "Frostwolf Legionnaire's Cloak",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is the Alterac Valley quartermaster already named on the stored source, using the same spots as Don Rodrigo's Band: Gaelden Hammersmith at 44.3, 18.2 or Grunnda Wolfheart at 49.3, 82.5.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19084": {
+      "name": "Stormpike Soldier's Cloak",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is the Alterac Valley quartermaster already named on the stored source, using the same spots as Don Rodrigo's Band: Gaelden Hammersmith at 44.3, 18.2 or Grunnda Wolfheart at 49.3, 82.5.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19085": {
+      "name": "Frostwolf Advisor's Cloak",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is the Alterac Valley quartermaster already named on the stored source, using the same spots as Don Rodrigo's Band: Gaelden Hammersmith at 44.3, 18.2 or Grunnda Wolfheart at 49.3, 82.5.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19086": {
+      "name": "Stormpike Sage's Cloak",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is the Alterac Valley quartermaster already named on the stored source, using the same spots as Don Rodrigo's Band: Gaelden Hammersmith at 44.3, 18.2 or Grunnda Wolfheart at 49.3, 82.5.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19087": {
+      "name": "Frostwolf Plate Belt",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is the Alterac Valley quartermaster already named on the stored source, using the same spots as Don Rodrigo's Band: Gaelden Hammersmith at 44.3, 18.2 or Grunnda Wolfheart at 49.3, 82.5.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19088": {
+      "name": "Frostwolf Mail Belt",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is the Alterac Valley quartermaster already named on the stored source, using the same spots as Don Rodrigo's Band: Gaelden Hammersmith at 44.3, 18.2 or Grunnda Wolfheart at 49.3, 82.5.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19089": {
+      "name": "Frostwolf Leather Belt",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is the Alterac Valley quartermaster already named on the stored source, using the same spots as Don Rodrigo's Band: Gaelden Hammersmith at 44.3, 18.2 or Grunnda Wolfheart at 49.3, 82.5.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19090": {
+      "name": "Frostwolf Cloth Belt",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is the Alterac Valley quartermaster already named on the stored source, using the same spots as Don Rodrigo's Band: Gaelden Hammersmith at 44.3, 18.2 or Grunnda Wolfheart at 49.3, 82.5.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19091": {
+      "name": "Stormpike Plate Girdle",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is the Alterac Valley quartermaster already named on the stored source, using the same spots as Don Rodrigo's Band: Gaelden Hammersmith at 44.3, 18.2 or Grunnda Wolfheart at 49.3, 82.5.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19092": {
+      "name": "Stormpike Mail Girdle",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is the Alterac Valley quartermaster already named on the stored source, using the same spots as Don Rodrigo's Band: Gaelden Hammersmith at 44.3, 18.2 or Grunnda Wolfheart at 49.3, 82.5.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19093": {
+      "name": "Stormpike Leather Girdle",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is the Alterac Valley quartermaster already named on the stored source, using the same spots as Don Rodrigo's Band: Gaelden Hammersmith at 44.3, 18.2 or Grunnda Wolfheart at 49.3, 82.5.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19094": {
+      "name": "Stormpike Cloth Girdle",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is the Alterac Valley quartermaster already named on the stored source, using the same spots as Don Rodrigo's Band: Gaelden Hammersmith at 44.3, 18.2 or Grunnda Wolfheart at 49.3, 82.5.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19095": {
+      "name": "Frostwolf Legionnaire's Pendant",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is the Alterac Valley quartermaster already named on the stored source, using the same spots as Don Rodrigo's Band: Gaelden Hammersmith at 44.3, 18.2 or Grunnda Wolfheart at 49.3, 82.5.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19096": {
+      "name": "Frostwolf Advisor's Pendant",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is the Alterac Valley quartermaster already named on the stored source, using the same spots as Don Rodrigo's Band: Gaelden Hammersmith at 44.3, 18.2 or Grunnda Wolfheart at 49.3, 82.5.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19097": {
+      "name": "Stormpike Soldier's Pendant",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is the Alterac Valley quartermaster already named on the stored source, using the same spots as Don Rodrigo's Band: Gaelden Hammersmith at 44.3, 18.2 or Grunnda Wolfheart at 49.3, 82.5.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19098": {
+      "name": "Stormpike Sage's Pendant",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is the Alterac Valley quartermaster already named on the stored source, using the same spots as Don Rodrigo's Band: Gaelden Hammersmith at 44.3, 18.2 or Grunnda Wolfheart at 49.3, 82.5.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19099": {
+      "name": "Glacial Blade",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is the Alterac Valley quartermaster already named on the stored source, using the same spots as Don Rodrigo's Band: Gaelden Hammersmith at 44.3, 18.2 or Grunnda Wolfheart at 49.3, 82.5.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19100": {
+      "name": "Electrified Dagger",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is the Alterac Valley quartermaster already named on the stored source, using the same spots as Don Rodrigo's Band: Gaelden Hammersmith at 44.3, 18.2 or Grunnda Wolfheart at 49.3, 82.5.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19101": {
+      "name": "Whiteout Staff",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is the Alterac Valley quartermaster already named on the stored source, using the same spots as Don Rodrigo's Band: Gaelden Hammersmith at 44.3, 18.2 or Grunnda Wolfheart at 49.3, 82.5.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19102": {
+      "name": "Crackling Staff",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is the Alterac Valley quartermaster already named on the stored source, using the same spots as Don Rodrigo's Band: Gaelden Hammersmith at 44.3, 18.2 or Grunnda Wolfheart at 49.3, 82.5.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19103": {
+      "name": "Frostbite",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is the Alterac Valley quartermaster already named on the stored source, using the same spots as Don Rodrigo's Band: Gaelden Hammersmith at 44.3, 18.2 or Grunnda Wolfheart at 49.3, 82.5.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19104": {
+      "name": "Stormstrike Hammer",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is the Alterac Valley quartermaster already named on the stored source, using the same spots as Don Rodrigo's Band: Gaelden Hammersmith at 44.3, 18.2 or Grunnda Wolfheart at 49.3, 82.5.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19308": {
+      "name": "Tome of Arcane Domination",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is Gaelden Hammersmith in Alterac Valley at 44.3, 18.2 for Alliance and Grunnda Wolfheart at 49.3, 82.5 for Horde, the same spots already used for Don Rodrigo's Band. The parchment names the seller for the character's faction. The reputation line stays that faction's own standing.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19309": {
+      "name": "Tome of Shadow Force",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is Gaelden Hammersmith in Alterac Valley at 44.3, 18.2 for Alliance and Grunnda Wolfheart at 49.3, 82.5 for Horde, the same spots already used for Don Rodrigo's Band. The parchment names the seller for the character's faction. The reputation line stays that faction's own standing.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19310": {
+      "name": "Tome of the Ice Lord",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is Gaelden Hammersmith in Alterac Valley at 44.3, 18.2 for Alliance and Grunnda Wolfheart at 49.3, 82.5 for Horde, the same spots already used for Don Rodrigo's Band. The parchment names the seller for the character's faction. The reputation line stays that faction's own standing.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19311": {
+      "name": "Tome of Fiery Arcana",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is Gaelden Hammersmith in Alterac Valley at 44.3, 18.2 for Alliance and Grunnda Wolfheart at 49.3, 82.5 for Horde, the same spots already used for Don Rodrigo's Band. The parchment names the seller for the character's faction. The reputation line stays that faction's own standing.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19312": {
+      "name": "Lei of the Lifegiver",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is Gaelden Hammersmith in Alterac Valley at 44.3, 18.2 for Alliance and Grunnda Wolfheart at 49.3, 82.5 for Horde, the same spots already used for Don Rodrigo's Band. The parchment names the seller for the character's faction. The reputation line stays that faction's own standing.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19315": {
+      "name": "Therazane's Touch",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is Gaelden Hammersmith in Alterac Valley at 44.3, 18.2 for Alliance and Grunnda Wolfheart at 49.3, 82.5 for Horde, the same spots already used for Don Rodrigo's Band. The parchment names the seller for the character's faction. The reputation line stays that faction's own standing.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19321": {
+      "name": "The Immovable Object",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is Gaelden Hammersmith in Alterac Valley at 44.3, 18.2 for Alliance and Grunnda Wolfheart at 49.3, 82.5 for Horde, the same spots already used for Don Rodrigo's Band. The parchment names the seller for the character's faction. The reputation line stays that faction's own standing.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19323": {
+      "name": "The Unstoppable Force",
+      "reportedBy": "Neffix",
+      "date": "2026-12-30",
+      "where": "Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is Gaelden Hammersmith in Alterac Valley at 44.3, 18.2 for Alliance and Grunnda Wolfheart at 49.3, 82.5 for Horde, the same spots already used for Don Rodrigo's Band. The parchment names the seller for the character's faction. The reputation line stays that faction's own standing.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "19324": {
+      "name": "The Lobotomizer",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "found while checking Neffix's Unstoppable Force report in Discord #missing-or-wrong-items",
+      "verifiedInGame": false,
+      "wowheadSays": "The stored source names Gaelden Hammersmith for Alliance and Grunnda Wolfheart for Horde. The Forever item page returned 403 during this check, so the page was not re-read. The coordinate cache had no spots for those two quartermasters, and the Wowhead sell list also named the Arathi Basin quartermasters, so the pin used Thanthaldis Snowgleam or Jekyll Flandring in Alterac Mountains.",
+      "kept": "The pin is Gaelden Hammersmith in Alterac Valley at 44.3, 18.2 for Alliance and Grunnda Wolfheart at 49.3, 82.5 for Horde, the same spots already used for Don Rodrigo's Band. The parchment names the seller for the character's faction. The reputation line stays that faction's own standing.",
+      "lock": {
+        "pin": true
+      }
+    },
+    "20534": {
+      "name": "Abyss Shard",
+      "reportedBy": "Prendki",
+      "date": "2026-12-30",
+      "where": "Discord #warlock",
+      "verifiedInGame": false,
+      "wowheadSays": "The live Forever tooltip is a warlock trinket: +10 Shadow Resistance, Equip: Increases damage and healing done by magical spells and effects by up to 12, and Use: Casts your Summon Voidwalker spell with no mana or Soul Shard requirements. (15 Min Cooldown). No Requires Level line. The stored row had empty stats, an empty class lock, and a 30 minute cooldown, so the score was 0 and the piece never entered a hunt.",
+      "kept": "Stats are heal 12, damageDone 12, and resShadow 10. The class lock is the tooltip line Classes: Warlock. Required level stays 50 from Trolls of a Feather. The Use line stays unscored. The quest source and the stored pins stay.",
+      "lock": {
+        "rlvl": 50
+      },
+      "later": [
+        {
+          "reportedBy": "Henrik",
+          "date": "2026-12-30",
+          "where": "while adding the Abyss Shard hunt",
+          "wowheadSays": "The Forever series on Trolls of a Feather is An Imp's Request or Hot and Itchy, then The Wrong Stuff, then Trolls of a Feather. The quest page fetch of the series HTML returned 403, so the step ids come from the Questie Forever records. An Imp's Request starts at Demisette Cloyce, Briarthorn, Zevrost, and Kaal Soulreaper. Hot and Itchy starts at Impsy and is exclusive with An Imp's Request. The Wrong Stuff requires either of those two. Trolls of a Feather requires The Wrong Stuff.",
+          "kept": "The hunt chain is An Imp's Request, The Wrong Stuff, then Trolls of a Feather. Hot and Itchy stays the other first step and is not listed as a required step. The stored trainer pins stay."
+        },
+        {
+          "reportedBy": "Henrik",
+          "date": "2026-12-30",
+          "where": "while checking the Trolls of a Feather hunt facts",
+          "wowheadSays": "The Forever series on Trolls of a Feather lists four quests: An Imp's Request, Hot and Itchy, The Wrong Stuff, then Trolls of a Feather. Questie Forever still records An Imp's Request and Hot and Itchy as exclusive starts. The Wrong Stuff requires either of those two. Trolls of a Feather requires The Wrong Stuff.",
+          "kept": "The hunt chain lists all four quests in that order. The parchment marks An Imp's Request and Hot and Itchy completed when either start is done, and marks an earlier step completed when a later step is done. The stored trainer pins stay."
+        }
+      ]
+    },
+    "20530": {
+      "name": "Robes of Servitude",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "while adding the Abyss Shard prerequisites",
+      "verifiedInGame": false,
+      "wowheadSays": "Same reward quest as Abyss Shard. The series is An Imp's Request or Hot and Itchy, then The Wrong Stuff, then Trolls of a Feather.",
+      "kept": "The hunt chain is An Imp's Request, The Wrong Stuff, then Trolls of a Feather. The stored trainer pins stay.",
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "Henrik",
+          "date": "2026-12-30",
+          "where": "while checking the Trolls of a Feather hunt facts",
+          "wowheadSays": "The Forever series on Trolls of a Feather lists four quests: An Imp's Request, Hot and Itchy, The Wrong Stuff, then Trolls of a Feather.",
+          "kept": "The hunt chain lists all four quests in that order. The stored trainer pins stay."
+        }
+      ]
+    },
+    "20536": {
+      "name": "Soul Harvester",
+      "reportedBy": "Henrik",
+      "date": "2026-12-30",
+      "where": "while adding the Abyss Shard prerequisites",
+      "verifiedInGame": false,
+      "wowheadSays": "Same reward quest as Abyss Shard. The series is An Imp's Request or Hot and Itchy, then The Wrong Stuff, then Trolls of a Feather.",
+      "kept": "The hunt chain is An Imp's Request, The Wrong Stuff, then Trolls of a Feather. The stored trainer pins stay.",
+      "lock": {},
+      "later": [
+        {
+          "reportedBy": "Henrik",
+          "date": "2026-12-30",
+          "where": "while checking the Trolls of a Feather hunt facts",
+          "wowheadSays": "The Forever series on Trolls of a Feather lists four quests: An Imp's Request, Hot and Itchy, The Wrong Stuff, then Trolls of a Feather.",
+          "kept": "The hunt chain lists all four quests in that order. The stored trainer pins stay."
+        }
+      ]
     }
   }
 }

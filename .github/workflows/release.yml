@@ -63,6 +63,13 @@ jobs:
       - name: Level 1-59 and 60 weight tables
         run: python3 scripts/ci/check_level_weight_tables.py
 
+      # A Use, chance on hit, or when-struck line is scored from the accepted
+      # effects sheet. Each class catalog carries the digest of the
+      # effect_scores.json it was scored from. A sheet change without a
+      # rescore fails here, so a tag cannot upload it. Do not remove this step.
+      - name: Class catalogs were scored from the effects sheet
+        run: python3 scripts/ci/check_effect_scores.py
+
       - name: Zip GearQuestForever
         run: |
           set -euo pipefail

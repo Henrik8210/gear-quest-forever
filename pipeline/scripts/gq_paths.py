@@ -69,3 +69,50 @@ def tbc_only_ids():
     if os.path.exists(path):
         return set(json.load(open(path, encoding="utf-8")).get("ids") or [])
     return set()
+
+
+EFFECT_SCORES_STAMP = "-- effect_scores "
+
+
+def effect_scores_digest():
+    """SHA-256 of pipeline/data/effect_scores.json, the accepted sheet rows."""
+    import hashlib
+    path = os.path.join(DATA, "effect_scores.json")
+    return hashlib.sha256(open(path, "rb").read()).hexdigest()
+
+
+def effect_scores_stamp_path(out_name):
+    """Sidecar written by score.py next to pipeline/out/<class>.json."""
+    stem = out_name[:-5] if out_name.endswith(".json") else out_name
+    return os.path.join(OUT, stem + ".effect_scores.sha256")
+
+
+def write_effect_scores_stamp(out_name):
+    digest = effect_scores_digest()
+    path = effect_scores_stamp_path(out_name)
+    open(path, "w", encoding="utf-8", newline="\n").write(digest + "\n")
+    return digest
+
+
+def require_effect_scores_stamp(out_name):
+    """The class JSON was scored from the current effects sheet.
+
+    payload.py and emit_early.py refuse to write a catalog when the sidecar
+    is missing or names another digest. A sheet change then needs a rescore
+    before the catalogs can be emitted again.
+    """
+    digest = effect_scores_digest()
+    path = effect_scores_stamp_path(out_name)
+    if not os.path.exists(path):
+        raise SystemExit(
+            f"{os.path.basename(path)} is missing. Score {out_name} from "
+            "pipeline/data/effect_scores.json before emitting the catalog."
+        )
+    stamped = open(path, encoding="utf-8").read().strip()
+    if stamped != digest:
+        raise SystemExit(
+            f"{os.path.basename(out_name)} was scored from effect_scores.json "
+            f"{stamped[:12]}, and the file is now {digest[:12]}. Rescore that "
+            "class from the current effects sheet."
+        )
+    return digest

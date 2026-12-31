@@ -3,7 +3,8 @@
 Alliance,Horde writes Data.<Class>.Early.1to9.generated.lua. Nothing at level 10 or above.
 """
 import json, os
-from gq_paths import G, OUT, forever_missing_ids, unconfirmed_item_ids
+from gq_paths import G, OUT, forever_missing_ids, unconfirmed_item_ids, require_effect_scores_stamp, EFFECT_SCORES_STAMP
+EFFECT_SCORES_DIGEST = require_effect_scores_stamp(os.environ.get("GQ_OUT", "paladin.json"))
 FOREVER_MISSING = forever_missing_ids()
 UNCONFIRMED = unconfirmed_item_ids()
 CLS=os.environ.get("GQ_CLASS","PALADIN"); LC=CLS.lower()
@@ -118,6 +119,7 @@ GQ.Data = GQ.Data or {}
 
 -- GENERATED -- """+CLS.title()+""", """+(", ".join(FACTIONS).upper())+""", levels 1-9.
 -- Levels 10 and above stay in the class hunt file. Each row carries its faction.
+"""+EFFECT_SCORES_STAMP+EFFECT_SCORES_DIGEST+"""
 --
 -- The race filter is the class's own playable races for that faction, not the whole
 -- faction: a Horde warrior can be Orc, Undead, Tauren or Troll but never a Blood Elf,

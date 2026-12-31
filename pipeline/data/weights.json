@@ -1,7 +1,7 @@
 {
  "_meta": {
   "scale": "Forever. All weights are in units of the spec primary stat (1.00 = one point of it).",
-  "formula": "score = ( SUM(forever_stats(item) * weight) + dps * dpsWeight + procPoints ) * armorClass[itemArmourType]. forever_stats folds spellHit/spellCrit/spellHaste/hitRanged/critRanged into hit/crit/haste, zeros armorPen/resilience, and sets sp_from_heal = max(explicit, heal/3). Hit, crit, haste, dodge, parry, and expertise weights are per 1%. Spell hit, spell crit, and spell haste are the same hit, crit, and haste.",
+  "formula": "score = ( SUM(forever_stats(item) * weight) + dps * dpsWeight + procPoints ) * armorClass[itemArmourType]. forever_stats folds spellCrit/spellHaste/hitRanged/critRanged into crit/haste/hit, keeps spellHit as its own percent, zeros armorPen/resilience, and sets sp_from_heal = max(explicit, heal/3). Hit, spell hit, crit, haste, dodge, parry, and expertise weights are per 1%. Spell crit and spell haste are the same crit and haste. Spell hit is scored with the Spell hit weight, and only when the tooltip states Spell hit or chance to hit with spells. A unified chance to hit line stays Hit.",
   "armorNote": "Armour class is a per-spec MULTIPLIER on the final score, never a filter, so a big enough stat upgrade still wins. Holy paladin cloth is penalized: they solo in melee and wear mail, then plate, so a cloth piece appears only when its healing more than pays for the missing armor. See the armorClass table on each spec. This was documented long before it was implemented; until it was wired in, Hunter and Rogue tier 3 outranked Paladin tier 2.",
   "noLevelScaling": "There is NO rating-scale-by-level, and no hidden stamina, armor, or mana multiplier. An earlier version multiplied rating stats by 70/playerLevel. That left ratings overvalued below 60, and it stays dead. A later version multiplied sta/health/hp5 by 3 and armor, intellect, spirit, mp5, and mana by 2 through level 60. That also stays dead: the sheet number is the score at every level. weights_at_level() returns the weights.json row. scripts/ci/check_no_leveling_multipliers.py fails if a multiplier comes back.",
   "jackpotNote": "Random-enchant greens rank on the best suffix jackpot (top of the range, e.g. Superior of Agility +7), not the expected value across every suffix. suffixChance (~9.5%) tells the player the roll is slim; if that roll would be #1 it must appear as BiS #1.",
@@ -9,7 +9,7 @@
   "level60Note": "Forever scores every level from the model (GQ_NO_GUIDES=1). Classic Wowhead BiS guides are TBC/era and must not pin level 60.",
   "hunterNote": "Ranged attack power uses the same weight as attack power: 0.45 at levels 1-9, 0.4 Beast Mastery, 0.38 Marksmanship, 0.34 Survival. Every other class stays at 0, and a ranged attack power line is not scored as attack power for them. Hunter attack power is 0.45 at levels 1-9, 0.4 Beast Mastery, 0.38 Marksmanship, 0.34 Survival. 1 Str = 1 attack power. 1 Agi = 1 attack power on the bow, so BM/MM dpsWeightRanged is 14 (1 bow DPS = 14 attack power = 14 Agi) and melee dpsWeight is 0.05. Survival is melee: dpsWeight 10, dpsWeightRanged 6, Strength 0.7. Marksmanship Int 0.40 assumes Careful Aim. Lone Wolf vs pet is one weight row (pet/BM default).",
   "druidNote": "Forever cat and bear use the equipped weapon's DPS. 14 attack power is 1 weapon DPS. Cat prices 1 attack power at 0.35 (half of strength 0.7), so dpsWeight is 4.9. Bear attack power stays 0.18 (half of strength 0.35), but bear dpsWeight is also 4.9: the form's white hit is the weapon's DPS in both forms, and 14 times 0.18 let a 20 DPS caster staff beat Heavehammer. feralAp stays equal to ap because in form it is plain attack power. Increased Feral Combat is a skill point: cat weights it at 1 (about three times attack power) and bear at 0.6. Balance, Restoration, and levels 1-9 leave it at 0. Balance and Restoration never swing. levelling_1_9 keeps dpsWeight 2.0, because Bear form is not learned until 10. The Fang stun stays priced at 14, not at the cat dpsWeight. Leather and cloth only -- no mail, plate or shields -- and Staff/Mace/Dagger/Fist/Polearm only: no swords, no axes, no ranged weapon. The Ranged slot holds an Idol.",
-  "roleNote": "Forever unifies hit, crit and haste across melee, ranged and spells. Those three are legal on every spec. Melee specs score expertise per 1%. Casters keep expertise at 0. armorPen/resilience/wpnSkill stay dead. Pure casters still have no str/ap/rap; pure physical specs still have no sp/heal except Ret, Enhance, and Paladin Protection. Warrior Protection is a physical tank -- spell damage does not rank BiS (defense on a caster piece is a notable). check_roles.py enforces this.",
+  "roleNote": "Forever unifies hit, crit and haste across melee, ranged and spells. Those three are legal on every spec. Spell hit is its own percent. Damage casters score it at that row's Hit weight. Every other spec leaves Spell hit at 0. Melee specs score expertise per 1%. Casters keep expertise at 0. armorPen/resilience/wpnSkill stay dead. Pure casters still have no str/ap/rap; pure physical specs still have no sp/heal except Ret, Enhance, and Paladin Protection. Warrior Protection is a physical tank -- spell damage does not rank BiS (defense on a caster piece is a notable). check_roles.py enforces this.",
   "shamanNote": "Forever Enhancement cannot dual wield and can equip 2H without a talent. Mental Dexterity is 1 AP per intellect. Enhancement int is 0.75 and agility 0.6 (Nov 2026 retune). Intellect is that sheet number at every level. Do not double it. Mental Quickness (30% Int->SP) and Maelstrom keep a smaller spell-power weight. Elemental and Restoration never hold an off-hand weapon. They keep staves and other legal two-handers beside the one-hander and shield. Axe/Mace/Staff/Dagger/Fist only. Ranged slot is a Totem. Enhancement Tank is a separate row and stays stamina-first.",
   "rogueNote": "Rogue is the hunter mirrored: dpsWeightRanged 0.0 because a rogue never fires the bow -- it is a stat stick -- while melee dpsWeight is 15.0 (1 Agi = 1 AP = 1/14 white dps plus crit ~= 0.095; 1 weapon dps = 1.0 x ~1.5 for Sinister Strike, Backstab and Eviscerate riding on weapon damage). Rogues get 1 AP per Strength, not 2. hit 9.5-10 is the highest physical hit weight in the project: the dual-wield miss penalty punishes being under the cap harder than for anyone else. Assassination wears daggers in both hands, because Ambush, Backstab, and Mutilate require them. Combat and Subtlety score every one-hand type a rogue can equip. The Weapons menu is where a player turns a type off for one hand. Combat still scores the axe highly. Leather and cloth only; no shields; no two-handers.",
   "foreverNote": "Weapon skill still exists on the Skills tab but item/racial skill sticks are gone or tiny -- wpnSkill weight is 0. Character sheet has no Hit or Expertise row; Hit on items still scores. Haste is a real % (about 1% baseline on melee sheets)."
@@ -303,7 +303,7 @@
     "blockRating": 0.02,
     "blockValue": 0.02,
     "spellCrit": 0.0,
-    "spellHit": 0.0,
+    "spellHit": 2,
     "spellHaste": 0.0,
     "resilience": 0.0,
     "resFire": 0.03,
@@ -1003,7 +1003,7 @@
     "sp": 1.0,
     "spSchool": 0.0,
     "spellCrit": 0.0,
-    "spellHit": 0.0,
+    "spellHit": 6,
     "spellHaste": 0.0,
     "int": 0.4,
     "spi": 0.1,
@@ -1174,7 +1174,7 @@
     "heal": 0.0,
     "sp_from_heal": 0.0,
     "spellCrit": 0.0,
-    "spellHit": 0.0,
+    "spellHit": 6.25,
     "spellHaste": 0.0,
     "spellPen": 0.8,
     "int": 0.45,
@@ -1852,7 +1852,7 @@
     "spArcane": 0.0,
     "spHoly": 0.03,
     "spSchool": 0.0,
-    "spellHit": 0.0,
+    "spellHit": 6.25,
     "spellPen": 0.8
    },
    "dpsWeightRanged": 0.2
@@ -1908,7 +1908,7 @@
     "spArcane": 0.0,
     "spHoly": 0.1,
     "spSchool": 0.0,
-    "spellHit": 0.0,
+    "spellHit": 2,
     "spellPen": 0.5
    },
    "dpsWeightRanged": 7.0
@@ -1972,7 +1972,7 @@
     "spArcane": 0.0,
     "spHoly": 0.0,
     "spSchool": 0.0,
-    "spellHit": 0.0,
+    "spellHit": 6.25,
     "spellPen": 0.75
    },
    "dpsWeightRanged": 7.0
@@ -2028,7 +2028,7 @@
     "spArcane": 0.0,
     "spHoly": 0.0,
     "spSchool": 0.0,
-    "spellHit": 0.0,
+    "spellHit": 6.25,
     "spellPen": 0.7
    },
    "dpsWeightRanged": 7.0
@@ -2084,7 +2084,7 @@
     "spArcane": 0.0,
     "spHoly": 0.0,
     "spSchool": 0.0,
-    "spellHit": 0.0,
+    "spellHit": 6.25,
     "spellPen": 0.8
    },
    "dpsWeightRanged": 7.0
@@ -2140,7 +2140,7 @@
     "spArcane": 0.0,
     "spHoly": 0.0,
     "spSchool": 0.0,
-    "spellHit": 0.0,
+    "spellHit": 2,
     "spellPen": 0.5
    },
    "dpsWeightRanged": 7.0
@@ -2204,7 +2204,7 @@
     "spArcane": 0.0,
     "spHoly": 0.0,
     "spSchool": 0.0,
-    "spellHit": 0.0,
+    "spellHit": 6.25,
     "spellPen": 0.8
    },
    "dpsWeightRanged": 7.0
@@ -2260,7 +2260,7 @@
     "spArcane": 0.0,
     "spHoly": 0.0,
     "spSchool": 0.0,
-    "spellHit": 0.0,
+    "spellHit": 6.25,
     "spellPen": 0.8
    },
    "dpsWeightRanged": 7.0
@@ -2316,7 +2316,7 @@
     "spArcane": 0.5,
     "spHoly": 0.0,
     "spSchool": 0.0,
-    "spellHit": 0.0,
+    "spellHit": 6.25,
     "spellPen": 0.8
    },
    "dpsWeightRanged": 7.0
@@ -2372,7 +2372,7 @@
     "spArcane": 0.05,
     "spHoly": 0.0,
     "spSchool": 0.0,
-    "spellHit": 0.0,
+    "spellHit": 6.25,
     "spellPen": 0.7
    },
    "dpsWeightRanged": 7.0
@@ -2428,7 +2428,7 @@
     "spArcane": 0.05,
     "spHoly": 0.0,
     "spSchool": 0.0,
-    "spellHit": 0.0,
+    "spellHit": 6.25,
     "spellPen": 0.7
    },
    "dpsWeightRanged": 7.0
@@ -2484,7 +2484,7 @@
     "spArcane": 0.5,
     "spHoly": 0.0,
     "spSchool": 0.0,
-    "spellHit": 0.0,
+    "spellHit": 6.25,
     "spellPen": 0.7
    },
    "dpsWeightRanged": 7.0
@@ -2540,7 +2540,7 @@
     "spArcane": 0.1,
     "spHoly": 0.0,
     "spSchool": 0.0,
-    "spellHit": 0.0,
+    "spellHit": 2,
     "spellPen": 0.5
    },
    "dpsWeightRanged": 7.0

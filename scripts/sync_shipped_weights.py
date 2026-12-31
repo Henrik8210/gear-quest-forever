@@ -27,7 +27,7 @@ GEN = ROOT / "GearQuest" / "_generated"
 SCORED = (
     "agi", "str", "int", "sta", "spi", "ap", "rap", "feralAp", "feralCombat",
     "heal", "sp_from_heal", "sp", "spHoly", "spFire", "spFrost", "spNature",
-    "spArcane", "spShadow", "hit", "crit", "haste", "expertise", "spellPen",
+    "spArcane", "spShadow", "hit", "spellHit", "crit", "haste", "expertise", "spellPen",
     "armor", "health", "hp5", "mana", "mp5", "defense", "dodge", "parry",
     "blockRating", "blockValue",
     "resFire", "resNature", "resFrost", "resShadow", "resArcane",

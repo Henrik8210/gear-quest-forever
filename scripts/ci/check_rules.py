@@ -111,6 +111,8 @@ MEMORY_WIRING = [
 # - Boss drop and trash flyouts head the rows Dungeons and Raids.
 RELEASE_WIRING = [
     ("GearQuest/Data.lua", "function GQ.Data:UsesBothWeaponStyles()", "self:RuleSpec()"),
+    ("GearQuest/Data.lua", "function GQ.Data:UsesBothWeaponStyles()", 'spec == "survival"'),
+    ("GearQuest/TooltipsPanel.lua", "function GQ.Log:RefreshTooltipsPanelPreview(", "if paint then"),
     ("GearQuest/Data.lua", "function GQ.Data:UsesTwoHandOnlyWeapons()", "self:RuleSpec()"),
     ("GearQuest/Data.lua", "function GQ.Data:OffHandShowsShieldOrHeld()", "self:RuleSpec()"),
     ("GearQuest/Data.lua", "function GQ.Data:DefaultWeaponStyle()", "self:RuleSpec()"),
@@ -123,6 +125,10 @@ RELEASE_WIRING = [
     ("GearQuest/Compare.lua", "function GQ.Compare:GetStatWeight(", "ScoringClassTable"),
     ("GearQuest/Core.lua", "function GQ:ScoringClassTable(", "GQ.ScoringWeights60"),
     ("pipeline/scripts/score.py", "def spec_row(", "W60 if level >= 60 else W"),
+    # An accepted sheet row is the whole effect score, or procs.py is.
+    ("pipeline/scripts/score.py", "def run(", "effect_points("),
+    ("pipeline/scripts/score.py", "def effect_points(", "sheet_effect_points("),
+    ("GearQuest/CustomSpec.lua", "local function ProcPoints(", "GQ.EffectScores"),
     ("GearQuest/Compare.lua", "function GQ.Compare:GetStatWeight(", "CustomSpecWeights"),
     ("GearQuest/Compare.lua", "local function GetArmorClassMultiplier(", "GQ.Custom:Get"),
     ("GearQuest/Indicator.lua", "function GQ.Indicator:Init(", "RefreshAllSpread"),
@@ -207,12 +213,27 @@ RELEASE_WIRING = [
     ("GearQuest/Log.lua", "function GQ.Log:HuntListRank(", "GetSlotRankList"),
     ("GearQuest/Log.lua", "function GQ.Log:HuntListRank(", "HuntDisplayRank"),
     ("GearQuest/Log.lua", "function GQ.Log:HuntDisplayRank(", "VisibleSlotRank"),
+    # Opening a collapsed reputation header fires UPDATE_FACTION. That event
+    # must not read standings again, or selecting a reputation hunt overflows
+    # the client stack.
+    ("GearQuest/Log.lua", "function GQ.Log:PlayerFactionStandings()", "_readingFactionStandings"),
+    ("GearQuest/Log.lua", "function GQ.Log:PlayerFactionStandings()", "ArmFactionPanelEcho"),
+    ("GearQuest/Log.lua", "function GQ.Log:NoteObtainabilityChanged()", "FactionPanelBusy"),
+    ("GearQuest/Log.lua", "function GQ.Log:FactionPanelBusy()", "_factionEcho"),
 ]
 
 # A function that still reads a stale rank prints a number the unfiltered
 # list does not have.
 FORBIDDEN_WIRING = [
+    # The effect is added after the armor-type share, once, and never as stats.
+    ("GearQuest/Compare.lua", "function GQ.Compare:ScoreItemLinkStats(", "statScore + EffectScore("),
+    ("GearQuest/Compare.lua", "function GQ.Compare:ScoreItemStats(", "statScore + EffectScore("),
+    ("pipeline/scripts/score.py", "def run(", "PROCS.value("),
     ("GearQuest/Log.lua", "function GQ.Log:HuntListRank(", "curatedRank"),
+    # Hide unit gear tips is the target preview. The item preview still
+    # paints the score and the other-spec ranks when those boxes are on.
+    ("GearQuest/TooltipsPanel.lua", "function GQ.Log:RefreshTooltipsPanelPreview(",
+     "paint and not settings.hideUnitGearTips"),
 ]
 
 # GearQuestForever_ItemStats is 14 MB. These are the only places that load it.

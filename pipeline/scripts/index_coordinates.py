@@ -921,6 +921,41 @@ def faction_names(text: str) -> list[tuple[str, str]]:
     return found
 
 
+def instruction_sellers(src: dict) -> list[tuple[str, str | None]]:
+    """The seller the stored source names. That person is the pin.
+
+    A Wowhead sell list can name extra NPCs. The Unstoppable Force list
+    includes the Arathi Basin quartermasters, and those pins replaced
+    Gaelden Hammersmith and Grunnda Wolfheart.
+    """
+    text = src.get("instructions") or ""
+    both = re.search(
+        r"Bought from (.+?) in .+?\(Alliance\) or (.+?) in .+?\(Horde\)",
+        text,
+    )
+    if both:
+        return [(both.group(1).strip(), "Alliance"), (both.group(2).strip(), "Horde")]
+    named = faction_names(text)
+    if named:
+        return named
+    npc = (src.get("npc") or "").strip()
+    if npc and npc.casefold() not in ("a container", "none"):
+        return [(npc, None)]
+    return []
+
+
+def spots_for_named_sellers(src: dict, cache: dict) -> list[dict]:
+    spots = []
+    seen = set()
+    for name, faction in instruction_sellers(src):
+        for spot in spots_for_npc_name(name, cache):
+            spot["npc"] = name
+            if faction:
+                spot["faction"] = faction
+            _add_spot(spots, seen, spot)
+    return spots
+
+
 def entrance_spots(key: str) -> list[dict]:
     return copy_spots(DOORS["entrances"].get(key) or [])
 
@@ -1243,6 +1278,14 @@ def resolve_item(item_id: int, src: dict, cache: dict, xml_cache: dict) -> tuple
                             spot["faction"] = fac
                             spot["npc"] = named
                             spots.append(spot)
+            # Alterac Valley reputation gear is sold by Gaelden Hammersmith
+            # and Grunnda Wolfheart. The sell list also names the Arathi
+            # Basin quartermasters, and those pins replaced the valley ones.
+            named = instruction_sellers(src)
+            if any(name in ("Gaelden Hammersmith", "Grunnda Wolfheart") for name, _faction in named):
+                named_spots = spots_for_named_sellers(src, cache)
+                if named_spots:
+                    spots = named_spots
         except CacheMiss:
             spots = []
         if spots:
@@ -1440,6 +1483,48 @@ def nudge_known_spots() -> None:
             changed = True
     if changed:
         LUA_PATH.write_text(text, encoding="utf-8", newline="\n")
+
+
+def stored_coordinate_row(item_id: int) -> dict | None:
+    """The pin already written for this hunt. A locked pin is kept as stored."""
+    if not LUA_PATH.exists():
+        return None
+    prefix = f"    [{item_id}]={{"
+    for line in LUA_PATH.read_text(encoding="utf-8").splitlines():
+        if not line.startswith(prefix):
+            continue
+        note = re.search(r'note="([^"]*)"', line)
+        spots = []
+        for blob in _SPOT_BLOB.findall(line):
+            found = re.search(
+                r'map="([^"]+)".*?x=([0-9.]+),y=([0-9.]+)',
+                blob,
+            )
+            if not found:
+                continue
+            spot = {
+                "map": found.group(1),
+                "x": float(found.group(2)),
+                "y": float(found.group(3)),
+            }
+            map_id = re.search(r"mapId=(\d+)", blob)
+            if map_id:
+                spot["mapId"] = int(map_id.group(1))
+            faction = re.search(r'faction="([^"]+)"', blob)
+            if faction:
+                spot["faction"] = faction.group(1)
+            npc = re.search(r'npc="([^"]+)"', blob)
+            if npc:
+                spot["npc"] = npc.group(1)
+            spots.append(spot)
+        if not spots:
+            return None
+        return {
+            "note": note.group(1) if note else NOTE_VENDOR,
+            "more": "more=true" in line,
+            "spots": spots,
+        }
+    return None
 
 
 def emit(rows: dict[int, dict]) -> None:
@@ -1882,6 +1967,12 @@ def main() -> None:
         src = sources.get(str(iid)) or {}
         kind = src.get("sourceType") or "?"
         ctr = by_type.setdefault(kind, Counter())
+        if lock(int(iid)).get("pin"):
+            kept = stored_coordinate_row(int(iid))
+            if kept and kept.get("spots"):
+                rows[iid] = kept
+                ctr["ok"] += 1
+                continue
         try:
             row, reason = resolve_item(iid, src, cache, xml_cache)
         except Exception as e:

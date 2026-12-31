@@ -54,6 +54,8 @@ def main() -> int:
     workflow = (REPO / ".github" / "workflows" / "release.yml").read_text(encoding="utf-8")
     if f'CF_PROJECT_ID: "{FOREVER_PROJECT}"' not in workflow:
         errors.append(f"release.yml does not upload to CF_PROJECT_ID {FOREVER_PROJECT}")
+    if "scripts/ci/check_effect_scores.py" not in workflow:
+        errors.append("release.yml does not run check_effect_scores.py before the zip")
     for path in [TOC, REPO / ".github" / "workflows" / "release.yml"]:
         if TBC_PROJECT in path.read_text(encoding="utf-8-sig"):
             errors.append(f"{path.relative_to(REPO)} mentions the TBC project {TBC_PROJECT}")

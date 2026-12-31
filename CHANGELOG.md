@@ -2,72 +2,67 @@
 
 Forked from [GearQuest](https://github.com/Henrik8210/gear-quest) `v0.1.1-beta.3-bcc` for **World of Warcraft: Forever**.
 
-## v1.6.0
+## v1.6.1
 
-The log header reads **GearQuest Forever v1.6.0**. `/reload` after the update.
+The log header reads **GearQuest Forever v1.6.1**. `/reload` after the update.
 
-Ukrainian is in the language menu, and hunt names that were still English are translated in every language. Restoration druid at 60 uses Ben's healing weights. New Barrow Deeps and Hyjal Summit pieces are on the level 60 lists. Horde can hunt the Watchers rings. A custom spec can pick a Pawn scale or paste a Pawn string, and an item tooltip shows that custom spec's rank even when another spec is selected.
+A Use, chance on hit, or when-struck line is now scored from the accepted **On use & hit effect items** sheet. Spell hit is its own weight on damage casters. Survival starts with every weapon hand on. Selecting a reputation hunt, turning in a quest that grants reputation, or killing a mob that grants reputation no longer freezes the client. All nine classes were scored again from that sheet.
 
-### Ukrainian, and hunt names in every language
+### Effects are scored from the sheet
 
-**Who:** Every class. Ukrainian is in Settings, General settings, Language, including on an English client, because the Forever client itself has no Ukrainian.
+**Who:** Every class, both factions, every level. A hunt, the item tooltip score, and a custom spec read the same number.
 
-**What you see now:** The window, the slot headers, the spec names, and the source tags use the selected language. A hunt name that was still English is translated. Hunter's Trophy is Трофей мисливця in Ukrainian, Трофей охотника in Russian, and the matching name in German, French, Spanish, Portuguese, Korean, Simplified Chinese, and Traditional Chinese. Mount Hyjal is Гора Хіджал. Onyxia Tooth Pendant is Підвіска зуба Оніксії. Russian and Ukrainian use the Cyrillic face, so those letters draw on the hunt rows.
+**What you see now:** Hover a spec and the hunt list ranks a piece with a Use, a chance on hit, or a when-struck line from the accepted sheet row for that spec and band. An item the sheet does not list scores 0 for that effect. The older proc estimate is not added on top.
 
-The item tooltip that comes from the game stays in the installed client's language.
+The sheet is [GearQuest Forever - Class Stat Weights](https://docs.google.com/spreadsheets/d/1jMC89KgzHpPZHYgcjOq6ef7lENhh8OGgypG2rC2m0Ok/edit), tab **On use & hit effect items**. A row marked Yes under Accepted is the score. You can review those rows and suggest a change on the sheet.
 
-### Restoration druid at 60
+Because those effects now have a sheet score, some ranks moved:
 
-**Who:** Restoration druid, both factions, at level 60. Suggested by **Ben**. Levels 1–59 stay on the old row.
+- Discipline has White Obsidian Wand at ranged rank 1 at 39. The wand's chance on hit reduces the mana cost of your next spell. Holy and Shadow already had it at rank 1. Mage and warlock still have it at rank 1 at 39. At 60, Holy priest has White Obsidian Wand at rank 5, and Wand of Pale Light is rank 1.
+- Protection warrior has Quel'Serrar at main-hand rank 8 at 60. Protection paladin has it at rank 18. Fury has it at rank 17. The sword is still a hunt. Onyxia's Lair is open.
+- Alliance Enhancement keeps Armor of the Fang as chest rank 1 through 27. Horde Enhancement still loses it at 26. Alliance Survival keeps that chest at rank 1 at 19. From 20 it is off both Survival lists.
+- Alliance Enhancement has Kodohide Legguards at legs rank 7 at 25 and 27. Horde stays at rank 6. Both factions stay at rank 8 at 28.
+- Combat has Eskhandar's Left Claw at off-hand rank 4 at 60. It still drops from Bandalar, Summit Guardian in Hyjal Summit.
 
-**What you see now:** Hover Restoration at 60 and the weights are healing 1, spirit 2.6, mana per 5 2.6, intellect 1.5, crit 9.2, haste 4, and stamina 0.6. Spell power stays 0.3. Ben's own stamina suggestion was 1.3. The shipped row uses 0.6.
+Pendulum of Doom keeps its effect score from 1 to 59. At 60 that effect scores 0, so a level 60 list no longer ranks the pendulum on the wound.
 
-Grovekeeper Handguards are restoration hands rank 4. They were rank 26. Umbrinoth's Heart is restoration neck rank 1.
+The Blackrock Slicer wound is 6.38 for every class that can wear it. Survival at 60 has Blackmaw Chopper above the slicer.
 
-### New level 60 hunts from Barrow Deeps and Hyjal Summit
+### Spell hit is its own weight
 
-**Who:** Every class that can wear the piece, both factions, at level 60.
+**Who:** Shockadin, balance druid, elemental shaman, shadow priest, every warlock spec, every mage spec including the Battle Mage specs, and the priest, warlock, and mage levels 1–9 rows. Healers, tanks, paladins other than Shockadin, warriors, rogues, hunters, feral, restoration, and enhancement stay at 0.
 
-**What you see now:** Umbrinoth's drops are boss hunts in Barrow Deeps. The pin is the dungeon entrance. After Sonya Darkhallow is defeated, resurrecting her opens the door to Umbrinoth.
+**What you see now:** Hover the spec and Spell hit is on the weight list. Shockadin is 2. Balance is 6. Elemental, Shadow, the three warlock specs, Frost, Fire, Arcane, and the three Battle Mage specs are 6.25. The priest, warlock, and mage levels 1–9 rows are 2.
 
-- Umbrinoth's Heart is neck rank 1 for restoration druid, holy paladin, holy priest, discipline priest, and restoration shaman.
-- Deepburn Mantle is shoulder rank 1 for balance druid, every mage spec, shadow priest, elemental shaman, and all three warlock specs.
-- Warplate of Burden is found in Dreambound Cache in Hyjal Summit. It is chest rank 1 for retribution paladin, arms warrior, and fury warrior.
-- Quel'Shalla, the Perfect Darkness is the reward from The Darkened Glaive. The chain starts by looting Sonya's Darkened Glaive in Barrow Deeps. It is off-hand rank 1 for Beast Mastery, Marksmanship, and fury warrior, and fury main-hand rank 2.
-- Waistguard of the Inexorable, Bracers of Unending Watch, and Talons of the Iron Raven are found in Cache of the Warden in Barrow Deeps. The bracers are wrist rank 2 for holy paladin and restoration shaman. The waist is rank 4 for arms and fury. The talons are hands rank 7 for feral and bear.
-- Armplates of Dominion are wrist rank 1 for arms and fury. Pauldrons of Shattered Summits are shoulder rank 1 for arms, fury, and protection warrior. Felbrand is holy paladin main-hand rank 1. Worldbreaker Belt is retribution waist rank 1.
+A piece scores Spell hit only when the tooltip says Spell hit, or chance to hit with spells. Most items print `Improves your chance to hit by N%`. That line is still Hit, including on a caster piece.
 
-Wowhead Forever still lists no dropper for Felclaw Gauntlets, Drape of the Black March, Doomseer Breastplate, Doomwarden Spaulders, Left Tusk of Umbrinoth, Right Tusk of Umbrinoth, and Ravenlock's War Horn. Those stay Unsourced and start hidden. Turn Unsourced on to see them. Drape of the Black March is back rank 1 for destruction warlock, and Felclaw Gauntlets are hands rank 4 for Beast Mastery and Marksmanship, once that filter is on.
+### Survival starts with every weapon hand on
 
-A physical spec now ranks a spell-power piece on the stamina, armor, crit, and haste it has. Drape of the Black March is on the Beast Mastery, warrior, and hunter cloak lists for that reason.
+**Who:** Survival hunter, both factions. Beast Mastery and Marksmanship still start with two-hand.
 
-### The Watchers rings are on Horde lists
+**What you see now:** The first Survival view has Two-hand, Main Hand, and Off Hand all checked. A saved Survival filter you already changed stays as you left it.
 
-**Who:** Every class, Horde, at level 60. Henrik saw Initiate's Signet of Ferocity on a Horde Survival hunter and the tooltip said it was not ranked for his faction.
+### The item preview still shows the score
 
-**What you see now:** Nelanna Keeneye in Winterspring sells the Watchers signets to Alliance and Horde. A Horde hunter at 60 has Initiate's Signet of Ferocity at finger rank 12, the same place as Alliance. The rings require Friendly, Honored, Revered, or Exalted with The Watchers, and level 60.
+**Who:** Anyone who turned on Hide unit gear tips.
 
-### Outland reputation items are gone
+**What you see now:** That box still hides the target preview. The Tooltips window item preview still shows the GearQuest score and the ranks for your other specs when those boxes are on.
 
-**Who:** Every class.
+### A reputation hunt no longer freezes the client
 
-**What you see now:** Pieces that require Honor Hold, Kurenai, Thrallmar, The Mag'har, or Tranquillien are off the lists. Those factions are not in Forever. Kirin Tor crafts stay Alliance only. Archmage Alvareaux sells the recipes in the City of Dalaran, and Horde has no Kirin Tor vendor. Azure Stormsewn Epaulets stay on Alliance lists.
+**Who:** Every class. Vilyawen selected Clever Expeditionary's Spellblade, a Theramore Revered hunt, and the client lagged. She then saw the same lag when she turned in a quest that grants reputation, and when she killed a mob that grants reputation.
 
-### Pawn scales, and a clearer custom-spec failure
+**What you see now:** Opening a collapsed reputation header, including Other, no longer stacks the standing read until the client stops. A later real standing change still updates the parchment. A finished quest step on a hunt still turns green. Faction standings still update.
 
-**Who:** Anyone who builds a custom spec. Ben sent the Pawn patch. GODBANE asked for a custom Pawn scale. Agouha reported the Scoring failed line, and that a custom spec's rank was missing from the item tooltip when another spec was selected.
+### Two hunts left the lists
 
-**What you see now:** After you pick a spec, Import stat weights from Pawn opens the scales you can choose, including a scale you made yourself. Paste a Pawn string works even when Pawn is not loaded. Spell power fills the Spell power box only. Healing stays on Healing. You still save the spec yourself.
+**Who:** Alliance hunters who saw The Purifier, and druids who saw Unbalanced Idol.
 
-If scoring fails because the class addon or Item Stats is off, the editor says which addon to enable, then `/reload`. Hovering an item lists a saved custom spec by the name you gave it, even when that spec is not the one selected. The base spec keeps its own line.
+**What you see now:** The Purifier, Amulet of the Dawn, Medallion of the Dawn, Bracers of Hope, Bracers of Subterfuge, Talisman of Ascendance, Band of Resolution, Band of Piety, Verimonde's Last Resort, Sanctified Leather Helm, and Leggings of the Plague Hunter stay off the lists until the Argent Dawn insignia turn-ins are active. Unbalanced Idol is a Season of Discovery relic and stays off the druid lists.
 
-### An alt keeps its own hunts
+### v1.6.0
 
-**Who:** Every class. Deadlybrew saw a chest marked obtained on a rogue who did not have it. His other rogue had the chest.
-
-**What you see now:** Obtained hunts stay on the character who earned them. An alt does not take another character's obtained list, including an alt that is already high enough to have worn those pieces. After the update, a copied row is cleared once, and the login scan marks again whatever this character has in bags or equipped.
-
-Ben is on The GearQuest Community list in Settings.
+Ukrainian is in the language menu, and hunt names that were still English are translated in every language. Restoration druid at 60 uses Ben's healing weights. New Barrow Deeps and Hyjal Summit pieces are on the level 60 lists. Horde can hunt the Watchers rings. A custom spec can pick a Pawn scale or paste a Pawn string.
 
 ### v1.5.9
 

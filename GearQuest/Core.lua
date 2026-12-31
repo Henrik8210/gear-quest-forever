@@ -13,7 +13,7 @@ if GQ.LoadLocalePack then
     GQ:LoadLocalePack()
 end
 
-GQ.VERSION = "1.6.0"
+GQ.VERSION = "1.6.1"
 GQ.ADDON_NAME = ADDON_NAME
 
 -- Levels 1-59 score from GQ.ScoringWeights. Level 60 scores from

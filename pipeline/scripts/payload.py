@@ -1,6 +1,7 @@
 """Interned review payload + interned Data.lua (item facts stored once, not per band)."""
 import json, re, collections, unicodedata, os
-from gq_paths import G, OUT, forever_missing_ids, unconfirmed_item_ids
+from gq_paths import G, OUT, forever_missing_ids, unconfirmed_item_ids, require_effect_scores_stamp, EFFECT_SCORES_STAMP
+EFFECT_SCORES_DIGEST = require_effect_scores_stamp(os.environ.get("GQ_OUT", "paladin.json"))
 FOREVER_MISSING = forever_missing_ids()
 UNCONFIRMED = unconfirmed_item_ids()
 CLS=os.environ.get("GQ_CLASS","PALADIN"); LC=CLS.lower()
@@ -219,6 +220,19 @@ def is_labeled_set_piece(iid):
     return bool((items.get(str(iid)) or {}).get("itemset"))
 
 
+EFFECT_SCORES = json.load(open(G+"effect_scores.json", encoding="utf-8")).get("items") or {}
+def review_proc_points(it, dps_weight, on_use_only=False):
+    """Level-60 effect points per spec for review.json. An accepted sheet row
+    is the number the hunt used, so procs.py is not asked for that item."""
+    listed = EFFECT_SCORES.get(str(it["id"]))
+    if listed is not None:
+        specs = (listed.get("values") or {}).get(CLS) or {}
+        return {sp: round((specs.get(sp) or [0, 0])[1], 1) for sp in gen}
+    if not it.get("procs"):
+        return 0
+    return {sp: round(PROCS.value(it["procs"], it, sp, W60[CLS][sp]["weights"],
+                                  dps_weight(sp), 60, onUseOnly=on_use_only)[0], 1) for sp in gen}
+
 KEEP=set()
 for sp in gen: KEEP|=set(W[CLS][sp]["weights"])
 def trim(st): return {k:round(v,2) for k,v in st.items() if k in KEEP and v}
@@ -249,15 +263,9 @@ for iid in used:
       # "Use:" line can fire at all. Handing the melee weight to a ranged item is what
       # priced Venomstrike's ranged proc at a rogue's 15.0 melee weight (and, in the
       # mirror, gave a hunter zero for the same proc on the weapon it lives by).
-      "pp":{sp:round(PROCS.value(it.get("procs") or [], it, sp,
-              W60[CLS][sp]["weights"], W60[CLS][sp].get("dpsWeight",0), 60)[0],1)
-            for sp in gen} if it.get("procs") else 0,
-      "ppr":{sp:round(PROCS.value(it.get("procs") or [], it, sp,
-              W60[CLS][sp]["weights"], W60[CLS][sp].get("dpsWeightRanged",0), 60)[0],1)
-            for sp in gen} if it.get("procs") else 0,
-      "ppu":{sp:round(PROCS.value(it.get("procs") or [], it, sp,
-              W60[CLS][sp]["weights"], 0.0, 60, onUseOnly=True)[0],1)
-            for sp in gen} if it.get("procs") else 0,
+      "pp":review_proc_points(it, lambda sp: W60[CLS][sp].get("dpsWeight",0)),
+      "ppr":review_proc_points(it, lambda sp: W60[CLS][sp].get("dpsWeightRanged",0)),
+      "ppu":review_proc_points(it, lambda sp: 0.0, on_use_only=True),
       "pw":[e[:150] for e in (it.get("procs") or [])[:2]]}
 
 rev={"meta":W["_meta"],"items":ITEM,"specs":{}}
@@ -492,8 +500,12 @@ GQ.Data = GQ.Data or {}
 -- AtlasLoot Phase 3 data already in Data.lua is better than anything this model
 -- produces there, and the two must not compete.
 --
--- Ranking is pure stat weight (weights.json), plus proc value (procs.py), plus an
--- armour-class multiplier per spec. Random-enchantment items are scored on their
+-- Ranking is pure stat weight (weights.json), plus the accepted effects sheet
+-- (effect_scores.json), plus an armour-class multiplier per spec. A Use, chance
+-- on hit, or when-struck line scores that sheet number, or 0 when the item is
+-- not accepted. procs.py is not asked.
+"""+EFFECT_SCORES_STAMP+EFFECT_SCORES_DIGEST+"""
+-- Random-enchantment items are scored on their
 -- BEST roll; suffixChance is the odds of getting any roll of that suffix, and
 -- suffixRange is what the roll can actually come out as ("+11-13 Healing, +4-5 Spell
 -- Damage"). Show the RANGE in a tooltip, not the top of it: one suffix spans an

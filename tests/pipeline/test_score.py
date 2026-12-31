@@ -125,9 +125,22 @@ class ForeverStats(unittest.TestCase):
 
     def test_tbc_ratings_fold_into_one_hit_and_crit(self):
         out = score.forever_stats({"spellHit": 1, "hitRanged": 2, "spellCrit": 3, "expertise": 9})
-        self.assertEqual(out["hit"], 3)
+        self.assertEqual(out["hit"], 2)
+        self.assertEqual(out["spellHit"], 1)
         self.assertEqual(out["crit"], 3)
         self.assertEqual(out["expertise"], 9)
+
+    def test_spell_hit_weight_is_the_caster_hit_and_zero_elsewhere(self):
+        weights = score.W
+        self.assertEqual(weights["PRIEST"]["shadow"]["weights"]["spellHit"], weights["PRIEST"]["shadow"]["weights"]["hit"])
+        self.assertEqual(weights["SHAMAN"]["elemental"]["weights"]["spellHit"], 6.25)
+        self.assertEqual(weights["SHAMAN"]["enhancement"]["weights"]["spellHit"], 0)
+        self.assertEqual(weights["PALADIN"]["holy"]["weights"]["spellHit"], 0)
+        self.assertEqual(weights["MAGE"]["levelling_1_9"]["weights"]["spellHit"], 2)
+        self.assertEqual(weights["PRIEST"]["levelling_1_9"]["weights"]["spellHit"], 2)
+        weights60 = score.W60
+        self.assertEqual(weights60["SHAMAN"]["elemental"]["weights"]["spellHit"], 6.25)
+        self.assertEqual(weights60["SHAMAN"]["enhancement"]["weights"]["spellHit"], 0)
 
 
 class JackpotRoll(unittest.TestCase):
@@ -168,7 +181,7 @@ class JackpotRoll(unittest.TestCase):
 
 class HunterWeaponRoute(unittest.TestCase):
     def test_dual_wield_pair_uses_off_hand_list(self):
-        """After Dual Wield, hunter one-handers live on SecondaryHand only."""
+        """After Dual Wield, the hunter pair is the best two off-hand weapons."""
         mh_only_2h = [(20.0, {"id": 1, "cls": 2, "inv": 17})]
         oh_swords = [
             (12.0, {"id": 2, "cls": 2, "inv": 13}),
@@ -182,6 +195,61 @@ class HunterWeaponRoute(unittest.TestCase):
         self.assertEqual(rt[0], "onehand")
         self.assertEqual(rt[1], 20.0)
         self.assertEqual(rt[2], 23.0)
+
+
+class HunterHands(unittest.TestCase):
+    def test_off_hand_weapon_stays_on_the_hunter_off_hand(self):
+        dagger = {"id": 18392, "cls": 2, "slot": "OffHand", "inv": 22, "kind": "Dagger"}
+        one = {"id": 17068, "cls": 2, "slot": "OneHand", "inv": 13, "kind": "Axe1H"}
+        main = {"id": 1728, "cls": 2, "slot": "MainHand", "inv": 21, "kind": "Sword1H"}
+        self.assertTrue(score.is_offhand_only(dagger))
+        self.assertFalse(score.slot_rejects_item(dagger, "SecondaryHand", "HUNTER", "survival", 60, 20, False))
+        self.assertTrue(score.slot_rejects_item(dagger, "MainHand", "HUNTER", "survival", 60, 20, False))
+        self.assertFalse(score.slot_rejects_item(one, "MainHand", "HUNTER", "survival", 60, 20, False))
+        self.assertFalse(score.slot_rejects_item(one, "SecondaryHand", "HUNTER", "survival", 60, 20, False))
+        self.assertTrue(score.slot_rejects_item(main, "SecondaryHand", "HUNTER", "survival", 60, 20, False))
+        self.assertTrue(score.hunter_main_one_hand(one, 60, 20))
+
+    def test_alliance_bullseye_shares_the_recurve_page_place(self):
+        places = score.guide_page_places("HUNTER", "beast_mastery", "Ranged")
+        self.assertEqual(places.get(272594), 1)
+        self.assertEqual(places.get(272841), 1)
+        marks = score.guide_page_places("HUNTER", "marksmanship", "Ranged")
+        self.assertEqual(marks.get(272594), 3)
+        self.assertEqual(marks.get(272841), 3)
+
+    def test_survival_off_hand_guide_pieces_keep_the_main_hand_place(self):
+        main = score.guide_slot_ids("HUNTER", "survival", "MainHand")
+        off = score.guide_slot_ids("HUNTER", "survival", "SecondaryHand")
+        self.assertNotIn(18392, main)
+        self.assertNotIn(18202, main)
+        self.assertIn(18392, off)
+        self.assertIn(18202, off)
+        places = score.guide_page_places("HUNTER", "survival", "SecondaryHand")
+        self.assertEqual(places.get(18392), 2)
+        self.assertEqual(places.get(18202), 3)
+
+    def test_a_guide_off_hand_weapon_stays_past_the_shared_cap(self):
+        main = {
+            "faction": "Alliance", "slot": "MainHand", "lo": 60, "hi": 60,
+            "picks": [
+                {"id": 1000 + i, "name": "Main %d" % i, "score": 800 - i, "hand": "two", "dps": 50}
+                for i in range(30)
+            ],
+        }
+        off = {
+            "faction": "Alliance", "slot": "SecondaryHand", "lo": 60, "hi": 60,
+            "picks": [
+                {"id": 2000 + i, "name": "Off %d" % i, "score": 700 - i, "hand": "one", "dps": 40}
+                for i in range(10)
+            ] + [{
+                "id": 18392, "name": "Distracting Dagger", "score": 411.3,
+                "hand": "off", "dps": 40.77, "guidePlace": 2,
+            }],
+        }
+        kept = score.cap_weapon_bands([main, off])
+        off_ids = [p["id"] for band in kept if band["slot"] == "SecondaryHand" for p in band["picks"]]
+        self.assertIn(18392, off_ids)
 
 
 class LaterBandsAndFactionZones(unittest.TestCase):
@@ -428,20 +496,60 @@ class StoredFacts(unittest.TestCase):
         self.assertNotIn("spHoly", stats)
         self.assertNotIn("resFire", stats)
 
-    def test_quelserrar_chance_on_hit_is_a_permanent_stat(self):
+    def test_quelserrar_is_scored_from_the_sheet_only(self):
         item = self.items["18348"]
         self.assertEqual(item.get("ilvl"), 70)
         self.assertEqual(item.get("dps"), 51.5)
         self.assertEqual((item.get("stats") or {}).get("sta"), 13)
         scored = score._level60_stats(item, 60)
-        self.assertEqual(scored.get("defense"), 13)
-        self.assertEqual(scored.get("armor"), 300)
-        self.assertEqual(scored.get("ap"), 30)
-        self.assertEqual(scored.get("apVs"), 36)
-        self.assertIn(
-            "Chance on hit: Grants the wielder 13 Defense, 300 Armor, 30 Attack Power, and 36 additional Attack Power against Dragonkin for 10 sec.",
-            score.permanent_effect_lines(item),
+        for key in ("defense", "armor", "ap", "apVs"):
+            self.assertEqual(scored.get(key) or 0, (item.get("stats") or {}).get(key) or 0, key)
+        listed = score.EFFECT_SCORES["18348"]["values"]
+        row = score.W60["WARRIOR"]["protection"]
+        points = score.effect_points(
+            item, "WARRIOR", "protection", row["weights"], row.get("dpsWeight", 0), 60)
+        self.assertGreater(points, 0)
+        self.assertEqual(points, listed["WARRIOR"]["protection"][1])
+
+    def test_an_accepted_effect_never_asks_procs(self):
+        item = {"id": 1, "procs": ["Chance on hit: Blasts the target for 100 Fire damage."], "effects": []}
+        kept, value = score.EFFECT_SCORES, score.PROCS.value
+        asked = []
+        try:
+            score.PROCS.value = lambda *a, **k: asked.append(1) or (7.0, [])
+            score.EFFECT_SCORES = {}
+            self.assertEqual(score.effect_points(item, "WARRIOR", "arms", {}, 14, 60), 0.0)
+            self.assertEqual(len(asked), 0)
+            score.EFFECT_SCORES = {"1": {"values": {"WARRIOR": {"arms": [2.5, 9.0]}}}}
+            self.assertEqual(score.effect_points(item, "WARRIOR", "arms", {}, 14, 59), 2.5)
+            self.assertEqual(score.effect_points(item, "WARRIOR", "arms", {}, 14, 60), 9.0)
+            # Accepted with no number for this spec is 0, not the old estimate.
+            self.assertEqual(score.effect_points(item, "WARRIOR", "fury", {}, 14, 60), 0.0)
+            self.assertEqual(len(asked), 0)
+        finally:
+            score.EFFECT_SCORES, score.PROCS.value = kept, value
+
+    def test_the_sheet_pull_reads_only_accepted_rows(self):
+        from build_effect_review import SPEC_LABEL
+        from pull_effect_scores import accepted_items
+        head = ["Id", "Name", "Effect", "Accepted"]
+        for label in SPEC_LABEL.values():
+            head += [f"{label} 1-59", f"{label} 60"]
+        at = head.index("Warrior Arms 60")
+        def line(item_id, mark, value):
+            row = [item_id, "x", "Use: y.", mark] + ["No value: z."] * (len(head) - 4)
+            row[at] = value
+            return row
+        blank = [""] * len(head)
+        box = ["Your name", "Item"] + [""] * (len(head) - 2)
+        rows = [blank] * 4 + [head, line(1, "Yes", 4.256), line(2, "No", 9), blank, box]
+        self.assertEqual(
+            accepted_items(rows, {"1": "One", "2": "Two"}),
+            {"1": {"name": "One", "effect": "Use: y.", "values": {"WARRIOR": {"arms": [0.0, 4.26]}}}},
         )
+        for bad in (line(1, "Yes", "4,25"), line(1, "maybe", 4), line(3, "Yes", 4)):
+            with self.assertRaises(SystemExit):
+                accepted_items([blank] * 4 + [head, bad], {"1": "One"})
 
     def test_protectors_chain_leggings_are_tank_gear(self):
         item = self.items["250495"]
@@ -662,6 +770,10 @@ class EngineeringWearLevel(unittest.TestCase):
     def test_a_stated_level_wins(self):
         self.assertEqual(self.wear(999901, 150, rlvl=25), 25)
 
+    def test_both_gates_keep_the_later_level(self):
+        self.assertEqual(self.wear(999901, 225, rlvl=15), 20)
+        self.assertEqual(self.wear(999901, 200, rlvl=30), 30)
+
     def test_specialization_pieces_start_at_30(self):
         self.assertEqual(self.wear(10545, 210), 30)
 
@@ -686,7 +798,7 @@ class EngineeringWearLevel(unittest.TestCase):
                            .read_text(encoding="utf-8-sig"))
         cap = items["10726"] if isinstance(items, dict) else next(r for r in items if r["id"] == 10726)
         self.assertEqual(cap.get("rlvl") or 0, 0)
-        self.assertEqual(score.eff_req(cap), max(score.srcs["10726"].get("gateLevel") or 0,
+        self.assertEqual(score.eff_req(cap), max(1, score.srcs["10726"].get("gateLevel") or 0,
                                                  score.ILVL_FLOOR.get(str(cap["ilvl"]), 0)))
 
     def test_stored_tooltips_when_the_local_cache_is_there(self):

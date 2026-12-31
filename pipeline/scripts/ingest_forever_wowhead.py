@@ -305,6 +305,8 @@ def parse_tooltip(t):
         percent_key = None
         percent_value = None
         for key, rx in (
+            ("spellHit", re.compile(r"improves your chance to hit with spells by ([\d.]+)%", re.I)),
+            ("spellHit", re.compile(r"increases your spell hit chance by ([\d.]+)%", re.I)),
             ("hit", re.compile(r"improves your chance to hit(?: with ranged weapons)? by ([\d.]+)%", re.I)),
             ("crit", re.compile(r"improves your chance to get a critical strike(?: with [a-z ,]+)? by ([\d.]+)%", re.I)),
             ("dodge", re.compile(r"increases your chance to dodge an attack by ([\d.]+)%", re.I)),
@@ -1157,6 +1159,7 @@ def main():
     )
     if added_items:
         print("New ids need a New in Forever check: python pipeline/scripts/build_forever_new.py")
+        print("A new item with a Use, chance on hit, or when-struck line goes on the effects list and is scored before the next rescore: python pipeline/scripts/build_effect_review.py, then the On use & hit effect items sheet, then python pipeline/scripts/pull_effect_scores.py, then python pipeline/scripts/emit_item_stats.py, then rescore the classes that can wear it")
     if UNKNOWN_RTG:
         print("unmapped tooltip rtg ids (count):", dict(sorted(UNKNOWN_RTG.items())))
 

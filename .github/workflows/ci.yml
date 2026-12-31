@@ -2,11 +2,12 @@
 # workflow gets a read-only token and no secrets). The release workflow runs
 # the same release metadata check on the tag, then check_gear.py --banned-only,
 # check_forever_items.py, check_gear.py --class-locks-only, check_tooltip_roll.py,
-# check_tooltip_wrap.py, and check_level_weight_tables.py. A banned hunt, a
-# stored Outland reputation item, a piece whose tooltip names
-# another class, a plain " of " name treated as a random roll, a GearQuest
-# tooltip row that does not wrap, or a hunt list scored from the wrong 1-59
-# or 60 weight table, fails that job before the zip is built.
+# check_tooltip_wrap.py, check_level_weight_tables.py, and
+# check_effect_scores.py. A banned hunt, a stored Outland reputation item, a
+# piece whose tooltip names another class, a plain " of " name treated as a
+# random roll, a GearQuest tooltip row that does not wrap, a hunt list scored
+# from the wrong 1-59 or 60 weight table, or a class catalog that was not
+# scored from the current effects sheet, fails that job before the zip is built.
 #
 # Run any step locally with the same command. lupa is the only dependency:
 #   pip install lupa
@@ -98,6 +99,13 @@ jobs:
 
       - name: Item stats match the addon
         run: python pipeline/scripts/emit_item_stats.py --check
+
+      # A Use, chance on hit, or when-struck line is scored from the effects
+      # sheet. A newly indexed item with one of those lines has to be on that
+      # list and accepted before the next rescore. Each class catalog also
+      # carries the digest of the effect_scores.json it was scored from.
+      - name: Effect items are on the effects sheet
+        run: python scripts/ci/check_effect_scores.py
 
       - name: Scoring vs tooltip weights
         run: python scripts/ci/check_scoring_weights_parity.py

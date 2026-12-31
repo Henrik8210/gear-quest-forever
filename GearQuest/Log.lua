@@ -267,6 +267,18 @@ function GQ.Log:NoteListRowHover(row, hovering)
     UpdateListRowHighlight(row)
 end
 
+function GQ.Log:PaintHuntSelection()
+    if not self.listRows then
+        return
+    end
+    for i = 1, #self.listRows do
+        local row = self.listRows[i]
+        if row and row:IsShown() and row.rowType == "item" then
+            UpdateListRowHighlight(row)
+        end
+    end
+end
+
 function GQ.Log:RefreshListRowHovers()
     local frame = self.frame
     if self.listRows then
@@ -4351,6 +4363,9 @@ function GQ.Log:ReadFactionStandings()
             for i = 1, count do
                 local okRow, data = pcall(cRep.GetFactionDataByIndex, i)
                 if okRow and type(data) == "table" and data.isHeader and data.isCollapsed and cRep.ExpandFactionHeader then
+                    -- Opening a header fires UPDATE_FACTION. The standing read
+                    -- is still running, so that event must not start another.
+                    self._factionPanelTouched = true
                     pcall(cRep.ExpandFactionHeader, i)
                     if type(data.name) == "string" then
                         opened[#opened + 1] = data.name
@@ -4380,6 +4395,7 @@ function GQ.Log:ReadFactionStandings()
                     for i = total, 1, -1 do
                         local okRow, data = pcall(cRep.GetFactionDataByIndex, i)
                         if okRow and type(data) == "table" and data.isHeader and not data.isCollapsed and data.name == want then
+                            self._factionPanelTouched = true
                             pcall(cRep.CollapseFactionHeader, i)
                             break
                         end
@@ -4404,6 +4420,7 @@ function GQ.Log:ReadFactionStandings()
         for i = 1, count do
             local name, _, _, _, _, _, _, _, isHeader, isCollapsed = GetFactionInfo(i)
             if isHeader and isCollapsed and ExpandFactionHeader then
+                self._factionPanelTouched = true
                 ExpandFactionHeader(i)
                 if name then
                     opened[#opened + 1] = name
@@ -4426,6 +4443,7 @@ function GQ.Log:ReadFactionStandings()
             for i = GetNumFactions(), 1, -1 do
                 local name, _, _, _, _, _, _, _, isHeader, isCollapsed = GetFactionInfo(i)
                 if isHeader and not isCollapsed and name == want then
+                    self._factionPanelTouched = true
                     CollapseFactionHeader(i)
                     break
                 end
@@ -4675,11 +4693,48 @@ function GQ.Log:ReadProfessionRanks()
     return ranks, scanned
 end
 
+-- Opening or closing a reputation header fires UPDATE_FACTION. That event
+-- used to rebuild the parchment, which read standings again, which opened
+-- the header again, until the client hit a C stack overflow. Vilyawen hit
+-- that on a vendor hunt with a reputation requirement, and again when a
+-- quest turn-in changed her standing.
+function GQ.Log:FactionPanelBusy()
+    return self._readingFactionStandings or self._factionEcho
+end
+
+function GQ.Log:ArmFactionPanelEcho()
+    self._factionEcho = true
+    local gen = (self._factionEchoGen or 0) + 1
+    self._factionEchoGen = gen
+    if C_Timer and C_Timer.After then
+        C_Timer.After(0, function()
+            if GQ.Log._factionEchoGen == gen then
+                GQ.Log._factionEcho = nil
+            end
+        end)
+    else
+        self._factionEcho = nil
+    end
+end
+
 function GQ.Log:PlayerFactionStandings()
+    if self._readingFactionStandings then
+        if type(self._playerRep) == "table" then
+            return self._playerRep
+        end
+        return nil
+    end
     if self._playerRep == nil then
+        self._readingFactionStandings = true
+        self._factionPanelTouched = nil
         local ok, ranks = pcall(function()
             return self:ReadFactionStandings()
         end)
+        if self._factionPanelTouched then
+            self:ArmFactionPanelEcho()
+        end
+        self._readingFactionStandings = nil
+        self._factionPanelTouched = nil
         if ok and type(ranks) == "table" then
             self._playerRep = ranks
         end
@@ -4720,6 +4775,9 @@ function GQ.Log:SameRankMap(previous, current)
 end
 
 function GQ.Log:NoteObtainabilityChanged()
+    if self:FactionPanelBusy() then
+        return
+    end
     if not self:PlayStyleWatchesProfessions() then
         self._repSnapshot = nil
         self._profSnapshot = nil
@@ -5902,6 +5960,7 @@ GQ.Log.StatFilterOrder = {
     { key = "spArcane", label = "Arcane spell power" },
     { key = "spShadow", label = "Shadow spell power" },
     { key = "hit", label = "Hit" },
+    { key = "spellHit", label = "Spell hit" },
     { key = "crit", label = "Critical strike" },
     { key = "haste", label = "Haste" },
     { key = "expertise", label = "Expertise" },
@@ -5935,7 +5994,8 @@ GQ.Log.StatFilterFacts = {
     spNature = { "spNature" },
     spArcane = { "spArcane" },
     spShadow = { "spShadow" },
-    hit = { "hit", "spellHit", "hitRanged" },
+    hit = { "hit", "hitRanged" },
+    spellHit = { "spellHit" },
     crit = { "crit", "spellCrit", "critRanged" },
     haste = { "haste", "spellHaste" },
     expertise = { "expertise" },
@@ -5971,6 +6031,7 @@ GQ.Log.StatFilterPhrases = {
     { "mana per 5", "mp5" },
     { "block value", "blockValue" },
     { "critical strike", "crit" },
+    { "spell hit", "spellHit" },
 }
 
 GQ.Log.StatFilterWords = {
@@ -6062,7 +6123,7 @@ function GQ.Log:StatCapAny()
 end
 
 GQ.Log.StatCapPercent = {
-    hit = true, crit = true, haste = true, expertise = true,
+    hit = true, spellHit = true, crit = true, haste = true, expertise = true,
     dodge = true, parry = true, blockRating = true,
 }
 
@@ -6081,6 +6142,7 @@ function GQ.Log:AbsorbWornStatLine(text, totals)
     local pct = lower:match("([%d%.]+)%%")
     if pct then
         local percentKey = {
+            { "spell hit", "spellHit" },
             { "chance to hit", "hit" },
             { "critical strike", "crit" },
             { "chance to dodge", "dodge" },
@@ -6256,6 +6318,11 @@ function GQ.Log:AbsorbCharacterStats(totals)
     if hitMod or hitGear then
         put("hit", (hitMod or 0) + (hitGear or 0))
     end
+    local spellHitMod = LiveNumber(GetSpellHitModifier)
+    local spellHitGear = LiveNumber(GetCombatRatingBonus, CR_HIT_SPELL or 8)
+    if spellHitMod or spellHitGear then
+        put("spellHit", (spellHitMod or 0) + (spellHitGear or 0))
+    end
     if ranged then
         put("crit", LiveNumber(GetRangedCritChance))
         put("haste", LiveNumber(GetRangedHaste))
@@ -6373,8 +6440,9 @@ function GQ.Log:EntryStatSet(entry)
             return
         end
         -- "Chance on hit: fires a cannonball" is a proc. "+1 hit" and
-        -- "chance to hit" are the Hit stat.
+        -- "chance to hit" are the Hit stat. "Spell hit" is its own stat.
         local lower = text:lower():gsub("on hit", "on proc")
+        local spellHitLine = lower:find("spell hit", 1, true)
         local phrases = GQ.Log.StatFilterPhrases
         for i = 1, #phrases do
             if lower:find(phrases[i][1], 1, true) then
@@ -6384,9 +6452,12 @@ function GQ.Log:EntryStatSet(entry)
         local words = GQ.Log.StatFilterWords
         for token in lower:gmatch("[%a%d]+") do
             local key = words[token]
-            if key then
+            if key and not (spellHitLine and key == "hit") then
                 found[key] = true
             end
+        end
+        if spellHitLine then
+            found.spellHit = true
         end
     end
     local fact = GQ.Data and GQ.Data.GetItemFact and GQ.Data:GetItemFact(itemId)
@@ -8724,7 +8795,24 @@ function GQ.Log:EnsureTrackerEvents()
             return
         end
 
-        if event == "UPDATE_FACTION" or event == "SKILL_LINES_CHANGED"
+        if event == "UPDATE_FACTION" then
+            -- Our own header open and close is not a reputation change.
+            if log:FactionPanelBusy() then
+                return
+            end
+            log._playerRep = nil
+            log._playerProf = nil
+            log:NoteObtainabilityChanged()
+            local entry = log.DetailEntry and log:DetailEntry() or log.selectedEntry
+            local src = entry and ((GQ.NormalizeSourceType and GQ:NormalizeSourceType(entry.sourceType or "")) or entry.sourceType)
+            if entry and log.frame and log.frame:IsShown()
+                and (src == "profession" or (src == "vendor" and entry.reqRep)) then
+                log:ApplyEntryDetail(entry)
+            end
+            return
+        end
+
+        if event == "SKILL_LINES_CHANGED"
             or event == "TRADE_SKILL_SHOW" or event == "TRADE_SKILL_UPDATE" then
             log._playerRep = nil
             log._playerProf = nil
@@ -20106,6 +20194,24 @@ function GQ.Log:BuildDetailLines(entry)
                         questName = GQ.TN("quest", questName)
                     end
                     local known, done = questStepDone(questId)
+                    -- An Imp's Request and Hot and Itchy are exclusive starts.
+                    -- Either one opens The Wrong Stuff, so finishing one finishes both.
+                    if known and not done and (questId == 8419 or questId == 8420) then
+                        local otherKnown, otherDone = questStepDone(questId == 8419 and 8420 or 8419)
+                        if otherKnown and otherDone then
+                            done = true
+                        end
+                    end
+                    if known and not done then
+                        for j = i + 1, #chainSteps do
+                            local later = chainSteps[j]
+                            local laterKnown, laterDone = questStepDone(type(later) == "table" and tonumber(later[1]))
+                            if laterKnown and laterDone then
+                                done = true
+                                break
+                            end
+                        end
+                    end
                     if known and done then
                         table.insert(lines, questName .. L[" - |cff0c4a1ccompleted|r"])
                     elseif known then
@@ -22893,11 +22999,15 @@ function GQ.Log:SelectHunt(id, scrollToSelection, entryOverride)
             targetTab = "tracked"
         end
     end
-    if self:GetListTab() ~= targetTab then
+    local tabChanged = self:GetListTab() ~= targetTab
+    local pageChanged = self:GetPageTab() ~= "log"
+    local slotName = entry.slot and GQ.Data:NormalizeSlotName(entry.slot)
+    local slotWasCollapsed = slotName and self:IsSlotCollapsed(slotName)
+    if tabChanged then
         GearQuestForeverDB.ui = GearQuestForeverDB.ui or {}
         GearQuestForeverDB.ui.listTab = targetTab
     end
-    if self:GetPageTab() ~= "log" then
+    if pageChanged then
         GearQuestForeverDB.ui = GearQuestForeverDB.ui or {}
         GearQuestForeverDB.ui.pageTab = "log"
         self:HideSpecPicker()
@@ -22908,12 +23018,19 @@ function GQ.Log:SelectHunt(id, scrollToSelection, entryOverride)
     self.selectedEntry = entry
     self.scrollListToSelected = scrollToSelection == true
 
-    if entry.slot then
-        self:SetSlotCollapsed(GQ.Data:NormalizeSlotName(entry.slot), false)
+    if slotName then
+        self:SetSlotCollapsed(slotName, false)
     end
 
     self:ApplyEntryDetail(entry)
-    self:Refresh()
+    -- A click on a hunt already on the list only changes the parchment and
+    -- the highlight. Rebuilding every row is the hitch on that click.
+    if tabChanged or pageChanged or slotWasCollapsed or scrollToSelection == true then
+        self:Refresh()
+    else
+        self:PaintHuntSelection()
+        self:UpdateFooterButtons()
+    end
 end
 
 function GQ.Log:EntryShownOnActiveList(entry, slotName)

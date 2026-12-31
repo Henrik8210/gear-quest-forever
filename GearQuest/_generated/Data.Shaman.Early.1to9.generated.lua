@@ -6,6 +6,7 @@ GQ.Data = GQ.Data or {}
 
 -- GENERATED -- Shaman, ALLIANCE, HORDE, levels 1-9.
 -- Levels 10 and above stay in the class hunt file. Each row carries its faction.
+-- effect_scores 70c4ba6f21a0cf1e0635f8b2f16c03d3b503a0da3a951eb81ec687ca06aad154
 --
 -- The race filter is the class's own playable races for that faction, not the whole
 -- faction: a Horde warrior can be Orc, Undead, Tauren or Troll but never a Blood Elf,
@@ -3591,7 +3592,7 @@ GQ.Data.shamanEarly1to9 = {
     {1512,"MainHand",8,8,28,"enhancement","Alliance",90.0,hand="two",route="twohand",reserve=true},
     {1515,"MainHand",8,8,29,"enhancement","Alliance",90.0,hand="two",route="twohand",reserve=true},
     {3190,"MainHand",8,8,30,"enhancement","Alliance",79.56,hand="two",route="twohand",reserve=true},
-    {279895,"MainHand",9,9,1,"enhancement","Alliance",312.66,hand="two",route="twohand"},
+    {279895,"MainHand",9,9,1,"enhancement","Alliance",289.52,hand="two",route="twohand"},
     {286754,"MainHand",9,9,2,"enhancement","Alliance",172.35,hand="two",route="twohand"},
     {4564,"MainHand",9,9,3,"enhancement","Alliance",166.94,suffix="of Strength",suffixChance=5.9,suffixId=97,suffixRange="+3-4 Strength",hand="two",route="twohand"},
     {257345,"MainHand",9,9,4,"enhancement","Alliance",165.28,hand="two",route="twohand",reserve=true},

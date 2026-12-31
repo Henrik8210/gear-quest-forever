@@ -1702,7 +1702,9 @@ function GQ.Log:RefreshTooltipsPanelPreview()
             rlines[#rlines + 1] = enchant
         end
     end
-    if paint and not settings.hideUnitGearTips then
+    -- Hide unit gear tips is a target-tooltip option. The item preview still
+    -- shows the score and the other-spec ranks when those boxes are on.
+    if paint then
         if settings.showGearScore ~= false and paint.score then
             rlines[#rlines + 1] = paint.score
         end

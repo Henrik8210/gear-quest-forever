@@ -239,6 +239,7 @@ const SCORING_LABELS = {
   spArcane: "Arcane spell power",
   spShadow: "Shadow spell power",
   hit: "Hit",
+  spellHit: "Spell hit",
   crit: "Critical strike",
   haste: "Haste",
   expertise: "Expertise",

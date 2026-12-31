@@ -184,7 +184,7 @@ When a hunt or an item is added, or its name, description, or story changes, tha
 - Project brief: [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md)
 - Data rules: [docs/DATA_RULES.md](docs/DATA_RULES.md)
 - Addon data layout, staging, and memory: [docs/ADDON-DATA-LAYOUT.md](docs/ADDON-DATA-LAYOUT.md)
-- Changelog: [CHANGELOG.md](CHANGELOG.md) (current release **v1.6.0** — Ukrainian and translated hunt names, restoration druid 60 weights from Ben, new Barrow Deeps and Hyjal hunts, Watchers rings on Horde, and a Pawn scale picker)
+- Changelog: [CHANGELOG.md](CHANGELOG.md) (current release **v1.6.1** — Use, chance on hit, and when-struck effects scored from the effects sheet, Spell hit as its own weight, Survival starts with every weapon hand on, and a reputation hunt no longer freezes the client)
 - BiS scorer (authors only, not in CurseForge zip): [pipeline/README.md](pipeline/README.md) — adding Forever items: [pipeline/docs/FOREVER-SCORING.md](pipeline/docs/FOREVER-SCORING.md)
 - CurseForge: [RELEASE.md](RELEASE.md)
 

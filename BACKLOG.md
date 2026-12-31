@@ -2,6 +2,24 @@
 
 Ideas that are worth doing later. This file is the list to pull up when choosing the next piece of work.
 
+## Gear planner for each slot
+
+Cowboy (cowboybenalman), 27 Dec 2026, #general. He is a level 56 Beast Mastery hunter. He asked how to see his class and spec's pre-BiS items, and whether filtering raids and taking the leftover rank 1 pieces is the way. Henrik said a pre-BiS filter could come later, beside Only Guide Gear. Cowboy then said the hunt list is already useful, and a Protection warrior friend said the same. What he wants next is a way to plan future pickups, and a clearer answer for how long each piece stays highly scored. The choice is not only the gold or the time. It is also how long the piece stays powerful, and the rank it starts and ends at.
+
+For each slot he wants a planner: when to acquire a piece, and when to acquire the next piece for that slot. Each slot's path can follow his priorities. If he will spend gold, the path favors costly auction house blues and epics over a quest chain. If he is broke and would rather run dungeons or do quests, the path favors those items. He thinks the rank data is already there. The work is the choice rule and a display that makes the path readable.
+
+The display he sketched is a Gantt chart. He posted the SkillUp addon chart for learning recipes as the picture: rows of items along a skill axis. For GearQuest the X axis is level and the Y axis is slot. Each item the player should acquire is a bar. The start is when to try to get it. The end is when the next item for that slot replaces it.
+
+He said the display is the easier part. The hard part is choosing a piece at a given level. The rules he uses himself:
+
+- An expensive item has to stay a high rank for a long time. He would spend a lot of gold on a piece that stays rank 1, or in the top 5, for 10 levels.
+- If rank 1 and rank 2 are hard to get, and rank 3 is close in score and easy to get, he takes rank 3.
+- He does not want to replace a slot's item too often.
+- If he will wear a piece for a while, he will pay for a decent enchant on it.
+- If a later item has a long quest chain, he wants to know to start that chain before the level he can equip the reward.
+
+He suggested asking other players how they choose items, then using those answers to model the choice. Henrik asked him to sketch it, then said the project goes on the backlog. Related later notes already on this list: When a rank changes, Upcoming hunts without changing the simulated level, Max gold on a hunt, and Shopping cart. Later.
+
 ## Stored ids below 200000 outside the score pool
 
 Henrik, 27 Dec 2026. `items.json` still holds 8,250 ids below 200000 that are not in `classic_item_ids.json`. `score.py` does not score them. The Forever-new scrape only covers ids at 200000 and above, so a later item with a classic-range id can exist on Wowhead Forever and still sit outside the pool. Spot checks on dataEnv 16: Winter Boots (34086), Red Winter Clothes (34085), and Green Winter Clothes (34087) exist. Mixologist's Gloves (30000), Springpaw Hide Leggings (22951), and 63 green shaman coif (20773) return 404. Recheck the 8,250 later, one Forever tooltip at a time. An id that Forever lists can be ingested and added to the pool. An id that 404s stays stored and unscored. Do not drop a stored row just because it is outside the pool. The 67 items that require Honor Hold, Kurenai, Thrallmar, The Mag'har, or Tranquillien stay out. Later.

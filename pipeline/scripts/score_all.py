@@ -1,4 +1,11 @@
-"""Score every class, then re-emit and copy Lua into GearQuest/_generated/."""
+"""Score every class, then re-emit and copy Lua into GearQuest/_generated/.
+
+A Use, chance on hit, or when-struck line is scored from
+pipeline/data/effect_scores.json, the accepted rows of the
+On use & hit effect items sheet. Pull that sheet before a full rescore.
+A newly indexed item with one of those lines is added to the review
+list and accepted before this command runs.
+"""
 import os
 import subprocess
 import sys

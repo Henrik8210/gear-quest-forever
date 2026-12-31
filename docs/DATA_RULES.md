@@ -4,6 +4,8 @@ Rules for adding, importing, and maintaining gear quest entries in `GearQuest/Da
 
 **GearQuest Forever — target vs today:** Forever’s **target** is Classic 1–60 (+ Forever deltas). **Today**, all nine classes are on the Forever scoring model (jackpot suffixes, leveling survivability + endurance, no TBC guide pin). See [FOREVER-SCORING.md](../pipeline/docs/FOREVER-SCORING.md).
 
+**Effects sheet — read this before a rescore.** A Use, chance on hit, or when-struck line is scored only from the Google Sheet tab `On use & hit effect items`. `python pipeline/scripts/pull_effect_scores.py` writes the accepted rows to `pipeline/data/effect_scores.json`. `score.py` `effect_points` returns that sheet number, or 0 when the item is not accepted. A full rescore includes that file. After a sheet change, pull, rescore every class that can wear a changed item, then `python pipeline/scripts/emit_item_stats.py`. When a new item is indexed and its tooltip has one of those lines, add it to the effects list in the same pass and score it: `python pipeline/scripts/build_effect_review.py`, the sheet, accept, pull, emit item stats, and rescore the classes that can wear it. `score.py` writes the SHA-256 of `effect_scores.json` beside the class JSON. `payload.py` and `emit_early.py` copy that digest into the catalog header. `scripts/ci/check_effect_scores.py` fails when a Forever effect item is missing from the review list or from the accepted scores, and when a class catalog was not scored from the current sheet. CI and the release job both run that check.
+
 **3 Dec 2026 — read this before a rescore.** These are the misses from that night. The sentences already existed further down, and the code did not match them. A later pass reads this block first, then the function it names, then the item.
 
 - `obtainable` false is `sources.json` only. The hunt leaves the addon when `python score_all.py` finishes in `pipeline/scripts` and the catalogs are copied. Ranks close in that pass. Deleting Lua rows and renumbering them is not a rescore.
@@ -88,6 +90,18 @@ At **runtime**, a generated hunt with `curatedRank` keeps that pipeline order. `
 - Tooltip settings read the saved checks after the boxes are built. Closing and opening that menu must not paint every box checked.
 - Bugri is on the donators list, under Gabriyel. Jerome is under Bugri.
 
+**31 Dec 2026 (v1.6.1) — do not undo these.** The detail is in `pipeline/docs/FOREVER-SCORING.md`, "31 Dec 2026".
+
+- The hunt scores a Use, chance on hit, or when-struck line from the accepted `On use & hit effect items` sheet. A full rescore includes that sheet. A newly indexed item with one of those lines is added to the list and scored before the next rescore. Each class catalog carries the digest of the `effect_scores.json` it was scored from. `scripts/ci/check_effect_scores.py` fails when that stamp is missing or stale. The release job runs that check before the zip.
+- Spell hit is its own percent. Damage casters score it at that row's Hit weight. Every other spec leaves Spell hit at 0. Score it only when the tooltip states Spell hit, or chance to hit with spells. A unified `Improves your chance to hit by N%` stays Hit.
+- Survival starts with Two-hand, Main Hand, and Off Hand all on. Beast Mastery and Marksmanship still start with two-hand.
+- **Hide unit gear tips** hides the target preview. The item preview still shows the score and the other-spec ranks when those boxes are on.
+- Pendulum of Doom (9425) scores 0 for its effect at level 60. The 1–59 score stays.
+- The Blackrock Slicer (13285) wound is 6.38 for every scored class.
+- Opening a collapsed reputation header, turning in a quest that grants reputation, or killing a mob that grants reputation does not freeze the client. `PlayerFactionStandings` ignores the echo from expanding those headers.
+- The Purifier (22656) and the other Argent Dawn insignia rewards stay out until those turn-ins are active. Unbalanced Idol (210195) stays out.
+- After the sheet rescore, Discipline has White Obsidian Wand at ranged rank 1 at 39. Protection warrior has Quel'Serrar at main-hand rank 8 at 60, and Protection paladin has it at rank 18. Alliance Enhancement keeps Armor of the Fang at chest rank 1 through 27. Alliance Survival keeps that chest at rank 1 at 19.
+
 **27 Dec 2026 (v1.6.0) — do not undo these.** The detail is in `pipeline/docs/FOREVER-SCORING.md`, "27 Dec 2026".
 
 - The Watchers is Side: None. Nelanna Keeneye sells the Winterspring signets to both factions. `REP_FACTION` does not list The Watchers. Horde and Alliance both rank Initiate's Signet of Ferocity (275968).
@@ -114,7 +128,7 @@ At **runtime**, a generated hunt with `curatedRank` keeps that pipeline order. `
 **23 Dec 2026 (v1.5.7) — do not undo these.** The detail is in `pipeline/docs/FOREVER-SCORING.md`, "23 Dec 2026".
 
 - Sageblade (22383) and The Persuader (22384) are off `forever_absent.json`. Their plans drop in open content. Sageblade's plan drops from Onyxia and from Tyranosaur in Shaper's Terrace. The Persuader's plan drops from Onyxia. A later `apply_forever_absent.py` must not put either id back.
-- Quel'Serrar (18348) is a hunt. Onyxia's Lair is open. The chance on hit is scored as permanent defense 13, armor 300, attack power 30, and dragonkin attack power 36, for this item only, from `pipeline/data/effect_scores.json`. Protection warrior and Protection paladin have it at main-hand rank 1 at 60. Do not leave that proc unscored again.
+- Quel'Serrar (18348) is a hunt. Onyxia's Lair is open. The chance on hit is scored from the accepted sheet row, not as permanent defense, armor, and attack power. Protection warrior has it at main-hand rank 8 at 60. Protection paladin has it at rank 18. Do not put 18348 back on the banned list, and do not leave that proc unscored.
 - The stored catalog is the unfiltered rank list. Ranks close up, and the same item and roll is on that list once. Outside MainHand and SecondaryHand, a higher rank never has a lower score, except a set piece. `check_gear.py` `check_unfiltered_ranks` fails when a raw list disagrees. A filter hides rows. It does not renumber them. The hunt list number, the (i) list, and the tooltip Rank #N are that same place. `HuntListRank` does not fall back to a stored `curatedRank`.
 - A dungeon, trash, or world drop whose name starts with a rank title stays on both factions when both can loot it. Sentinel's Gloves (250552) are that case. A vendor with that title stays one faction. `check_pvp_drops` allows a one-faction row only when the missing faction's rank-30 score is already above that piece.
 - Hammer of the Fallen Thane (227935) is paladin only. The quest A Thane's Gratitude is the lock. It stays off priest, druid, and shaman.
@@ -266,6 +280,7 @@ A green line with a rating comment (`<!--rtgN-->`) is read from that number (`MO
 | `+N Spell Power` (green) | `sp` | Spell power |
 | `Increases damage done by Shadow spells and effects by up to N` | `spShadow` (one key per school) | Shadow spell power |
 | `Improves your chance to hit by 1%`, critical strike, dodge, parry, block, attack and casting speed, `Reduces chance to be dodged or parried by N%` | `hit`, `crit`, `dodge`, `parry`, `blockRating`, `haste`, `expertise`, as the percent | the same names |
+| `Improves your chance to hit with spells by 1%` and `Increases your Spell Hit chance by N%` | `spellHit`, as the percent | Spell hit. Score this only when the tooltip states Spell hit. `Improves your chance to hit by N%` stays `hit`. |
 | `Increases the block value of your shield by N` | `blockValue` | Block value |
 | `Restores N mana per 5 sec` (either capital) | `mp5` | Mana per 5 |
 | `Restores N health per 5 sec` (either capital) | `hp5` | Health per 5 |

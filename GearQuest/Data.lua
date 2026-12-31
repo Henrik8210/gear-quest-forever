@@ -8730,6 +8730,10 @@ function GQ.Data:UsesBothWeaponStyles()
     if classFile == "DRUID" and spec ~= "feral" then
         return true
     end
+    -- Survival swings and dual wields. The first view leaves every hand on.
+    if classFile == "HUNTER" and spec == "survival" then
+        return true
+    end
     return false
 end
 

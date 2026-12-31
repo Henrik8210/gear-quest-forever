@@ -167,7 +167,7 @@
     "sp": 1.0,
     "spSchool": 0.0,
     "spellCrit": 0.0,
-    "spellHit": 0.0,
+    "spellHit": 6,
     "spellHaste": 0.0,
     "int": 0.4,
     "spi": 0.1,

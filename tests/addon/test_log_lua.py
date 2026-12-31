@@ -40,6 +40,21 @@ class LogLuaGuardrails(unittest.TestCase):
             bad = f"function GQ.Log.GQ.Log.{name}"
             self.assertNotIn(bad, self.text, f"found nested definition {bad}")
 
+    def test_hunt_click_does_not_always_rebuild_the_list(self) -> None:
+        start = self.text.find("function GQ.Log:SelectHunt(")
+        self.assertGreaterEqual(start, 0)
+        body = self.text[start:self.text.find("\nfunction ", start + 1)]
+        self.assertIn("self:PaintHuntSelection()", body)
+        self.assertIn("self:UpdateFooterButtons()", body)
+        self.assertIn("tabChanged or pageChanged or slotWasCollapsed or scrollToSelection == true", body)
+
+    def test_faction_header_toggle_does_not_rebuild_the_parchment(self) -> None:
+        start = self.text.find('if event == "UPDATE_FACTION" then')
+        self.assertGreaterEqual(start, 0)
+        body = self.text[start:self.text.find("\n        if event ==", start + 1)]
+        self.assertIn("FactionPanelBusy", body)
+        self.assertIn("return", body)
+
 
 if __name__ == "__main__":
     unittest.main()

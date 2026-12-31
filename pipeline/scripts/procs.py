@@ -72,7 +72,7 @@ def player_hp(level):
 STATWORDS = {
  "strength":"str","agility":"agi","stamina":"sta","intellect":"int","spirit":"spi",
  "attack power":"ap","haste rating":"haste","critical strike rating":"crit",
- "spell critical strike rating":"spellCrit","hit rating":"hit","dodge rating":"dodge",
+ "spell critical strike rating":"spellCrit","spell hit rating":"spellHit","hit rating":"hit","dodge rating":"dodge",
  "parry rating":"parry","defense rating":"defense","block value":"blockValue",
  "armor":"armor","healing":"heal","damage and healing done by magical spells and effects":"sp",
  "spell damage":"sp","fire resistance":"resFire","nature resistance":"resNature",
@@ -197,6 +197,18 @@ def classify(text):
     # "All attacks are guaranteed to land and will be critical strikes for N sec"
     mc=re.search(r"guaranteed to land and will be critical strikes for the next (\d+) sec", low)
     if mc: out.append(("guaranteed_crit",{"dur":n(mc.group(1))}))
+
+    # "Use: Increases your Spell Hit chance by 7% for 20 sec." The percent
+    # is the amount. Spell hit weight is per 1%, and a melee spec leaves it at 0.
+    spell_hit = re.search(
+        r"(?:spell hit chance|chance to hit with spells) by " + NUM + r"% for (\d+) sec",
+        low,
+    )
+    if spell_hit:
+        out.append(("stat_buff", {
+            "stat": "spellHit", "amt": n(spell_hit.group(1)), "dur": n(spell_hit.group(2)),
+            "cd": cd, "onUse": on_use,
+        }))
 
     # "Chance on hit: Increases your chance to Parry attacks by 2% for 9 sec"
     # (Sang'thraze). The percent is the amount: parry weight is per 1%.

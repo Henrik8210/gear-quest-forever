@@ -295,10 +295,10 @@ function GQ.Compare:GetStatWeight(statName)
 
     local profile = GetStatWeightProfile(classFile, playerLevel, specId)
     local key = ResolveStatWeightKey(statName)
-    -- Spell hit, spell crit, and spell haste are the same three stats as
-    -- hit, crit, and haste, whatever the tooltip calls the line.
+    -- Spell crit and spell haste are the same crit and haste. Spell hit
+    -- stays its own stat and uses the Spell hit weight.
     local unified = {
-        spellHit = "hit", hitRanged = "hit",
+        hitRanged = "hit",
         spellCrit = "crit", critRanged = "crit",
         spellHaste = "haste",
     }
@@ -718,6 +718,8 @@ local function ScoreItemStatsFromTooltip(itemId, itemLink, leveled)
     -- proc ("for 9 sec") and a Chance on hit are not permanent stats.
     local chancePercent = {
         { "^equip: improves your chance to hit with ranged weapons by ([%d%.]+)%%", "Hit Rating" },
+        { "^equip: improves your chance to hit with spells by ([%d%.]+)%%", "Spell Hit Rating" },
+        { "^equip: increases your spell hit chance by ([%d%.]+)%%", "Spell Hit Rating" },
         { "^equip: improves your chance to hit by ([%d%.]+)%%", "Hit Rating" },
         { "^equip: improves your chance to get a critical strike with spells by ([%d%.]+)%%", "Critical Strike" },
         { "^equip: improves your chance to get a critical strike by ([%d%.]+)%%", "Critical Strike" },
@@ -731,6 +733,8 @@ local function ScoreItemStatsFromTooltip(itemId, itemLink, leveled)
         { "^equip: decreases your chance to parry an attack by ([%d%.]+)%%", "Parry" },
         { "^equip: decreases your chance to dodge an attack by ([%d%.]+)%%", "Dodge" },
         { "^equip: decreases your chance to hit with ranged weapons by ([%d%.]+)%%", "Hit Rating" },
+        { "^equip: decreases your chance to hit with spells by ([%d%.]+)%%", "Spell Hit Rating" },
+        { "^equip: decreases your spell hit chance by ([%d%.]+)%%", "Spell Hit Rating" },
         { "^equip: decreases your chance to hit by ([%d%.]+)%%", "Hit Rating" },
         { "^equip: decreases your chance to get a critical strike by ([%d%.]+)%%", "Critical Strike" },
         { "^equip: decreases your chance to block attacks with a shield by ([%d%.]+)%%", "Block" },
@@ -803,7 +807,8 @@ end
 -- GetItemStats still reports the old rating (14 crit rating is 1% crit).
 -- When the tooltip states the percent, that rating is not a second bonus.
 RATING_REPLACED_BY_PERCENT = {
-    ["Hit Rating"] = { ["Hit Rating"] = true, ["Spell Hit Rating"] = true },
+    ["Hit Rating"] = { ["Hit Rating"] = true },
+    ["Spell Hit Rating"] = { ["Spell Hit Rating"] = true },
     ["Critical Strike"] = {
         ["Critical Strike Rating"] = true,
         ["Critical Strike"] = true,
@@ -853,37 +858,23 @@ local function PercentStatScore(percentByName)
     return total
 end
 
--- A listed chance-on-hit or Use line scored as a permanent stat. The client
--- tooltip still prints the proc, so the score adds the stored amounts here.
-local EFFECT_STAT_NAME = {
-    defense = "Defense",
-    armor = "Armor",
-    ap = "Attack Power",
-    sta = "Stamina",
-    str = "Strength",
-    agi = "Agility",
-}
-
+-- What a Use, chance-on-hit, or when-struck effect is worth to this spec at this
+-- level: the number the hunt score adds. A custom spec takes its base spec's.
+-- An item with no row here returns 0.
 local function EffectScore(itemId)
     local row = itemId and GQ.EffectScores and GQ.EffectScores[itemId]
     if not row then
         return 0
     end
-    local total = 0
-    for key, amount in pairs(row) do
-        if type(amount) == "number" and amount > 0 then
-            if key == "apVs" then
-                -- Conditional attack power is one third of attack power, the same share as the hunt.
-                total = total + amount * GQ.Compare:GetStatWeight("Attack Power") / 3
-            else
-                local statName = EFFECT_STAT_NAME[key]
-                if statName then
-                    total = total + amount * GQ.Compare:GetStatWeight(statName)
-                end
-            end
-        end
+    local classFile = GQ.GetEffectiveClass and GQ:GetEffectiveClass()
+    local specId = GQ.Data and GQ.Data.RuleSpec and GQ.Data:RuleSpec()
+    local level = GQ.GetEffectiveLevel and GQ:GetEffectiveLevel() or 1
+    local specs = classFile and row[classFile]
+    local pair = specs and specId and specs[specId]
+    if not pair then
+        return 0
     end
-    return total
+    return pair[level >= 60 and 2 or 1] or 0
 end
 
 local function WeaponDpsWeight(slotName)
@@ -946,14 +937,16 @@ function GQ.Compare:ScoreItemLinkStats(itemLink, slotName)
     if dps and dps > 0 and dpsWeight > 0 then
         statScore = statScore + dps * dpsWeight
     end
-    statScore = statScore + EffectScore(itemId)
-    if statScore <= 0 then
+    -- The armor-type share is on the stats. The effect is added after it, the
+    -- same order as the hunt score.
+    local effectScore = EffectScore(itemId)
+    if statScore + effectScore <= 0 then
         return 0
     end
     if itemId then
         statScore = statScore * GetArmorClassMultiplier(itemId)
     end
-    return statScore
+    return statScore + effectScore
 end
 
 function GQ.Compare:ScoreItemStats(entry)
@@ -981,13 +974,13 @@ function GQ.Compare:ScoreItemStats(entry)
     if penalty then
         statScore = statScore + penalty
     end
-    statScore = statScore + EffectScore(entry.itemId)
+    local effectScore = EffectScore(entry.itemId)
 
-    if statScore <= 0 then
+    if statScore + effectScore <= 0 then
         return 0
     end
 
-    return statScore * GetArmorClassMultiplier(entry.itemId)
+    return statScore * GetArmorClassMultiplier(entry.itemId) + effectScore
 end
 
 function GQ.Compare:GetEntryPowerScore(entry)

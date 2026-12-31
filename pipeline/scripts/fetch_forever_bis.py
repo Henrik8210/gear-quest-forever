@@ -159,6 +159,8 @@ def banned_ids():
         if not os.path.exists(path):
             continue
         raw = json.load(open(path, encoding="utf-8"))
+        if isinstance(raw, dict) and isinstance(raw.get("items"), dict):
+            raw = raw["items"]
         if isinstance(raw, dict):
             out |= {int(k) for k in raw if str(k).isdigit()}
         elif isinstance(raw, list):
@@ -183,6 +185,50 @@ def dungeon_set_copies():
     }
 
 
+_CLASS_TIP = {
+    "MAGE": "Mage",
+    "PRIEST": "Priest",
+    "WARLOCK": "Warlock",
+    "DRUID": "Druid",
+    "HUNTER": "Hunter",
+    "SHAMAN": "Shaman",
+    "ROGUE": "Rogue",
+    "WARRIOR": "Warrior",
+    "PALADIN": "Paladin",
+}
+_TOKEN_CHAIN = re.compile(
+    r"questChain\[(\d+)\] = \{ \{false, \"(Corrupted[^\"]+)\", item = (\d+)"
+)
+
+
+def tier_token_rewards(cls, spec, items):
+    """Corrupted tier token -> the piece this spec turns it in for.
+
+    The restoration page lists Grovekeeper Cover and then Corrupted Helm of
+    the Warden. The helm is the token. The hunt is the Grovekeeper piece,
+    already stored with the token on its quest chain.
+    """
+    facts = os.path.join(ADDON_GEN, "Data.HuntFacts.generated.lua")
+    locks_path = os.path.join(DATA, "tier_spec_locks.json")
+    if not os.path.exists(facts) or not os.path.exists(locks_path):
+        return {}
+    locks = json.load(open(locks_path, encoding="utf-8")).get("itemsets") or {}
+    want = _CLASS_TIP.get(cls)
+    rewards = {}
+    text = open(facts, encoding="utf-8").read()
+    for reward, _name, token in _TOKEN_CHAIN.findall(text):
+        row = items.get(str(reward)) or items.get(int(reward)) or {}
+        tips = row.get("tipClasses") or []
+        if want and want not in tips:
+            continue
+        lock = locks.get(str(row.get("itemset") or 0)) or {}
+        specs = lock.get("specs") or []
+        if specs and spec not in specs:
+            continue
+        rewards[int(token)] = int(reward)
+    return rewards
+
+
 def fetch(url: str):
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=40) as resp:
@@ -195,6 +241,8 @@ def markup(page: str) -> str:
     text = text.replace("\\/", "/")
     text = text.replace("\\[", "[").replace("\\]", "]")
     text = text.replace('\\"', '"')
+    # Some Forever pages store the rank cell with the two characters \r\n.
+    text = text.replace("\\r\\n", " ").replace("\\n", " ").replace("\\r", " ")
     return text
 
 
@@ -400,11 +448,17 @@ def _raid_count(pairs) -> int:
 
 
 def _is_bis_label(label: str) -> bool:
-    return label == "bis" or label.startswith("bis ") or label.startswith("bis-")
+    """A primary BiS row. Situational rows such as 'bis against undead' stay out."""
+    label = " ".join((label or "").split()).lower()
+    if not (label == "bis" or label.startswith("bis ") or label.startswith("bis-") or label.startswith("bis(")):
+        return False
+    if any(part in label for part in (" against ", " vs ", " in ", "biome")):
+        return False
+    return True
 
 
 def bis_column(text: str):
-    """First BiS row of each slot heading, when the page has no Season 1 planner."""
+    """BiS rows of each slot heading, when the page has no Season 1 planner."""
     found = []
     for attrs, body in H3.findall(text):
         toc_m = TOC.search(attrs)
@@ -426,14 +480,16 @@ def bis_column(text: str):
 def season_set(page: str):
     """(tab name, [(slot, id), ...]) for the Season 1 set. Pre-Raid stays out.
 
-    The tab with the most raid pieces wins. A page that has not published a
-    planner uses the BiS row of each slot when that row lists more raid pieces.
+    The slot tables are the guide list: every row marked BiS, in page order.
+    The Raid BiS planner is one equipped set and can name a different trinket
+    than the BiS rows. A page with no BiS rows falls back to the raid tab.
     """
     text = markup(page)
+    column = bis_column(text)
+    if len(column) >= 8:
+        return "BiS column", column
     best_name = ""
     best_pairs = []
-    # Raid / Phase / Season before a playstyle tab. The first full set wins.
-    # A later playstyle is not taken because it lists one more raid piece.
     ordered = sorted(
         enumerate(_tabs(text)),
         key=lambda row: (_tab_rank(row[1][0]), row[0]),
@@ -446,14 +502,6 @@ def season_set(page: str):
             continue
         best_name, best_pairs = name, pairs
         break
-    column = bis_column(text)
-    # A page with no planner still has a BiS row per slot. Raid count 0 is
-    # that page, not an empty guide. A planner that exists still wins unless
-    # the column lists more raid pieces.
-    if not best_pairs and len(column) >= 8:
-        return "BiS column", column
-    if _raid_count(column) > _raid_count(best_pairs) and len(column) >= 8:
-        return "BiS column", column
     return best_name, best_pairs
 
 
@@ -533,12 +581,15 @@ def main():
         tab, pairs = season_set(page)
         clean = {}
         order = []
+        tokens = tier_token_rewards(cls, spec, items)
         for slot, iid in pairs:
             if iid in copies:
                 if copies[iid] is None:
                     skipped.append((cls, spec, slot, iid))
                     continue
                 iid = copies[iid]
+            if iid in tokens:
+                iid = tokens[iid]
             if iid in skip:
                 skipped.append((cls, spec, slot, iid))
                 continue

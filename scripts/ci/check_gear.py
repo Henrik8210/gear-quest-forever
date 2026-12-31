@@ -758,6 +758,22 @@ def check_expectations(cat: Catalog, fail, warn) -> None:
         report(exp, problems, fail, warn)
 
 
+# The hunter pages name one faction's Premier bow. The other faction's bow
+# is the same page place.
+GUIDE_FACTION_TWIN = {272594: 272841, 272841: 272594}
+
+
+def _hunter_offhand_page_ids(cat: Catalog, ids: list) -> set[int]:
+    off = set()
+    for iid in ids:
+        item = int(iid)
+        tip = cat.tips.get(item)
+        hand = tip_slot(tip)[0] if tip else None
+        if hand == "Off Hand":
+            off.add(item)
+    return off
+
+
 def check_forever_guides(cat: Catalog, fail) -> None:
     """A Forever page piece on a level-60 band carries its page place."""
     pages = json.loads((REPO / "pipeline" / "guides" / "forever_bis.json").read_text(encoding="utf-8"))
@@ -766,10 +782,26 @@ def check_forever_guides(cat: Catalog, fail) -> None:
         for spec, page in specs.items():
             if not isinstance(page, dict):
                 continue
-            for slot, ids in (page.get("slots") or {}).items():
+            slots = dict(page.get("slots") or {})
+            hunter_off = set()
+            if cls == "Hunter":
+                main_ids = list(slots.get("MainHand") or [])
+                hunter_off = _hunter_offhand_page_ids(cat, main_ids)
+                if hunter_off and not slots.get("SecondaryHand"):
+                    slots["SecondaryHand"] = [iid for iid in main_ids if int(iid) in hunter_off]
+            for slot, ids in slots.items():
                 if not ids:
                     continue
                 order = {int(iid): index for index, iid in enumerate(ids)}
+                if cls == "Hunter" and slot == "MainHand" and hunter_off:
+                    order = {iid: index for iid, index in order.items() if iid not in hunter_off}
+                if cls == "Hunter" and slot == "SecondaryHand" and not (page.get("slots") or {}).get("SecondaryHand"):
+                    main_order = {int(iid): index for index, iid in enumerate((page.get("slots") or {}).get("MainHand") or [])}
+                    order = {iid: main_order[iid] for iid in hunter_off if iid in main_order}
+                for iid, index in list(order.items()):
+                    twin = GUIDE_FACTION_TWIN.get(iid)
+                    if twin is not None:
+                        order.setdefault(twin, index)
                 for faction in ("Alliance", "Horde"):
                     covering = [
                         row for row in cat.rows[cls]

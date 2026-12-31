@@ -11,7 +11,7 @@ local ARMOR_SLOTS = {
 local SKIP_STAT = { dps = true, spd = true, kind = true, ilvl = true }
 local RELIC_KIND = { Totem = true, Idol = true, Libram = true }
 local FOLD_INTO = {
-    spellHit = "hit", hitRanged = "hit",
+    hitRanged = "hit",
     spellCrit = "crit", critRanged = "crit",
     spellHaste = "haste",
 }
@@ -40,6 +40,7 @@ local FIELDS = {
     { key = "spArcane", label = "Arcane spell power" },
     { key = "spShadow", label = "Shadow spell power" },
     { key = "hit", label = "Hit" },
+    { key = "spellHit", label = "Spell hit" },
     { key = "crit", label = "Critical strike" },
     { key = "haste", label = "Haste" },
     { key = "expertise", label = "Expertise" },
@@ -404,6 +405,7 @@ local STAT_WORDS = {
     { "haste rating", "haste" },
     { "critical strike rating", "crit" },
     { "spell critical strike rating", "spellCrit" },
+    { "spell hit rating", "spellHit" },
     { "hit rating", "hit" },
     { "dodge rating", "dodge" },
     { "parry rating", "parry" },
@@ -643,10 +645,13 @@ local function ClassifyProc(text)
     return out
 end
 
-local function ProcPoints(entry, row, weights, dpsWeight, specId, level, onUseOnly)
-    -- A listed effect scored as a permanent stat is already on the item row.
-    if entry and entry.itemId and GQ.EffectScores and GQ.EffectScores[entry.itemId] then
-        return 0
+local function ProcPoints(entry, row, weights, dpsWeight, specId, level, onUseOnly, classFile)
+    -- An accepted effect keeps the base spec's number. The proc text is not
+    -- priced again on top of it.
+    local listed = entry and entry.itemId and GQ.EffectScores and GQ.EffectScores[entry.itemId]
+    if listed then
+        local pair = classFile and listed[classFile] and listed[classFile][specId]
+        return pair and pair[(level or 1) >= 60 and 2 or 1] or 0
     end
     local text = entry and entry.proc
     if not text or text == "" then
@@ -791,7 +796,7 @@ local function ScorePiece(entry, row, weights, dpsWeight, dpsRanged, speedWeight
         end
     end
     local attacksWithItem = slot == "Ranged" or slot == "MainHand" or slot == "SecondaryHand"
-    best = best + ProcPoints(entry, row, weights, weaponWeight, specId, level or 1, attacksWithItem and weaponWeight == 0)
+    best = best + ProcPoints(entry, row, weights, weaponWeight, specId, level or 1, attacksWithItem and weaponWeight == 0, classFile)
     if row and RELIC_KIND[row.kind] and best <= 0 then
         best = (row.ilvl or 0) * 0.01
     end
@@ -1889,7 +1894,8 @@ local PAWN_CLASS_IDS = {
 local PAWN_STATS = {
     { "str", "Strength" }, { "agi", "Agility" }, { "sta", "Stamina" },
     { "int", "Intellect" }, { "spi", "Spirit" }, { "armor", "Armor" },
-    { "hit", "HitRating", "Hit", "SpellHitRating" },
+    { "hit", "HitRating", "Hit" },
+    { "spellHit", "SpellHitRating", "SpellHit" },
     { "crit", "CritRating", "Crit", "SpellCritRating" },
     { "haste", "HasteRating", "Haste", "SpellHasteRating" },
     { "expertise", "ExpertiseRating", "Expertise" },

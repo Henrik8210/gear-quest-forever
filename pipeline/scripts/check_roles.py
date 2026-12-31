@@ -11,9 +11,9 @@ W=json.load(open(G+"weights.json"))
 W60=json.load(open(G+"weights_60.json"))
 # hit/crit/haste are shared Forever stats -- not role-locked.
 MELEE_OFFENSE=["ap","rap","feralAp","expertise","armorPen","wpnDmg","wpnSkill","str"]
-SPELL_OFFENSE=["sp","spSchool","spHoly","heal","sp_from_heal","damageDone","spellPen",
+SPELL_OFFENSE=["sp","spSchool","spHoly","heal","sp_from_heal","damageDone","spellPen","spellHit",
                "spShadow","spFire","spFrost","spNature","spArcane"]
-DEAD=["armorPen","resilience","wpnSkill","spellHit","spellCrit","spellHaste"]
+DEAD=["armorPen","resilience","wpnSkill","spellCrit","spellHaste"]
 # Hybrids swing AND cast (or tank with holy/spell threat).
 HYBRID={("PALADIN","protection"),
         ("PALADIN","retribution"),("PALADIN","shockadin"),
