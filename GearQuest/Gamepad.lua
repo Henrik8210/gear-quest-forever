@@ -46,7 +46,7 @@ local HELD_SCROLL = {
     down = { PADRSTICKDOWN = true },
 }
 
-local PAGES = { "log", "orders", "lookup", "simulator", "settings" }
+local PAGES = { "log", "companion", "orders", "lookup", "simulator", "settings" }
 
 local function ObjectType(widget)
     if widget and widget.GetObjectType then
@@ -237,6 +237,8 @@ local function PageTab(log, page)
         return frame.tabSettings
     elseif page == "orders" then
         return frame.tabOrders
+    elseif page == "companion" then
+        return frame.tabCompanion
     end
 end
 
@@ -424,7 +426,7 @@ function GQ.Log:GamepadIsPageTab(widget)
     end
     return widget == frame.tabLog or widget == frame.tabLookup
         or widget == frame.tabSimulator or widget == frame.tabSettings
-        or widget == frame.tabOrders
+        or widget == frame.tabOrders or widget == frame.tabCompanion
 end
 
 function GQ.Log:GamepadIsListTarget(widget)

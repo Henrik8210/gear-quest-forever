@@ -104,6 +104,13 @@ class SetNameLock(unittest.TestCase):
     def test_beastmaster_apostrophe_stays_hunter(self):
         self.assertEqual(score.family_class_lock("Beastmaster's Cap", 60), {"HUNTER"})
 
+    def test_conqueror_armor_stays_warrior(self):
+        self.assertEqual(score.family_class_lock("Conqueror's Crown", 81, "Head"), {"WARRIOR"})
+
+    def test_conqueror_pendant_is_not_the_warrior_set(self):
+        self.assertIsNone(score.family_class_lock("Conqueror's Pendant", 58, "Neck"))
+        self.assertIsNone(score.family_class_lock("Conqueror's Medallion", 58, "Neck"))
+
 
 class ForeverStats(unittest.TestCase):
     def test_damage_done_folds_into_spell_power_once(self):
@@ -125,10 +132,37 @@ class ForeverStats(unittest.TestCase):
 
     def test_tbc_ratings_fold_into_one_hit_and_crit(self):
         out = score.forever_stats({"spellHit": 1, "hitRanged": 2, "spellCrit": 3, "expertise": 9})
-        self.assertEqual(out["hit"], 2)
+        self.assertEqual(out.get("hit") or 0, 0)
+        self.assertEqual(out["hitRanged"], 2)
         self.assertEqual(out["spellHit"], 1)
         self.assertEqual(out["crit"], 3)
         self.assertEqual(out["expertise"], 9)
+
+    def test_ranged_hit_weight_is_hunter_only(self):
+        weights = score.W
+        self.assertEqual(weights["HUNTER"]["beast_mastery"]["weights"]["hitRanged"], 9.25)
+        self.assertEqual(weights["HUNTER"]["marksmanship"]["weights"]["hitRanged"], 9.25)
+        self.assertEqual(weights["HUNTER"]["survival"]["weights"]["hitRanged"], 9.25)
+        self.assertEqual(weights["HUNTER"]["levelling_1_9"]["weights"]["hitRanged"], 0)
+        self.assertEqual(weights["WARRIOR"]["arms"]["weights"]["hitRanged"], 0)
+        weights60 = score.W60
+        self.assertEqual(weights60["HUNTER"]["beast_mastery"]["weights"]["hitRanged"], 9.25)
+        self.assertEqual(weights60["HUNTER"]["marksmanship"]["weights"]["hitRanged"], 9.25)
+        self.assertEqual(weights60["HUNTER"]["survival"]["weights"]["hitRanged"], 9.25)
+        self.assertEqual(weights60["HUNTER"]["levelling_1_9"]["weights"]["hitRanged"], 0)
+        self.assertEqual(weights60["PALADIN"]["retribution"]["weights"]["hitRanged"], 0)
+        for table in (weights, weights60):
+            for cls, specs in table.items():
+                if cls == "_meta" or not isinstance(specs, dict):
+                    continue
+                for spec, row in specs.items():
+                    if not isinstance(row, dict) or "weights" not in row:
+                        continue
+                    value = row["weights"]["hitRanged"]
+                    if cls == "HUNTER" and spec != "levelling_1_9":
+                        self.assertGreater(value, 0, msg=f"{cls} {spec}")
+                    else:
+                        self.assertEqual(value, 0, msg=f"{cls} {spec}")
 
     def test_spell_hit_weight_is_the_caster_hit_and_zero_elsewhere(self):
         weights = score.W
@@ -136,8 +170,8 @@ class ForeverStats(unittest.TestCase):
         self.assertEqual(weights["SHAMAN"]["elemental"]["weights"]["spellHit"], 6.25)
         self.assertEqual(weights["SHAMAN"]["enhancement"]["weights"]["spellHit"], 0)
         self.assertEqual(weights["PALADIN"]["holy"]["weights"]["spellHit"], 0)
-        self.assertEqual(weights["MAGE"]["levelling_1_9"]["weights"]["spellHit"], 2)
-        self.assertEqual(weights["PRIEST"]["levelling_1_9"]["weights"]["spellHit"], 2)
+        self.assertEqual(weights["MAGE"]["levelling_1_9"]["weights"]["spellHit"], 0)
+        self.assertEqual(weights["PRIEST"]["levelling_1_9"]["weights"]["spellHit"], 0)
         weights60 = score.W60
         self.assertEqual(weights60["SHAMAN"]["elemental"]["weights"]["spellHit"], 6.25)
         self.assertEqual(weights60["SHAMAN"]["enhancement"]["weights"]["spellHit"], 0)
@@ -250,6 +284,76 @@ class HunterHands(unittest.TestCase):
         kept = score.cap_weapon_bands([main, off])
         off_ids = [p["id"] for band in kept if band["slot"] == "SecondaryHand" for p in band["picks"]]
         self.assertIn(18392, off_ids)
+
+    def test_survival_main_hand_ranks_the_pair_against_a_two_hander(self):
+        two = (723.9, {"id": 278217, "name": "Wyr'raendor", "quality": 4, "inv": 17, "slot": "TwoHand", "kind": "Axe2H", "cls": 2})
+        rift = (565.7, {"id": 278665, "name": "Riftbite", "quality": 4, "inv": 13, "slot": "OneHand", "kind": "Axe1H", "cls": 2})
+        death = (562.17, {"id": 17068, "name": "Deathbringer", "quality": 4, "inv": 13, "slot": "OneHand", "kind": "Axe1H", "cls": 2})
+        teebu = (517.9, {"id": 1728, "name": "Teebu's Blazing Longsword", "quality": 4, "inv": 21, "slot": "MainHand", "kind": "Sword1H", "cls": 2})
+        off = [rift, death]
+        ranked = score.rank_survival_mainhand([two, death, rift, teebu], off)
+        # Teebu is Main Hand, so it is a one-hander and pairs with Riftbite.
+        self.assertEqual([r[1]["id"] for r in ranked], [278665, 17068, 1728, 278217])
+        self.assertEqual(ranked[0][0], 565.7)
+        self.assertFalse(score.hunter_pairs_one_hand(19))
+        self.assertTrue(score.hunter_pairs_one_hand(20))
+
+    def test_a_hunter_weapon_band_does_not_cross_dual_wield(self):
+        axe = {"id": 17068, "name": "Deathbringer", "quality": 4, "inv": 13,
+               "slot": "OneHand", "kind": "Axe1H", "cls": 2, "rlvl": 55}
+        per = {("Alliance", lv, "MainHand"): [(10.0, axe, None)] for lv in range(18, 23)}
+        hunter = score.collapse(per, ("Alliance",), ["MainHand"], range(18, 23), cls="HUNTER")
+        warrior = score.collapse(per, ("Alliance",), ["MainHand"], range(18, 23), cls="WARRIOR")
+        self.assertEqual([(b[2], b[3]) for b in hunter], [(18, 19), (20, 22)])
+        self.assertEqual([(b[2], b[3]) for b in warrior], [(18, 22)])
+
+    def test_survival_cap_keeps_the_pair_winner_on_the_main_hand(self):
+        main = {
+            "faction": "Alliance", "slot": "MainHand", "lo": 60, "hi": 60,
+            "picks": [
+                {"id": 1000 + i, "name": "Two %d" % i, "score": 800 - i, "hand": "two", "dps": 50}
+                for i in range(30)
+            ] + [
+                {"id": 278665, "name": "Riftbite", "score": 565.7, "hand": "one", "dps": 51.67},
+                {"id": 17068, "name": "Deathbringer", "score": 562.17, "hand": "one", "dps": 50},
+            ],
+        }
+        off = {
+            "faction": "Alliance", "slot": "SecondaryHand", "lo": 60, "hi": 60,
+            "picks": [
+                {"id": 278665, "name": "Riftbite", "score": 565.7, "hand": "one", "dps": 51.67},
+                {"id": 17068, "name": "Deathbringer", "score": 562.17, "hand": "one", "dps": 50},
+            ],
+        }
+        kept = score.cap_weapon_bands([main, off], cls="HUNTER", spec="survival")
+        main_ids = [p["id"] for band in kept if band["slot"] == "MainHand" for p in band["picks"]]
+        self.assertIn(278665, main_ids)
+        self.assertIn(17068, main_ids)
+        self.assertIn(1000, main_ids)
+        self.assertIn(1001, main_ids)
+        off_ids = [p["id"] for band in kept if band["slot"] == "SecondaryHand" for p in band["picks"]]
+        self.assertGreaterEqual(len(off_ids), 2)
+
+    def test_survival_pair_rank_puts_a_late_main_hand_one_hander_back(self):
+        # A guide insert can place Teebu by its piece score, after the two-handers.
+        main = {
+            "faction": "Alliance", "slot": "MainHand", "lo": 60, "hi": 60,
+            "picks": [
+                {"id": 278665, "name": "Riftbite", "score": 565.7, "hand": "one", "dps": 51.67, "q": 4},
+                {"id": 278217, "name": "Wyr'raendor", "score": 723.9, "hand": "two", "dps": 60, "q": 4},
+                {"id": 1728, "name": "Teebu's Blazing Longsword", "score": 517.9, "hand": "main", "dps": 45, "q": 4},
+            ],
+        }
+        off = {
+            "faction": "Alliance", "slot": "SecondaryHand", "lo": 60, "hi": 60,
+            "picks": [
+                {"id": 278665, "name": "Riftbite", "score": 565.7, "hand": "one", "dps": 51.67, "q": 4},
+                {"id": 17068, "name": "Deathbringer", "score": 562.17, "hand": "one", "dps": 50, "q": 4},
+            ],
+        }
+        ranked = score.cap_weapon_bands([main, off], cls="HUNTER", spec="survival")
+        main_ids = [p["id"] for band in ranked if band["slot"] == "MainHand" for p in band["picks"]]
+        self.assertEqual(main_ids, [278665, 1728, 278217])
 
 
 class LaterBandsAndFactionZones(unittest.TestCase):
@@ -452,19 +556,6 @@ class FeralRelics(unittest.TestCase):
         self.assertFalse(score.relic_ok(it, "DRUID", "feral"))
 
 
-class ProcLines(unittest.TestCase):
-    def test_thunder_clap_wording_is_a_slow_and_damage(self):
-        import procs
-        line = ("Chance on hit: Blasts nearby enemies with thunder increasing the time between "
-                "their attacks by 11% for 10 sec and doing 42 Nature damage to them. "
-                "Will affect up to 4 targets.")
-        kinds = dict(procs.classify(line))
-        self.assertAlmostEqual(kinds["slow"]["pct"], 0.11)
-        self.assertEqual(kinds["slow"]["dur"], 10)
-        self.assertEqual(kinds["dmg"]["amt"], 42)
-        self.assertIn("aoe_threat", kinds)
-
-
 class StoredFacts(unittest.TestCase):
     """v1.5.0 reports. A scrape or an ingest must not bring these back."""
 
@@ -513,21 +604,17 @@ class StoredFacts(unittest.TestCase):
 
     def test_an_accepted_effect_never_asks_procs(self):
         item = {"id": 1, "procs": ["Chance on hit: Blasts the target for 100 Fire damage."], "effects": []}
-        kept, value = score.EFFECT_SCORES, score.PROCS.value
-        asked = []
+        kept = score.EFFECT_SCORES
         try:
-            score.PROCS.value = lambda *a, **k: asked.append(1) or (7.0, [])
             score.EFFECT_SCORES = {}
             self.assertEqual(score.effect_points(item, "WARRIOR", "arms", {}, 14, 60), 0.0)
-            self.assertEqual(len(asked), 0)
             score.EFFECT_SCORES = {"1": {"values": {"WARRIOR": {"arms": [2.5, 9.0]}}}}
             self.assertEqual(score.effect_points(item, "WARRIOR", "arms", {}, 14, 59), 2.5)
             self.assertEqual(score.effect_points(item, "WARRIOR", "arms", {}, 14, 60), 9.0)
-            # Accepted with no number for this spec is 0, not the old estimate.
+            # Accepted with no number for this spec is 0.
             self.assertEqual(score.effect_points(item, "WARRIOR", "fury", {}, 14, 60), 0.0)
-            self.assertEqual(len(asked), 0)
         finally:
-            score.EFFECT_SCORES, score.PROCS.value = kept, value
+            score.EFFECT_SCORES = kept
 
     def test_the_sheet_pull_reads_only_accepted_rows(self):
         from build_effect_review import SPEC_LABEL

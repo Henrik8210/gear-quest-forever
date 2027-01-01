@@ -2,6 +2,18 @@
 
 Ideas that are worth doing later. This file is the list to pull up when choosing the next piece of work.
 
+## Deathbringer, Ironfoe, and Amalgamation Splitter
+
+Henrik, 1 Jan 2027. Survival Deathbringer (17068) is main-hand rank 2 at 60, behind Riftbite, because Survival ranks the one-hand pair against a two-hander. The guide page is still 1. Protection warrior Ironfoe (11684) prices the extra attacks at 40 on both bands and is main-hand rank 1 from 55 through 60. Protection paladin Amalgamation Splitter (280207) stays rank 29 against guide page 1, and Sageblade leads that slot on spell power. Henrik said to keep the Amalgamation case as it is. Do not retune class weights for this.
+
+## Baganator and Dialogue UI upgrade arrows
+
+Reported by sevineko (śmieciareczka) on 31 Dec 2026 in #feature-ideas, thread "Baganator/Dialogue UI compatibility". He asked for the upgrade arrow on Baganator and Dialogue UI icons. Dialogue UI's developer pointed him at `DialogueUIAPI.AddItemEvaluator(addonName, isItemUpgrade, tooltipWritter)`, documented at https://github.com/Peterodox/YUI-Dialogue/blob/main/Code/DialogueUIAPI/ItemEvaluator.lua. GearQuest already draws that arrow on the loot window and the paper doll. Bag icons stay plain. The related bag-arrow request is Bag upgrade arrows, below. Later.
+
+## Remember items in this character's bank
+
+Henrik, 31 Dec 2026. A hunt still says **No longer obtainable, you completed this quest already!** when the reward is in the character's bank. `PlayerOwnsEntryItem` reads the worn slots and the bags. It does not read the bank. The client only lists bank slots while the bank is open, so GearQuest needs to remember this character's own bank whenever the player visits it, and treat those remembered items as owned. An alt must not take another character's bank. Later.
+
 ## Gear planner for each slot
 
 Cowboy (cowboybenalman), 27 Dec 2026, #general. He is a level 56 Beast Mastery hunter. He asked how to see his class and spec's pre-BiS items, and whether filtering raids and taking the leftover rank 1 pieces is the way. Henrik said a pre-BiS filter could come later, beside Only Guide Gear. Cowboy then said the hunt list is already useful, and a Protection warrior friend said the same. What he wants next is a way to plan future pickups, and a clearer answer for how long each piece stays highly scored. The choice is not only the gold or the time. It is also how long the piece stays powerful, and the rank it starts and ends at.
@@ -18,7 +30,9 @@ He said the display is the easier part. The hard part is choosing a piece at a g
 - If he will wear a piece for a while, he will pay for a decent enchant on it.
 - If a later item has a long quest chain, he wants to know to start that chain before the level he can equip the reward.
 
-He suggested asking other players how they choose items, then using those answers to model the choice. Henrik asked him to sketch it, then said the project goes on the backlog. Related later notes already on this list: When a rank changes, Upcoming hunts without changing the simulated level, Max gold on a hunt, and Shopping cart. Later.
+He suggested asking other players how they choose items, then using those answers to model the choice. Henrik asked him to sketch it, then said the project goes on the backlog. Related later notes already on this list: When a rank changes, Upcoming hunts without changing the simulated level, Max gold on a hunt, and Shopping cart.
+
+Hunt Companion is the first page from that note. The handle sits under the Log. The page shows five hunts for the current spec, and each hunt says how long it stays in the top 5 of its slot, up to 60. The Gantt chart, a per-slot path that follows gold or dungeon preference, and starting a long quest chain before the reward level are still later.
 
 ## Stored ids below 200000 outside the score pool
 
@@ -121,23 +135,9 @@ Determined Bun (bunmun), 22 Dec 2026, #bug-report. A setting that puts tier sets
 
 CookiesShorts, 27 Nov 2026, #feature-ideas. Filter, Stats, and Play style are one Filter window. CookiesShorts also asked that every play style be something you can build from the plain boxes. The play styles are still their own cards in that window. Later.
 
-## Store and score the Forever effect lines
+## Score weapon skill
 
-Henrik, December 2026. Three jobs that wait on the same stored facts. Scoring stays as it is until the storage exists.
-
-Some Forever tooltip lines are stored as `unscored:` flags and have no weight, so an item that carries one ranks without it. Henrik left them out during the spell piercing pass:
-
-- Weapon skill, such as `Increased Axes +5` (rating ids 90 to 103). It is worth the most to a melee spec below its weapon skill cap and needs a weight per weapon type.
-- `+N Weapon Damage` (rating id 83). It adds to each swing, so it is worth more on a slow weapon.
-- Spell damage against a creature type, such as `Increases damage done to Undead by magical spells and effects by up to N` (rating ids 133 to 139). Attack power against a creature type is already scored at a third of attack power (`apVs`). This would be the caster half of that.
-
-The table in `docs/DATA_RULES.md` ("Forever tooltip lines and the stat they become") lists them as unscored until then.
-
-Before those lines can be scored, the stored item needs a place for them. Today a weapon-skill line such as `Increased Two-Handed Maces +1` stays only as effect text. Taran Icebreaker (2915) is that case: the stored stats are 14 stamina, and the +1 is not a stored key. A chance-on-hit line is kept on `procs`, and a Use line is kept on `effects`, but neither is a stored fact the way stamina or hit is. The stored form is weapon skill, `+N Weapon Damage`, spell damage against a creature type, chance on hit, and Use, so a weight or a proc rule can read the same fact the tooltip shows.
-
-Lentash (lentash), 17 Dec 2026, #missing-or-wrong-items, asked for an item with a Use effect to be scored for her Restoration shaman. The effect also reaches party members. Weber answered that Use effects are hard to score, that a party effect raises the question of how to count the others, and that some items would rank much higher. Today `procs.py` prices only some Use lines, and a Use line that says by up to N is not read at all. Blessed Prayer Beads (19990) store that Use line and no passive stats, so the hunt score stays 0.
-
-Each scored line is a new key in `weights.json`, a row on every class tab of the sheet, a pattern in `parse_tooltip` and in `ParseTooltipStatLine`, a label in every locale, and a rescore. Later.
+Henrik, December 2026. A weapon-skill line such as `Increased Axes +5` (rating ids 90 to 103) is stored as an `unscored:` flag and has no weight, so an item that carries one ranks without it. It is worth the most to a melee spec below its weapon skill cap and needs a weight per weapon type. Today the line stays only as effect text. Taran Icebreaker (2915) stores 14 stamina, and the `Increased Two-Handed Maces +1` is not a stored key. The table in `docs/DATA_RULES.md` ("Forever tooltip lines and the stat they become") lists weapon skill as unscored until then. Scoring it is a stored key, a weight, a row on the sheet, a parser line, a locale label, and a rescore. Later.
 
 ## Bag upgrade arrows
 

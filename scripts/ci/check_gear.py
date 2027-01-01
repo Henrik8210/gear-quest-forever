@@ -437,6 +437,17 @@ def check_weapon_depth(cat: Catalog, fail) -> None:
         if n < MIN_OFF_HAND_WEAPONS:
             fail(f"Hunter {spec} {faction} SecondaryHand {lo}-{hi}: {n} weapons, expected at least "
                  f"{MIN_OFF_HAND_WEAPONS}. Main-hand weapons may be taking the off-hand places")
+    # Hunters cannot dual wield before 20. An off-hand weapon band, or a
+    # weapon band that crosses 20, would combine two one-handers too early.
+    for item, slot, lo, hi, rank, spec, faction, *_ in cat.rows["Hunter"]:
+        if slot not in ("MainHand", "SecondaryHand"):
+            continue
+        if slot == "SecondaryHand" and lo < 20:
+            fail(f"Hunter {spec} {faction} SecondaryHand {lo}-{hi}: off-hand weapons start before Dual Wield")
+            break
+        if lo < 20 <= hi:
+            fail(f"Hunter {spec} {faction} {slot} {lo}-{hi}: weapon band crosses Dual Wield at 20")
+            break
 
 
 def classes_named_on_tip(tip: str) -> set[str] | None:

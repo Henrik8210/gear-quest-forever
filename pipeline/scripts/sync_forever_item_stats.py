@@ -64,7 +64,7 @@ DMG = re.compile(
 
 SCORE = (
     "str", "agi", "sta", "int", "spi", "ap", "rap", "sp", "heal", "sp_from_heal",
-    "damageDone", "hit", "crit", "haste", "mp5", "hp5", "feralAp", "feralCombat", "defense",
+    "damageDone", "hit", "hitRanged", "crit", "haste", "mp5", "hp5", "feralAp", "feralCombat", "defense",
     "dodge", "parry", "blockValue", "armor",
     "spShadow", "spFire", "spFrost", "spNature", "spArcane", "spHoly",
 )
@@ -73,7 +73,7 @@ SET_CUT = re.compile(
     r"(?:Classes:\s*[A-Za-z, ]+)?[A-Z][A-Za-z' :-]{1,50}\(\d+/\d+\)"
 )
 DEAD = ("armorPen", "resilience", "spellCrit", "spellHaste",
-        "hitRanged", "critRanged")
+        "critRanged")
 
 
 def body_only(tip: str) -> str:

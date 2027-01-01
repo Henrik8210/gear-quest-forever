@@ -49,6 +49,7 @@ Indicator.lua
 Log.lua
 FilterWindow.lua
 Orders.lua
+Companion.lua
 TooltipsPanel.lua
 MobDrop.lua
 PlayerScore.lua

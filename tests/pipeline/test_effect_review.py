@@ -51,11 +51,11 @@ class EffectReadings(unittest.TestCase):
             "within an 8 yard radius of the caster for 10 sec."
         )
         pts, _why = score(12969, line, "WARRIOR", "arms")
-        self.assertAlmostEqual(pts, 7.53, places=2)
+        self.assertAlmostEqual(pts, 52.71, places=2)
         pts60, _why = score(12969, line, "WARRIOR", "arms", 60)
-        self.assertAlmostEqual(pts60, 7.53, places=2)
+        self.assertAlmostEqual(pts60, 52.71, places=2)
         enh, _why = score(12969, line, "SHAMAN", "enhancement", 60)
-        self.assertAlmostEqual(enh, pts60, places=2)
+        self.assertAlmostEqual(enh, 57.98, places=2)
 
     def test_longest_duration_wins(self):
         line = (
@@ -83,7 +83,7 @@ class EffectReadings(unittest.TestCase):
     def test_struck_damage_uses_hits_taken(self):
         line = "Equip: When struck in combat you inflict 3 Nature and 3 Arcane damage to the attacker."
         pts, _why = score(278506, line, "DRUID", "bear", 60)
-        self.assertAlmostEqual(pts, 3.0, places=2)
+        self.assertAlmostEqual(pts, 14.70, places=2)
 
     def test_internal_cooldown_waits_for_the_next_proc(self):
         line = (
@@ -91,7 +91,7 @@ class EffectReadings(unittest.TestCase):
             "Smite the target for 101 to 123 Holy damage. (Proc chance: 15%, 20s cooldown)"
         )
         pts, _why = score(867, line, "WARRIOR", "arms")
-        self.assertAlmostEqual(pts, 3.05, places=2)
+        self.assertAlmostEqual(pts, 21.38, places=2)
 
     def test_heart_of_wyrmthalak_is_four_procs_and_not_for_casters(self):
         line = (
@@ -108,10 +108,39 @@ class EffectReadings(unittest.TestCase):
         self.assertAlmostEqual(ret, 70.0, places=2)
         self.assertAlmostEqual(hunter, 70.0, places=2)
         self.assertAlmostEqual(feral, 70.0, places=2)
-        self.assertAlmostEqual(tank, 9.33, places=2)
-        self.assertAlmostEqual(bear, 9.33, places=2)
+        self.assertAlmostEqual(tank, 16.33, places=2)
+        self.assertAlmostEqual(bear, 45.73, places=2)
         self.assertAlmostEqual(battle, 9.33, places=2)
         self.assertAlmostEqual(shock, 9.33, places=2)
+        prot_pal, _why = score(22321, line, "PALADIN", "protection", 60)
+        self.assertAlmostEqual(prot_pal, 9.33, places=2)
+
+    def test_ironfoe_tank_effect_uses_the_melee_spec_price(self):
+        line = (
+            "Equip: Attacks have a chance to grant 2 extra attacks on your next swing. "
+            "Attacks against Orcs are 2 times as likely to activate this effect. "
+            "(Proc chance: 6%, 100ms cooldown)"
+        )
+        prot, _why = score(11684, line, "WARRIOR", "protection", 60)
+        prot59, _why = score(11684, line, "WARRIOR", "protection", 55)
+        tank, _why = score(11684, line, "SHAMAN", "enhancement_tank", 60)
+        arms, _why = score(11684, line, "WARRIOR", "arms", 60)
+        enh, _why = score(11684, line, "SHAMAN", "enhancement", 60)
+        pal, _why = score(11684, line, "PALADIN", "protection", 60)
+        bear, _why = score(11684, line, "DRUID", "bear", 60)
+        self.assertAlmostEqual(prot, 40.0, places=2)
+        self.assertAlmostEqual(prot59, 40.0, places=2)
+        self.assertAlmostEqual(tank, 20.12, places=2)
+        self.assertAlmostEqual(arms, 18.29, places=2)
+        self.assertAlmostEqual(enh, 20.12, places=2)
+        self.assertAlmostEqual(pal, 1.31, places=2)
+        self.assertAlmostEqual(bear, 12.8, places=2)
+
+    def test_heart_holy_and_casters_score_nothing(self):
+        line = (
+            "Equip: Melee and Ranged attacks have a chance to deal 112 to 168 "
+            "Fire damage. Deals 3 times as much damage to Orcs."
+        )
         holy, _why = score(22321, line, "PALADIN", "holy", 60)
         self.assertEqual(holy, 0.0)
         for cls, spec in (
@@ -152,13 +181,46 @@ class EffectReadings(unittest.TestCase):
         self.assertEqual(pts, 0.0)
         self.assertIn("creature type", why)
 
+    def test_demon_only_damage_is_scored(self):
+        line = (
+            "Equip: Melee and ranged attacks against Demons have a chance to "
+            "deal 368 to 416 Shadowflame damage. (100ms cooldown)"
+        )
+        tank, _why = score(280573, line, "WARRIOR", "protection", 60)
+        rogue, _why = score(280573, line, "ROGUE", "combat", 60)
+        holy, why = score(280573, line, "PALADIN", "holy", 60)
+        self.assertGreater(tank, 0.0)
+        self.assertGreater(rogue, tank)
+        self.assertLess(rogue, 70.0)
+        self.assertEqual(holy, 0.0)
+        self.assertIn("states no spell", why)
+
+    def test_rumination_strike_after_a_miss_is_scored(self):
+        line = "Equip: Misses with Rumination have a 50% chance to strike again. (Proc chance: 50%, 6s cooldown)"
+        combat, _why = score(278218, line, "ROGUE", "combat", 60)
+        holy, why = score(278218, line, "PALADIN", "holy", 60)
+        self.assertGreater(combat, 10.0)
+        self.assertEqual(holy, 0.0)
+        self.assertIn("states no spell", why)
+
+    def test_tank_absorb_is_worth_more_than_health_per_5(self):
+        line = (
+            "Use: Absorbs 450 damage for 15 sec. If this shield expires before "
+            "15 sec, 90 to 110 Nature damage will be dealt to all enemies in "
+            "melee range. (5 Min Cooldown)"
+        )
+        tank, _why = score(272437, line, "WARRIOR", "protection", 60)
+        fury, _why = score(272437, line, "WARRIOR", "fury", 60)
+        self.assertGreater(tank, 2.0)
+        self.assertGreater(tank, fury)
+
     def test_jump_deals_half(self):
         line = (
             "Chance on hit: Hurl spikes at the target, dealing 45 Physical damage "
             "and jumping to 1 additional nearby enemy. Each jump reduces the damage by 50%."
         )
         pts, _why = score(6681, line, "ROGUE", "combat")
-        self.assertAlmostEqual(pts, 2.31, places=2)
+        self.assertAlmostEqual(pts, 34.59, places=2)
 
     def test_bear_does_not_get_spell_hit(self):
         line = "Use: Increases your Spell Hit chance by 7% for 20 sec. (5 Min Cooldown)"
@@ -206,12 +268,12 @@ class EffectReadings(unittest.TestCase):
         line = ITEMS["11815"]["procs"][0]
         ret, _why = score(11815, line, "PALADIN", "retribution", 60)
         combat, _why = score(11815, line, "ROGUE", "combat", 60)
-        self.assertAlmostEqual(ret, 1.85, places=2)
+        self.assertAlmostEqual(ret, 7.96, places=2)
         self.assertGreater(combat, ret)
         enh, _why = score(11815, line, "SHAMAN", "enhancement", 60)
         arms, _why = score(11815, line, "WARRIOR", "arms", 60)
-        self.assertAlmostEqual(enh, ret, places=2)
-        self.assertAlmostEqual(arms, ret, places=2)
+        self.assertAlmostEqual(enh, 14.22, places=2)
+        self.assertAlmostEqual(arms, 12.93, places=2)
         low = line.lower()
         item = dict(ITEMS["11815"])
         item["id"] = 11815
@@ -222,7 +284,7 @@ class EffectReadings(unittest.TestCase):
         self.assertAlmostEqual(ret_rate, 0.677, places=3)
         self.assertGreater(combat_rate, ret_rate)
 
-    def test_iceblade_frost_is_the_same_for_arms_and_enhancement(self):
+    def test_iceblade_frost_uses_each_spec_weapon_weight(self):
         item = dict(ITEMS["13952"])
         item["id"] = 13952
         lines = review.review_effect_lines(13952, item)
@@ -231,8 +293,8 @@ class EffectReadings(unittest.TestCase):
         for line in lines:
             arms += score(13952, line, "WARRIOR", "arms", 60)[0]
             enh += score(13952, line, "SHAMAN", "enhancement", 60)[0]
-        self.assertAlmostEqual(arms, 24.02, places=2)
-        self.assertAlmostEqual(enh, arms, places=2)
+        self.assertAlmostEqual(arms, 168.12, places=2)
+        self.assertAlmostEqual(enh, 184.93, places=2)
 
     def test_beast_mastery_melee_proc_is_zero(self):
         line = ITEMS["4446"]["procs"][0]

@@ -2921,6 +2921,7 @@ GQ.Data.questChain[270095] = 1
 GQ.Data.questChain[270098] = { {2861, "Tabetha's Task"}, {2846, "Tiara of the Deep"} }
 GQ.Data.questChain[270099] = 1
 GQ.Data.questChain[270115] = 1
+GQ.Data.questChain[270126] = { {4081, "KILL ON SIGHT: Dark Iron Dwarves"}, {4082, "KILL ON SIGHT: High Ranking Dark Iron Officials"}, {4122, "Grark Lorkrub"}, {4121, "Precarious Predicament"}, {4132, "Operation: Death to Angerforge"} }
 GQ.Data.questChain[271664] = 1
 GQ.Data.questChain[271667] = 1
 GQ.Data.questChain[271670] = 1

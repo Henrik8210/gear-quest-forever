@@ -7,7 +7,9 @@ and a suggestion box at the bottom.
 
 A row marked Yes under Accepted is what the hunt scores that item's effect
 with (pull_effect_scores.py). A rewrite keeps an accepted row exactly as it
-stands on the sheet, and it keeps every suggestion.
+stands on the sheet, and it keeps every suggestion. --refresh-accepted
+writes the current review numbers onto those accepted rows and leaves
+Accepted as Yes.
 """
 from __future__ import annotations
 
@@ -36,40 +38,16 @@ BAR = {"red": 0.780, "green": 0.612, "blue": 0.431}
 INK = {"red": 0.102, "green": 0.071, "blue": 0.047}
 
 INTRO = (
-    "A row marked Yes under Accepted is that item's whole effect score on the hunt, for every spec and band on the row. The older proc estimate is not added on top. "
-    "A row marked No is still under review, and the hunt keeps the older estimate for it until it is accepted. "
-    "Every Wowhead Forever item a level 1-60 character can wear, with a Use, chance-on-hit, or when-struck line, is on this list, "
-    "including items that are not on a hunt list. Items Wowhead Forever does not list, items with a required level above 60, and items the hunt currently keeps out of the game are left off. "
-    "A Deprecated name, a quality 0 leftover, a Forever page marked Deprecated, and an item Wowhead marks not available to players stay off. "
-    "A conjured item stays off, and so does an item you attach to a weapon or a piece of gear. The list is the worn item that has the effect. "
-    "A quest item stays off, and so does a toy or other item with no combat effect. A Season of Discovery copy Wowhead marks unconfirmed in Forever stays off. "
-    "An Embrace of the Viper piece stays off, because that set has no effect until four pieces are worn. "
-    "An attack-speed buff speeds up weapon swings and auto-shots. A healer or a spell caster who does not swing gets no points from it. Shockadin still swings, so that spec keeps the points. "
-    "Required level is at least 1. A profession skill on the tooltip sets the earliest level that skill can be reached. When the tooltip also states a required level, the later of those two levels is the required level. "
-    "That includes closed raids, Atiesh, Ashbringer, and the ids locked in forever_absent.json. "
-    "A Premier piece the addon hunts stays on this list. A classic rank piece that Forever does not sell stays off. "
-    "A Classes: line on the Forever tooltip is the class lock. Armor type does not open that piece to every class that can wear the armor. "
-    "Each cell is the effect alone. A timed stat buff uses that spec's weight. "
-    "Proc damage is the extra damage a second. The amount on the tooltip is the same for every spec that fires the proc. Iceblade Hacker's 41 Frost damage is 41 for an Arms warrior and 41 for an Enhancement shaman. A melee chance on hit scores nothing for Beast Mastery or Marksmanship, who use the ranged weapon. A healer gets no points from a damage proc. "
-    "A stated internal cooldown caps the procs a minute. A summoned helper is its damage while it is up, spread over the cooldown. "
-    "A timed buff is the amount times its uptime, never the full amount. At level 60 a raid fight is 6 minutes 30 seconds, so a cooldown counts the casts that fit in that fight. Healing, absorbs, and restored mana are priced per second. "
-    "Levels 1-9 are not listed. The 1-59 columns use the 1-59 weights. The 60 columns use the level-60 weights. "
-    "Most 1-59 items are read for leveling and dungeons. Most level 60 items are read for raids. A sub-60 raid piece and a level 60 dungeon piece keep that same split only when the fight is the same. "
-    "An area effect counts the target being fought. A nearest ally, a cone, or one extra jump counts two. "
-    "A community DPS number, a BiS rank, or a crit equivalent is converted onto these hunt-score points before it is compared with a cell. "
-    "A cell that starts with No value says why that spec gets nothing from the effect. "
-    "Every number is priced from the tooltip. A line with no stated chance is priced at one proc a minute. Heart of Wyrmthalak is priced at 4 procs a minute. A physical damage dealer scores that Heart at 70. Tanks keep the un-doubled score. Healers and spell casters get nothing from it. "
-    "An extra attack is one swing of a strong weapon for that band. A spec that dual wields lands melee hits with both weapons, so a trinket melee proc uses both hit rates. "
-    "An attack proc is priced from the attacks that fire it: a melee weapon on its swings, a bow on its shots, and a trinket that procs on melee and ranged attacks on those physical attacks. "
-    "Melee and ranged attacks are physical melee and physical ranged. A line that does not state a spell scores nothing for a spell caster. Heart of Wyrmthalak is that case. "
-    "Beast Mastery and Marksmanship score a proc that fires on shots. A priest, mage, or warlock scores a wand's own chance on hit, and a chance on hit on a staff fires on staff swings, not on spell casts. "
-    "A line that fires on a harmful spell or an attack scores for every damage spec that casts or swings. "
-    "Feral and Guardian fire a melee proc in Cat Form and Bear Form. Battle Mage and Shockadin swing, so a physical attack proc still scores for them. A spell caster gets nothing from a proc that needs a physical melee or ranged attack and states no spell. "
-    "A damage-over-time tick is multiplied by the number of ticks. A direct hit plus an additional damage-over-time is both amounts. A disease that lasts longer than the fight only counts the part that lands during the fight. When the proc rate is known, a damage-over-time or a buff that can proc again is reduced for the refresh. An unknown rate stays as it is. Instant damage does not overlap. "
-    "Target armor reduction is not scored as armor on the wearer. "
-    "A decaying spell-damage buff uses half the opening amount. "
-    "Dragonkin attack power is counted at one third. "
-    "At level 60, when the review score and the procs.py score differ by more than 20, the cell keeps the procs.py score. Levels 1-59 stay on the review estimate."
+    "An accepted row is that item's whole effect score. An item that is not accepted scores 0. "
+    "Each cell is the effect alone. Damage is the extra damage a second, times that spec's weapon damage weight. A spell-cast proc uses spell power. "
+    "A line with no stated chance is two procs a minute. A stated chance or a measured rate wins. Heart of Wyrmthalak is four procs a minute, and a physical damage dealer scores it at 70. Protection paladin scores that Heart at 9.33. "
+    "A miss that strikes again is an extra swing. Damage that fires only against demons scores at one quarter of the normal rate. "
+    "Pendulum of Doom keeps its 1-59 score. Its level 60 effect score is 0. "
+    "A healer gets no points from a damage proc. A spec that does not fire the proc gets nothing. "
+    "A timed buff is the amount times its uptime, times that spec's weight. Healing, absorbs, and restored mana are priced per second. "
+    "A direct hit plus a damage-over-time is both amounts. A tick line counts every tick. A heal is a heal. "
+    "The 1-59 columns use the 1-59 weights. The 60 columns use the level-60 weights. "
+    "A cell that starts with No value says why that spec gets nothing."
 )
 SUGGEST = (
     "Anyone can add a row here. Name the item, the spec, and the band, write the value you want, and say why. "
@@ -161,9 +139,11 @@ def main():
         raise SystemExit("accepted on the sheet and missing from effect_review.json: "
                          + ", ".join(map(str, gone)))
 
+    refresh = "--refresh-accepted" in sys.argv[1:]
     body = []
     for item in data["items"]:
-        if item["id"] in kept:
+        accepted = "Yes" if item["id"] in kept else "No"
+        if item["id"] in kept and not refresh:
             body.append([kept[item["id"]].get(label, "") for label in header])
             continue
         row = [
@@ -175,7 +155,7 @@ def main():
             ", ".join(CLASS_LABEL.get(c, c) for c in item["classes"]),
             item["effect"],
             item["valued"],
-            "No",
+            accepted,
         ]
         for spec in specs:
             for band in ("1-59", "60"):

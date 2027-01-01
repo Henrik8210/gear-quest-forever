@@ -1,7 +1,11 @@
 """Score every eligible item per class/spec/level/slot, take top 3, collapse to bands."""
 import json, collections, re, sys, unicodedata, os
-import procs as PROCS
 import relic_score as RELIC
+
+# Set-bonus pricing. 10 health is 1 stamina. A chance with no stated rate
+# is 2 procs a minute.
+HP_PER_STA = 10.0
+PPM_DEFAULT = 2.0
 
 # One point of weapon DPS versus one point of Strength, for a paladin:
 #   1 Strength = 2 attack power, which buys
@@ -262,9 +266,17 @@ _CLASS_SET_SUFFIX = [
 ]
 _CLASS_SET_SUFFIX.sort(key=lambda kv: len(kv[0]), reverse=True)
 
-def family_class_lock(name, ilvl=0):
+# Classic class sets are armor. A neck, ring, cloak, or trinket that starts
+# with a set word is not that set. Conqueror's Pendant is the Horde caster
+# neck from Operation: Death to Angerforge, not Conqueror's Crown.
+_SET_NAME_SKIP_SLOTS = {"Neck", "Finger", "Trinket", "Back", "Held", "OffHand", "Ranged"}
+
+
+def family_class_lock(name, ilvl=0, slot=None):
     """Classic set names stay class-locked even when Forever omits Classes:."""
     if not name or (ilvl or 0) < 50:
+        return None
+    if slot in _SET_NAME_SKIP_SLOTS:
         return None
     nm = name.lower()
     for prefix, cls in _CLASS_SET_PREFIX:
@@ -693,7 +705,7 @@ def eligible(it, cls, spec, level, faction, prof, wsubs):
     # The name used to win first and file it as warrior.
     locked=TIP_CLASS_LOCK.get(it["id"])
     if not locked:
-        locked=family_class_lock(it.get("name"), it.get("ilvl") or 0)
+        locked=family_class_lock(it.get("name"), it.get("ilvl") or 0, it.get("slot"))
     if not locked:
         locked=set()
         for n in (it.get("tipClasses") or []):
@@ -855,16 +867,16 @@ def spec_row(cls, spec_key, level):
     return table[cls][spec_key]
 
 # Forever combat: one Hit, one Crit, one Haste. Spell crit and spell haste
-# fold into those, and so do the ranged keys. Spell hit stays its own
-# percent and is scored with the Spell hit weight. The stored point is the
-# percent. The weight is per 1%. Against the old rating scale that is
-# crit ×14, haste ×10, dodge ×12, parry ×15, expertise ×10, and hit ×5
-# (the ×10 hit scale was halved). Do not multiply the sheet again.
+# fold into those, and so does ranged crit. Spell hit and ranged hit stay
+# their own percents. Spell hit uses the Spell hit weight. Ranged hit uses
+# the Ranged hit weight. The stored point is the percent. The weight is per
+# 1%. Against the old rating scale that is crit ×14, haste ×10, dodge ×12,
+# parry ×15, expertise ×10, and hit ×5 (the ×10 hit scale was halved).
+# Do not multiply the sheet again.
 # Armour pen and resilience stay dead.
 # Heal-only tooltips still grant SP at 1/3 (Blizzard rule); combined
 # "healing + damage" lines already carry sp_from_heal -- take the larger.
-UNIFIED_STAT={"hitRanged":"hit",
-              "spellCrit":"crit","critRanged":"crit",
+UNIFIED_STAT={"spellCrit":"crit","critRanged":"crit",
               "spellHaste":"haste"}
 DEAD_STATS=("armorPen", "resilience")
 
@@ -917,7 +929,7 @@ def sheet_effect_points(it, cls, spec_key, level):
     """This item's effect score from the sheet, or None when it is not accepted.
 
     An accepted item is scored from the sheet alone. A spec with no number on
-    that row gets 0, never the procs.py points."""
+    that row gets 0."""
     row = EFFECT_SCORES.get(str(it.get("id")))
     if row is None:
         return None
@@ -1161,7 +1173,7 @@ def embrace_bonus(wl, _level, dps_w, spec_key, pieces):
     if pieces >= 4:
         # 100 health is 10 stamina, paid when you are about to die.
         # The 5-minute lockout is why this is not a permanent aura on top.
-        pts += (100.0 / PROCS.HP_PER_STA) * wl.get("sta", 0.0)
+        pts += (100.0 / HP_PER_STA) * wl.get("sta", 0.0)
         mana_w = wl.get("mana", 0.0)
         if mana_w:
             pts += 100.0 * mana_w
@@ -1176,12 +1188,12 @@ def embrace_bonus(wl, _level, dps_w, spec_key, pieces):
         elif dw <= 0 and spec_key in ("beast_mastery", "marksmanship"):
             dw = DPS_PER_STR * wl.get("agi", 0.0)
         if dw > 0:
-            # Trash stuns. procs.py prices raid stuns at 0 because bosses are
-            # immune; this set is gone before a raid. One second of white
+            # Trash stuns. Raid stuns score 0 because bosses are immune;
+            # this set is gone before a raid. One second of white
             # melee per proc, at the default proc rate. Priced at the set's
             # item level so a level-18 stun does not grow into a level-40 one.
             white = EMBRACE_ITEM_LEVEL * 1.05
-            pts += white * (PROCS.PPM_DEFAULT * 1.0 / 60.0) * dw
+            pts += white * (PPM_DEFAULT * 1.0 / 60.0) * dw
         # A feral cat is the one swinging. Fourteen agility per white DPS
         # leaves the full set 0.24 short at 23, and the 5-piece is why those
         # slots stay together through that level.
@@ -1289,7 +1301,7 @@ def rotmender_bonus(wl, pieces):
         elif wl.get("int", 0.0):
             pts += (200.0 / 15.0) * wl.get("int", 0.0)
     if pieces >= 5 and wl.get("heal", 0.0) > 0:
-        pts += (200.0 / PROCS.HP_PER_STA) * wl.get("sta", 0.0)
+        pts += (200.0 / HP_PER_STA) * wl.get("sta", 0.0)
     return pts
 
 def apply_rotmender_package(per, faction, level, cls, spec_key, wl, found):
@@ -1470,48 +1482,9 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
                     spd = it.get("speed") or 0
                     if speedW and sl not in ("Ranged", "SecondaryHand") and spd > 0:
                         s += speedW * spd
-                # Proc value, in the same points currency. See procs.py for the
-                # channels (damage -> dps -> dpsWeight, stat buff -> stat x uptime,
-                # mitigation -> effective hp -> stamina weight) and for every
-                # scenario constant. Without this, any item whose worth is a proc --
-                # Thunderfury, Flurry Axe, Hand of Justice, Felstriker -- is scored
-                # as though the proc did not exist.
-                #
-                # The weight passed in must be the one for the hand the item is
-                # actually swung in, and a proc that fires on an attack is worth
-                # nothing to someone who never makes that attack.
-                #
-                # Henrik: "rogues doesn't need the damage on the ranged, they just
-                # need stats so ranged procs etc. is not relevant for rogues on the
-                # ranged. It can be for hunters of course as that is their main
-                # weapon." Exactly right, and it was wrong twice over: the Ranged
-                # slot was passing the MELEE dpsWeight into the proc model, so
-                # Venomstrike's "Chance to strike your ranged target with a Venom
-                # Shot" was priced for a rogue at dpsWeight 15.0 -- the weight of a
-                # weapon it swings every 1.4 seconds -- for a bow it never fires.
-                # For anyone but a hunter the ranged slot is a stat stick, so an
-                # on-attack proc there scores zero. A Use: effect still counts:
-                # it fires from the item, not from a shot.
-                #
                 # A row accepted on the "On use & hit effect items" sheet is that
-                # item's effect score, and procs.py is not asked. effect_points
-                # keeps that to one of the two.
+                # item's effect score. An item that is not accepted scores 0.
                 procDw = dpsWRanged if sl=="Ranged" else dpsW
-                # A proc that deals 100 damage deals 100 damage whichever hand
-                # triggered it, and how often it triggers is already carried
-                # by the item's speed inside procs.py.
-                #
-                # Generalised: if the spec's dps weight for THIS slot is zero,
-                # the character does not attack with the item at all, so nothing
-                # that triggers on an attack can fire. That is the ranged slot
-                # for everyone but a hunter, and an elemental or restoration
-                # shaman. Cat and bear swing in form, and an on-hit effect
-                # fires there: a weapon proc and an on-hit enchant both land.
-                # Beast Mastery and Marksmanship melee dpsWeight is 0.05, so
-                # their melee procs fire. It matters beyond damage procs: a
-                # "Chance on hit: +30 Strength for 8 sec" line is priced by
-                # uptime x stat weight, not by dpsWeight, so it was scoring in
-                # full on weapons that are never swung.
                 onUseOnly = (sl in ("Ranged","MainHand","SecondaryHand")
                              and not procDw)
                 s+=effect_points(it, cls, spec_key, wl, procDw, level, onUseOnly)
@@ -1706,6 +1679,25 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
                         rows.append(r)
                         have.add(it["id"])
                         names.add(hunt_name_key(it))
+                    # A faction can have two extra weapons, which pushes the
+                    # next weapon to place 31. Carry-through can still leave a
+                    # weaker weapon inside the stored 30. Keep a weapon whose
+                    # score beats that 30th place. Warlord's Axe is that case
+                    # for Alliance protection at 53.
+                    ordered = sorted(rows, key=rank_order)
+                    if len(ordered) >= VIABLE_LATER:
+                        cutoff = ordered[VIABLE_LATER - 1][0]
+                        for r in ranked_all[VIABLE_LATER:]:
+                            if r[0] <= cutoff:
+                                break
+                            it = r[1]
+                            if it["id"] in FOREVER_MISSING or it["id"] in have or hunt_name_key(it) in names:
+                                continue
+                            if slot_rejects_item(it, sl, cls, spec_key, level, dw_level, skip_spell):
+                                continue
+                            rows.append(r)
+                            have.add(it["id"])
+                            names.add(hunt_name_key(it))
                     head, tail = rows[:8], rows[8:]
                     tail.sort(key=rank_order)
                     rows = head + tail
@@ -1769,6 +1761,15 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
                 extra = [r for r in extra
                          if r[1]["id"] not in held_ids and hunt_name_key(r[1]) not in held_names]
                 source_alts[(faction,level,sl)]=extra
+            # Survival wears two one-handers. From Dual Wield the main-hand
+            # list ranks that pair against a two-hander. The piece score stays.
+            if cls == "HUNTER" and spec_key == "survival":
+                dw = dual_wield_level(cls, spec_key)
+                if hunter_pairs_one_hand(level, dw):
+                    mh = per.get((faction, level, "MainHand"))
+                    oh = per.get((faction, level, "SecondaryHand")) or []
+                    if mh:
+                        per[(faction, level, "MainHand")] = rank_survival_mainhand(mh, oh)
             apply_embrace_package(per, faction, level, cls, spec_key, wl, dpsW, embrace_found)
             apply_rotmender_package(per, faction, level, cls, spec_key, wl, rotmender_found)
     return per,cfg,notable,full60,source_alts
@@ -1780,7 +1781,7 @@ def run(cls, spec_key, levels=range(1,70), factions=("Alliance","Horde")):
 # for all three paladin specs are the work of people who sim and raid this content,
 # and they encode things a stat-weight model structurally cannot see: tier set
 # bonuses, proc quality (a world-class proc versus a mediocre one), threat
-# mechanics, and hit/defense caps. procs.py narrowed that gap -- Thunderfury went
+# mechanics, and hit/defense caps. The effects sheet narrowed that gap -- Thunderfury went
 # from 30.9 to 92.2 for Protection -- but it did not close it, and inflating the
 # constants until it did would be fitting the answer rather than deriving it.
 #
@@ -1981,6 +1982,55 @@ def hunter_main_one_hand(it, level, dw):
     if is_mainhand_only(it):
         return True
     return is_either_hand(it)
+
+def hunter_offhand_partner_score(it, off_rows):
+    """Best other off-hand weapon for a hunter one-hander.
+
+    The partner is a One-Hand or Off Hand weapon with a different id.
+    A Main Hand weapon is not an off-hand partner.
+    """
+    best = None
+    iid = it.get("id")
+    for row in off_rows or []:
+        other = row[1]
+        if other.get("id") == iid:
+            continue
+        if not (is_either_hand(other) or is_offhand_only(other)):
+            continue
+        if best is None or row[0] > best:
+            best = row[0]
+    return best or 0.0
+
+def hunter_pairs_one_hand(level, dw=20):
+    """Hunters combine two one-hand weapons only from Dual Wield.
+
+    A Main Hand weapon, a One-Hand weapon, and an Off Hand weapon are
+    one-handers. A two-hander stays in the main hand and is never paired.
+    """
+    return dw is not None and level >= dw
+
+def hunter_pair_compare_score(row, off_rows):
+    """A two-hander stays the piece. Any one-hander adds its off-hand partner."""
+    it = row[1]
+    if is_two_hand_item(it):
+        return row[0]
+    return row[0] + hunter_offhand_partner_score(it, off_rows)
+
+def rank_survival_mainhand(rows, off_rows):
+    """Survival from Dual Wield ranks two one-handers against a two-hander.
+
+    The stored score stays the piece. The list order is the pair score, so a
+    one-hander plus its best off hand can sit above a higher-scoring two-hander.
+    """
+    return sorted(
+        rows,
+        key=lambda r: (
+            -hunter_pair_compare_score(r, off_rows),
+            -r[0],
+            -(r[1].get("quality") or 0),
+            r[1]["id"],
+        ),
+    )
 
 def hand_still_legal(it, sl, cls, spec_key, level, dw):
     """The hand this weapon was kept on is still a hand it can use."""
@@ -2302,7 +2352,7 @@ def route_for(per, faction, level, cls=None, dw_level=None):
     one = max([r[0] for r in mh if not is_two_hand_item(r[1])], default=None)
     off = max([r[0] for r in oh], default=0.0)
     pair = None
-    if cls == "HUNTER" and dw_level is not None and level >= dw_level:
+    if cls == "HUNTER" and hunter_pairs_one_hand(level, dw_level):
         # After Dual Wield the off hand holds One-Hand and Off Hand weapons.
         # Main Hand weapons stay on the main hand. The dual-wield route is the
         # best pair of those weapons, not one plus a held item.
@@ -2310,6 +2360,10 @@ def route_for(per, faction, level, cls=None, dw_level=None):
         dw_pool += [r for r in mh if not is_two_hand_item(r[1]) and is_mainhand_only(r[1])]
         pair = best_distinct_weapon_pair_score(dw_pool)
         one = None
+    if cls == "HUNTER" and not hunter_pairs_one_hand(level, dw_level):
+        # Before Dual Wield a hunter wears one weapon. Do not add an off hand.
+        pair = None
+        off = 0.0
     if pair is None and one is not None:
         pair = round(one + off, 2)
     # If only one route appears among the candidates at all, that IS the answer -- it
@@ -2352,7 +2406,7 @@ def starts_unstated(rows, level):
     Prevention Belt starts at 20 and sat in an 18-22 band."""
     return any(not r[1].get("rlvl") and eff_req(r[1]) == level for r in rows)
 
-def collapse(per, factions, slots, levels, alts=None):
+def collapse(per, factions, slots, levels, alts=None, cls=None):
     """merge adjacent levels whose top-3 pick is identical"""
     bands=[]
     for faction in factions:
@@ -2362,7 +2416,14 @@ def collapse(per, factions, slots, levels, alts=None):
                 rows=per.get((faction,lv,sl),[]) if lv else []
                 key=style_band_key(rows) if rows else None
                 extra=((alts or {}).get((faction,lv,sl)) or []) if lv else []
-                if key!=run_key or (key and starts_unstated(list(rows)+list(extra), lv)):
+                # Dual Wield starts at 20. A hunter weapon band does not cross
+                # that level, or a pair rank from 20 would cover level 19.
+                crosses_dual = (
+                    cls == "HUNTER"
+                    and sl in ("MainHand", "SecondaryHand")
+                    and start is not None and lv == 20 and start < 20
+                )
+                if key!=run_key or crosses_dual or (key and starts_unstated(list(rows)+list(extra), lv)):
                     if run_key: bands.append((faction,sl,start,prev,run_key,per[(faction,prev,sl)]))
                     run_key=key; start=lv
                 prev=lv
@@ -2381,19 +2442,93 @@ def pick_is_ranked_weapon(slot, pick):
         return False
     return True
 
-def cap_weapon_bands(bands, limit=WEAPON_LIST_CAP):
+def _survival_pair_cap(cls, spec, band):
+    """Survival from 20 keeps a main-hand weapon by its pair score.
+
+    A band that starts before Dual Wield stays on the piece score.
+    """
+    return (
+        cls == "HUNTER" and spec == "survival"
+        and (band.get("lo") or 0) >= 20
+        and (band.get("hi") or 0) >= 20
+    )
+
+def _pick_pair_score(pick, off_picks):
+    """Pair score of a stored pick. A two-hander stays the piece.
+
+    Main Hand, One-Hand, and Off Hand are one-handers. Each adds the best
+    other off-hand weapon.
+    """
+    score = pick.get("score") or 0
+    if pick.get("hand") == "two":
+        return score
+    best = None
+    iid = pick.get("id")
+    for other in off_picks or []:
+        if other.get("id") == iid:
+            continue
+        if other.get("hand") not in ("one", "off"):
+            continue
+        other_score = other.get("score") or 0
+        if best is None or other_score > best:
+            best = other_score
+    return score + (best or 0)
+
+def rank_survival_picks(picks, off_picks):
+    """Survival from Dual Wield ranks a stored one-hander by the pair score."""
+    return sorted(
+        picks,
+        key=lambda p: (
+            -_pick_pair_score(p, off_picks),
+            -(p.get("score") or 0),
+            -(p.get("q") or 0),
+            p.get("id") or 0,
+        ),
+    )
+
+def rerank_survival_mainhand_bands(bands):
+    """A page piece or a source alternate can land by piece score.
+
+    Survival from Dual Wield puts that one-hander back in pair order.
+    """
+    off_by = {}
+    for band in bands:
+        if band.get("slot") == "SecondaryHand":
+            off_by.setdefault(band.get("faction"), []).append(band)
+    for band in bands:
+        if band.get("slot") != "MainHand" or (band.get("lo") or 0) < 20:
+            continue
+        lo = band.get("lo") or 0
+        hi = band.get("hi") or 0
+        off_picks = []
+        for off in off_by.get(band.get("faction")) or []:
+            if (off.get("lo") or 0) <= hi and (off.get("hi") or 0) >= lo:
+                off_picks.extend(off.get("picks") or [])
+        picks = band.get("picks") or []
+        weapons = [p for p in picks if p.get("hand")]
+        rest = [p for p in picks if not p.get("hand")]
+        band["picks"] = rank_survival_picks(weapons, off_picks) + rest
+    return bands
+
+def cap_weapon_bands(bands, limit=WEAPON_LIST_CAP, cls=None, spec=None):
     """Keep the highest-scored weapons for each faction and level band.
 
     Main hand and off hand share one list, the same list the (i) tooltip
     shows. Shields and held items stay. A weapon below the cap stays in
     items.json so a later weight change can score it back in.
+    Survival from Dual Wield keeps a main-hand one-hander by the pair
+    score, so the best off-hand partner is not dropped for a two-hander
+    whose piece score is higher.
     """
     groups = {}
+    off_by_faction = {}
     for band in bands:
         if band.get("slot") not in ("MainHand", "SecondaryHand"):
             continue
         key = (band.get("faction"), band.get("lo"), band.get("hi"))
         groups.setdefault(key, []).append(band)
+        if band.get("slot") == "SecondaryHand":
+            off_by_faction.setdefault(band.get("faction"), []).append(band)
     for blist in groups.values():
         if blist and all(band.get("guideList") for band in blist):
             # Wowhead order is the rank. A higher model score does not move a
@@ -2411,12 +2546,27 @@ def cap_weapon_bands(bands, limit=WEAPON_LIST_CAP):
                 band["picks"] = kept
             continue
         ranked = []
+        pair_cap = any(_survival_pair_cap(cls, spec, band) for band in blist)
+        off_picks = []
+        if pair_cap:
+            faction = blist[0].get("faction")
+            lo = min(band.get("lo") or 0 for band in blist)
+            hi = max(band.get("hi") or 0 for band in blist)
+            for off in off_by_faction.get(faction) or []:
+                if (off.get("lo") or 0) <= hi and (off.get("hi") or 0) >= lo:
+                    off_picks.extend(off.get("picks") or [])
         for band in blist:
             for index, pick in enumerate(band.get("picks") or []):
                 if not pick_is_ranked_weapon(band["slot"], pick):
                     continue
+                # Off-hand weapons keep their piece score. A pair score on
+                # that hand would fill the shared 30 and drop the two-handers.
+                if pair_cap and band.get("slot") == "MainHand":
+                    keep_score = _pick_pair_score(pick, off_picks)
+                else:
+                    keep_score = pick.get("score") or 0
                 ranked.append((
-                    -(pick.get("score") or 0),
+                    -keep_score,
                     pick.get("curatedRank") or 99,
                     pick.get("id") or 0,
                     band,
@@ -2479,9 +2629,18 @@ def cap_weapon_bands(bands, limit=WEAPON_LIST_CAP):
                     break
         both_styles = any(_is_two(item) for item in ranked) and any(not _is_two(item) for item in ranked)
         if both_styles:
+            # Survival ranks a pair above a two-hander. Four reserved
+            # two-handers left the two-hand filter with almost nothing.
+            two_keep = 10 if pair_cap else 4
             reserved = sum(1 for item in ranked if _is_two(item) and _name_key(item) in seen)
-            for item in ranked:
-                if reserved >= 4:
+            two_ranked = ranked
+            if pair_cap:
+                two_ranked = sorted(
+                    (item for item in ranked if _is_two(item)),
+                    key=lambda item: (-(_pick(item).get("score") or 0), item[2]),
+                )
+            for item in two_ranked:
+                if reserved >= two_keep:
                     break
                 if not _is_two(item):
                     continue
@@ -2490,16 +2649,27 @@ def cap_weapon_bands(bands, limit=WEAPON_LIST_CAP):
         # The off hand keeps ten of the shared places. Without this, two-handers
         # filled all 30 and a hunter had no off-hand weapon at some levels.
         off = 0
-        for item in ranked:
+        off_ranked = ranked
+        if pair_cap:
+            off_ranked = sorted(
+                (item for item in ranked if item[3].get("slot") == "SecondaryHand"),
+                key=lambda item: (-(_pick(item).get("score") or 0), item[2]),
+            )
+        for item in off_ranked:
             if off >= 10:
                 break
             if item[3].get("slot") != "SecondaryHand":
                 continue
-            _take(item, seen, keep)
-            off += 1
+            if _take(item, seen, keep):
+                off += 1
         for item in ranked:
             if len(seen) >= limit and not _pick(item).get("guidePlace"):
                 continue
+            # Survival off-hand places are the ten reserved above. A later
+            # off-hand weapon does not take a main-hand place.
+            if pair_cap and item[3].get("slot") == "SecondaryHand" and not _pick(item).get("guidePlace"):
+                if _name_key(item) not in seen:
+                    continue
             _take(item, seen, keep)
         for band in blist:
             kept = []
@@ -2510,7 +2680,10 @@ def cap_weapon_bands(bands, limit=WEAPON_LIST_CAP):
                     continue
                 kept.append(pick)
             band["picks"] = kept
-    return [band for band in bands if band.get("picks")]
+    kept_bands = [band for band in bands if band.get("picks")]
+    if cls == "HUNTER" and spec == "survival":
+        kept_bands = rerank_survival_mainhand_bands(kept_bands)
+    return kept_bands
 
 if __name__=="__main__":
     cls=os.environ.get("GQ_CLASS","PALADIN")
@@ -2539,7 +2712,7 @@ if __name__=="__main__":
             if out[spec] is None:
                 out[spec]={"label":cfg["label"],"bands":[]}
             slots=sorted({k[2] for k in per})
-            bands=collapse(per,("Alliance","Horde"),slots,lv,source_alts)
+            bands=collapse(per,("Alliance","Horde"),slots,lv,source_alts,cls)
             early_band = max(lv)==9
             def emit(faction,sl,lo,hi,rows,origins=None, guide_list=False, guide_places=None, guide_rows=None, _spec=spec, _notable=notable, _alts=source_alts):
                 # Place source alternates where their score belongs. Appending
@@ -2638,7 +2811,7 @@ if __name__=="__main__":
                 if lo<60: emit(faction,sl,lo,59,per.get((faction,59,sl)) or rows)
                 if ov: emit(faction,sl,60,60,ov[0],ov[1])
                 else:   emit(faction,sl,60,60,(r60 or rows)[:8])
-        out[spec]["bands"] = cap_weapon_bands(out[spec]["bands"])
+        out[spec]["bands"] = cap_weapon_bands(out[spec]["bands"], cls=cls, spec=spec)
         print(f"{spec:<16} slots={len(slots):<3} bands={len(out[spec]['bands'])}")
     if _displaced:
         print(f"level-60 guide override: {len(_displaced)} slot(s) where the model beat the guide by >{int(DISPLACE_MARGIN*100)}%")

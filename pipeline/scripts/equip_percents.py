@@ -1,6 +1,7 @@
 """Equip chance lines scored as the percent they name.
 
-"Improves your chance to hit by 2%" is Hit 2. Forever no longer prints a
+"Improves your chance to hit by 2%" is Hit 2. "Improves your chance to hit
+with ranged weapons by 3%" is Ranged hit 3. Forever no longer prints a
 rating. A stored 14 beside "by 1%" is the old scale (10 per 1% hit, 14 per 1%
 crit, 12 per 1% dodge, 15 per 1% parry), so the percent replaces whatever
 number was stored. A Chance on hit, a spell-specific crit, and a per-piece
@@ -16,7 +17,7 @@ CONVERSION = {"hit": 10.0, "crit": 14.0, "dodge": 12.0, "parry": 15.0}
 
 _LINES = (
     ("hit", re.compile(r"^equip: improves your chance to hit by ([\d.]+)%\.?$")),
-    ("hit", re.compile(r"^equip: improves your chance to hit with ranged weapons by ([\d.]+)%\.?$")),
+    ("hitRanged", re.compile(r"^equip: improves your chance to hit with ranged weapons by ([\d.]+)%\.?$")),
     (
         "crit",
         re.compile(
@@ -38,7 +39,8 @@ _LINES = (
 _PENALTIES = (
     ("parry", re.compile(r"^equip: decreases your chance to parry an attack by ([\d.]+)%\.?$")),
     ("dodge", re.compile(r"^equip: decreases your chance to dodge an attack by ([\d.]+)%\.?$")),
-    ("hit", re.compile(r"^equip: decreases your chance to hit(?: with ranged weapons)? by ([\d.]+)%\.?$")),
+    ("hitRanged", re.compile(r"^equip: decreases your chance to hit with ranged weapons by ([\d.]+)%\.?$")),
+    ("hit", re.compile(r"^equip: decreases your chance to hit by ([\d.]+)%\.?$")),
     (
         "crit",
         re.compile(
@@ -88,6 +90,9 @@ def merge_equip_percents(stats, effects):
     for key, pct in amounts.items():
         if pct:
             stats[key] = pct
+    # A ranged-only line used to be stored as Hit. The percent is Ranged hit.
+    if amounts.get("hitRanged") and not amounts.get("hit"):
+        stats.pop("hit", None)
     for key, pct in penalty_amounts(effects).items():
         stats[key] = (stats.get(key) or 0) + pct
     return stats

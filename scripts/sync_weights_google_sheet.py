@@ -239,7 +239,18 @@ def ensure_stat_rows(ws) -> list[str]:
         header_row, stat_end, values = live_stat_rows(ws)
         keys = {values[i][1].strip(): i + 1 for i in range(header_row, stat_end) if len(values[i]) > 1}
 
-    if "spellHit" not in keys and "hit" in keys:
+    if "hitRanged" not in keys and "hit" in keys:
+        ws.insert_rows([["Ranged hit", "hitRanged"]], row=keys["hit"] + 1, inherit_from_before=True)
+        added.append("hitRanged")
+        header_row, stat_end, values = live_stat_rows(ws)
+        keys = {values[i][1].strip(): i + 1 for i in range(header_row, stat_end) if len(values[i]) > 1}
+
+    if "spellHit" not in keys and "hitRanged" in keys:
+        ws.insert_rows([["Spell hit", "spellHit"]], row=keys["hitRanged"] + 1, inherit_from_before=True)
+        added.append("spellHit")
+        header_row, stat_end, values = live_stat_rows(ws)
+        keys = {values[i][1].strip(): i + 1 for i in range(header_row, stat_end) if len(values[i]) > 1}
+    elif "spellHit" not in keys and "hit" in keys:
         ws.insert_rows([["Spell hit", "spellHit"]], row=keys["hit"] + 1, inherit_from_before=True)
         added.append("spellHit")
         header_row, stat_end, values = live_stat_rows(ws)
@@ -279,6 +290,8 @@ SHEET_INTRO = (
     "A 0 means the addon does not score that stat for that spec, "
     "so Healing is 0 for every spec that is not a healer. "
     "Spell hit is its own weight. It is 0 unless that spec casts damage spells. "
+    "Ranged hit is its own weight. Beast Mastery, Marksmanship, and Survival score it at that row's Hit weight. "
+    "Every other class leaves it at 0. "
     "The cells above the suggestion box are locked. Add a row in the suggestion box if a weight should change. "
     "A suggestion does not change the addon. Level 60 uses the matching class 60 tab."
 )
@@ -289,6 +302,8 @@ SHEET_INTRO_60 = (
     "A 0 means the addon does not score that stat for that spec, "
     "so Healing is 0 for every spec that is not a healer. "
     "Spell hit is its own weight. It is 0 unless that spec casts damage spells. "
+    "Ranged hit is its own weight. Beast Mastery, Marksmanship, and Survival score it at that row's Hit weight. "
+    "Every other class leaves it at 0. "
     "The cells above the suggestion box are locked. Add a row in the suggestion box if a weight should change. "
     "A suggestion does not change the addon. Levels 1 through 59 use the class tab without 60 in the name."
 )

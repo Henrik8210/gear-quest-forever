@@ -4,7 +4,7 @@
   "formula": "score = ( SUM(stat_value * weight) + dps * dpsWeight + procPoints ) * armorClass[itemArmourType]",
   "armorNote": "Armour class is a per-spec MULTIPLIER on the final score, never a filter, so a big enough stat upgrade still wins -- which is what lets Holy take cloth. See the armorClass table on each spec. This was documented long before it was implemented; until it was wired in, Hunter and Rogue tier 3 outranked Paladin tier 2.",
   "noLevelScaling": "There is NO level scaling on any weight. An earlier version multiplied rating stats by 70/playerLevel on the grounds that a rating point buys more percent at low level. True, but the relative value of a primary stat point rises even faster down there, so scaling only the ratings left them badly overvalued below 60 -- it valued 5 spell crit rating at roughly 4 Strength for a level 13 Retribution paladin, against a real figure near 0.25.",
-  "procNote": "Proc value is added in the same points currency by procs.py: damage -> dps -> x dpsWeight; stat buff -> stat x uptime x that stat's weight; mitigation -> effective HP -> x stamina weight / 10. Every scenario constant is named at the top of that file and is an estimate, not sim output.",
+  "procNote": "The accepted effects sheet is the hunt score for a Use, chance on hit, or when-struck line. Damage is extra damage a second, times that spec's weapon damage weight. A spell-cast proc uses spell power. A line with no stated chance is two procs a minute. A stated chance or a measured rate wins. A timed buff is the amount times its uptime, times that spec's weight.",
   "level60Note": "At exactly level 60 the picks come from Wowhead's Classic BiS guides, not from these weights. A TBC-only item may displace a guide entry only by beating the guide's own top pick by 20%. These weights therefore do not determine level 60.",
   "hunterNote": "Hunters carry TWO weapon weights. dpsWeightRanged 23.8 (in Agility) is derived: 1 Agi = 1 RAP = 1/14 Auto Shot dps, and 1 ranged weapon dps = 1.0 Auto Shot dps x ~1.7 for TBC Steady Shot also scaling off weapon damage. Melee dpsWeight is 0.0 from level 10: the melee weapon is a stat stick whose damage is never dealt. levelling_1_9 keeps a real melee weight because a hunter under 10 does swing it. Hunters cannot wear plate or use maces or shields.",
   "druidNote": "Druids are the first class where weapon DAMAGE is worth zero. In Cat and Bear form the weapon's dps is not used at all; attack power in form comes from the feralAp stat ('+N attack power in Cat, Bear, Dire Bear and Moonkin forms only', 72 items) which is weighted identically to plain ap because in form it IS plain ap. Balance and Restoration never swing either. dpsWeight is 0.0 for all four specs; only levelling_1_9 keeps a real one, because Bear form is not learned until 10. Leather and cloth only -- no mail, plate or shields -- and Staff/Mace/Dagger/Fist/Polearm only: no swords, no axes, no ranged weapon. The Ranged slot holds an Idol."
@@ -257,7 +257,7 @@
     "rap": 0.0,
     "feralAp": 0.12,
     "crit": 3.5,
-    "hit": 2,
+    "hit": 0,
     "haste": 0.5,
     "expertise": 0.4,
     "armorPen": 0.0,

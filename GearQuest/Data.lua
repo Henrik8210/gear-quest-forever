@@ -5781,6 +5781,11 @@ function GQ.Data:BestOffHandPartner()
 end
 
 function GQ.Data:BestDualWieldPartnerFor(excludeEntry)
+    -- Hunters cannot dual wield before 20. Do not name a second one-hander.
+    if GQ.GetEffectiveClass and GQ:GetEffectiveClass() == "HUNTER"
+        and self.DualWieldReady and not self:DualWieldReady() then
+        return nil
+    end
     local excludeId = excludeEntry and excludeEntry.itemId
     local best
     local second
@@ -5882,6 +5887,9 @@ function GQ.Data:BestWeaponLoadoutScore()
     local classFile = GQ.GetEffectiveClass and GQ:GetEffectiveClass()
     if classFile == "HUNTER" and self:DualWieldReady() then
         pair = self:HunterDualWieldPairScore() or 0
+    elseif classFile == "HUNTER" then
+        -- Before Dual Wield the hunter wears one weapon. Do not add an off hand.
+        pair = bestOne
     else
         local partner = self:BestOffHandPartner()
         pair = bestOne + ((partner and partner.pipelineScore) or 0)
@@ -6789,6 +6797,7 @@ function GQ.Data:GearScoreTooltipLine(entry, link, tooltip)
     local onList = visibleRank ~= nil
     local rankText
     local namedRoll
+    local okRank, builtRank = pcall(function()
     if visibleRank then
         rankText = string.format(L["Rank #%d for your level"], visibleRank)
     else
@@ -6803,7 +6812,21 @@ function GQ.Data:GearScoreTooltipLine(entry, link, tooltip)
         local listedPlace = listed and GQ.Log.VisibleSlotRank and GQ.Log:VisibleSlotRank(listed)
         if listed and listedPlace and (otherRoll or not rollMatches) and listed.suffix and listed.suffix ~= "" then
             namedRoll = listed.suffix
-            rankText = string.format(L["Rank #%d for your level (%s)"], listedPlace, L[namedRoll] or namedRoll)
+            local rollLabel = namedRoll
+            if type(rollLabel) ~= "string" then
+                rollLabel = rollLabel ~= nil and tostring(rollLabel) or ""
+            end
+            if rollLabel ~= "" then
+                local translated = L[rollLabel]
+                if type(translated) == "string" and translated ~= "" then
+                    rollLabel = translated
+                end
+            end
+            if rollLabel ~= "" then
+                rankText = string.format(L["Rank #%d for your level (%s)"], listedPlace, rollLabel)
+            else
+                rankText = string.format(L["Rank #%d for your level"], listedPlace)
+            end
         elseif listed and listedPlace then
             rankText = string.format(L["Rank #%d for your level"], listedPlace)
             onList = true
@@ -6816,6 +6839,12 @@ function GQ.Data:GearScoreTooltipLine(entry, link, tooltip)
             end
         end
     end
+    if rankText ~= nil and type(rankText) ~= "string" then
+        rankText = tostring(rankText)
+    end
+    if type(rankText) ~= "string" or rankText == "" then
+        rankText = L["Not ranked for your level."]
+    end
     local specName
     if GQ.Spec and GQ.Spec.GetSpecLabel and GQ.GetEffectiveClass and GQ.GetEffectiveSpec then
         local classFile = GQ:GetEffectiveClass()
@@ -6824,10 +6853,23 @@ function GQ.Data:GearScoreTooltipLine(entry, link, tooltip)
         local label = classFile and spec and GQ.Spec:GetSpecLabel(spec, classFile)
         if label then
             specName = L[label] or label
+            if type(specName) ~= "string" then
+                specName = tostring(label)
+            end
         end
     end
-    if rankText and specName and specName ~= "" then
+    if type(rankText) == "string" and rankText ~= "" and type(specName) == "string" and specName ~= "" then
         rankText = string.format(L["%s (your selected spec): %s"], specName, rankText)
+    end
+        return rankText
+    end)
+    if okRank and type(builtRank) == "string" and builtRank ~= "" then
+        rankText = builtRank
+    else
+        rankText = L["Not ranked for your level."]
+        if type(rankText) ~= "string" or rankText == "" then
+            rankText = "Not ranked for your level."
+        end
     end
     if rankText and GQ.Log and GQ.Log.OffHandPairNote then
         local pairNote = GQ.Log:OffHandPairNote(entry)
@@ -7076,8 +7118,11 @@ function GQ.Data:OffLevelRankPhrase(entry, wantSuffix)
     -- so the line names the level only.
     local rolled = entry.suffix
     local other = rolled and rolled ~= ""
-        and (not wantSuffix or rolled:lower() ~= wantSuffix:lower())
+        and (not wantSuffix or (type(wantSuffix) == "string" and rolled:lower() ~= wantSuffix:lower()) or type(wantSuffix) ~= "string")
         and (L[rolled] or rolled)
+    if type(other) ~= "string" or other == "" then
+        other = nil
+    end
     if level > hi then
         if other then
             return string.format(L["Last ranked at level %d (%s)"], hi, other)

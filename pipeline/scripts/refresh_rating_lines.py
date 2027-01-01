@@ -34,7 +34,8 @@ SPAN = re.compile(
 PASSIVE = (
     ("spellHit", re.compile(r"improves your chance to hit with spells by ([\d.]+)%", re.I)),
     ("spellHit", re.compile(r"increases your spell hit chance by ([\d.]+)%", re.I)),
-    ("hit", re.compile(r"improves your chance to hit(?: with ranged weapons)? by ([\d.]+)%", re.I)),
+    ("hitRanged", re.compile(r"improves your chance to hit with ranged weapons by ([\d.]+)%", re.I)),
+    ("hit", re.compile(r"improves your chance to hit by ([\d.]+)%", re.I)),
     ("crit", re.compile(r"improves your chance to get a critical strike(?: with [a-z ,]+)? by ([\d.]+)%", re.I)),
     ("dodge", re.compile(r"increases your chance to dodge an attack by ([\d.]+)%", re.I)),
     ("parry", re.compile(r"increases your chance to parry an attack by ([\d.]+)%", re.I)),
@@ -44,7 +45,6 @@ PASSIVE = (
     ("defense", re.compile(r"increased defense \+(\d+)", re.I)),
 )
 FOLD = {
-    "hitRanged": "hit",
     "spellCrit": "crit",
     "critRanged": "crit",
     "spellHaste": "haste",

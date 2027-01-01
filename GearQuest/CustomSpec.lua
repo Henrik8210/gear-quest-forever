@@ -11,7 +11,6 @@ local ARMOR_SLOTS = {
 local SKIP_STAT = { dps = true, spd = true, kind = true, ilvl = true }
 local RELIC_KIND = { Totem = true, Idol = true, Libram = true }
 local FOLD_INTO = {
-    hitRanged = "hit",
     spellCrit = "crit", critRanged = "crit",
     spellHaste = "haste",
 }
@@ -40,6 +39,7 @@ local FIELDS = {
     { key = "spArcane", label = "Arcane spell power" },
     { key = "spShadow", label = "Shadow spell power" },
     { key = "hit", label = "Hit" },
+    { key = "hitRanged", label = "Ranged hit" },
     { key = "spellHit", label = "Spell hit" },
     { key = "crit", label = "Critical strike" },
     { key = "haste", label = "Haste" },
@@ -406,6 +406,7 @@ local STAT_WORDS = {
     { "critical strike rating", "crit" },
     { "spell critical strike rating", "spellCrit" },
     { "spell hit rating", "spellHit" },
+    { "ranged hit rating", "hitRanged" },
     { "hit rating", "hit" },
     { "dodge rating", "dodge" },
     { "parry rating", "parry" },
@@ -1895,6 +1896,7 @@ local PAWN_STATS = {
     { "str", "Strength" }, { "agi", "Agility" }, { "sta", "Stamina" },
     { "int", "Intellect" }, { "spi", "Spirit" }, { "armor", "Armor" },
     { "hit", "HitRating", "Hit" },
+    { "hitRanged", "RangedHitRating", "RangedHit" },
     { "spellHit", "SpellHitRating", "SpellHit" },
     { "crit", "CritRating", "Crit", "SpellCritRating" },
     { "haste", "HasteRating", "Haste", "SpellHasteRating" },

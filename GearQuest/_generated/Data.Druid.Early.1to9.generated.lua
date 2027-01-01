@@ -6,7 +6,7 @@ GQ.Data = GQ.Data or {}
 
 -- GENERATED -- Druid, ALLIANCE, HORDE, levels 1-9.
 -- Levels 10 and above stay in the class hunt file. Each row carries its faction.
--- effect_scores 70c4ba6f21a0cf1e0635f8b2f16c03d3b503a0da3a951eb81ec687ca06aad154
+-- effect_scores b9da3d86d897ff0dc128b4ee45c2b24a754e9b11e12584460c1df05ba4c2bec1
 --
 -- The race filter is the class's own playable races for that faction, not the whole
 -- faction: a Horde warrior can be Orc, Undead, Tauren or Troll but never a Blood Elf,
@@ -1758,7 +1758,7 @@ GQ.Data.druidEarly1to9 = {
     {2140,"MainHand",8,8,28,"bear","Alliance",29.83,suffix="of Stamina",suffixChance=12.3,suffixRange="+1 Stamina",hand="one",route="twohand",reserve=true},
     {3225,"MainHand",8,8,29,"bear","Alliance",29.36,hand="one",route="twohand",reserve=true},
     {7166,"MainHand",8,8,30,"bear","Alliance",29.36,hand="one",route="twohand",reserve=true},
-    {279895,"MainHand",9,9,1,"bear","Alliance",80.31,hand="two",route="twohand"},
+    {279895,"MainHand",9,9,1,"bear","Alliance",88.37,hand="two",route="twohand"},
     {1480,"MainHand",9,9,2,"bear","Alliance",42.06,hand="main",route="twohand"},
     {286754,"MainHand",9,9,3,"bear","Alliance",48.96,hand="two",route="twohand"},
     {4564,"MainHand",9,9,4,"bear","Alliance",47.13,suffix="of Stamina",suffixChance=6.3,suffixId=96,suffixRange="+3-4 Stamina",hand="two",route="twohand",reserve=true},
@@ -4396,7 +4396,7 @@ GQ.Data.druidEarly1to9 = {
     {2140,"MainHand",8,8,28,"feral","Alliance",30.11,suffix="of Agility",suffixChance=13,suffixRange="+1 Agility",hand="one",route="twohand",reserve=true},
     {3225,"MainHand",8,8,29,"feral","Alliance",29.81,hand="one",route="twohand",reserve=true},
     {7166,"MainHand",8,8,30,"feral","Alliance",29.81,hand="one",route="twohand",reserve=true},
-    {279895,"MainHand",9,9,1,"feral","Alliance",80.31,hand="two",route="twohand"},
+    {279895,"MainHand",9,9,1,"feral","Alliance",88.37,hand="two",route="twohand"},
     {1480,"MainHand",9,9,2,"feral","Alliance",42.76,hand="main",route="twohand"},
     {4564,"MainHand",9,9,3,"feral","Alliance",47.65,suffix="of the Tiger",suffixChance=11.1,suffixId=672,suffixRange="+1-2 Agility, +1-2 Strength",hand="two",route="twohand"},
     {286754,"MainHand",9,9,4,"feral","Alliance",47.16,hand="two",route="twohand",reserve=true},

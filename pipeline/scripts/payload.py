@@ -11,7 +11,6 @@ CLS=os.environ.get("GQ_CLASS","PALADIN"); LC=CLS.lower()
 FACTS = "itemFacts" if CLS=="PALADIN" else LC+"ItemFacts"
 SHORT={"levelling_1_9":"Levels 1\u20139","retribution":"Retribution","protection":"Protection",
        "holy":"Holy","arms":"Arms","fury":"Fury"}
-import procs as PROCS
 gen=json.load(open(os.path.join(OUT, os.environ.get("GQ_OUT","paladin.json")), encoding="utf-8")); items=json.load(open(G+"items.json", encoding="utf-8"))
 _ABSENT = json.load(open(G+"forever_absent.json", encoding="utf-8"))
 EPIC_TITLES = tuple(_ABSENT.get("season1LockedEpicTitles") or ())
@@ -222,16 +221,13 @@ def is_labeled_set_piece(iid):
 
 EFFECT_SCORES = json.load(open(G+"effect_scores.json", encoding="utf-8")).get("items") or {}
 def review_proc_points(it, dps_weight, on_use_only=False):
-    """Level-60 effect points per spec for review.json. An accepted sheet row
-    is the number the hunt used, so procs.py is not asked for that item."""
+    """Level-60 effect points per spec for review.json. The sheet is the score.
+    An item that is not accepted scores 0."""
     listed = EFFECT_SCORES.get(str(it["id"]))
-    if listed is not None:
-        specs = (listed.get("values") or {}).get(CLS) or {}
-        return {sp: round((specs.get(sp) or [0, 0])[1], 1) for sp in gen}
-    if not it.get("procs"):
+    if listed is None:
         return 0
-    return {sp: round(PROCS.value(it["procs"], it, sp, W60[CLS][sp]["weights"],
-                                  dps_weight(sp), 60, onUseOnly=on_use_only)[0], 1) for sp in gen}
+    specs = (listed.get("values") or {}).get(CLS) or {}
+    return {sp: round((specs.get(sp) or [0, 0])[1], 1) for sp in gen}
 
 KEEP=set()
 for sp in gen: KEEP|=set(W[CLS][sp]["weights"])
@@ -503,7 +499,7 @@ GQ.Data = GQ.Data or {}
 -- Ranking is pure stat weight (weights.json), plus the accepted effects sheet
 -- (effect_scores.json), plus an armour-class multiplier per spec. A Use, chance
 -- on hit, or when-struck line scores that sheet number, or 0 when the item is
--- not accepted. procs.py is not asked.
+-- not accepted. An item that is not accepted scores 0.
 """+EFFECT_SCORES_STAMP+EFFECT_SCORES_DIGEST+"""
 -- Random-enchantment items are scored on their
 -- BEST roll; suffixChance is the odds of getting any roll of that suffix, and

@@ -354,6 +354,10 @@ function Orders:WatchAuctionator()
         if log and log.selectedEntry and log.ApplyEntryDetail and log.frame and log.frame:IsShown() then
             log:ApplyEntryDetail(log.selectedEntry)
         end
+        if GQ.Companion and GQ.Companion.page and GQ.Companion.page:IsShown() then
+            GQ.Companion._pickKey = nil
+            GQ.Companion:Refresh()
+        end
     end)
 end
 

@@ -6,7 +6,7 @@ GQ.Data = GQ.Data or {}
 
 -- GENERATED -- Paladin, ALLIANCE, HORDE, levels 1-9.
 -- Levels 10 and above stay in the class hunt file. Each row carries its faction.
--- effect_scores 70c4ba6f21a0cf1e0635f8b2f16c03d3b503a0da3a951eb81ec687ca06aad154
+-- effect_scores b9da3d86d897ff0dc128b4ee45c2b24a754e9b11e12584460c1df05ba4c2bec1
 --
 -- The race filter is the class's own playable races for that faction, not the whole
 -- faction: a Horde warrior can be Orc, Undead, Tauren or Troll but never a Blood Elf,
@@ -1858,7 +1858,7 @@ GQ.Data.paladinEarly1to9 = {
     {254779,"MainHand",8,8,28,"retribution","Alliance",27.19,hand="one",reserve=true},
     {284321,"MainHand",8,8,29,"retribution","Alliance",26.38,hand="one",reserve=true},
     {4561,"MainHand",8,8,30,"retribution","Alliance",26.13,suffix="of Strength",suffixChance=28.7,suffixId=6,suffixRange="+1 Strength",hand="main",reserve=true},
-    {279895,"MainHand",9,9,1,"retribution","Alliance",70.89,hand="two"},
+    {279895,"MainHand",9,9,1,"retribution","Alliance",77.73,hand="two"},
     {1566,"MainHand",9,9,2,"retribution","Alliance",49.57,hand="two"},
     {263407,"MainHand",9,9,3,"retribution","Alliance",47.83,hand="two"},
     {4564,"MainHand",9,9,4,"retribution","Alliance",42.92,suffix="of Strength",suffixChance=5.9,suffixId=97,suffixRange="+3-4 Strength",hand="two",reserve=true},

@@ -16263,6 +16263,34 @@
           "kept": "The hunt chain lists all four quests in that order. The stored trainer pins stay."
         }
       ]
+    },
+    "270126": {
+      "name": "Conqueror's Pendant",
+      "reportedBy": "Prendki",
+      "date": "2026-12-31",
+      "where": "Discord #warlock",
+      "verifiedInGame": false,
+      "wowheadSays": "New in Forever. Side: Horde. Neck, item level 58, no Requires Level. +7 Stamina, +7 Intellect, +5 Spirit, Equip: Increases damage and healing done by magical spells and effects by up to 13. Reward from Operation: Death to Angerforge, a choice beside Conqueror's Medallion. The quest is Side: Horde and Requires level 52. The series on the reward page starts at Grark Lorkrub. The stored chain for the medallion also lists the two KILL ON SIGHT quests before that.",
+      "kept": "The name is not the warrior Conqueror set. The neck stays open to every class that can wear it. Horde only. Required level 52, the quest pickup, matching Conqueror's Medallion. Zone Blackrock Depths. The pin is the start of the chain.",
+      "lock": {
+        "rlvl": 52,
+        "questFaction": "Horde",
+        "zone": "Blackrock Depths",
+        "pin": true
+      },
+      "later": [
+        {
+          "reportedBy": "Henrik",
+          "date": "2026-12-31",
+          "where": "chat, with Wowhead Forever screenshots of the Angerforge chain",
+          "verifiedInGame": false,
+          "wowheadSays": "Operation: Death to Angerforge series is Grark Lorkrub, Precarious Predicament, then the reward. Grark Lorkrub is Side: Horde, starts at Lexlort in Badlands 5.8, 47.6, and requires both KILL ON SIGHT quests. KILL ON SIGHT: Dark Iron Dwarves starts at the WANTED poster in Badlands at 3.8, 47.5 and 3.9, 47.4. KILL ON SIGHT: High Ranking Dark Iron Officials starts at the KILL ON SIGHT poster and follows the first poster quest.",
+          "kept": "The chain is those five steps, starting at the WANTED poster. The pin is that poster. Lexlort is where Grark Lorkrub starts, after both KILL ON SIGHT quests. Required level stays 52.",
+          "lock": {
+            "pin": true
+          }
+        }
+      ]
     }
   }
 }

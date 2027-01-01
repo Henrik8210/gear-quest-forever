@@ -25,7 +25,7 @@ GEN = REPO / "GearQuest" / "_generated"
 SCORING_LABELS = {
     "agi", "str", "int", "sta", "spi", "ap", "rap", "feralAp", "feralCombat",
     "heal", "sp_from_heal", "sp", "spHoly", "spFire", "spFrost", "spNature",
-    "spArcane", "spShadow", "hit", "spellHit", "crit", "haste", "expertise", "spellPen",
+    "spArcane", "spShadow", "hit", "hitRanged", "spellHit", "crit", "haste", "expertise", "spellPen",
     "armor", "health", "hp5", "mana", "mp5", "defense", "dodge", "parry",
     "blockRating", "blockValue",
     "resFire", "resNature", "resFrost", "resShadow", "resArcane",
@@ -45,7 +45,7 @@ HEALER_SPECS = {
 
 STAT_KEYS_COMPARE = [
     "agi", "str", "int", "sta", "spi", "ap", "rap", "feralAp",
-    "heal", "sp", "sp_from_heal", "hit", "spellHit", "crit", "haste", "expertise",
+    "heal", "sp", "sp_from_heal", "hit", "hitRanged", "spellHit", "crit", "haste", "expertise",
     "armorPen", "armor", "health", "hp5", "mana", "mp5", "defense",
     "dodge", "parry", "blockRating", "blockValue", "spellPen",
     "resFire", "resNature", "resFrost", "resShadow", "resArcane",

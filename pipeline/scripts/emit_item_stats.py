@@ -58,7 +58,6 @@ SKIP = {
     "Data.ItemStats.generated.lua",
 }
 UNIFIED = {
-    "hitRanged": "hit",
     "spellCrit": "crit",
     "critRanged": "crit",
     "spellHaste": "haste",
@@ -86,6 +85,7 @@ LABEL = {
     "spShadow": "Shadow Spell Power",
     "crit": "Critical Strike",
     "hit": "Hit",
+    "hitRanged": "Ranged Hit",
     "spellHit": "Spell Hit",
     "haste": "Haste",
     "expertise": "Expertise",

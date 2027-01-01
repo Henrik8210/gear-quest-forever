@@ -31,10 +31,10 @@
       "gap:recipe trainer is not listed on the Wowhead page we can fetch": 2
     },
     "quest_reward": {
-      "ok": 1640,
-      "gap": 313,
+      "ok": 1641,
+      "gap": 312,
       "gap:not indexed yet": 114,
-      "gap:not indexed since the source changed": 158,
+      "gap:not indexed since the source changed": 157,
       "gap:quest starter has no map pin": 15,
       "gap:Wowhead page not cached yet": 26
     },
@@ -7543,15 +7543,6 @@
       "zone": null,
       "npc": null,
       "questName": null
-    },
-    {
-      "id": 12059,
-      "name": "Conqueror's Medallion",
-      "sourceType": "quest_reward",
-      "reason": "not indexed since the source changed",
-      "zone": "Blackrock Depths",
-      "npc": null,
-      "questName": "Operation: Death to Angerforge"
     },
     {
       "id": 12405,

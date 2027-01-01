@@ -57,7 +57,9 @@ A Use, chance on hit, or when-struck line is scored only from the Google
 Sheet tab `On use & hit effect items`. `python pipeline/scripts/pull_effect_scores.py`
 writes the accepted rows to `pipeline/data/effect_scores.json`. `score.py`
 `effect_points` returns that sheet number, or 0 when the item is not
-accepted. `procs.py` is not asked. A full rescore includes that file.
+accepted. Damage is the extra damage a second, times that spec's weapon
+damage weight. A spell-cast proc uses spell power. A line with no stated
+chance is two procs a minute. A full rescore includes that file.
 After a sheet change, pull, rescore every class that can wear a changed
 item, then `python pipeline/scripts/emit_item_stats.py`.
 
@@ -82,6 +84,27 @@ Spell hit is scored only when the item tooltip states Spell hit, or chance
 to hit with spells. Most items print the unified line `Improves your chance
 to hit by N%`. That line is Hit, including on a caster piece. Spell hit is
 rare. Do not read a unified hit line as Spell hit.
+
+Ranged hit is scored only when the item tooltip states chance to hit with
+ranged weapons. Beast Mastery, Marksmanship, and Survival score it at that
+row's Hit weight. Hunter levels 1-9 score it at 0, the same as Hit. Every
+other class leaves it at 0. A unified chance to hit line stays Hit.
+
+Hit, Spell hit, and Ranged hit stay three stored keys. The split exists so
+a class that does not use Spell hit or Ranged hit does not receive Hit
+score from that line. Before the split, a Spell hit line was read as
+ordinary Hit, and a ranged-only hit line was read as ordinary Hit. Ordinary
+Hit in the game also grants spell hit and ranged hit. Spell hit grants only
+spell hit. Ranged hit grants only ranged hit. A rescore keeps `hit`,
+`spellHit`, and `hitRanged` apart. Do not fold either extra key back into
+Hit.
+
+The Filter window names all three Hit. A hunter with 5% ordinary hit and
+3% ranged-only hit sees 8% Hit. A spec that pairs a one-hander with an
+off-hand adds spell-only hit into that same Hit number. Every other class
+keeps ordinary Hit only. The sheet, the spec hover, and the custom spec
+editor still show Spell hit and Ranged hit, because those are the scoring
+weights.
 
 `obtainable` false is `sources.json` only. The hunt leaves the addon when
 `python score_all.py` finishes in `pipeline/scripts` and the catalogs are
@@ -610,7 +633,7 @@ stats:
 - 3 pieces: +10 Attack Power
 - 4 pieces: 100 health (10 stamina) and 100 mana, once per 5 min at 25% health
 - 5 pieces: Dream Venom, a 1-second melee stun. Raid stuns stay worth 0 in
-  `procs.py` (bosses are immune). This stun is priced as one second of white
+  the effects sheet (bosses are immune). This stun is priced as one second of white
   melee at item level 22, because the proc does not grow with the wearer.
 
 DPS specs only: hunter (all three), rogue (all three), enhancement, feral.
@@ -623,16 +646,17 @@ above, with Beast Mastery and Marksmanship melee `dpsWeight` still **0.05**):
   through about 24. **Armor of the Fang is not on the list.** The chest has
   no agility, and Dream Venom is priced at `dpsWeight` 0.05, so the stun is
   almost nothing. Do not force the chest back unless asked.
-- Survival: the chest is rank 1 at 18 and 19 for both factions. From 20
-  the chest is off both lists. The other four pieces can still carry the set.
+- Survival: the chest is rank 1 at 18 for both factions. Horde still has
+  it at rank 1 at 19. Alliance loses it at 19. From 20 the chest is off
+  both lists. The other four pieces can still carry the set.
 - Combat, Assassination, Subtlety: the package still covers the early
   leather slots. Once it stops, **Blackened Defias Belt** (10402) enters
   the top 3 from 17 and is rank 1 from 22. That is the Fang chest getting
   worse, not a Defias stat change.
-- Enhancement: the Fang chest is rank 1 through 25 for Horde and through
-  27 for Alliance. Horde loses it at 26. Alliance loses it at 28.
-  Defender's Leather Pants require 25 on the client, so they are not the
-  Alliance legs at 22.
+- Enhancement: the Fang chest is rank 1 through 22 for both factions.
+  Both factions lose it at 24. At 23 it is rank 30 on Horde and rank 31
+  on Alliance. Defender's Leather Pants require 25 on the client, so they
+  are not the Alliance legs at 22.
 - Feral: the chest is rank 1 at 18 for both factions. At 20 the v1.3.9
   percent weights drop the set share. Horde chest rank 1 is **Brawler's
   Leather Armor** (252490). **Armor of the Fang** is under a quarter of that
@@ -754,7 +778,7 @@ Ret and Enhance stay hybrids.
 
 **Wolfsbane (267369)** is the Horde paladin two-hander from the Diplomatic Incident chain (Danitha Morr, Bandarion Keep, Tirisfal). The quest can be finished at level 20. Wowhead has no Requires Level; the stored level 26 was inferred from item level 31. `client_item_overrides.json` pins required level 20 and Classes: Paladin, so Alliance and other classes do not get it. 25.59 weapon damage is why it is rank 1 for Horde Retribution at 20.
 
-**Enhancement intellect is 0.75.** Mental Quickness is 100% of intellect as attack power (it was 150%). The scorer does not convert intellect into attack power, and it does not multiply intellect. The spec weight tooltip shows **0.75**. `Enchant.lua` and custom hunt rescoring use that same sheet number. Strength stays **1.1**, agility **0.65** (17 Nov 2026 retune from agility 1.0 and intellect 0.7), attack power **0.55**, spell power **0.2**, healing **0.05**, spell power from a healing line **0.2**, weapon damage **18**. Do not put intellect back above strength. Enhancement Tank stays stamina-first, and its intellect is the sheet number too.
+**Enhancement intellect is 0.75.** Mental Quickness is 100% of intellect as attack power (it was 150%). The scorer does not convert intellect into attack power, and it does not multiply intellect. The spec weight tooltip shows **0.75**. `Enchant.lua` and custom hunt rescoring use that same sheet number. Strength stays **1.1**, agility **0.65** (17 Nov 2026 retune from agility 1.0 and intellect 0.7), attack power **0.55**, spell power **0.2**, healing **0.05**, spell power from a healing line **0.2**, weapon damage **7.7**. Do not put intellect back above strength. Enhancement Tank stays stamina-first, and its intellect is the sheet number too.
 
 **Shaman Enhancement Tank is a hybrid**, like paladin Protection: 1h + shield,
 stamina / armor / defense first, then Rockbiter melee threat, then Earth Shock /
@@ -1217,7 +1241,7 @@ at level 27.
 `EntryForItemLink` prefers the suffix, then filters to the active band
 (exact min and max, not `LEVEL_GRACE`). If that lookup misses, it uses the
 row on this level's rank list (`GQ.Log:RankListEntryForLink`). A chat link
-then matches the hunt list. **Kodohide Legguards** (285338) stays on the Enhancement list: Alliance rank 7 at 25 and 27, Horde rank 6 at 25 and 27, and rank 8 at 28 for both factions. **Pathfinder Belt** (15347) is the unsuffixed base;
+then matches the hunt list. **Kodohide Legguards** (285338) stays on the Enhancement list: Alliance rank 5 at 25 and rank 6 at 27, Horde rank 5 at 25 and rank 6 at 27, and rank 8 at 28 for both factions. **Pathfinder Belt** (15347) is the unsuffixed base;
 Enhancement ranks **Pathfinder Belt of the Falcon**.
 
 When the hovered piece is gear and it is not the ranked row, say why
@@ -1383,7 +1407,7 @@ The account tables in `GearQuestForeverDB` are the old shared list from before o
 
 Basic filters lists the sources on the left, under one tri-state **All** box. Boss drop, Dungeon & Raid trash, Profession, Quest reward, and Vendor have an arrow and an on/total count, grey when all are on, orange when some, red when none. Clicking one of those rows selects it: the row turns gold, gets a gold bar, and joins the box panel on the right like a tab. That panel holds the selected source's boxes, with its own tri-state All at the top. The checkbox on the row turns the source on or off. A source with no boxes toggles on a row click. Hovering a row, or a box, shows **Only**, which keeps just that one. A box under a source that is off turns that source back on. There is one All per list, not a Select all and Deselect all pair. Boss drop and Dungeon & Raid trash keep the yellow **Dungeons** and **Raids** headings, and Raids is only there when the band has a raid.
 
-Stat filters list the stats on the current hunt list after the source filter and the play style, including the jackpot line of a random suffix, four a row: box, name, cap. Unchecking a stat hides the hunts that have it. A chance-on-hit proc is not the Hit stat. "+Hit" and "chance to hit" are. A number in the cap box hides every hunt with that stat once the character stats reach it. An empty box is no cap. Caps are saved per character and spec in `GearQuestForeverDB.settings.statCaps`, including a custom spec and a simulated spec. Hit, spell hit, crit, haste, expertise, dodge, parry, and block show a % after the box. The character stats are the Character Stats panel (`GQ.Log:AbsorbCharacterStats`): gear, set bonuses, the active spec's talents, and buffs. Hit is `GetHitModifier` (talents only on this client) plus `GetCombatRatingBonus` of the hit rating, ranged for a hunter and melee otherwise; a spec that pairs a one-hander with an off-hand reads spell hit. A hunter with 2% from talents and 4.6% from gear reads 6.6%. Crit and haste are ranged for a hunter, spell for those casters, melee otherwise. Mana per 5, health per 5, expertise, block value, feral attack power, and resistance are not on the panel, so they come from the worn gear lines, and a `(N) Set:` line the pieces do not have yet is not counted. A name is gold with a cap and orange once it is reached. Hovering a cap box says what the character stats show now. A gear, buff, or talent change that crosses a cap in either direction drops the cached hunt rows half a second after the last change (`ScheduleStatCapCheck`, `StatCapSignature`). A change that crosses nothing keeps them. Rank numbers and the (i) list stay the unfiltered order. The paper doll and the score bar do not follow this filter. The choice is remembered per class and spec, and a filter set while simulating is remembered only for that simulated spec.
+Stat filters list the stats on the current hunt list after the source filter and the play style, including the jackpot line of a random suffix, four a row: box, name, cap. Unchecking a stat hides the hunts that have it. A chance-on-hit proc is not the Hit stat. "+Hit" and "chance to hit" are. The Filter window has one Hit row. Scoring still stores Hit, Spell hit, and Ranged hit apart. For a hunter, a ranged-only hit line counts as Hit, and the Hit number is ordinary hit plus ranged-only hit. For a spec that pairs a one-hander with an off-hand, a spell-only hit line counts as Hit, and the Hit number is ordinary hit plus spell-only hit. Every other class keeps ordinary Hit only, so a ranged-only or spell-only piece is not a Hit hunt for that class. A number in the cap box hides every hunt with that stat once the character stats reach it. An empty box is no cap. Caps are saved per character and spec in `GearQuestForeverDB.settings.statCaps`, including a custom spec and a simulated spec. Hit, crit, haste, expertise, dodge, parry, and block show a % after the box. The character stats are the Character Stats panel (`GQ.Log:AbsorbCharacterStats`): gear, set bonuses, the active spec's talents, and buffs. Hit is `GetHitModifier` (talents only on this client) plus `GetCombatRatingBonus` of the hit rating, ranged for a hunter and melee otherwise; a spec that pairs a one-hander with an off-hand reads spell hit. A hunter with 2% from talents and 4.6% from gear reads 6.6%. A hunter with 5% ordinary hit and 3% ranged-only hit reads 8%. Crit and haste are ranged for a hunter, spell for those casters, melee otherwise. Mana per 5, health per 5, expertise, block value, feral attack power, and resistance are not on the panel, so they come from the worn gear lines, and a `(N) Set:` line the pieces do not have yet is not counted. A name is gold with a cap and orange once it is reached. Hovering a cap box says what the character stats show now. A gear, buff, or talent change that crosses a cap in either direction drops the cached hunt rows half a second after the last change (`ScheduleStatCapCheck`, `StatCapSignature`). A change that crosses nothing keeps them. Rank numbers and the (i) list stay the unfiltered order. The paper doll and the score bar do not follow this filter. The choice is remembered per class and spec, and a filter set while simulating is remembered only for that simulated spec.
 
 Playstyles are one row of six cards between two arrows, spaced evenly. A card that is on is in color with a gold border and a check. The arrows and the mouse wheel move the row: wheel down moves it left, wheel up moves it right. At level 60 Only Guide Gear! is the first card. Below 60 it is not shown, and Reset leaves its saved check. The **Filter** button reads **Filter*** while a source, a stat, a cap, or a play style narrows the list.
 
@@ -1635,7 +1659,7 @@ re-score the class, then copy Lua back.
    | `allowClass`, `allowRace` | Bitmasks (`-1` = anyone) |
    | `stats` | Named stats the scorer weights (`str`, `agi`, `spFire`, …) |
    | `dps`, `speed` | Weapons only |
-   | `effects`, `procs` | Tooltip lines; procs.py prices `Chance on hit` / `Use:` |
+   | `effects`, `procs` | Tooltip lines; the accepted effects sheet prices `Chance on hit` / `Use:` |
    | `randomEnchant` | `true` if it rolls a suffix |
 
 2. **How to get it** — same id in `pipeline/data/sources.json`:
@@ -1869,7 +1893,7 @@ Hunt-id probe (`pipeline/scripts/probe_forever_hunt_tooltips.py`) labels 200 vs 
 - **Coordinates.** `Data.Coordinates.generated.lua` was patched for recovered ids that already had a real place in the local cache. Do not call `emit()`. Creature-less world drops above level 15 still have no pin. **Guise of Battle** (287011) has never had one, including in v1.1.6. Do not invent a camp, and do not pin it in Elwynn or Durotar.
 - **Target tooltip.** `MobDrop.lua`, `Data.MobDrops.generated.lua`, and `Data.WorldDropOpenChance.generated.lua`. Mousing over a creature, vendor, trainer, or quest giver lists up to three pieces that unit drops or sells. A line appears only when the piece is on this level's hunt list and `GearScoreArrowDelta` is positive, or the slot is empty. A downgrade stays off. Being on the list is not enough, and "not the item worn" is not enough. That second test shipped a downgrade onto the tooltip in v1.1.8's first draft. Do not put it back. The comparison is the item tooltip's number. Do not write a second one, and do not drop a real upgrade because the worn piece has no stored hunt score. Rings and trinkets compare to the weaker piece when both are filled. One empty ring or trinket slot is an upgrade. An older band stays off. Cloudy Skyforged Pauldrons is rank 19 for Beast Mastery at 40–41 only. It is not rank 21, and it is not Failed Flying Experiment. The line prints the rank, the item, the slot, the white index, the green arrow, and the green comparison number (`GearScoreDeltaText`). Never the arrow without that number. The three lines are the biggest upgrades. A mob you can attack also gets a second header, Your top world drops from this mob:, with up to three generic world drops by the same test. A generic world drop names no creature, so its stored range (World drop around level 42-52.) decides: the mob's level from the tooltip has to be inside it. A world drop with a named dropper stays on that creature's own rows and is not repeated. Friendly units, players, and pets get no world-drop lines. Hide unit gear tips hides both headers. Otherwise both headers stay off the tooltip until Shift is held, for every player, and the tooltip ends with one grey line instead, Hold Shift to see BiS items from this NPC, only when that unit has lines to show. Pressing or releasing Shift while hovering draws the tooltip again on the next frame (`MODIFIER_STATE_CHANGED`, then `RefreshData`). The grey hint flag is cleared whenever the tooltip clears, so remember the unit until the tooltip hides. **Show unit gear without holding Shift** (`settings.unitGearAlwaysShow`) lists the lines without Shift. Do not walk `genericWorldDropRanges` or a mob level's `worldDropIdsByLevel` list from the tooltip. World-drop lines ask for at most 10 generic world drops per slot on this level, class, faction, and spec, one slot a frame. A level, class, faction, or spec change starts that pass again. Zoning does not. **Hide unit gear tips** does not start the pass. Checking it drops a list that was already built. Unchecking it lets the next mob tooltip start that list once. Show unit gear without holding Shift does not start or rebuild it, and the tooltips preview does not either. The list is built once for this level, class, faction, and spec. When the pass finishes, refresh the open tooltip. Named mob, vendor, trainer, and quest lines do not wait on that pass. A hover is answered from a cache: the pieces a unit answers for are kept per level, spec, class, and faction, and the lines per worn gear on top of that. A blacksmith trainer walks every crafted hunt of that profession, and walking it again on every hover froze the game for a moment. An answer that waited on a worn piece the client had not loaded is not kept. **Disengagement Ring** (276202) is finger rank #8 for a hunter at 44 and beats Seal of Sylvanas and Monkey Ring, so Friz Frazzlespark lists it with the green number. A piece he sells that scores worse stays off. Hunts settings hides the lines (`settings.hideUnitGearTips`). The sentences are `GQ.L` keys in every locale. The unit token from a world-cursor tooltip (a dungeon nameplate, a mouseover inside Wailing Caverns) is a secret string. Do not pass it to `UnitExists`, `UnitIsPlayer`, `UnitGUID`, or `UnitName`. Read the name with `GQ.PublicText` from `GetUnit`, the tooltip data line, or the first painted line. When that text is secret too, add no lines and do not error. That is every unit inside a dungeon, world drops included. A quest giver outside who sends you into a dungeon still lists its rewards. Every line drops a hunt this character has obtained or removed, read on each hover so a looted piece leaves without waiting for the cache.
 - **Two-hand against the pair.** `TwoHandCompetesWithPair` and `WeaponLoadoutPipelineDelta` compare a two-hander with the main hand plus the off hand, including a shield, and a one-hander with a worn two-hander. That is the arrow and the score bar. The white 0–100 number uses the same score as the hunt rank (`WeaponCompareScore`): the piece itself, or a one-hander plus its best off hand on a spec that pairs them. The highest of those scores is rank #1 and reads 100. A band that starts later does not outrank a higher score. Beast Mastery Horde at 44 keeps the off hand on 44–44 and the two-handers on 43–46, and Eyegouger (9480, 25.09) is rank #1 ahead of the off-hand band. The shield is not on that scale.
-- **Hunter dual-wield pair (20+).** After Dual Wield, a One-Hand weapon ranks on both **MainHand** and **SecondaryHand**. An Off Hand weapon ranks on **SecondaryHand** only. A Main Hand weapon ranks on **MainHand** only. `route_for()` takes the best **two distinct** off-hand weapons as the dual-wield route, plus a Main Hand weapon from the main-hand list. In game, `WeaponCompareScore`, `HunterDualWieldPairScore`, and `BestDualWieldPartnerFor` add the best partner from the off-hand list so the merged **Weapons** filter and the 0–100 index compare **1H+1H** against a two-hander. Main-hand rank rows stay two-hand-first; off-hand rows use the combined score. Re-score hunter after changing this.
+- **Hunter dual-wield pair (20+).** After Dual Wield, a One-Hand weapon ranks on both **MainHand** and **SecondaryHand**. An Off Hand weapon ranks on **SecondaryHand** only. A Main Hand weapon ranks on **MainHand** only. `route_for()` takes the best **two distinct** off-hand weapons as the dual-wield route, plus a Main Hand weapon from the main-hand list. In game, `WeaponCompareScore`, `HunterDualWieldPairScore`, and `BestDualWieldPartnerFor` add the best partner from the off-hand list so the merged **Weapons** filter and the 0–100 index compare **1H+1H** against a two-hander. Beast Mastery and Marksmanship main-hand rank rows stay two-hand-first. Survival from Dual Wield ranks a one-hander with its best off-hand partner against a two-hander, and the shared weapon cap keeps that pair winner on the main-hand list. A Main Hand weapon, a One-Hand weapon, and an Off Hand weapon are one-handers. A two-hander stays in the main hand and is never paired. Before Dual Wield at 20 a hunter wears one weapon, the off hand stays empty, and no rank adds a second one-hander. A hunter weapon band does not cross level 20. The stored score stays the piece. Off-hand rows use the combined score. Re-score hunter after changing this.
 - **Memory.** Shared hunt-row facts, dropped player-class picks, no duplicate score table, no `byClass`. See the 28 Sep memory paragraph. Weights were not retuned for this.
 - **Notables are gone from the addon.** `GetNotableForSlot` and the shelf are not in `Data.lua` or `Log.lua`. Hunt order is unchanged. `score.py` still has an empty `notable` dict. Do not rescore to delete it, and do not put the shelf back.
 - **Other-camps (i).** The last coordinate line is its own text, and the icon anchors to that line's right edge. A guessed wrap offset left the icon in the blank space under "(a farming spot)". It still shows only when there is more than one spot.
@@ -2377,11 +2401,18 @@ Shaman **relic slot** is stored as pipeline slot **`Ranged`**; the log labels it
 weight each, shared by melee and spells. Spell hit is its own percent. Damage
 casters score it at that row's Hit weight. Every other spec leaves Spell hit
 at 0. Score Spell hit only when the item tooltip states Spell hit, or chance
-to hit with spells. Most items print the unified line `Improves your chance
-to hit by N%`. That line is Hit, including on a caster piece. Spell hit is
-rare. Do not read a unified hit line as Spell hit when rescoring. The stored
+to hit with spells. Ranged hit is its own percent. Beast Mastery,
+Marksmanship, and Survival score it at that row's Hit weight. Hunter levels
+1-9 score it at 0. Every other class leaves it at 0. Score Ranged hit only when
+the item tooltip states chance to hit with ranged weapons. Most items print
+the unified line `Improves your chance to hit by N%`. That line is Hit,
+including on a caster piece. Spell hit is rare. Do not read a unified hit
+line as Spell hit or as Ranged hit when rescoring. The three keys stay
+apart so a class that does not use Spell hit or Ranged hit does not receive
+Hit score from that line. The Filter window still names all three Hit.
+The stored
 point is the printed percent, so 2% hit is the hit weight times 2 and 0.5%
-is times 0.5. The same is true for spell hit, crit, haste, dodge, parry, and
+is times 0.5. The same is true for spell hit, ranged hit, crit, haste, dodge, parry, and
 expertise. Against the old rating scale the sheet is crit ×14, haste ×10,
 dodge ×12, parry ×15, expertise ×10, and hit ×5. Hit was halved after the
 first percent scale, because 1% hit was outranking hunter attack power and
@@ -2401,42 +2432,42 @@ the v1.3.9 numbers, and the 60 tabs started as the same numbers.
 
 | Class | Spec | Hit | Crit | Haste | Dodge | Parry | Expertise | Attack power |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Paladin | Levels 1–9 | 3.5 | 9.1 | 5.3 | 0.72 | 0.9 | 0.6 | 0.5 |
+| Paladin | Levels 1–9 | 0 | 9.1 | 5.3 | 0.72 | 0.9 | 0.6 | 0.5 |
 | Paladin | Retribution | 6.85 | 7.98 | 4.7 | 0.48 | 0.6 | 1.4 | 0.5 |
 | Paladin | Protection | 3.25 | 4.9 | 2.5 | 7.8 | 9 | 1 | 0.15 |
 | Paladin | Holy | 0.25 | 11.2 | 5 | 0.36 | 0.3 |  |  |
 | Paladin | Shockadin | 2 | 7.7 | 3 | 0.48 | 0.6 | 0.6 | 0.1 |
-| Warrior | Levels 1–9 | 3.1 | 7.98 | 3.7 | 2.16 | 2.7 | 0.8 | 0.5 |
+| Warrior | Levels 1–9 | 0 | 7.98 | 3.7 | 2.16 | 2.7 | 0.8 | 0.5 |
 | Warrior | Arms | 6.75 | 8.4 | 4 | 0.72 | 0.9 | 4.5 | 0.5 |
 | Warrior | Fury | 7.25 | 9.1 | 4.5 | 0.72 | 0.9 | 5 | 0.55 |
-| Warrior | Protection | 25 | 7.5 | 1.7 | 7.8 | 9 | 3 | 0.48 |
-| Hunter | Levels 1–9 | 6 | 7 | 6.5 | 0.6 |  | 0.6 | 0.45 |
-| Hunter | Beast Mastery | 11 | 10.92 | 6.5 | 0.6 |  | 0.4 | 0.4 |
-| Hunter | Marksmanship | 11.75 | 11.9 | 6.5 | 0.6 |  | 0.4 | 0.38 |
-| Hunter | Survival | 11 | 11.2 | 6.5 | 0.6 |  | 1.2 | 0.34 |
-| Druid | Levels 1–9 | 2 | 3.5 | 0.5 | 0.6 |  | 0.4 | 0.12 |
+| Warrior | Protection | 9.25 | 7.5 | 1.7 | 7.8 | 9 | 3 | 0.48 |
+| Hunter | Levels 1–9 | 0 | 7 | 6.5 | 0.6 |  | 0.6 | 0.45 |
+| Hunter | Beast Mastery | 9.25 | 10.92 | 6.5 | 0.6 |  | 0.4 | 0.4 |
+| Hunter | Marksmanship | 9.25 | 11.9 | 6.5 | 0.6 |  | 0.4 | 0.38 |
+| Hunter | Survival | 9.25 | 11.2 | 6.5 | 0.6 |  | 1.2 | 0.34 |
+| Druid | Levels 1–9 | 0 | 3.5 | 0.5 | 0.6 |  | 0.4 | 0.12 |
 | Druid | Guardian (Bear) | 4.4 | 8.12 | 1 | 8.4 |  | 1.2 | 0.18 |
 | Druid | Feral (Cat) | 6.5 | 11.9 | 6 | 1.2 |  | 1.3 | 0.35 |
 | Druid | Balance | 6 | 9.8 | 6 | 0.6 |  |  |  |
 | Druid | Restoration |  | 4.9 | 4 | 0.6 |  |  |  |
-| Shaman | Levels 1–9 | 2 | 7 |  | 0.6 | 0.3 | 0.4 | 0.15 |
+| Shaman | Levels 1–9 | 0 | 7 |  | 0.6 | 0.3 | 0.4 | 0.15 |
 | Shaman | Elemental | 6.25 | 10.5 | 6 | 0.6 | 0.3 |  |  |
 | Shaman | Enhancement | 7 | 11.9 | 5.5 | 0.6 | 0.3 | 1.4 | 0.55 |
 | Shaman | Enhancement Tank | 3.75 | 4.9 | 2 | 7.8 | 8.25 | 1.2 | 0.22 |
 | Shaman | Restoration |  | 4.9 | 4 | 0.6 | 0.3 |  |  |
-| Rogue | Levels 1–9 | 6 | 7 | 3 | 1.2 | 0.45 | 1 | 0.35 |
+| Rogue | Levels 1–9 | 0 | 7 | 3 | 1.2 | 0.45 | 1 | 0.35 |
 | Rogue | Combat | 10 | 11.9 | 6.5 | 1.2 | 0.45 | 1.6 | 0.35 |
 | Rogue | Assassination | 9.25 | 12.6 | 8.5 | 1.2 | 0.45 | 1.9 | 0.4 |
 | Rogue | Subtlety | 9.25 | 14 | 6 | 1.2 | 0.45 | 1.6 | 0.35 |
-| Priest | Levels 1–9 | 2 | 4.2 |  | 0.6 |  |  |  |
+| Priest | Levels 1–9 | 0 | 4.2 |  | 0.6 |  |  |  |
 | Priest | Holy |  | 5.6 | 4 | 0.6 |  |  |  |
 | Priest | Discipline |  | 4.9 | 4 | 0.6 |  |  |  |
 | Priest | Shadow | 6.25 | 9.8 | 6 | 0.6 |  |  |  |
-| Warlock | Levels 1–9 | 2 | 4.2 |  | 0.6 |  |  |  |
+| Warlock | Levels 1–9 | 0 | 4.2 |  | 0.6 |  |  |  |
 | Warlock | Affliction | 6.25 | 9.8 | 5 | 0.6 |  |  |  |
 | Warlock | Demonology | 6.25 | 9.1 | 5 | 0.6 |  |  |  |
 | Warlock | Destruction | 6.25 | 13.3 | 5 | 0.6 |  |  |  |
-| Mage | Levels 1–9 | 2 | 4.2 |  | 0.6 |  |  |  |
+| Mage | Levels 1–9 | 0 | 4.2 |  | 0.6 |  |  |  |
 | Mage | Frost | 6.25 | 9.1 | 5.5 | 0.6 |  |  |  |
 | Mage | Fire | 6.25 | 11.9 | 5.5 | 0.6 |  |  |  |
 | Mage | Arcane | 6.25 | 9.8 | 5.5 | 0.6 |  |  |  |
@@ -3105,16 +3136,21 @@ tooltip wording. It does not treat unified hit as Spell hit.
 
 ## 31 Dec 2026
 
-- **The effects sheet is the hunt score.** A Use, chance on hit, or when-struck line is scored from the accepted rows of `On use & hit effect items`. `pull_effect_scores.py` writes `pipeline/data/effect_scores.json`. `score.py` `effect_points` returns that number, or 0 when the item is not accepted. `procs.py` is not asked. A relic that is not on the sheet still uses `RELIC.score_relic`. After a sheet change, pull, rescore every class that can wear a changed item, then `emit_item_stats.py`. A full rescore includes this sheet. Do not score a class from a stale `effect_scores.json`. `score.py` writes the SHA-256 of that file beside the class JSON. `payload.py` and `emit_early.py` copy the digest into the catalog. `scripts/ci/check_effect_scores.py` fails when a class catalog was not scored from the current sheet. CI and the release job both run that check.
+- **The Filter window names Hit, Spell hit, and Ranged hit as Hit.** Scoring still stores the three keys apart, so a class that does not use Spell hit or Ranged hit does not receive Hit score from that line. A hunter's Hit box, cap, and character number include ranged-only hit. A spec that pairs a one-hander with an off-hand includes spell-only hit. Every other class keeps ordinary Hit only. The sheet, the spec hover, and the custom spec editor still show the three scoring weights.
+- **The effects sheet is the hunt score.** A Use, chance on hit, or when-struck line is scored from the accepted rows of `On use & hit effect items`. `pull_effect_scores.py` writes `pipeline/data/effect_scores.json`. `score.py` `effect_points` returns that number, or 0 when the item is not accepted. A relic that is not on the sheet still uses `RELIC.score_relic`. After a sheet change, pull, rescore every class that can wear a changed item, then `emit_item_stats.py`. A full rescore includes this sheet. Do not score a class from a stale `effect_scores.json`. `score.py` writes the SHA-256 of that file beside the class JSON. `payload.py` and `emit_early.py` copy the digest into the catalog. `scripts/ci/check_effect_scores.py` fails when a class catalog was not scored from the current sheet. CI and the release job both run that check.
 - **A new effect item is listed and scored in the same pass.** After ingest, if the new tooltip has a Use, chance on hit, or when-struck line, run `build_effect_review.py`, add the row to the sheet, accept it, pull, emit item stats, and rescore the classes that can wear it. `scripts/ci/check_effect_scores.py` fails when a Forever effect item is missing from `effect_review.json` or from the accepted scores.
 - **Pendulum of Doom is not scored at 60.** The chance on hit on Pendulum of Doom (9425) keeps its 1–59 score. Every level 60 cell on that row is 0. Paladin, warrior, hunter, and shaman were scored again.
-- **The Blackrock Slicer wound is 6.38.** The chance on hit on The Blackrock Slicer (13285) is 6.38 for every scored class, including Survival and Enhancement at 60.
+- **Heart of Wyrmthalak for Protection paladin is 9.33.** A physical damage dealer stays at 70. Protection paladin uses the un-doubled score. Other tanks keep the score from their weapon damage weight.
+- **Ironfoe extra attacks for Protection warrior are 40 on both bands, and for Enhancement tank 20.12.** The mace is worn from 55, so the 1–59 band and the 60 band use the same 40. Enhancement tank uses the Enhancement price. Protection paladin stays 1.31. Bear stays 12.8.
+- **Three guide effects that scored 0 now have a score.** Rumination (278218) is an extra swing after a miss: 8% of swings miss, half of those misses strike again, and the 6 second cooldown caps the rate. Combat scores that line at 25.84 at 60. Right Tusk of Umbrinoth (280573) and Left Tusk of Umbrinoth (278990) score demon-only damage at one quarter of the normal rate. Protection warrior scores Right Tusk at 5.00 at 60. Adaptive Combat Assistant (272437) prices the 450 absorb as health per 5, and a tank also prices it as stamina while the shield is up. Protection warrior scores that line at 3.69 at 60.
+- **The Blackrock Slicer wound follows the weapon weight.** The chance on hit on The Blackrock Slicer (13285) is extra damage a second, times that spec's weapon damage weight. Enhancement scores it at 49.14. Survival scores it at 63.82. The 1-59 score and the 60 score are the same.
 - **Spell hit is its own weight.** Damage casters score Spell hit at that row's Hit weight. Every other spec leaves it at 0. Score it only when the tooltip states Spell hit, or chance to hit with spells.
+- **Ranged hit is its own weight.** Beast Mastery, Marksmanship, and Survival score Ranged hit at 9.25, the same as Hit. Hunter levels 1-9 score Hit and Ranged hit at 0. Every other class leaves it at 0. The same numbers are on the level 60 tabs. Score it only when the tooltip states chance to hit with ranged weapons. Trueaim Gauntlets (13255) store that 3% as Ranged hit. The hunt lists score that line as Ranged hit. The Filter window names that line Hit for a hunter.
 - **Survival starts with every weapon hand on.** The first Survival view left only Two-hand checked. `UsesBothWeaponStyles` now includes Survival, so Two-hand, Main Hand, and Off Hand start on. Beast Mastery and Marksmanship still start with two-hand.
 - **The item tooltip preview ignores Hide unit gear tips.** That box is a target-tooltip option. With it checked, the item preview dropped **GearQuest score on tooltips** and **Ranks for your other specs**. Those lines now follow their own boxes.
 - **A reputation change does not freeze the client.** Vilyawen selected a Theramore reputation hunt, then turned in a quest that grants reputation, and killed a mob that grants reputation. Expanding a collapsed reputation header fires `UPDATE_FACTION`. The old handler read standings again and rebuilt the parchment until the client stack overflowed. `FactionPanelBusy` ignores that echo. A later real standing change still rereads. Quest chain steps still turn green from `C_QuestLog.IsQuestFlaggedCompleted`.
 - **Argent Dawn insignia rewards and Unbalanced Idol stay out.** The Purifier (22656) and the other Epic and Superior Armaments of Battle rewards stay in `forever_absent.json` until those turn-ins are active. Unbalanced Idol (210195) is a Season of Discovery relic and stays out.
-- **Sheet ranks that moved.** Discipline has White Obsidian Wand at ranged rank 1 at 39, because the sheet scores its mana-cost chance on hit at 17.62. Protection warrior has Quel'Serrar at main-hand rank 8 at 60. Protection paladin has it at rank 18. Alliance Enhancement keeps Armor of the Fang at chest rank 1 through 27. Alliance Survival keeps that chest at rank 1 at 19. Alliance Enhancement has Kodohide Legguards at legs rank 7 at 25 and 27.
+- **Sheet ranks that moved.** Discipline has White Obsidian Wand at ranged rank 1 at 39, because the sheet scores its mana-cost chance on hit at 17.62. Protection warrior has Ironfoe at main-hand rank 1 from 55 through 60, and Quel'Serrar at rank 2 at 60. Protection paladin has Quel'Serrar at rank 16. Enhancement keeps Armor of the Fang at chest rank 1 through 22, both factions. Horde Survival keeps that chest at rank 1 at 19. Alliance Survival loses it at 19. Enhancement has Kodohide Legguards at legs rank 5 at 25, both factions.
 
 ## 24 Dec 2026 (v1.5.8)
 

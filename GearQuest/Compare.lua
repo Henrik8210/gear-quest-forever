@@ -87,6 +87,7 @@ local STAT_NAME_TO_KEY = {
     ["Spell Damage"] = "sp",
     ["Spell Power"] = "sp",
     ["Hit Rating"] = "hit",
+    ["Ranged Hit Rating"] = "hitRanged",
     ["Critical Strike Rating"] = "crit",
     ["Critical Strike"] = "crit",
     ["Haste Rating"] = "haste",
@@ -187,6 +188,9 @@ local function ResolveStatWeightKey(statName)
     local lower = statName:lower()
     if lower:find("spell hit", 1, true) then
         return "spellHit"
+    end
+    if lower:find("ranged hit", 1, true) or lower:find("hit with ranged", 1, true) then
+        return "hitRanged"
     end
     if lower:find("spell crit", 1, true) or lower:find("spell critical", 1, true) then
         return "spellCrit"
@@ -296,9 +300,8 @@ function GQ.Compare:GetStatWeight(statName)
     local profile = GetStatWeightProfile(classFile, playerLevel, specId)
     local key = ResolveStatWeightKey(statName)
     -- Spell crit and spell haste are the same crit and haste. Spell hit
-    -- stays its own stat and uses the Spell hit weight.
+    -- and ranged hit stay their own stats and use those weights.
     local unified = {
-        hitRanged = "hit",
         spellCrit = "crit", critRanged = "crit",
         spellHaste = "haste",
     }
@@ -446,7 +449,7 @@ local function ParseStatAmount(statKey)
         ITEM_MOD_HIT_RATING_SHORT = "Hit Rating",
         ITEM_MOD_HIT_RATING = "Hit Rating",
         ITEM_MOD_HIT_MELEE_RATING = "Hit Rating",
-        ITEM_MOD_HIT_RANGED_RATING = "Hit Rating",
+        ITEM_MOD_HIT_RANGED_RATING = "Ranged Hit Rating",
         ITEM_MOD_CRIT_RATING_SHORT = "Critical Strike Rating",
         ITEM_MOD_CRIT_RATING = "Critical Strike Rating",
         ITEM_MOD_CRIT_MELEE_RATING = "Critical Strike Rating",
@@ -545,7 +548,7 @@ local function ScoreNormalizedStats(statTable, leveled)
             local parsedAmount, statName = ParseStatAmount(statKey)
             if statName then
                 local value = parsedAmount or amount
-                -- Melee/ranged hit often duplicate the same equip aura — take max.
+                -- The same aura can appear twice. Take the larger reading.
                 byName[statName] = math.max(byName[statName] or 0, value)
                 if IsSpellPowerKey(statKey) and value > spellPower then
                     spellPower = value
@@ -717,7 +720,7 @@ local function ScoreItemStatsFromTooltip(itemId, itemLink, leveled)
     -- beside it is the old scale and must not be scored as well. A timed
     -- proc ("for 9 sec") and a Chance on hit are not permanent stats.
     local chancePercent = {
-        { "^equip: improves your chance to hit with ranged weapons by ([%d%.]+)%%", "Hit Rating" },
+        { "^equip: improves your chance to hit with ranged weapons by ([%d%.]+)%%", "Ranged Hit Rating" },
         { "^equip: improves your chance to hit with spells by ([%d%.]+)%%", "Spell Hit Rating" },
         { "^equip: increases your spell hit chance by ([%d%.]+)%%", "Spell Hit Rating" },
         { "^equip: improves your chance to hit by ([%d%.]+)%%", "Hit Rating" },
@@ -732,7 +735,7 @@ local function ScoreItemStatsFromTooltip(itemId, itemLink, leveled)
     local chancePenalty = {
         { "^equip: decreases your chance to parry an attack by ([%d%.]+)%%", "Parry" },
         { "^equip: decreases your chance to dodge an attack by ([%d%.]+)%%", "Dodge" },
-        { "^equip: decreases your chance to hit with ranged weapons by ([%d%.]+)%%", "Hit Rating" },
+        { "^equip: decreases your chance to hit with ranged weapons by ([%d%.]+)%%", "Ranged Hit Rating" },
         { "^equip: decreases your chance to hit with spells by ([%d%.]+)%%", "Spell Hit Rating" },
         { "^equip: decreases your spell hit chance by ([%d%.]+)%%", "Spell Hit Rating" },
         { "^equip: decreases your chance to hit by ([%d%.]+)%%", "Hit Rating" },
@@ -808,6 +811,7 @@ end
 -- When the tooltip states the percent, that rating is not a second bonus.
 RATING_REPLACED_BY_PERCENT = {
     ["Hit Rating"] = { ["Hit Rating"] = true },
+    ["Ranged Hit Rating"] = { ["Ranged Hit Rating"] = true },
     ["Spell Hit Rating"] = { ["Spell Hit Rating"] = true },
     ["Critical Strike"] = {
         ["Critical Strike Rating"] = true,

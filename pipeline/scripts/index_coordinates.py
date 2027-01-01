@@ -151,6 +151,9 @@ HAND_FACTION = {
     # Earthen Echo has no Side on the quest record. The series is Elder
     # Knowledge, then Earthen Echo, and both steps are Horde. DR. BRE.
     271719: "Horde",
+    # Conqueror's Pendant is the Horde caster choice from Operation: Death
+    # to Angerforge. Wowhead Forever Side: Horde. Prendki.
+    270126: "Horde",
 }
 
 EXTRA_CHAIN_ROOTS = {
@@ -169,6 +172,10 @@ FALRIN_CHAIN_STARTS = (
 # Call of Air is the starter; Prate Cloudseer is where that step turns in.
 REPLACE_CHAIN_ROOTS = {
     79442: (1531, 1532),
+    # Wowhead's series on Operation: Death to Angerforge starts at Grark
+    # Lorkrub. That quest requires both KILL ON SIGHT quests. The chain
+    # begins at the WANTED poster for the first of those.
+    4132: (4081,),
     # Wowhead's series on The Wrath of Rath'mael is empty. The chain starts
     # at Rear Guard Patrol, Deathguard Linnea, not at Kristof.
     92422: (356,),

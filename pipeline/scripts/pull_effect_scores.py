@@ -3,9 +3,8 @@
 
 The tab is the reference for what a Use, a chance on hit, or a when-struck
 effect is worth. A row marked Yes under Accepted is that item's whole effect
-score: score.py adds the cell for the spec and the band, and procs.py is not
-asked. A row that is not accepted scores 0 for that effect. An item never
-gets both.
+score: score.py adds the cell for the spec and the band. A row that is not
+accepted scores 0 for that effect.
 
 Read only. Nothing is written to the sheet. After a pull, rescore the classes
 that wear the items it names, then run emit_item_stats.py.
@@ -32,8 +31,8 @@ ABOUT = (
     "The accepted rows of the Google Sheet tab On use & hit effect items, "
     "written by pipeline/scripts/pull_effect_scores.py. Do not edit by hand. "
     "Each value is that item's whole effect score, in hunt-score points, as "
-    "[levels 1-59, level 60]. An item listed here gets no procs.py points. "
-    "An item that is not listed scores 0. A spec that is not listed scores 0."
+    "[levels 1-59, level 60]. An item that is not listed scores 0. "
+    "A spec that is not listed scores 0."
 )
 NO_VALUE = "No value"
 

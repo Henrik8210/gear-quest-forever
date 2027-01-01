@@ -13,10 +13,20 @@ you attach to a weapon or a piece of gear. The list is the worn item
 that has the effect.
 A Premier piece the addon already hunts stays on the list.
 A Classes: line on the Forever tooltip is the class lock. Armor type is not.
-A line with no stated chance is one proc a minute. Heart of Wyrmthalak is
+A line with no stated chance is two procs a minute. Heart of Wyrmthalak is
 four procs a minute. A physical damage dealer scores that Heart at 70.
-Tanks, healers, and spell casters keep the un-doubled score. Spell
-casters still get nothing, because the line states no spell.
+Protection paladin scores that Heart at 9.33, the same un-doubled score
+as Shockadin. Other tanks keep the score from their weapon damage weight.
+Ironfoe prices the extra attacks for Protection warrior at 40 on both
+bands, and for Enhancement tank at 20.12, the Enhancement price. Protection
+paladin stays 1.31. Bear stays 12.8.
+Healers and spell casters get nothing, because the line states no spell.
+A miss that strikes again is an extra swing: 8% of swings miss, half of
+those misses strike again, and the 6 second cooldown caps the rate.
+Damage that fires only against demons is scored at one quarter of the
+normal rate, because the hunt list is not a demon-only fight. Other
+creature-type lines stay at 0. An absorb is priced as health per 5.
+A tank also prices that absorb as stamina for the time the shield is up.
 Melee and ranged attacks are physical melee and physical ranged. A line
 that does not state a spell is not scored for a spell caster. A wand's
 own chance on hit still scores for the priest, mage, or warlock who
@@ -35,10 +45,10 @@ or a spell caster who does not swing gets no points from it. Shockadin
 still swings, so that spec keeps the points.
 
 Each number is the effect alone. A timed stat buff is amount times uptime
-times that spec's weight. Damage is the damage the tooltip states, per
-second. That amount is the same for every spec that fires the proc.
-Weapon damage weight is not applied to it. Levels 1-9 are omitted. The
-1-59 columns use weights.json. The 60 columns use weights_60.json.
+times that spec's weight. Damage is the extra damage a second, times that
+spec's weapon damage weight. A spell-cast proc uses spell power. Levels
+1-9 are omitted. The 1-59 columns use weights.json. The 60 columns use
+weights_60.json.
 
 Every number is priced from the tooltip. A sim gain is the whole item,
 printed stats included, so the review does not use those sims.
@@ -52,24 +62,23 @@ spell-cast proc fires on spells, not on weapon swings. A line that fires
 on a harmful spell or an attack fires for every damage spec that casts
 or swings. A spell caster gets nothing from a melee or ranged line that
 states no spell.
-Proc damage is the extra damage a second. Iceblade Hacker's 41 Frost
-damage is 41 for an Arms warrior and 41 for an Enhancement shaman. A
+Proc damage is the extra damage a second, times that spec's weapon
+damage weight. A spell-cast proc uses that spec's spell power. A
 spec that does not fire the proc gets nothing: Beast Mastery and
 Marksmanship use the ranged weapon, so a melee proc adds nothing. A
 healer gets no points from a damage proc. A stated internal cooldown caps the
 procs a minute. A chance-on-hit line with no stated chance uses the Forever
-measured rate when one is stored, otherwise one proc a minute. Heart of
+measured rate when one is stored, otherwise two procs a minute. Heart of
 Wyrmthalak stays at 4 procs a minute. A physical damage dealer scores
 that Heart at 70. Tanks keep the un-doubled score.
 A summoned helper is priced from its damage while it is up, spread over
-its cooldown, and every damage spec gets that same score.
+its cooldown, times that spec's weapon damage weight.
 An extra attack is one swing of the weapon being used. A trinket has no
 weapon of its own, so the swing is a strong weapon for that band: 30 DPS
 from 1 to 59, and 60 DPS at 60. A spec that dual wields lands melee hits
 with both weapons, so a trinket or armor melee proc uses both hit rates.
-At level 60, when this review score and the procs.py score differ by more
-than 20, the sheet keeps the procs.py score. Levels 1-59 stay on the
-review estimate.
+Both bands use this estimate. Pendulum of Doom keeps its 1-59 score, and
+its level 60 effect score is 0.
 """
 from __future__ import annotations
 
@@ -220,14 +229,14 @@ SIM_STAT = {
     "ap": "ap", "rap": "rap", "sp": "sp", "heal": "heal", "mp5": "mp5",
     "crit": "crit", "hit": "hit", "haste": "haste", "defense": "def",
     "spellCrit": "spellCrit", "spellHit": "spellHit",
-    "hitRanged": "hit", "critRanged": "crit", "spellHaste": "haste",
+    "hitRanged": "hitRanged", "critRanged": "crit", "spellHaste": "haste",
 }
 # The hunt already scores these printed stats. A sim gain is the whole
 # trinket, so every one of them has to come off before the leftover is
 # the effect. A stat the sim did not weigh cannot be removed, and that
 # cell stays on the tooltip estimate.
 SIM_STAT_FOLD = {
-    "hitRanged": "hit",
+    "hitRanged": "hitRanged",
     "spellCrit": "crit", "critRanged": "crit",
     "spellHaste": "haste",
 }
@@ -1136,8 +1145,23 @@ SPELL_CASTER_SPECS = HEALER_SPECS | {
     ("SHAMAN", "elemental"),
 }
 # Heart of Wyrmthalak, Henrik 30 Dec 2026: a physical damage dealer scores 70.
-# Tanks stay on the un-doubled 9.33. Healers and spell casters get nothing.
+# Protection paladin, Henrik 31 Dec 2026: 9.33, the un-doubled score.
+# Other tanks keep the score from their weapon damage weight.
+# Healers and spell casters get nothing.
 # Battle Mage and Shockadin swing, and they stay on 9.33.
+HEART_PROT_PALADIN = 9.33
+# Ironfoe, Henrik 1 Jan 2027: Protection warrior prices the extra attacks
+# at 40, both bands, because the weapon is worn from 55. Enhancement tank
+# uses the Enhancement price, 20.12. Other tanks keep the score from their
+# weapon damage weight.
+IRONFOE_TANK = {
+    ("WARRIOR", "protection"): 40.0,
+    ("SHAMAN", "enhancement_tank"): 20.12,
+}
+# Rumination: 8% of swings miss, and half of those misses strike again.
+MISS_CHANCE = 0.08
+# A demon-only proc is real, and most fights are not against demons.
+DEMON_SHARE = 0.25
 HEART_PHYSICAL_DPS = {
     ("PALADIN", "retribution"),
     ("WARRIOR", "arms"), ("WARRIOR", "fury"),
@@ -1204,7 +1228,7 @@ MEASURED_CHANCE = {
 
 def proc_rate(low, chance, speed, spec, item=None, cls=""):
     iid = int((item or {}).get("id") or 0)
-    unstated = MEASURED_PPM.get(iid) or ITEM_PPM.get(iid, 1.0)
+    unstated = MEASURED_PPM.get(iid) or ITEM_PPM.get(iid, 2.0)
     if spec in {"bear", "feral"} and iid in FERAL_PPM:
         unstated = FERAL_PPM[iid]
     if iid in MEASURED_CHANCE:
@@ -1223,7 +1247,7 @@ def proc_rate(low, chance, speed, spec, item=None, cls=""):
     )) and "additional" not in low and "frozen" not in low
     if struck_line:
         struck = 30.0 if spec in TANK_SPECS else 8.0
-        # No chance on the line: every hit taken. One proc a minute was the
+        # No chance on the line: every hit taken. Two procs a minute is the
         # fallback for a chance-on-hit with no stated chance, not for this.
         rate = (chance * struck) if chance else struck
     elif every_swing:
@@ -1272,24 +1296,14 @@ def mana_rate_points(amount, per_minute, weights):
 
 
 def proc_damage_weight(row, slot, school, cls, spec, trigger):
-    """One point for one point of proc damage a second.
+    """Hunt points for one point of proc damage a second.
 
-    The tooltip damage is the same for every spec that fires the proc.
-    Weapon damage weight does not change that amount. A healer gets
-    nothing from a damage proc.
+    An attack proc uses that spec's weapon damage weight. A spell-cast
+    proc uses spell power. A healer gets nothing from a damage proc.
     """
     if (cls, spec) in HEALER_SPECS:
         return 0.0
-    if trigger == "spell":
-        sp = float((row.get("weights") or {}).get("sp") or 0.0)
-        if sp <= 0 and (cls, spec) not in SPELL_SPECS:
-            return 0.0
-        return 1.0
-    if trigger in {"use", "struck", "other"}:
-        return 1.0
-    if spec_fires_attacks(row, cls, spec, trigger):
-        return 1.0
-    return 0.0
+    return damage_weight(row, slot, school, cls, spec, trigger)
 
 
 def buff_uptime(low, on_use, chance, dur, speed, band, spec, cd, item=None, cls=""):
@@ -1335,7 +1349,10 @@ def estimate_line(line, item, row, band, spec="", cls=""):
                 return 0.0, "a healer gets no damage from a summoned helper"
             dps, dur = helper
             cd = cooldown_seconds(low) or 3600.0
-            return dps * dur / cd, ""
+            dw = proc_damage_weight(row, item.get("slot") or "", "physical", cls, spec, "use")
+            if not dw:
+                return 0.0, "this spec does not fire this proc"
+            return dps * dur / cd * dw, ""
     if FLAVOR.search(low) and not re.search(r"damage|heal|attack power|spell", low):
         return 0.0, "no combat effect"
     if re.search(r"summons? and dismisses|rideable|summons? a mount", low):
@@ -1365,10 +1382,11 @@ def estimate_line(line, item, row, band, spec="", cls=""):
         # Every-swing, frozen, and struck lines are scored below.
         # A chance on hit that deals additional damage stays on this path.
         dmg = None
-    if dmg and creature_only:
+    demon_only = bool(re.search(r"against demons", low))
+    if dmg and creature_only and not demon_only:
         zeros.append("the bonus is limited to a creature type")
         dmg = None
-    elif dmg and re.search(r"against demons|against elves|to elves|wolves and worgen|times as much damage to", low):
+    elif dmg and not demon_only and re.search(r"against elves|to elves|wolves and worgen|times as much damage to", low):
         zeros.append("the extra damage against that creature type is not scored")
     if dmg:
         long_dot = re.search(r"additional " + NUM + r" damage over (\d+) (sec|min)", low)
@@ -1393,7 +1411,8 @@ def estimate_line(line, item, row, band, spec="", cls=""):
         elif not spec_fires_attacks(row, cls, spec, trigger) and trigger in {"melee", "wand", "ranged", "both", "spell_or_attack"}:
             zeros.append(blocked or "this spec does not fire this proc")
         elif dw:
-            total += (dmg * rate / 60.0) * dw
+            share = DEMON_SHARE if demon_only else 1.0
+            total += (dmg * rate / 60.0) * dw * share
         elif (cls, spec) in HEALER_SPECS:
             zeros.append("a healer gets no points from a damage proc")
         else:
@@ -1824,8 +1843,21 @@ def estimate_line(line, item, row, band, spec="", cls=""):
             rate = uses_per_minute(cd, band)
         pts = heal_rate_points(amt, rate, weights)
         total += pts
-        if pts == 0:
+        if spec in TANK_SPECS and float(weights.get("sta") or 0):
+            # The shield is extra health while it is up, priced as stamina.
+            up = on_use_uptime(dur, cd, band) if on_use else min(0.85, (dur or 15.0) * rate / 60.0)
+            total += (amt / 10.0) * float(weights.get("sta") or 0.0) * up
+        if pts == 0 and spec not in TANK_SPECS:
             zeros.append("Health per 5 is worth 0 for this spec, so an absorb adds nothing")
+        expire = re.search(
+            r"shield expires.{0,40}" + NUM + r"(?:\s*to\s*" + NUM + r")?\s+\w+\s+damage",
+            low,
+        )
+        if expire:
+            boom = avg_range(expire.group(1), expire.group(2) if expire.lastindex and expire.lastindex >= 2 else None)
+            dw = proc_damage_weight(row, slot, "nature", cls, spec, "use")
+            if dw:
+                total += (boom * uses_per_minute(cd, band) / 60.0) * dw * aoe_targets(low, band)
 
     shred = None
     m = re.search(r"(?:lowering|decrease) (?:the |target's )?armor(?: of (?:the )?target)? by " + NUM, low)
@@ -1948,7 +1980,7 @@ def estimate_line(line, item, row, band, spec="", cls=""):
         dmg = None
 
     if int(item.get("id") or 0) == 12592:
-        rate = MEASURED_PPM.get(12592) or 1.0
+        rate = MEASURED_PPM.get(12592) or 2.0
         # Shahram picks Flames 34, Will 25, Might 11, Blessing 10, Fist 10, Curse 10.
         flames = 125.0 * 0.34
         dw = proc_damage_weight(row, slot, "fire", cls, spec, trigger)
@@ -1972,6 +2004,26 @@ def estimate_line(line, item, row, band, spec="", cls=""):
 
     if int(item.get("id") or 0) == 22321 and (cls, spec) in HEART_PHYSICAL_DPS and total > 0:
         total = 70.0
+    if int(item.get("id") or 0) == 22321 and cls == "PALADIN" and spec == "protection" and total > 0:
+        total = HEART_PROT_PALADIN
+    if int(item.get("id") or 0) == 11684 and (cls, spec) in IRONFOE_TANK and total > 0:
+        total = IRONFOE_TANK[(cls, spec)]
+    if re.search(r"misses with .+ strike again|strike again", low):
+        if (cls, spec) in HEALER_SPECS:
+            return 0.0, "a healer gets no points from a damage proc"
+        dw = proc_damage_weight(row, slot, "physical", cls, spec, "melee")
+        if not dw or not spec_fires_attacks(row, cls, spec, "melee"):
+            return 0.0, "this spec does not fire this proc"
+        hits = 60.0 / (speed or 2.6)
+        raw = hits * MISS_CHANCE * (chance or 0.5)
+        rate = raw
+        if cd and cd >= 1.0 and rate > 0:
+            rate = 60.0 / (cd + 60.0 / rate)
+        swing = (item.get("dps") or 0.0) * (speed or 2.6)
+        extra = swing * rate / 60.0
+        return extra * dw, ""
+    if int(item.get("id") or 0) == 9425 and band >= 60:
+        return 0.0, "Pendulum of Doom scores 0 for its effect at level 60"
 
     if total > 0:
         return total, ""
@@ -2056,8 +2108,7 @@ def leftover_reason(low):
         (r"wind, fire, all that kind of thing|no damage amount|states no", "the tooltip states no damage amount"),
         (r"blasts enemies in front of you with the power", "the tooltip states no damage amount"),
         (r"knock", "a knockback is not a scored stat"),
-        (r"against demons|against elves|wolves and worgen|orcs and ogres|swine|against undead", "the bonus is limited to a creature type"),
-        (r"strike again|misses with", "an extra strike after a miss is not priced in this review"),
+        (r"against elves|wolves and worgen|orcs and ogres|swine|against undead|against furbolg", "the bonus is limited to a creature type"),
         (r"remove 1 poison|healing allies", "a dispel or ally heal is not a scored stat"),
         (r"reduce all damage taken by", "flat damage reduction is not a scored stat"),
         (r"physical attacks by \d+", "a flat damage-taken increase is not a scored stat"),
@@ -2303,29 +2354,6 @@ def sim_effect_points(item, cls, spec, row, sim_per, sim_gains):
     return points, "sim", float(gain_row["gain"]), effect_metric
 
 
-def procs_py_points(item, cls, spec, level):
-    """The hunt's current procs.py score for this item, spec, and level."""
-    import score
-    import procs as PROCS
-
-    row = score.spec_row(cls, spec, level)
-    wl = score.weights_at_level(dict(row["weights"]), level)
-    slot = item.get("slot") or ""
-    dps_w = float(row.get("dpsWeight") or 0.0)
-    dps_wr = float(row.get("dpsWeightRanged") or 0.0)
-    proc_dw = dps_wr if slot == "Ranged" else dps_w
-    on_use = slot in ("Ranged", "MainHand", "SecondaryHand") and not proc_dw
-    lines = [line for line in (item.get("procs") or []) if not score._stat_penalty(line)]
-    seen = set(lines)
-    for line in item.get("effects") or []:
-        if line not in seen and PROCS.struck_stat_line(line):
-            lines.append(line)
-            seen.add(line)
-    if not lines:
-        return 0.0
-    return float(PROCS.value(lines, item, spec, wl, proc_dw, level, onUseOnly=on_use)[0])
-
-
 def main():
     items = json.loads((DATA / "items.json").read_text(encoding="utf-8"))
     w59 = json.loads((DATA / "weights.json").read_text(encoding="utf-8"))
@@ -2400,19 +2428,13 @@ def main():
                 pts += add
                 if why:
                     reasons.append(why)
-            old = procs_py_points(item, cls, spec, 60)
-            if iid == 22321 and (cls, spec) in HEART_PHYSICAL_DPS and pts:
+            if iid == 9425:
+                values[label + " 60"] = 0.0
+            elif iid == 22321 and (cls, spec) in HEART_PHYSICAL_DPS and pts:
                 # Henrik, 30 Dec 2026: every physical damage dealer scores Heart at 70.
                 values[label + " 60"] = 70.0
-            elif abs(round(pts, 2) - old) > 20:
-                # Henrik, 30 Dec 2026: a level-60 gap over 20 keeps the procs.py score.
-                if round(old, 2):
-                    values[label + " 60"] = round(old, 2)
-                else:
-                    values[label + " 60"] = (
-                        "No value: level 60 gap over 20, procs.py scores this at 0"
-                    )
-                sources.add("procs.py")
+            elif iid == 22321 and cls == "PALADIN" and spec == "protection" and pts:
+                values[label + " 60"] = HEART_PROT_PALADIN
             elif pts:
                 values[label + " 60"] = round(pts, 2)
             else:
@@ -2434,7 +2456,8 @@ def main():
     payload = {
         "about": (
             "Review only. Effect points, not added to hunt scores. "
-            "Timed effects use uptime. Proc damage is the damage a second, the same for every spec that fires it. "
+            "Timed effects use uptime. Proc damage is the damage a second, times that spec's weapon damage weight. "
+            "A spell-cast proc uses spell power. "
             "1-59 uses weights.json. 60 uses weights_60.json. "
             "Every number is priced from the tooltip."
         ),

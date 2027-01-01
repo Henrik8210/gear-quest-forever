@@ -125,7 +125,7 @@ RELEASE_WIRING = [
     ("GearQuest/Compare.lua", "function GQ.Compare:GetStatWeight(", "ScoringClassTable"),
     ("GearQuest/Core.lua", "function GQ:ScoringClassTable(", "GQ.ScoringWeights60"),
     ("pipeline/scripts/score.py", "def spec_row(", "W60 if level >= 60 else W"),
-    # An accepted sheet row is the whole effect score, or procs.py is.
+    # An accepted sheet row is the whole effect score.
     ("pipeline/scripts/score.py", "def run(", "effect_points("),
     ("pipeline/scripts/score.py", "def effect_points(", "sheet_effect_points("),
     ("GearQuest/CustomSpec.lua", "local function ProcPoints(", "GQ.EffectScores"),
@@ -170,6 +170,13 @@ RELEASE_WIRING = [
     # suffix. Rune of the Guard Captain is a plain item, and formatting its
     # missing suffix threw, then left GameTooltip.gqScoreBusy set so later
     # bag hovers skipped the GearQuest lines until /reload.
+    ("GearQuest/Log.lua", "function GQ.Log:LayoutSideTabs(", "tabCompanion"),
+    ("GearQuest/Log.lua", "local function SideTabRailHeight()", "SIDE_TAB_HEIGHT * 6"),
+    ("GearQuest/Companion.lua", "function Companion:Top5KeysAtLevel(", "TOP5"),
+    ("GearQuest/Companion.lua", "function Companion:InvestOffer(", "VendorBuyableNow"),
+    ("GearQuest/Companion.lua", "function Companion:EnsureWorking(", "Looking for hunts that last."),
+    ("GearQuest/Companion.lua", "function Companion:RowExtra(", "RewardQuestTitle"),
+    ("GearQuest/Data.lua", "function GQ.Data:GearScoreTooltipLine(", "type(rankText) ~= \"string\""),
     ("GearQuest/Data.lua", "function GQ.Data:LinkHasRandomRoll(", "GetEntriesByItemId"),
     ("GearQuest/Data.lua", "function GQ.Data:GearScoreTooltipLine(", "listed.suffix and listed.suffix"),
     ("GearQuest/Data.lua", "function GQ.Data:AddGearScoreToItemTooltip(", "PaintItemScoreTooltip"),
@@ -321,6 +328,25 @@ def main() -> int:
                               "function GQ.Log:CurrentSpecRankLine(")
     if "rank = entry.curatedRank" in spec_line:
         print("FAIL GearQuest/Log.lua: CurrentSpecRankLine still prints a rank the list does not have")
+        failures += 1
+
+    log_text = (ADDON / "Log.lua").read_text(encoding="utf-8-sig")
+    order_start = log_text.find("GQ.Log.StatFilterOrder = {")
+    order_end = log_text.find("GQ.Log.StatFilterFacts = {")
+    order = log_text[order_start:order_end] if order_start >= 0 and order_end > order_start else ""
+    if '{ key = "hit", label = "Hit" }' not in order:
+        print("FAIL GearQuest/Log.lua: StatFilterOrder no longer lists Hit")
+        failures += 1
+    if "hitRanged" in order or "spellHit" in order:
+        print("FAIL GearQuest/Log.lua: StatFilterOrder lists Ranged hit or Spell hit; the Filter window names those Hit")
+        failures += 1
+    filter_key = function_body(log_text, "function GQ.Log:FilterStatKey(")
+    if 'return "hit"' not in filter_key or "hitRanged" not in filter_key or "spellHit" not in filter_key:
+        print("FAIL GearQuest/Log.lua: FilterStatKey no longer names ranged-only and spell-only hit as Hit")
+        failures += 1
+    absorb = function_body(log_text, "function GQ.Log:AbsorbCharacterStats(")
+    if "CR_HIT_RANGED" not in absorb:
+        print("FAIL GearQuest/Log.lua: AbsorbCharacterStats no longer reads a hunter's Hit from ranged hit")
         failures += 1
 
     log_locals = file_scope_locals((ADDON / "Log.lua").read_text(encoding="utf-8-sig"))

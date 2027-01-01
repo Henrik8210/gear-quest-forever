@@ -61,6 +61,7 @@ local HANDLE_ART = {
     settings = "Interface\\AddOns\\" .. tostring(ADDON_NAME) .. "\\Art\\GQ-Handle-Settings.png",
     lookup = "Interface\\AddOns\\" .. tostring(ADDON_NAME) .. "\\Art\\GQ-Handle-Lookup.png",
     orders = "Interface\\AddOns\\" .. tostring(ADDON_NAME) .. "\\Art\\GQ-Handle-Orders.png",
+    companion = "Interface\\AddOns\\" .. tostring(ADDON_NAME) .. "\\Art\\GQ-Handle-Companion.png",
     glow = "Interface\\AddOns\\" .. tostring(ADDON_NAME) .. "\\Art\\GQ-Handle-InnerGlow.png",
 }
 local SECTION_DIVIDER_HEIGHT = 3
@@ -2733,6 +2734,10 @@ function GQ.Log:SetPageTab(tab)
         self:RefreshSettings()
     elseif self:GetPageTab() == "lookup" then
         self:RefreshLookup()
+    elseif self:GetPageTab() == "companion" then
+        if GQ.Companion and GQ.Companion.Refresh then
+            GQ.Companion:Refresh()
+        end
     elseif self:GetPageTab() ~= "orders" then
         self:Refresh()
     end
@@ -5960,7 +5965,6 @@ GQ.Log.StatFilterOrder = {
     { key = "spArcane", label = "Arcane spell power" },
     { key = "spShadow", label = "Shadow spell power" },
     { key = "hit", label = "Hit" },
-    { key = "spellHit", label = "Spell hit" },
     { key = "crit", label = "Critical strike" },
     { key = "haste", label = "Haste" },
     { key = "expertise", label = "Expertise" },
@@ -5994,7 +5998,8 @@ GQ.Log.StatFilterFacts = {
     spNature = { "spNature" },
     spArcane = { "spArcane" },
     spShadow = { "spShadow" },
-    hit = { "hit", "hitRanged" },
+    hit = { "hit" },
+    hitRanged = { "hitRanged" },
     spellHit = { "spellHit" },
     crit = { "crit", "spellCrit", "critRanged" },
     haste = { "haste", "spellHaste" },
@@ -6032,6 +6037,8 @@ GQ.Log.StatFilterPhrases = {
     { "block value", "blockValue" },
     { "critical strike", "crit" },
     { "spell hit", "spellHit" },
+    { "chance to hit with ranged weapons", "hitRanged" },
+    { "ranged hit", "hitRanged" },
 }
 
 GQ.Log.StatFilterWords = {
@@ -6071,6 +6078,46 @@ function GQ.Log:StatChecked(key)
         return true
     end
     return rec[key] and true or false
+end
+
+-- Scoring keeps Hit, Spell hit, and Ranged hit apart. The Filter window
+-- names all three Hit. A hunter's Hit includes ranged-only hit. A spec
+-- that pairs a one-hander with an off-hand includes spell-only hit.
+function GQ.Log:HitUsesRanged()
+    local classFile = GQ.GetEffectiveClass and GQ:GetEffectiveClass()
+    if not classFile then
+        classFile = select(2, UnitClass("player"))
+    end
+    return classFile == "HUNTER"
+end
+
+function GQ.Log:HitUsesSpell()
+    return GQ.Data and GQ.Data.PairsWeaponWithOffHand and GQ.Data:PairsWeaponWithOffHand()
+end
+
+function GQ.Log:FilterStatKey(key)
+    if key == "hitRanged" then
+        if self:HitUsesRanged() then
+            return "hit"
+        end
+        return nil
+    end
+    if key == "spellHit" then
+        if self:HitUsesSpell() then
+            return "hit"
+        end
+        return nil
+    end
+    return key
+end
+
+function GQ.Log:StatFilterKeyListed(key)
+    for i = 1, #GQ.Log.StatFilterOrder do
+        if GQ.Log.StatFilterOrder[i].key == key then
+            return true
+        end
+    end
+    return false
 end
 
 -- A cap is a number for this character and spec. The on/off boxes stay in
@@ -6114,8 +6161,8 @@ function GQ.Log:StatCapAny()
     if not map then
         return false
     end
-    for _, n in pairs(map) do
-        if tonumber(n) then
+    for key, n in pairs(map) do
+        if tonumber(n) and self:StatFilterKeyListed(key) then
             return true
         end
     end
@@ -6123,7 +6170,7 @@ function GQ.Log:StatCapAny()
 end
 
 GQ.Log.StatCapPercent = {
-    hit = true, spellHit = true, crit = true, haste = true, expertise = true,
+    hit = true, hitRanged = true, spellHit = true, crit = true, haste = true, expertise = true,
     dodge = true, parry = true, blockRating = true,
 }
 
@@ -6143,6 +6190,7 @@ function GQ.Log:AbsorbWornStatLine(text, totals)
     if pct then
         local percentKey = {
             { "spell hit", "spellHit" },
+            { "chance to hit with ranged weapons", "hitRanged" },
             { "chance to hit", "hit" },
             { "critical strike", "crit" },
             { "chance to dodge", "dodge" },
@@ -6199,6 +6247,19 @@ function GQ.Log:WornStatTotals()
         totals[key] = value
     end
     self:AbsorbCharacterStats(totals)
+    -- The panel already adds ordinary hit into ranged hit and spell hit.
+    -- When that read fails, the worn lines are still split, so Hit is the sum.
+    if not self._characterHitFromPanel then
+        local extra = 0
+        if self:HitUsesRanged() then
+            extra = totals.hitRanged or 0
+        elseif self:HitUsesSpell() then
+            extra = totals.spellHit or 0
+        end
+        if extra ~= 0 then
+            totals.hit = (totals.hit or 0) + extra
+        end
+    end
     self._wornStatTotals = totals
     return totals
 end
@@ -6303,13 +6364,18 @@ function GQ.Log:AbsorbCharacterStats(totals)
 
     -- The hit modifier is talents only on this client. Gear hit is a combat
     -- rating, and the panel adds its bonus: 2% talent and 4.6% gear read 6.6%.
+    -- Frontend Hit is one number. A hunter reads ranged hit, which already
+    -- includes ordinary hit. A caster reads spell hit, which already includes
+    -- ordinary hit. Ordinary hit also raises those ratings. A ranged-only or
+    -- spell-only line raises only that rating.
+    self._characterHitFromPanel = false
     local hitMod, hitRating
-    if caster then
-        hitMod = LiveNumber(GetSpellHitModifier)
-        hitRating = CR_HIT_SPELL or 8
-    elseif ranged then
+    if ranged then
         hitMod = LiveNumber(GetHitModifier)
         hitRating = CR_HIT_RANGED or 7
+    elseif caster then
+        hitMod = LiveNumber(GetSpellHitModifier)
+        hitRating = CR_HIT_SPELL or 8
     else
         hitMod = LiveNumber(GetHitModifier)
         hitRating = CR_HIT_MELEE or 6
@@ -6317,6 +6383,14 @@ function GQ.Log:AbsorbCharacterStats(totals)
     local hitGear = LiveNumber(GetCombatRatingBonus, hitRating)
     if hitMod or hitGear then
         put("hit", (hitMod or 0) + (hitGear or 0))
+        self._characterHitFromPanel = true
+    end
+    if ranged then
+        local rangedHitMod = LiveNumber(GetHitModifier)
+        local rangedHitGear = LiveNumber(GetCombatRatingBonus, CR_HIT_RANGED or 7)
+        if rangedHitMod or rangedHitGear then
+            put("hitRanged", (rangedHitMod or 0) + (rangedHitGear or 0))
+        end
     end
     local spellHitMod = LiveNumber(GetSpellHitModifier)
     local spellHitGear = LiveNumber(GetCombatRatingBonus, CR_HIT_SPELL or 8)
@@ -6384,7 +6458,7 @@ function GQ.Log:StatCapSignature()
     end
     local reached = {}
     for key, n in pairs(map) do
-        if tonumber(n) and self:StatCapReached(key) then
+        if tonumber(n) and self:StatFilterKeyListed(key) and self:StatCapReached(key) then
             reached[#reached + 1] = key
         end
     end
@@ -6400,8 +6474,8 @@ function GQ.Log:StatFilterAnyOff()
     if not rec then
         return false
     end
-    for _, on in pairs(rec) do
-        if on == false then
+    for i = 1, #GQ.Log.StatFilterOrder do
+        if rec[GQ.Log.StatFilterOrder[i].key] == false then
             return true
         end
     end
@@ -6440,9 +6514,12 @@ function GQ.Log:EntryStatSet(entry)
             return
         end
         -- "Chance on hit: fires a cannonball" is a proc. "+1 hit" and
-        -- "chance to hit" are the Hit stat. "Spell hit" is its own stat.
+        -- "chance to hit" are the Hit stat. "Spell hit" and a ranged-only
+        -- hit line stay their own stored stats. FilterStatKey names them
+        -- Hit for a spec that uses that line.
         local lower = text:lower():gsub("on hit", "on proc")
         local spellHitLine = lower:find("spell hit", 1, true)
+        local rangedHitLine = lower:find("hit with ranged", 1, true) or lower:find("ranged hit", 1, true)
         local phrases = GQ.Log.StatFilterPhrases
         for i = 1, #phrases do
             if lower:find(phrases[i][1], 1, true) then
@@ -6452,12 +6529,15 @@ function GQ.Log:EntryStatSet(entry)
         local words = GQ.Log.StatFilterWords
         for token in lower:gmatch("[%a%d]+") do
             local key = words[token]
-            if key and not (spellHitLine and key == "hit") then
+            if key and not ((spellHitLine or rangedHitLine) and key == "hit") then
                 found[key] = true
             end
         end
         if spellHitLine then
             found.spellHit = true
+        end
+        if rangedHitLine then
+            found.hitRanged = true
         end
     end
     local fact = GQ.Data and GQ.Data.GetItemFact and GQ.Data:GetItemFact(itemId)
@@ -6508,7 +6588,10 @@ function GQ.Log:StatsOnList(force)
         local stats = self:EntryStatSet(entry)
         if stats then
             for statKey in pairs(stats) do
-                found[statKey] = true
+                local shown = self:FilterStatKey(statKey)
+                if shown then
+                    found[shown] = true
+                end
             end
         end
     end
@@ -6548,7 +6631,7 @@ function GQ.Log:StatsOnList(force)
     local rec = self:StatFilterRecord()
     if rec then
         for statKey, value in pairs(rec) do
-            if value == false then
+            if value == false and self:StatFilterKeyListed(statKey) then
                 found[statKey] = true
             end
         end
@@ -6576,7 +6659,7 @@ function GQ.Log:StatFilterNarrowed()
     local caps = self:StatCapMap()
     if caps then
         for key, n in pairs(caps) do
-            if tonumber(n) and self:StatCapReached(key) then
+            if tonumber(n) and self:StatFilterKeyListed(key) and self:StatCapReached(key) then
                 return true
             end
         end
@@ -6612,11 +6695,14 @@ function GQ.Log:StatPassesFilter(entry)
         return true
     end
     for key in pairs(stats) do
-        if narrowed and not self:StatChecked(key) then
-            return false
-        end
-        if capped and self:StatCapReached(key) then
-            return false
+        local shown = self:FilterStatKey(key)
+        if shown then
+            if narrowed and not self:StatChecked(shown) then
+                return false
+            end
+            if capped and self:StatCapReached(shown) then
+                return false
+            end
         end
     end
     return true
@@ -8763,6 +8849,7 @@ function GQ.Log:EnsureTrackerEvents()
     local tracker = CreateFrame("Frame")
     local events = {
         "BAG_UPDATE",
+        "PLAYER_MONEY",
         "PLAYER_EQUIPMENT_CHANGED",
         "PLAYER_ENTERING_WORLD",
         "MERCHANT_CLOSED",
@@ -8860,8 +8947,26 @@ function GQ.Log:EnsureTrackerEvents()
             end
         end
 
+        if event == "PLAYER_MONEY" then
+            if log.frame and log.frame:IsShown() and log.GetPageTab and log:GetPageTab() == "companion"
+                and GQ.Companion and GQ.Companion.Mode then
+                local mode = GQ.Companion:Mode()
+                if mode == "invest" or mode == "cheap" then
+                    GQ.Companion._pickKey = nil
+                    if log.ScheduleListRefresh then
+                        log:ScheduleListRefresh()
+                    end
+                end
+            end
+            return
+        end
+
         if event == "BAG_UPDATE" then
             log:MarkOwnedItemsDirty()
+            if log.frame and log.frame:IsShown() and log.GetPageTab and log:GetPageTab() == "companion"
+                and log.ScheduleListRefresh then
+                log:ScheduleListRefresh()
+            end
             -- One bag event per bag, often several in one frame while looting.
             local function cacheBags()
                 log._bagCachePending = nil
@@ -9412,14 +9517,23 @@ function GQ.Log:RepositionSpecButton(frame)
         return
     end
 
-    if control:GetParent() ~= logPage then
-        control:SetParent(logPage)
-    end
-    control:ClearAllPoints()
-    if frame.detailBg then
-        control:SetPoint("BOTTOMRIGHT", frame.detailBg, "TOPRIGHT", -2, 4)
+    local companionPage = GQ.Companion and GQ.Companion.page
+    if self:GetPageTab() == "companion" and companionPage then
+        if control:GetParent() ~= companionPage then
+            control:SetParent(companionPage)
+        end
+        control:ClearAllPoints()
+        control:SetPoint("TOPRIGHT", companionPage, "TOPRIGHT", -4, -6)
     else
-        control:SetPoint("TOPRIGHT", logPage, "TOPRIGHT", 0, 0)
+        if control:GetParent() ~= logPage then
+            control:SetParent(logPage)
+        end
+        control:ClearAllPoints()
+        if frame.detailBg then
+            control:SetPoint("BOTTOMRIGHT", frame.detailBg, "TOPRIGHT", -2, 4)
+        else
+            control:SetPoint("TOPRIGHT", logPage, "TOPRIGHT", 0, 0)
+        end
     end
     if control.SetFrameLevel then
         control:SetFrameLevel(logPage:GetFrameLevel() + 8)
@@ -9663,7 +9777,8 @@ function GQ.Log:UpdateContextStatus()
 end
 
 function GQ.Log:GearScoreBarShown()
-    if not self.frame or self:GetPageTab() ~= "log" then
+    local page = self.frame and self:GetPageTab()
+    if page ~= "log" and page ~= "companion" then
         return false
     end
     if GQ.IsPreviewEnabled and GQ:IsPreviewEnabled() then
@@ -10313,9 +10428,10 @@ local function SideTabStride()
 end
 
 local function SideTabRailHeight()
-    -- Log, Orders, Lookup, Simulator, Settings. The guide highlights each
-    -- handle by the button itself, so this order does not move those marks.
-    return (SIDE_TAB_HEIGHT * 5) + (SIDE_TAB_GAP * 4)
+    -- Log, Hunt Companion, Orders, Lookup, Simulator, Settings. The guide
+    -- highlights each handle by the button itself, so this order does not
+    -- move those marks.
+    return (SIDE_TAB_HEIGHT * 6) + (SIDE_TAB_GAP * 5)
 end
 
 function GQ.Log:EnsureSideTabs(frame)
@@ -10348,6 +10464,29 @@ function GQ.Log:EnsureSideTabs(frame)
         end
     end
 
+
+    if not frame.tabCompanion then
+        frame.tabCompanion = CreateHandleTab(rail, "GearQuestPageTabCompanion", L["Hunt Companion"], HANDLE_ART.companion)
+        frame.tabCompanion:SetScript("OnClick", function()
+            local log = _G.GearQuest and _G.GearQuest.Log
+            if log then
+                log:SetPageTab("companion")
+            end
+        end)
+    else
+        frame.tabCompanion:SetParent(rail)
+        frame.tabCompanion.gqLabel = frame.tabCompanion.gqLabel or L["Hunt Companion"]
+        frame.tabCompanion.gqIconPath = HANDLE_ART.companion
+        frame.tabCompanion:SetSize(SIDE_TAB_WIDTH, SIDE_TAB_HEIGHT)
+        if not frame.tabCompanion:GetScript("OnClick") then
+            frame.tabCompanion:SetScript("OnClick", function()
+                local log = _G.GearQuest and _G.GearQuest.Log
+                if log then
+                    log:SetPageTab("companion")
+                end
+            end)
+        end
+    end
 
     if not frame.tabLookup then
         frame.tabLookup = CreateHandleTab(rail, "GearQuestPageTabLookup", L["Lookup"], HANDLE_ART.lookup)
@@ -10493,22 +10632,30 @@ function GQ.Log:LayoutSideTabs(frame)
     local page = self:GetPageTab()
     frame.tabLog:ClearAllPoints()
     frame.tabLog:SetPoint("TOPLEFT", rail, "TOPLEFT", 0, 0)
+    if frame.tabCompanion then
+        frame.tabCompanion:ClearAllPoints()
+        frame.tabCompanion:SetPoint("TOPLEFT", rail, "TOPLEFT", 0, -SideTabStride())
+        frame.tabCompanion:Show()
+    end
     if frame.tabOrders then
         frame.tabOrders:ClearAllPoints()
-        frame.tabOrders:SetPoint("TOPLEFT", rail, "TOPLEFT", 0, -SideTabStride())
+        frame.tabOrders:SetPoint("TOPLEFT", rail, "TOPLEFT", 0, -(SideTabStride() * 2))
         frame.tabOrders:Show()
     end
     frame.tabLookup:ClearAllPoints()
-    frame.tabLookup:SetPoint("TOPLEFT", rail, "TOPLEFT", 0, -(SideTabStride() * 2))
+    frame.tabLookup:SetPoint("TOPLEFT", rail, "TOPLEFT", 0, -(SideTabStride() * 3))
     frame.tabSimulator:ClearAllPoints()
-    frame.tabSimulator:SetPoint("TOPLEFT", rail, "TOPLEFT", 0, -(SideTabStride() * 3))
+    frame.tabSimulator:SetPoint("TOPLEFT", rail, "TOPLEFT", 0, -(SideTabStride() * 4))
     frame.tabSettings:ClearAllPoints()
-    frame.tabSettings:SetPoint("TOPLEFT", rail, "TOPLEFT", 0, -(SideTabStride() * 4))
+    frame.tabSettings:SetPoint("TOPLEFT", rail, "TOPLEFT", 0, -(SideTabStride() * 5))
     frame.tabLog:Show()
     frame.tabLookup:Show()
     frame.tabSimulator:Show()
     frame.tabSettings:Show()
     frame.tabLog:SetFrameLevel(page == "log" and frontLevel or backLevel)
+    if frame.tabCompanion then
+        frame.tabCompanion:SetFrameLevel(page == "companion" and frontLevel or backLevel)
+    end
     frame.tabLookup:SetFrameLevel(page == "lookup" and frontLevel or backLevel)
     frame.tabSimulator:SetFrameLevel(page == "simulator" and frontLevel or backLevel)
     frame.tabSettings:SetFrameLevel(page == "settings" and frontLevel or backLevel)
@@ -10516,6 +10663,9 @@ function GQ.Log:LayoutSideTabs(frame)
         frame.tabOrders:SetFrameLevel(page == "orders" and frontLevel or backLevel)
     end
     StyleHandleTab(frame.tabLog, page == "log")
+    if frame.tabCompanion then
+        StyleHandleTab(frame.tabCompanion, page == "companion")
+    end
     StyleHandleTab(frame.tabLookup, page == "lookup")
     StyleHandleTab(frame.tabSimulator, page == "simulator")
     StyleHandleTab(frame.tabSettings, page == "settings")
@@ -10536,6 +10686,10 @@ function GQ.Log:EnsureLogPages(frame)
     end
     if not frame.lookupPage then
         frame.lookupPage = CreateFrame("Frame", nil, frame)
+    end
+    if not frame.companionPage then
+        frame.companionPage = CreateFrame("Frame", nil, frame)
+        frame.companionPage:Hide()
     end
     return frame.logPage, frame.simPage
 end
@@ -10561,6 +10715,9 @@ function GQ.Log:LayoutMainWindow(frame)
         frame.lookupPage:ClearAllPoints()
         frame.lookupPage:SetPoint("TOPLEFT", logPage, "TOPLEFT", 0, 0)
         frame.lookupPage:SetPoint("BOTTOMRIGHT", logPage, "BOTTOMRIGHT", 0, 0)
+    end
+    if GQ.Companion and GQ.Companion.Ensure then
+        GQ.Companion:Ensure(frame)
     end
 
     local settingsPage = frame.settingsPage
@@ -12212,6 +12369,9 @@ function GQ.Log:ApplyPageTab()
     if GQ.Orders and GQ.Orders.ApplyPage then
         GQ.Orders:ApplyPage(self.frame, page)
     end
+    if GQ.Companion and GQ.Companion.ApplyPage then
+        GQ.Companion:ApplyPage(self.frame, page)
+    end
 
     if self.frame.playStyleBtn then
         self.frame.playStyleBtn:Hide()
@@ -12264,7 +12424,7 @@ function GQ.Log:ApplyPageTab()
     self:UpdatePageTabVisuals()
     self:UpdateFooterButtons()
     self:UpdateContextStatus()
-    if page == "log" then
+    if page == "log" or page == "companion" then
         self:UpdateSpecButton()
     elseif self.frame.tabSpecControl then
         self.frame.tabSpecControl:Hide()
@@ -24277,6 +24437,21 @@ function GQ.Log:Refresh()
         if GQ.Custom and GQ.Custom.NoteListPainted then
             GQ.Custom:NoteListPainted()
         end
+        return
+    end
+    if self:GetPageTab() == "companion" then
+        self:UpdateSpecButton()
+        if not self:RankListsReady() and C_Timer and C_Timer.After and self.frame then
+            if GQ.Companion and GQ.Companion.ShowLooking then
+                GQ.Companion:ShowLooking()
+            end
+            self:ScheduleRankListWarm()
+            return
+        end
+        if GQ.Companion and GQ.Companion.Refresh then
+            GQ.Companion:Refresh()
+        end
+        self:UpdateContextStatus()
         return
     end
     local tab = self:GetListTab()
