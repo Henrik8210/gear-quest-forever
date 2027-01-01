@@ -652,37 +652,55 @@ function Data:BuildIndex()
     })
 end
 
-function Data:GetClassSlotEntryList(slotName, activeOnly)
+function Data:GetClassSlotEntryList(slotName, activeOnly, atLevel)
     -- History/removal tools retain the full-level API. Normal hunt and rank
     -- queries request activeOnly and reject irrelevant packed rows before
     -- allocating entries. The same five-level grace still comes from Equip.
+    -- atLevel asks for that level's active rows without moving the level on
+    -- screen, so the companion can read a later level one list at a time.
     slotName = self:NormalizeSlotName(slotName)
     local class = GQ:GetEffectiveClass()
     local spec = GQ.GetEffectiveSpec and GQ:GetEffectiveSpec()
-    local level = GQ.GetEffectiveLevel and GQ:GetEffectiveLevel() or 1
+    local probing = atLevel ~= nil
+    if probing then
+        activeOnly = true
+    end
+    local level = probing and tonumber(atLevel) or (GQ.GetEffectiveLevel and GQ:GetEffectiveLevel() or 1)
     local faction = GQ.GetEffectiveFaction and GQ:GetEffectiveFaction() or ""
     local grace = GQ.Equip and GQ.Equip.LEVEL_GRACE or 0
     -- Other-spec tooltip ranks probe every spec of the class in turn, so each
     -- spec keeps its own lists instead of evicting the active spec's.
     local key = table.concat({
         class or "",
-        tostring(level),
+        tostring(probing and "probe" or level),
         faction,
         tostring(grace),
         tostring(self._entryGeneration),
+        probing and tostring(spec) or "",
     }, ":")
-    if not self._catalogSlots or self._catalogSlots.key ~= key then
-        self._catalogSlots = { key = key, specs = {} }
-    end
-    local specKey = tostring(spec)
-    local slots = self._catalogSlots.specs[specKey]
-    if not slots then
-        slots = { full = NewCache(), active = NewCache() }
-        self._catalogSlots.specs[specKey] = slots
-    end
-    local cache = activeOnly and slots.active or slots.full
-    if cache.values[slotName] then
-        return cache.values[slotName]
+    local cache
+    if probing then
+        if not self._catalogProbe or self._catalogProbe.key ~= key then
+            self._catalogProbe = { key = key, lists = {} }
+        end
+        local probeKey = tostring(slotName) .. ":" .. tostring(level)
+        if self._catalogProbe.lists[probeKey] then
+            return self._catalogProbe.lists[probeKey]
+        end
+    else
+        if not self._catalogSlots or self._catalogSlots.key ~= key then
+            self._catalogSlots = { key = key, specs = {} }
+        end
+        local specKey = tostring(spec)
+        local slots = self._catalogSlots.specs[specKey]
+        if not slots then
+            slots = { full = NewCache(), active = NewCache() }
+            self._catalogSlots.specs[specKey] = slots
+        end
+        cache = activeOnly and slots.active or slots.full
+        if cache.values[slotName] then
+            return cache.values[slotName]
+        end
     end
     local list = {}
     local map = self.byClassSlotSpec and self.byClassSlotSpec[class] and self.byClassSlotSpec[class][slotName]
@@ -732,7 +750,15 @@ function Data:GetClassSlotEntryList(slotName, activeOnly)
             list[#list + 1] = e
         end
     end
+    if probing then
+        self._catalogProbe.lists[tostring(slotName) .. ":" .. tostring(level)] = list
+        return list
+    end
     return Remember(cache, slotName, list, activeOnly and 24 or 4)
+end
+
+function Data:GetClassSlotEntryListAtLevel(slotName, level)
+    return self:GetClassSlotEntryList(slotName, true, level)
 end
 
 local OriginalWorldDropSlotEntries = Data.WorldDropSlotEntries

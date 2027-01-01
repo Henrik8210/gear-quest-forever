@@ -15,6 +15,14 @@ A Premier piece the addon already hunts stays on the list.
 A Classes: line on the Forever tooltip is the class lock. Armor type is not.
 A line with no stated chance is two procs a minute. Heart of Wyrmthalak is
 four procs a minute. A physical damage dealer scores that Heart at 70.
+Highborne Research Tablet is two procs a minute. A physical damage dealer
+scores that tablet at 18.75. Gloves of Holy Might proc at most once a minute.
+At level 60 a spec whose Gloves of Holy Might effect score is above 10
+scores that effect at 10. Red Whelp Gloves score at most 10 for every spec
+at every level. Mark of the Dragon Lord scores 0 for Protection warrior.
+Protection paladin, Enhancement tank, and Bear score that ring at most 10.
+Mana Channeling Wand scores at most 30. Helm of Fire and Mindtap Talisman
+score at most 10.
 Protection paladin scores that Heart at 9.33, the same un-doubled score
 as Shockadin. Other tanks keep the score from their weapon damage weight.
 Ironfoe prices the extra attacks for Protection warrior at 40 on both
@@ -1144,6 +1152,26 @@ SPELL_CASTER_SPECS = HEALER_SPECS | {
     ("DRUID", "balance"),
     ("SHAMAN", "elemental"),
 }
+# Highborne Research Tablet, Henrik 1 Jan 2027: 2 procs a minute, 69 to 81
+# Arcane. A physical damage dealer scores it on the same scale as Heart of
+# Wyrmthalak. Heart is 140 damage at 4 procs a minute and scores 70, so the
+# tablet scores 18.75. The raw weapon weight put hunters at 51.62 and rogues
+# at 55.31.
+TABLET_PHYSICAL = 18.75
+# Gloves of Holy Might, Henrik 1 Jan 2027: at level 60 a spec whose effect
+# score is above 10 scores that effect at 10. The 1-59 score stays.
+HOLY_MIGHT_60_CAP = 10.0
+# Henrik, 1 Jan 2027. A score already at or under the cap stays.
+RED_WHELP_CAP = 10.0
+MANA_WAND_CAP = 30.0
+HELM_OF_FIRE_CAP = 10.0
+MINDTAP_CAP = 10.0
+DRAGON_LORD_TANK_CAP = 10.0
+DRAGON_LORD_TANKS = {
+    ("PALADIN", "protection"),
+    ("SHAMAN", "enhancement_tank"),
+    ("DRUID", "bear"),
+}
 # Heart of Wyrmthalak, Henrik 30 Dec 2026: a physical damage dealer scores 70.
 # Protection paladin, Henrik 31 Dec 2026: 9.33, the un-doubled score.
 # Other tanks keep the score from their weapon damage weight.
@@ -1260,6 +1288,10 @@ def proc_rate(low, chance, speed, spec, item=None, cls=""):
     # not 60/cooldown on its own.
     if cd and cd >= 1.0 and rate > 0:
         rate = 60.0 / (cd + 60.0 / rate)
+    # Gloves of Holy Might, Henrik 1 Jan 2027: reported proc issues.
+    # Score at most one proc a minute.
+    if iid == 867 and rate > 1.0:
+        rate = 1.0
     return rate
 
 
@@ -1315,6 +1347,25 @@ def buff_uptime(low, on_use, chance, dur, speed, band, spec, cd, item=None, cls=
         # A buff that can proc again refreshes. Unknown rates stay on the old uptime.
         return min(0.85, 1.0 - math.exp(-rate * window / 60.0))
     return min(0.85, rate * window / 60.0)
+
+
+def capped_effect(iid, cls, spec, total):
+    """Apply the named effect caps. A score already at or under the cap stays."""
+    if total <= 0:
+        return total
+    if iid == 7284 and total > RED_WHELP_CAP:
+        return RED_WHELP_CAP
+    if iid == 13143 and cls == "WARRIOR" and spec == "protection":
+        return 0.0
+    if iid == 13143 and (cls, spec) in DRAGON_LORD_TANKS and total > DRAGON_LORD_TANK_CAP:
+        return DRAGON_LORD_TANK_CAP
+    if iid == 18483 and total > MANA_WAND_CAP:
+        return MANA_WAND_CAP
+    if iid == 8348 and total > HELM_OF_FIRE_CAP:
+        return HELM_OF_FIRE_CAP
+    if iid == 18371 and total > MINDTAP_CAP:
+        return MINDTAP_CAP
+    return total
 
 
 def estimate_line(line, item, row, band, spec="", cls=""):
@@ -2002,6 +2053,8 @@ def estimate_line(line, item, row, band, spec="", cls=""):
         # Wax deals the Arcane hit. Wane grants the Strength. One proc is one or the other.
         total *= 0.5
 
+    if int(item.get("id") or 0) == 260205 and (cls, spec) in HEART_PHYSICAL_DPS and total > 0:
+        total = TABLET_PHYSICAL
     if int(item.get("id") or 0) == 22321 and (cls, spec) in HEART_PHYSICAL_DPS and total > 0:
         total = 70.0
     if int(item.get("id") or 0) == 22321 and cls == "PALADIN" and spec == "protection" and total > 0:
@@ -2024,6 +2077,12 @@ def estimate_line(line, item, row, band, spec="", cls=""):
         return extra * dw, ""
     if int(item.get("id") or 0) == 9425 and band >= 60:
         return 0.0, "Pendulum of Doom scores 0 for its effect at level 60"
+    if int(item.get("id") or 0) == 867 and band >= 60 and total > HOLY_MIGHT_60_CAP:
+        total = HOLY_MIGHT_60_CAP
+    iid = int(item.get("id") or 0)
+    if iid == 13143 and cls == "WARRIOR" and spec == "protection":
+        return 0.0, "Protection warrior does not score the Mark of the Dragon Lord effect"
+    total = capped_effect(iid, cls, spec, total)
 
     if total > 0:
         return total, ""
@@ -2409,10 +2468,16 @@ def main():
                     pts += add
                     if why:
                         reasons.append(why)
-                if pts:
-                    values[label + " 1-59"] = round(pts, 2)
+                if iid == 13143 and cls == "WARRIOR" and spec == "protection":
+                    values[label + " 1-59"] = (
+                        "No value: Protection warrior does not score the Mark of the Dragon Lord effect"
+                    )
                 else:
-                    values[label + " 1-59"] = "No value: " + "; ".join(dict.fromkeys(reasons))
+                    pts = capped_effect(iid, cls, spec, pts)
+                    if pts:
+                        values[label + " 1-59"] = round(pts, 2)
+                    else:
+                        values[label + " 1-59"] = "No value: " + "; ".join(dict.fromkeys(reasons))
                 sources.add("estimate")
             if rlvl and rlvl > 60:
                 values[label + " 60"] = (
@@ -2430,13 +2495,23 @@ def main():
                     reasons.append(why)
             if iid == 9425:
                 values[label + " 60"] = 0.0
+            elif iid == 13143 and cls == "WARRIOR" and spec == "protection":
+                values[label + " 60"] = (
+                    "No value: Protection warrior does not score the Mark of the Dragon Lord effect"
+                )
+            elif iid == 867 and pts > HOLY_MIGHT_60_CAP:
+                # Henrik, 1 Jan 2027: a level 60 effect score above 10 is 10.
+                values[label + " 60"] = HOLY_MIGHT_60_CAP
+            elif iid == 260205 and (cls, spec) in HEART_PHYSICAL_DPS and pts:
+                # Henrik, 1 Jan 2027: same physical scale as Heart, at 2 procs a minute.
+                values[label + " 60"] = TABLET_PHYSICAL
             elif iid == 22321 and (cls, spec) in HEART_PHYSICAL_DPS and pts:
                 # Henrik, 30 Dec 2026: every physical damage dealer scores Heart at 70.
                 values[label + " 60"] = 70.0
             elif iid == 22321 and cls == "PALADIN" and spec == "protection" and pts:
                 values[label + " 60"] = HEART_PROT_PALADIN
             elif pts:
-                values[label + " 60"] = round(pts, 2)
+                values[label + " 60"] = round(capped_effect(iid, cls, spec, pts), 2)
             else:
                 values[label + " 60"] = "No value: " + "; ".join(dict.fromkeys(reasons))
             sources.add("estimate")

@@ -90,8 +90,91 @@ class EffectReadings(unittest.TestCase):
             "Equip: Has a 15% chance when landing a harmful spell or attack to "
             "Smite the target for 101 to 123 Holy damage. (Proc chance: 15%, 20s cooldown)"
         )
-        pts, _why = score(867, line, "WARRIOR", "arms")
+        review.load_forever_wear()
+        review.load_measured_ppm()
+        item = dict(ITEMS["867"])
+        item["id"] = 1
+        row = W59["WARRIOR"]["arms"]
+        pts, _why = review.estimate_line(line, item, row, 59, "arms", "WARRIOR")
         self.assertAlmostEqual(pts, 21.38, places=2)
+
+    def test_gloves_of_holy_might_proc_at_most_once_a_minute(self):
+        line = (
+            "Equip: Has a 15% chance when landing a harmful spell or attack to "
+            "Smite the target for 101 to 123 Holy damage. Damage is tripled against Undead. "
+            "(Proc chance: 15%, 20s cooldown)"
+        )
+        arms, _why = score(867, line, "WARRIOR", "arms")
+        rogue, _why = score(867, line, "ROGUE", "combat")
+        hunter, _why = score(867, line, "HUNTER", "marksmanship")
+        self.assertAlmostEqual(arms, 13.07, places=2)
+        self.assertAlmostEqual(rogue, 28.00, places=2)
+        self.assertAlmostEqual(hunter, 26.13, places=2)
+        arms60, _why = score(867, line, "WARRIOR", "arms", 60)
+        rogue60, _why = score(867, line, "ROGUE", "combat", 60)
+        hunter60, _why = score(867, line, "HUNTER", "marksmanship", 60)
+        feral60, _why = score(867, line, "DRUID", "feral", 60)
+        self.assertAlmostEqual(arms60, 10.00, places=2)
+        self.assertAlmostEqual(rogue60, 10.00, places=2)
+        self.assertAlmostEqual(hunter60, 10.00, places=2)
+        self.assertAlmostEqual(feral60, 9.15, places=2)
+
+    def test_named_effect_caps(self):
+        whelp = (
+            "Equip: 5% chance of dealing 30 to 50 Fire damage on a successful "
+            "melee attack. (Proc chance: 10%)"
+        )
+        rogue, _why = score(7284, whelp, "ROGUE", "combat")
+        survival, _why = score(7284, whelp, "HUNTER", "survival")
+        enhance, _why = score(7284, whelp, "SHAMAN", "enhancement")
+        ret, _why = score(7284, whelp, "PALADIN", "retribution")
+        self.assertAlmostEqual(rogue, 10.00, places=2)
+        self.assertAlmostEqual(survival, 10.00, places=2)
+        self.assertAlmostEqual(enhance, 10.00, places=2)
+        self.assertAlmostEqual(ret, 6.63, places=2)
+
+        ring = (
+            "Use: A protective mana shield surrounds the caster absorbing 500 "
+            "damage. While the shield holds, increases mana regeneration by 22 "
+            "every 5 sec for 30 min. (30 Min Cooldown)"
+        )
+        warrior, why = score(13143, ring, "WARRIOR", "protection", 60)
+        paladin, _why = score(13143, ring, "PALADIN", "protection", 60)
+        shaman, _why = score(13143, ring, "SHAMAN", "enhancement_tank", 60)
+        bear, _why = score(13143, ring, "DRUID", "bear", 60)
+        self.assertEqual(warrior, 0.0)
+        self.assertIn("Protection warrior", why)
+        self.assertAlmostEqual(paladin, 10.00, places=2)
+        self.assertAlmostEqual(shaman, 10.00, places=2)
+        self.assertAlmostEqual(bear, 10.00, places=2)
+
+        wand = "Equip: Chance on hit to restore 65 mana. (10ms cooldown)"
+        holy, _why = score(18483, wand, "PRIEST", "holy", 60)
+        disc, _why = score(18483, wand, "PRIEST", "discipline", 60)
+        shadow, _why = score(18483, wand, "PRIEST", "shadow", 60)
+        self.assertAlmostEqual(holy, 30.00, places=2)
+        self.assertAlmostEqual(disc, 30.00, places=2)
+        self.assertAlmostEqual(shadow, 6.74, places=2)
+
+        helm = (
+            "Use: Hurls a fiery ball that causes 286 to 376 Fire damage and an "
+            "additional 132 damage over 8 sec. (5 Min Cooldown)"
+        )
+        combat, _why = score(8348, helm, "ROGUE", "combat", 60)
+        arms, _why = score(8348, helm, "WARRIOR", "arms")
+        self.assertAlmostEqual(combat, 10.00, places=2)
+        self.assertAlmostEqual(arms, 10.00, places=2)
+
+        mind = (
+            "Use: Tap your mind, restoring 1250 mana over 10 sec, but reducing "
+            "Intellect by 60 for 2 min. (7 Min Cooldown)"
+        )
+        priest, _why = score(18371, mind, "PRIEST", "holy", 60)
+        resto, _why = score(18371, mind, "DRUID", "restoration")
+        holy_pal, _why = score(18371, mind, "PALADIN", "holy", 60)
+        self.assertAlmostEqual(priest, 10.00, places=2)
+        self.assertAlmostEqual(resto, 10.00, places=2)
+        self.assertAlmostEqual(holy_pal, 1.94, places=2)
 
     def test_heart_of_wyrmthalak_is_four_procs_and_not_for_casters(self):
         line = (

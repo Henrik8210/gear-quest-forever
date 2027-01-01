@@ -318,6 +318,21 @@ function GQ.Data:GetClassSlotEntryList(slotName)
     return self.bySlot and self.bySlot[slotName]
 end
 
+function GQ.Data:GetClassSlotEntryListAtLevel(slotName, level)
+    local list = self:GetClassSlotEntryList(slotName) or {}
+    local grace = (GQ.Equip and GQ.Equip.LEVEL_GRACE) or 0
+    local kept = {}
+    for i = 1, #list do
+        local entry = list[i]
+        local minLevel = entry.minLevel or 1
+        local maxLevel = entry.maxLevel or level
+        if level >= minLevel and level <= (maxLevel + grace) then
+            kept[#kept + 1] = entry
+        end
+    end
+    return kept
+end
+
 function GQ.Data:GetEntriesByItemId(itemId)
     if not itemId then
         return {}

@@ -144,6 +144,8 @@ RELEASE_WIRING = [
     # names the blue piece it upgrades as the required item.
     ("GearQuest/Data.lua", "function GQ.Data:GearScoreTooltipLine(", "GetSpecLabel"),
     ("GearQuest/Log.lua", "function GQ.Log:CurrentSpecRankLine(", "GetSpecLabel"),
+    ("GearQuest/Log.lua", "function GQ.Log:LayoutDetailRank(", "LayoutDetailScore"),
+    ("GearQuest/Log.lua", "function GQ.Log:LayoutDetailScore(", "Score: %s"),
     ("GearQuest/Data.lua", "function GQ.Data:VendorCostLine(", "Seal costs "),
     ("GearQuest/Log.lua", "function GQ.Log:BuildDetailLines(", "sealUpgrade"),
     ("GearQuest/Log.lua", "function GQ.Log:BuildDetailLines(", "RequiredItemHaveLine"),
@@ -173,6 +175,33 @@ RELEASE_WIRING = [
     ("GearQuest/Log.lua", "function GQ.Log:LayoutSideTabs(", "tabCompanion"),
     ("GearQuest/Log.lua", "local function SideTabRailHeight()", "SIDE_TAB_HEIGHT * 6"),
     ("GearQuest/Companion.lua", "function Companion:Top5KeysAtLevel(", "TOP5"),
+    ("GearQuest/Companion.lua", "function Companion:FinishPicks(", "row.span"),
+    ("GearQuest/Companion.lua", "function Companion:FinishPicks(", "UpgradeSize"),
+    ("GearQuest/Companion.lua", "function Companion:FinishPicks(", "CollapseSameWeapon"),
+    ("GearQuest/Companion.lua", "function Companion:CollectSlot(", "WeaponLoadoutView"),
+    ("GearQuest/Companion.lua", "function Companion:Refresh(", "phase = \"ready\""),
+    ("GearQuest/Companion.lua", "function Companion:Refresh(", "frame:IsShown()"),
+    ("GearQuest/Companion.lua", "function Companion:Refresh(", "FRAME_MS"),
+    ("GearQuest/Companion.lua", "function Companion:SlotPoolAtLevel(", "GetClassSlotEntryListAtLevel"),
+    ("GearQuest/Companion.lua", "function Companion:Top5KeysAtLevel(", "SlotPoolAtLevel"),
+    ("GearQuest/Companion.lua", "function Companion:OnLogShown(", "INTRO_DELAY"),
+    ("GearQuest/Companion.lua", "function Companion:MarkIntroSeen(", "companionIntroSeen"),
+    ("GearQuest/Companion.lua", "row:SetScript(\"OnEnter\"", "ShowEntryItemTooltip"),
+    ("GearQuest/Companion.lua", "function Companion:PlaceIntro(", "LEFT\", tab, \"RIGHT"),
+    ("GearQuest/Companion.lua", "function Companion:EnsureIntro(", "Introducing GearQuest Companion"),
+    ("GearQuest/Companion.lua", "function Companion:EnsureIntro(", "GQ-GuideTail.png"),
+    ("GearQuest/Companion.lua", "function Companion:Ensure(", "page.section"),
+    ("GearQuest/Log.lua", "function GQ.Log:RepositionSpecButton(", "companionPage.section"),
+    ("GearQuest/Log.lua", "function GQ.Log:EnsureSpecPicker(", "local parent = frame"),
+    ("GearQuest/Companion.lua", "function Companion:SizeIntro(", "GetStringHeight"),
+    ("GearQuest/Catalog.lua", "function Data:GetClassSlotEntryList(", "atLevel"),
+    ("GearQuest/Log.lua", "function GQ.Log:Show(", "Companion:OnLogShown"),
+    ("GearQuest/Log.lua", "function GQ.Log:Hide(", "Companion:OnLogHidden"),
+    ("GearQuest/Log.lua", "function GQ.Log:LayoutSideTabs(", "Companion:OnLogHidden"),
+    ("GearQuest/Companion.lua", "function Companion:PlaceIntro(", "frame:IsShown()"),
+    ("GearQuest/Companion.lua", "function Companion:PaintRows(", "GearQuest score: %d"),
+    ("GearQuest/Companion.lua", "function Companion:PaintRows(", "GearScoreDeltaText"),
+    ("GearQuest/Companion.lua", "function Companion:CollectSlot(", "GearScoreArrowDelta"),
     ("GearQuest/Companion.lua", "function Companion:InvestOffer(", "VendorBuyableNow"),
     ("GearQuest/Companion.lua", "function Companion:EnsureWorking(", "Looking for hunts that last."),
     ("GearQuest/Companion.lua", "function Companion:RowExtra(", "RewardQuestTitle"),
@@ -330,7 +359,7 @@ def main() -> int:
         print("FAIL GearQuest/Log.lua: CurrentSpecRankLine still prints a rank the list does not have")
         failures += 1
 
-    log_text = (ADDON / "Log.lua").read_text(encoding="utf-8-sig")
+    log_text = strip_comments((ADDON / "Log.lua").read_text(encoding="utf-8-sig"))
     order_start = log_text.find("GQ.Log.StatFilterOrder = {")
     order_end = log_text.find("GQ.Log.StatFilterFacts = {")
     order = log_text[order_start:order_end] if order_start >= 0 and order_end > order_start else ""
@@ -345,8 +374,25 @@ def main() -> int:
         print("FAIL GearQuest/Log.lua: FilterStatKey no longer names ranged-only and spell-only hit as Hit")
         failures += 1
     absorb = function_body(log_text, "function GQ.Log:AbsorbCharacterStats(")
-    if "CR_HIT_RANGED" not in absorb:
-        print("FAIL GearQuest/Log.lua: AbsorbCharacterStats no longer reads a hunter's Hit from ranged hit")
+    if "HitUsesRanged" not in absorb or "HitUsesSpell" not in absorb or "CR_HIT_RANGED" not in absorb:
+        print("FAIL GearQuest/Log.lua: AbsorbCharacterStats no longer reads Filter Hit from the spec's hit rating")
+        failures += 1
+    hit_ranged = function_body(log_text, "function GQ.Log:HitUsesRanged(")
+    if 'spec == "beast_mastery"' not in hit_ranged or 'spec == "marksmanship"' not in hit_ranged:
+        print("FAIL GearQuest/Log.lua: HitUsesRanged no longer limits ranged hit to Beast Mastery and Marksmanship")
+        failures += 1
+    if "survival" in hit_ranged:
+        print("FAIL GearQuest/Log.lua: HitUsesRanged still treats Survival as ranged hit")
+        failures += 1
+    hit_spell = function_body(log_text, "function GQ.Log:HitUsesSpell(")
+    if "PairsWeaponWithOffHand" in hit_spell:
+        print("FAIL GearQuest/Log.lua: HitUsesSpell still follows the caster off-hand weapon rule")
+        failures += 1
+    if 'spec == "restoration"' not in hit_spell or 'classFile == "PRIEST"' not in hit_spell:
+        print("FAIL GearQuest/Log.lua: HitUsesSpell no longer keeps spell hit on the healer caster specs")
+        failures += 1
+    if 'spec == "bear"' in hit_spell or "feral" in hit_spell:
+        print("FAIL GearQuest/Log.lua: HitUsesSpell still treats a feral druid as spell hit")
         failures += 1
 
     log_locals = file_scope_locals((ADDON / "Log.lua").read_text(encoding="utf-8-sig"))

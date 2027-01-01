@@ -46,6 +46,8 @@ local FILTER_TAB_WIDTH = math.floor(
 )
 -- Status band lives on the main frame above logPage; tabs still sit on the list edge.
 local LOG_SECTION_TOP = -(TAB_HEIGHT - FILTER_TAB_OVERLAP)
+-- Hunt list and parchment start here. Companion uses the same top.
+GQ.Log.ListTop = LOG_SECTION_TOP - FILTER_ROW_HEIGHT
 local SIDE_TAB_HEIGHT = 53
 local SIDE_TAB_WIDTH = 53
 local SIDE_TAB_OVERLAP = 8
@@ -6081,18 +6083,60 @@ function GQ.Log:StatChecked(key)
 end
 
 -- Scoring keeps Hit, Spell hit, and Ranged hit apart. The Filter window
--- names all three Hit. A hunter's Hit includes ranged-only hit. A spec
--- that pairs a one-hander with an off-hand includes spell-only hit.
+-- names all three Hit. Beast Mastery and Marksmanship include ranged-only
+-- hit. A caster spec, including a healer whose Spell hit weight is 0,
+-- includes spell-only hit. Survival, paladins, Bear Tank, and levels 1-9
+-- keep ordinary Hit.
+function GQ.Log:HitViewLevel()
+    if GQ.GetEffectiveLevel then
+        return GQ:GetEffectiveLevel()
+    end
+    return UnitLevel("player") or 1
+end
+
+function GQ.Log:HitRuleSpec()
+    if GQ.Data and GQ.Data.RuleSpec then
+        return GQ.Data:RuleSpec()
+    end
+    return GQ.GetEffectiveSpec and GQ:GetEffectiveSpec()
+end
+
 function GQ.Log:HitUsesRanged()
+    local level = self:HitViewLevel()
+    if level and level <= 9 then
+        return false
+    end
     local classFile = GQ.GetEffectiveClass and GQ:GetEffectiveClass()
     if not classFile then
         classFile = select(2, UnitClass("player"))
     end
-    return classFile == "HUNTER"
+    if classFile ~= "HUNTER" then
+        return false
+    end
+    local spec = self:HitRuleSpec()
+    return spec == "beast_mastery" or spec == "marksmanship"
 end
 
 function GQ.Log:HitUsesSpell()
-    return GQ.Data and GQ.Data.PairsWeaponWithOffHand and GQ.Data:PairsWeaponWithOffHand()
+    local level = self:HitViewLevel()
+    if level and level <= 9 then
+        return false
+    end
+    local classFile = GQ.GetEffectiveClass and GQ:GetEffectiveClass()
+    if not classFile then
+        classFile = select(2, UnitClass("player"))
+    end
+    if classFile == "PRIEST" or classFile == "MAGE" or classFile == "WARLOCK" then
+        return true
+    end
+    local spec = self:HitRuleSpec()
+    if classFile == "DRUID" and (spec == "balance" or spec == "restoration") then
+        return true
+    end
+    if classFile == "SHAMAN" and (spec == "elemental" or spec == "restoration") then
+        return true
+    end
+    return false
 end
 
 function GQ.Log:FilterStatKey(key)
@@ -6364,16 +6408,17 @@ function GQ.Log:AbsorbCharacterStats(totals)
 
     -- The hit modifier is talents only on this client. Gear hit is a combat
     -- rating, and the panel adds its bonus: 2% talent and 4.6% gear read 6.6%.
-    -- Frontend Hit is one number. A hunter reads ranged hit, which already
-    -- includes ordinary hit. A caster reads spell hit, which already includes
-    -- ordinary hit. Ordinary hit also raises those ratings. A ranged-only or
-    -- spell-only line raises only that rating.
+    -- Frontend Hit is one number. Beast Mastery and Marksmanship read ranged
+    -- hit, which already includes ordinary hit. A caster spec reads spell hit,
+    -- which already includes ordinary hit. Survival, paladins, Bear Tank, and
+    -- levels 1-9 read ordinary hit. A ranged-only or spell-only line raises
+    -- only that rating.
     self._characterHitFromPanel = false
     local hitMod, hitRating
-    if ranged then
+    if self:HitUsesRanged() then
         hitMod = LiveNumber(GetHitModifier)
         hitRating = CR_HIT_RANGED or 7
-    elseif caster then
+    elseif self:HitUsesSpell() then
         hitMod = LiveNumber(GetSpellHitModifier)
         hitRating = CR_HIT_SPELL or 8
     else
@@ -8520,7 +8565,14 @@ function GQ.Log:MeasureDetailContentHeight()
         height = height + (self.frame.detailTitle:GetStringHeight() or 0) + 16
     end
     if self.frame.detailRankBox and self.frame.detailRankBox:IsShown() then
-        height = height + (self.frame.detailRankBox:GetHeight() or 0) + 8
+        local boxH = self.frame.detailRankBox:GetHeight() or 0
+        if self.frame.detailScoreBox and self.frame.detailScoreBox:IsShown() then
+            local scoreH = self.frame.detailScoreBox:GetHeight() or 0
+            if scoreH > boxH then
+                boxH = scoreH
+            end
+        end
+        height = height + boxH + 8
     elseif self.frame.orderBtn and self.frame.orderBtn:IsShown() then
         local btnH = self.frame.orderBtn:GetHeight() or 22
         local noteH = 0
@@ -8539,6 +8591,12 @@ function GQ.Log:MeasureDetailContentHeight()
         local boxH = 0
         if self.frame.detailRankBox and self.frame.detailRankBox:IsShown() then
             boxH = self.frame.detailRankBox:GetHeight() or 0
+        end
+        if self.frame.detailScoreBox and self.frame.detailScoreBox:IsShown() then
+            local scoreH = self.frame.detailScoreBox:GetHeight() or 0
+            if scoreH > boxH then
+                boxH = scoreH
+            end
         end
         if noteH > boxH then
             height = height + (noteH - boxH)
@@ -8951,7 +9009,7 @@ function GQ.Log:EnsureTrackerEvents()
             if log.frame and log.frame:IsShown() and log.GetPageTab and log:GetPageTab() == "companion"
                 and GQ.Companion and GQ.Companion.Mode then
                 local mode = GQ.Companion:Mode()
-                if mode == "invest" or mode == "cheap" then
+                if mode == "invest" then
                     GQ.Companion._pickKey = nil
                     if log.ScheduleListRefresh then
                         log:ScheduleListRefresh()
@@ -9021,7 +9079,9 @@ function GQ.Log:EnsureSpecPicker(frame)
         return frame.specPicker
     end
 
-    local parent = frame.tabBar or frame
+    -- tabBar hides with the Log page. The picker has to live on the window
+    -- so the Companion page can open it too.
+    local parent = frame
     local picker
     local ok, framed = pcall(CreateFrame, "Frame", "GearQuestSpecPicker", parent, "BackdropTemplate")
     if ok and framed then
@@ -9273,6 +9333,9 @@ function GQ.Log:ToggleSpecPicker(anchorBtn)
 
     self:EnsureSpecPicker(frame)
     local picker = frame.specPicker
+    if picker:GetParent() ~= frame then
+        picker:SetParent(frame)
+    end
 
     if picker:IsShown() then
         self:HideSpecPicker()
@@ -9523,7 +9586,12 @@ function GQ.Log:RepositionSpecButton(frame)
             control:SetParent(companionPage)
         end
         control:ClearAllPoints()
-        control:SetPoint("TOPRIGHT", companionPage, "TOPRIGHT", -4, -6)
+        -- Same seat as the Log: just above the section, flush with its right edge.
+        if companionPage.section then
+            control:SetPoint("BOTTOMRIGHT", companionPage.section, "TOPRIGHT", -2, 4)
+        else
+            control:SetPoint("TOPRIGHT", companionPage, "TOPRIGHT", -2, (GQ.Log.ListTop or -49) + 4)
+        end
     else
         if control:GetParent() ~= logPage then
             control:SetParent(logPage)
@@ -10364,7 +10432,8 @@ function GQ.Log:UpdateOrderButton()
                 boxH = 20
             end
             btn:SetHeight(boxH)
-            btn:SetPoint("TOPLEFT", box, "TOPRIGHT", 8, 0)
+            local anchor = self:DetailRankRowAnchor() or box
+            btn:SetPoint("TOPLEFT", anchor, "TOPRIGHT", 8, 0)
         else
             btn:SetHeight(22)
             btn:SetPoint("TOPLEFT", frame.detailChild, "TOPLEFT", 8, -8)
@@ -10376,6 +10445,9 @@ function GQ.Log:UpdateOrderButton()
             local used = btn:GetWidth() + 24
             if box and box:IsShown() then
                 used = used + (box:GetWidth() or 0)
+            end
+            if frame.detailScoreBox and frame.detailScoreBox:IsShown() then
+                used = used + (frame.detailScoreBox:GetWidth() or 0) + 8
             end
             local noteW = (frame.detailChild:GetWidth() or 0) - used
             if noteW < 40 then
@@ -10622,6 +10694,11 @@ function GQ.Log:LayoutSideTabs(frame)
             end
             if GQ.Log and GQ.Log.armorMenu then
                 GQ.Log.armorMenu:Hide()
+            end
+            -- The close button and Escape hide the frame without GQ.Log:Hide.
+            -- The Companion note is parented to UIParent, so it has to hide here.
+            if GQ.Companion and GQ.Companion.OnLogHidden then
+                GQ.Companion:OnLogHidden()
             end
             if prevHide then
                 prevHide(self, ...)
@@ -18988,6 +19065,24 @@ function GQ.Log:Init()
         end
     end)
 
+    frame.detailScoreBox = CreateFrame("Frame", nil, frame.detailChild)
+    frame.detailScoreBox:SetPoint("TOPLEFT", frame.detailRankBox, "TOPRIGHT", 8, 0)
+    frame.detailScoreBox:SetFrameLevel((frame.detailChild:GetFrameLevel() or 1) + 2)
+    frame.detailScoreBox:Hide()
+    local scoreBg = frame.detailScoreBox:CreateTexture(nil, "BACKGROUND")
+    scoreBg:SetAllPoints()
+    scoreBg:SetColorTexture(0, 0, 0, 1)
+    frame.detailScoreBox.bg = scoreBg
+    frame.detailScoreBox.text = frame.detailScoreBox:CreateFontString(nil, "ARTWORK", "GameFontNormal")
+    if GQ.CalmFont then
+        GQ:CalmFont(frame.detailScoreBox.text)
+    end
+    frame.detailScoreBox.text:SetPoint("LEFT", frame.detailScoreBox, "LEFT", 8, 0)
+    frame.detailScoreBox.text:SetJustifyH("LEFT")
+    frame.detailScoreBox.text:SetJustifyV("MIDDLE")
+    frame.detailScoreBox.text:SetTextColor(1, 1, 1)
+    frame.detailScoreBox.text:SetWordWrap(false)
+
     frame.detailLore = CreateFontStringWithFallback(frame.detailChild, QUEST_DETAIL_BODY_FONTS)
     frame.detailLore:SetPoint("TOPLEFT", frame.detailTitle, "BOTTOMLEFT", 0, -8)
     frame.detailLore:SetPoint("RIGHT", frame.detailChild, "RIGHT", -8, 0)
@@ -19131,6 +19226,9 @@ function GQ.Log:SetDetailEmpty(empty)
         if self.frame.detailRankBox then
             self.frame.detailRankBox:Hide()
         end
+        if self.frame.detailScoreBox then
+            self.frame.detailScoreBox:Hide()
+        end
         if self.frame.detailRankClosed then
             self.frame.detailRankClosed:Hide()
         end
@@ -19189,6 +19287,9 @@ function GQ.Log:ClearDetail()
     end
     if self.frame.detailRankBox then
         self.frame.detailRankBox:Hide()
+    end
+    if self.frame.detailScoreBox then
+        self.frame.detailScoreBox:Hide()
     end
     if self.frame.detailRankClosed then
         self.frame.detailRankClosed:SetText("")
@@ -21983,6 +22084,62 @@ function GQ.Log:PlaceQuestClosedHeader(entry)
     note:Show()
 end
 
+function GQ.Log:DetailHuntScore(entry)
+    if not entry then
+        return nil
+    end
+    local score = entry.pipelineScore
+    if GQ.Data and GQ.Data.DisplayedWeaponScore then
+        local shown = GQ.Data:DisplayedWeaponScore(entry)
+        if type(shown) == "number" then
+            score = shown
+        end
+    end
+    if type(score) ~= "number" then
+        return nil
+    end
+    return score
+end
+
+function GQ.Log:DetailRankRowAnchor()
+    local frame = self.frame
+    if frame and frame.detailScoreBox and frame.detailScoreBox:IsShown() then
+        return frame.detailScoreBox
+    end
+    return frame and frame.detailRankBox
+end
+
+function GQ.Log:LayoutDetailScore(entry)
+    local frame = self.frame
+    local box = frame and frame.detailScoreBox
+    local rankBox = frame and frame.detailRankBox
+    if not box then
+        return
+    end
+    local score = self:DetailHuntScore(entry)
+    if not rankBox or not rankBox:IsShown() or type(score) ~= "number" then
+        box:Hide()
+        return
+    end
+    box.text:SetText(string.format(L["Score: %s"], string.format("%.2f", score)))
+    local width = box.text:GetStringWidth() or 0
+    if width < 8 then
+        width = 7 * #box.text:GetText()
+    end
+    local height = box.text:GetStringHeight() or 0
+    if height < 10 then
+        height = 14
+    end
+    local rankH = rankBox:GetHeight() or 0
+    if rankH > height + 10 then
+        height = rankH - 10
+    end
+    box:SetSize(width + 16, height + 10)
+    box:ClearAllPoints()
+    box:SetPoint("TOPLEFT", rankBox, "TOPRIGHT", 8, 0)
+    box:Show()
+end
+
 function GQ.Log:LayoutDetailRank(rank, entry)
     local frame = self.frame
     if not frame or not frame.detailRankBox or not frame.detailTitle or not frame.detailChild then
@@ -21997,6 +22154,9 @@ function GQ.Log:LayoutDetailRank(rank, entry)
             GameTooltip:Hide()
         end
         box:Hide()
+        if frame.detailScoreBox then
+            frame.detailScoreBox:Hide()
+        end
         self:PlaceQuestClosedHeader(entry)
         local note = frame.detailRankClosed
         frame.detailTitle:ClearAllPoints()
@@ -22031,17 +22191,23 @@ function GQ.Log:LayoutDetailRank(rank, entry)
     end
     box:SetSize(width + 16, height + 10)
     box:Show()
+    self:LayoutDetailScore(entry)
+    local row = self:DetailRankRowAnchor() or box
     self:PlaceQuestClosedHeader(entry)
     local note = frame.detailRankClosed
     local titleDrop = -8
     if note and note:IsShown() then
-        local noteW = (frame.detailChild:GetWidth() or 0) - (box:GetWidth() or 0) - 24
+        local used = (box:GetWidth() or 0) + 24
+        if frame.detailScoreBox and frame.detailScoreBox:IsShown() then
+            used = used + (frame.detailScoreBox:GetWidth() or 0) + 8
+        end
+        local noteW = (frame.detailChild:GetWidth() or 0) - used
         if noteW < 40 then
             noteW = 40
         end
         note:SetWidth(noteW)
         note:ClearAllPoints()
-        note:SetPoint("TOPLEFT", box, "TOPRIGHT", 8, 0)
+        note:SetPoint("TOPLEFT", row, "TOPRIGHT", 8, 0)
         note:SetPoint("RIGHT", frame.detailChild, "RIGHT", -8, 0)
         local noteH = note:GetStringHeight() or 0
         local boxH = box:GetHeight() or 0
@@ -24441,13 +24607,6 @@ function GQ.Log:Refresh()
     end
     if self:GetPageTab() == "companion" then
         self:UpdateSpecButton()
-        if not self:RankListsReady() and C_Timer and C_Timer.After and self.frame then
-            if GQ.Companion and GQ.Companion.ShowLooking then
-                GQ.Companion:ShowLooking()
-            end
-            self:ScheduleRankListWarm()
-            return
-        end
         if GQ.Companion and GQ.Companion.Refresh then
             GQ.Companion:Refresh()
         end
@@ -24877,6 +25036,9 @@ function GQ.Log:Show()
     end
     if GQ.PortraitGuide and GQ.PortraitGuide.OnLogShown then
         GQ.PortraitGuide:OnLogShown(self.frame)
+    end
+    if GQ.Companion and GQ.Companion.OnLogShown then
+        GQ.Companion:OnLogShown(self.frame)
     end
 end
 
@@ -26197,6 +26359,9 @@ function GQ.Log:Hide()
     if self:GetPageTab() == "lookup" then
         self:ReleaseLookupIndex()
         self:RestoreHuntDetail()
+    end
+    if GQ.Companion and GQ.Companion.OnLogHidden then
+        GQ.Companion:OnLogHidden()
     end
     if self.frame then
         if self.frame.sideTabRail then

@@ -25,7 +25,7 @@ REVIEW = ROOT / "pipeline" / "data" / "effect_review.json"
 TAB = "On use & hit effect items"
 ACCEPTED = "Accepted"
 HEADER_ROW = 5
-SUGGEST_HEADER = ["Your name", "Item", "Spec", "Band", "Suggested value", "Why", "Henrik's note"]
+SUGGEST_HEADER = ["Your name", "Item", "Spec", "Band", "Suggested value", "Why", "Weber8210's note"]
 SUGGEST_ROWS = 20
 
 BG = {"red": 0.102, "green": 0.071, "blue": 0.047}
@@ -40,7 +40,7 @@ INK = {"red": 0.102, "green": 0.071, "blue": 0.047}
 INTRO = (
     "An accepted row is that item's whole effect score. An item that is not accepted scores 0. "
     "Each cell is the effect alone. Damage is the extra damage a second, times that spec's weapon damage weight. A spell-cast proc uses spell power. "
-    "A line with no stated chance is two procs a minute. A stated chance or a measured rate wins. Heart of Wyrmthalak is four procs a minute, and a physical damage dealer scores it at 70. Protection paladin scores that Heart at 9.33. "
+    "A line with no stated chance is two procs a minute. A stated chance or a measured rate wins. Heart of Wyrmthalak is four procs a minute, and a physical damage dealer scores it at 70. Protection paladin scores that Heart at 9.33. Highborne Research Tablet is two procs a minute, and a physical damage dealer scores it at 18.75. Gloves of Holy Might proc at most once a minute. At level 60 a spec whose Gloves of Holy Might effect score is above 10 scores that effect at 10. Red Whelp Gloves score at most 10 for every spec at every level. Mark of the Dragon Lord scores 0 for Protection warrior, and at most 10 for Protection paladin, Enhancement tank, and Bear. Mana Channeling Wand scores at most 30. Helm of Fire and Mindtap Talisman score at most 10. "
     "A miss that strikes again is an extra swing. Damage that fires only against demons scores at one quarter of the normal rate. "
     "Pendulum of Doom keeps its 1-59 score. Its level 60 effect score is 0. "
     "A healer gets no points from a damage proc. A spec that does not fire the proc gets nothing. "
@@ -356,7 +356,7 @@ def main():
     ]
 
     widths = {
-        0: 70, 1: 220, 2: 90, 3: 80, 4: 90, 5: 200, 6: 420, 7: 110, 8: 90,
+        0: 70, 1: 220, 2: 90, 3: 110, 4: 90, 5: 200, 6: 420, 7: 110, 8: 90,
     }
     for col in range(9, last_col):
         widths[col] = 168

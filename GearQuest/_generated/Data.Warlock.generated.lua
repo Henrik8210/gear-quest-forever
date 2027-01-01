@@ -13,7 +13,7 @@ GQ.Data = GQ.Data or {}
 -- (effect_scores.json), plus an armour-class multiplier per spec. A Use, chance
 -- on hit, or when-struck line scores that sheet number, or 0 when the item is
 -- not accepted. An item that is not accepted scores 0.
--- effect_scores b9da3d86d897ff0dc128b4ee45c2b24a754e9b11e12584460c1df05ba4c2bec1
+-- effect_scores 5e19475afee5b12c88a509d9b76992f4033edb95c69707be1f76bb7c45bea456
 -- Random-enchantment items are scored on their
 -- BEST roll; suffixChance is the odds of getting any roll of that suffix, and
 -- suffixRange is what the roll can actually come out as ("+11-13 Healing, +4-5 Spell
