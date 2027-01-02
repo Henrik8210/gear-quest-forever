@@ -6,26 +6,6 @@ local _, GQ = ...
 GQ.StatWeights = GQ.StatWeights or {}
 
 GQ.StatWeights.DRUID = {
-    levelling_1_9 = {
-        agi = 0.35,
-        str = 0.25,
-        int = 0.55,
-        sta = 0.4,
-        spi = 0.2,
-        ap = 0.12,
-        rap = 0,
-        feralAp = 0.12,
-        heal = 0,
-        sp = 0.6,
-        hit = 0,
-        crit = 3.5,
-        haste = 0.5,
-        expertise = 0.4,
-        armorPen = 0,
-        spellHit = 0,
-        spellCrit = 0,
-        spellHaste = 0,
-    },
     default = {
         agi = 1,
         str = 0.7,
@@ -125,27 +105,6 @@ GQ.StatWeights.DRUID = {
 }
 
 GQ.StatWeights.HUNTER = {
-    levelling_1_9 = {
-        agi = 1,
-        str = 0.3,
-        int = 0.15,
-        sta = 0.35,
-        spi = 0.02,
-        ap = 0.45,
-        rap = 0.45,
-        feralAp = 0,
-        heal = 0,
-        sp = 0,
-        hit = 0,
-        hitRanged = 0,
-        crit = 7,
-        haste = 6.5,
-        expertise = 0.6,
-        armorPen = 0.1,
-        spellHit = 0,
-        spellCrit = 0,
-        spellHaste = 0,
-    },
     default = {
         agi = 1,
         str = 0,
@@ -233,26 +192,6 @@ GQ.StatWeights.HUNTER = {
 }
 
 GQ.StatWeights.MAGE = {
-    levelling_1_9 = {
-        agi = 0.012,
-        str = 0,
-        int = 0.5,
-        sta = 0.15,
-        spi = 0.3,
-        ap = 0,
-        rap = 0,
-        feralAp = 0,
-        heal = 0,
-        sp = 0.6,
-        hit = 0,
-        crit = 4.2,
-        haste = 0,
-        expertise = 0,
-        armorPen = 0,
-        spellHit = 0,
-        spellCrit = 4.2,
-        spellHaste = 0,
-    },
     default = {
         agi = 0.008,
         str = 0,
@@ -336,26 +275,6 @@ GQ.StatWeights.MAGE = {
 }
 
 GQ.StatWeights.PALADIN = {
-    levelling_1_9 = {
-        agi = 0.35,
-        str = 1,
-        int = 0.15,
-        sta = 0.3,
-        spi = 0.05,
-        ap = 0.5,
-        rap = 0,
-        feralAp = 0,
-        heal = 0,
-        sp = 0.25,
-        hit = 0,
-        crit = 9.1,
-        haste = 5.3,
-        expertise = 0.6,
-        armorPen = 0.1,
-        spellHit = 0,
-        spellCrit = 1.4,
-        spellHaste = 0.8,
-    },
     default = {
         agi = 0.35,
         str = 1,
@@ -439,26 +358,6 @@ GQ.StatWeights.PALADIN = {
 }
 
 GQ.StatWeights.PRIEST = {
-    levelling_1_9 = {
-        agi = 0,
-        str = 0,
-        int = 0.45,
-        sta = 0.15,
-        spi = 0.4,
-        ap = 0,
-        rap = 0,
-        feralAp = 0,
-        heal = 0,
-        sp = 0.6,
-        hit = 0,
-        crit = 4.2,
-        haste = 0,
-        expertise = 0,
-        armorPen = 0,
-        spellHit = 0,
-        spellCrit = 4.2,
-        spellHaste = 0,
-    },
     default = {
         agi = 0,
         str = 0,
@@ -542,16 +441,6 @@ GQ.StatWeights.PRIEST = {
 }
 
 GQ.StatWeights.ROGUE = {
-    levelling_1_9 = {
-        agi = 1,
-        str = 0.05,
-        int = 0.05,
-        sta = 0.35,
-        spi = 0.02,
-        ap = 0.12,
-        rap = 0,
-        feralAp = 0,
-    },
     default = {
         agi = 1,
         str = 0.05,
@@ -605,26 +494,6 @@ GQ.StatWeights.ROGUE = {
 }
 
 GQ.StatWeights.SHAMAN = {
-    levelling_1_9 = {
-        agi = 0.35,
-        str = 1,
-        int = 0.45,
-        sta = 0.4,
-        spi = 0.2,
-        ap = 0.15,
-        rap = 0,
-        feralAp = 0,
-        heal = 0,
-        sp = 0.55,
-        hit = 0,
-        crit = 7,
-        haste = 0,
-        expertise = 0.4,
-        armorPen = 0,
-        spellHit = 0,
-        spellCrit = 0,
-        spellHaste = 0,
-    },
     default = {
         agi = 0,
         str = 0,
@@ -728,26 +597,6 @@ GQ.StatWeights.SHAMAN = {
 }
 
 GQ.StatWeights.WARLOCK = {
-    levelling_1_9 = {
-        agi = 0,
-        str = 0,
-        int = 0.45,
-        sta = 0.2,
-        spi = 0.35,
-        ap = 0,
-        rap = 0,
-        feralAp = 0,
-        heal = 0,
-        sp = 0.6,
-        hit = 0,
-        crit = 4.2,
-        haste = 0,
-        expertise = 0,
-        armorPen = 0,
-        spellHit = 0,
-        spellCrit = 4.2,
-        spellHaste = 0,
-    },
     default = {
         agi = 0,
         str = 0,
@@ -831,26 +680,6 @@ GQ.StatWeights.WARLOCK = {
 }
 
 GQ.StatWeights.WARRIOR = {
-    levelling_1_9 = {
-        agi = 0.35,
-        str = 1,
-        int = 0,
-        sta = 0.35,
-        spi = 0,
-        ap = 0.5,
-        rap = 0,
-        feralAp = 0,
-        heal = 0,
-        sp = 0.02,
-        hit = 0,
-        crit = 7.98,
-        haste = 3.7,
-        expertise = 0.8,
-        armorPen = 0.25,
-        spellHit = 0,
-        spellCrit = 0.28,
-        spellHaste = 0.2,
-    },
     default = {
         agi = 0.35,
         str = 1,
@@ -936,10 +765,6 @@ GQ.StatWeights.WARRIOR = {
 GQ.StatWeightsArmorClass = GQ.StatWeightsArmorClass or {}
 
 GQ.StatWeightsArmorClass.DRUID = {
-    levelling_1_9 = {
-        Leather = 1,
-        Cloth = 0.95,
-    },
     default = {
         Leather = 1,
         Cloth = 0.55,
@@ -963,11 +788,6 @@ GQ.StatWeightsArmorClass.DRUID = {
 }
 
 GQ.StatWeightsArmorClass.HUNTER = {
-    levelling_1_9 = {
-        Mail = 1,
-        Leather = 0.97,
-        Cloth = 0.92,
-    },
     default = {
         Mail = 1,
         Leather = 0.95,
@@ -991,9 +811,6 @@ GQ.StatWeightsArmorClass.HUNTER = {
 }
 
 GQ.StatWeightsArmorClass.MAGE = {
-    levelling_1_9 = {
-        Cloth = 1,
-    },
     default = {
         Cloth = 1,
     },
@@ -1009,12 +826,6 @@ GQ.StatWeightsArmorClass.MAGE = {
 }
 
 GQ.StatWeightsArmorClass.PALADIN = {
-    levelling_1_9 = {
-        Plate = 1,
-        Mail = 0.9,
-        Leather = 0.78,
-        Cloth = 0.6,
-    },
     default = {
         Plate = 1,
         Mail = 0.86,
@@ -1042,9 +853,6 @@ GQ.StatWeightsArmorClass.PALADIN = {
 }
 
 GQ.StatWeightsArmorClass.PRIEST = {
-    levelling_1_9 = {
-        Cloth = 1,
-    },
     default = {
         Cloth = 1,
     },
@@ -1060,11 +868,6 @@ GQ.StatWeightsArmorClass.PRIEST = {
 }
 
 GQ.StatWeightsArmorClass.SHAMAN = {
-    levelling_1_9 = {
-        Mail = 1,
-        Leather = 0.96,
-        Cloth = 0.9,
-    },
     default = {
         Mail = 1,
         Leather = 1,
@@ -1093,9 +896,6 @@ GQ.StatWeightsArmorClass.SHAMAN = {
 }
 
 GQ.StatWeightsArmorClass.WARLOCK = {
-    levelling_1_9 = {
-        Cloth = 1,
-    },
     default = {
         Cloth = 1,
     },
@@ -1111,12 +911,6 @@ GQ.StatWeightsArmorClass.WARLOCK = {
 }
 
 GQ.StatWeightsArmorClass.WARRIOR = {
-    levelling_1_9 = {
-        Plate = 1,
-        Mail = 0.9,
-        Leather = 0.78,
-        Cloth = 0.6,
-    },
     default = {
         Plate = 1,
         Mail = 0.86,

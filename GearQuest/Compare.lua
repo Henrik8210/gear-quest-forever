@@ -69,7 +69,7 @@ local LOWER_ARMOR_SCORE_PENALTY = 500
 -- Only Guide Gear chooses which rows show. It does not move one ahead.
 -- Weights come from GearQuest/_generated/*.weights.json (TBC stat priorities) via
 -- StatWeights.generated.lua — spec-aware at every level when the player has
--- picked (or defaulted) a spec. levelling_1_9 is only the no-spec fallback.
+-- picked (or defaulted) a spec. The class default is the no-spec fallback.
 -- Weapons still rank on pipeline DPS, not these weights.
 -- https://www.wowhead.com/tbc/guide/classic-the-burning-crusade-stats-overview
 
@@ -145,10 +145,6 @@ local function GetStatWeightProfile(classFile, playerLevel, specId)
 
     if specId and classWeights[specId] then
         return classWeights[specId]
-    end
-
-    if playerLevel <= 9 and classWeights.levelling_1_9 then
-        return classWeights.levelling_1_9
     end
 
     return classWeights.default
@@ -252,8 +248,6 @@ local function GetArmorClassMultiplier(itemId)
         specTable = classTable[custom.base] or classTable.default
     elseif specId and classTable[specId] then
         specTable = classTable[specId]
-    elseif playerLevel <= 9 and classTable.levelling_1_9 then
-        specTable = classTable.levelling_1_9
     else
         specTable = classTable.default
     end

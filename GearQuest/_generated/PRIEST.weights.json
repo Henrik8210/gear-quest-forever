@@ -186,62 +186,6 @@
     "spellPen": 0.8
    },
    "dpsWeightRanged": 0.15
-  },
-  "levelling_1_9": {
-   "label": "Levels 1–9",
-   "weaponStyle": "twohand_or_onehand",
-   "dpsWeight": 1.5,
-   "armorClass": {
-    "Cloth": 1.0
-   },
-   "weights": {
-    "str": 0.0,
-    "agi": 0.0,
-    "ap": 0.0,
-    "rap": 0.0,
-    "feralAp": 0.0,
-    "crit": 4.2,
-    "hit": 0,
-    "haste": 0.0,
-    "expertise": 0.0,
-    "armorPen": 0.0,
-    "wpnDmg": 0.0,
-    "wpnSkill": 0.0,
-    "defense": 0.02,
-    "blockValue": 0.0,
-    "blockRating": 0.0,
-    "dodge": 0.6,
-    "parry": 0.0,
-    "resilience": 0.05,
-    "armor": 0.006,
-    "health": 0.02,
-    "hp5": 0.0,
-    "resFire": 0.03,
-    "resNature": 0.03,
-    "resFrost": 0.03,
-    "resShadow": 0.03,
-    "resArcane": 0.03,
-    "heal": 0.0,
-    "sp": 0.6,
-    "sp_from_heal": 0.0,
-    "int": 0.45,
-    "mp5": 0.6,
-    "spi": 0.4,
-    "spellCrit": 4.2,
-    "spellHaste": 0.0,
-    "mana": 0.02,
-    "sta": 0.15,
-    "spShadow": 0.5,
-    "spFire": 0.0,
-    "spFrost": 0.0,
-    "spNature": 0.0,
-    "spArcane": 0.0,
-    "spHoly": 0.1,
-    "spSchool": 0.0,
-    "spellHit": 0,
-    "spellPen": 0.5
-   },
-   "dpsWeightRanged": 0.5
   }
  }
 }

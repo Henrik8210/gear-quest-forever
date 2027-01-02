@@ -8,7 +8,7 @@ gun was scored like an axe.
 
 Rules asserted here:
   A. HUNTER dpsWeightRanged > 0. PRIEST, MAGE, and WARLOCK are exactly 7.
-     Every other spec declares 0, except levelling_1_9.
+     Every other spec declares 0.
   B. Where the ranged weight is 0, a Ranged pick with no stats must not owe
      its place to an on-attack proc.
 """
@@ -30,8 +30,6 @@ for cls,specs in sorted(W.items()):
         elif cls in WAND_CLASSES:
             if dwr != WAND_WEIGHT:
                 bad+=1; print(f"  A {cls} {spec}: wand weight {dwr!r}, want {WAND_WEIGHT}")
-        elif spec=="levelling_1_9":
-            pass
         elif dwr is None:
             bad+=1; print(f"  A {cls} {spec}: no dpsWeightRanged key -- inherits the MELEE weight")
         elif dwr:
@@ -43,7 +41,6 @@ for f in ("paladin.json","warrior.json","druid.json","shaman.json","rogue.json",
     if not os.path.exists(p): continue
     cls=f.split(".")[0].upper(); gen=json.load(open(p))
     for spec,d in gen.items():
-        if spec=="levelling_1_9": continue
         # Rule B only bites where the ranged weight is 0 -- there the character cannot
         # attack with it at all, so an on-attack proc cannot fire. A wand class swings
         # its wand, so a proc on it is real.

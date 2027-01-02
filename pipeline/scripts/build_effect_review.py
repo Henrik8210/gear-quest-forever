@@ -15,8 +15,8 @@ A Premier piece the addon already hunts stays on the list.
 A Classes: line on the Forever tooltip is the class lock. Armor type is not.
 A line with no stated chance is two procs a minute. Heart of Wyrmthalak is
 four procs a minute. A physical damage dealer scores that Heart at 70.
-Highborne Research Tablet is two procs a minute. A physical damage dealer
-scores that tablet at 18.75. Gloves of Holy Might proc at most once a minute.
+Highborne Research Tablet is two procs a minute and scores at most 10 for
+every spec at every level. Gloves of Holy Might proc at most once a minute.
 At level 60 a spec whose Gloves of Holy Might effect score is above 10
 scores that effect at 10. Red Whelp Gloves score at most 10 for every spec
 at every level. Mark of the Dragon Lord scores 0 for Protection warrior.
@@ -300,7 +300,7 @@ def specs_of(weights):
     out = []
     for cls in CLASSES:
         for key, row in weights[cls].items():
-            if key.startswith("_") or key == "levelling_1_9":
+            if key.startswith("_"):
                 continue
             if isinstance(row, dict) and "weights" in row:
                 out.append((cls, key, row))
@@ -1158,6 +1158,12 @@ SPELL_CASTER_SPECS = HEALER_SPECS | {
 # tablet scores 18.75. The raw weapon weight put hunters at 51.62 and rogues
 # at 55.31.
 TABLET_PHYSICAL = 18.75
+# Henrik, 2 Jan 2027: 18.75 ranked it too high. Every spec scores it at most
+# 10 at every level.
+TABLET_CAP = 10.0
+# Bolt's Charged Eyeball, Henrik 2 Jan 2027: every spec scores it at most 10
+# at every level.
+BOLT_EYEBALL_CAP = 10.0
 # Gloves of Holy Might, Henrik 1 Jan 2027: at level 60 a spec whose effect
 # score is above 10 scores that effect at 10. The 1-59 score stays.
 HOLY_MIGHT_60_CAP = 10.0
@@ -1365,6 +1371,10 @@ def capped_effect(iid, cls, spec, total):
         return HELM_OF_FIRE_CAP
     if iid == 18371 and total > MINDTAP_CAP:
         return MINDTAP_CAP
+    if iid == 260205 and total > TABLET_CAP:
+        return TABLET_CAP
+    if iid == 280032 and total > BOLT_EYEBALL_CAP:
+        return BOLT_EYEBALL_CAP
     return total
 
 
@@ -2264,8 +2274,14 @@ def parse_tip_classes(tip):
     return names
 
 
-def family_class_lock(name, ilvl=0):
+# Same slots as score.py. A neck or cloak with a set word is not that set.
+_SET_NAME_SKIP_SLOTS = {"Neck", "Finger", "Trinket", "Back", "Held", "OffHand", "Ranged"}
+
+
+def family_class_lock(name, ilvl=0, slot=None):
     if not name or (ilvl or 0) < 50:
+        return None
+    if slot in _SET_NAME_SKIP_SLOTS:
         return None
     nm = name.lower()
     for prefix, cls in _CLASS_SET_PREFIX:
@@ -2310,7 +2326,7 @@ def class_lock_for(item):
     tip = {str(c).upper() for c in (item.get("tipClasses") or [])}
     if tip:
         return tip
-    return family_class_lock(item.get("name"), item.get("ilvl") or 0)
+    return family_class_lock(item.get("name"), item.get("ilvl") or 0, item.get("slot"))
 
 
 def wear_reason(item, cls, weights):
@@ -2502,9 +2518,6 @@ def main():
             elif iid == 867 and pts > HOLY_MIGHT_60_CAP:
                 # Henrik, 1 Jan 2027: a level 60 effect score above 10 is 10.
                 values[label + " 60"] = HOLY_MIGHT_60_CAP
-            elif iid == 260205 and (cls, spec) in HEART_PHYSICAL_DPS and pts:
-                # Henrik, 1 Jan 2027: same physical scale as Heart, at 2 procs a minute.
-                values[label + " 60"] = TABLET_PHYSICAL
             elif iid == 22321 and (cls, spec) in HEART_PHYSICAL_DPS and pts:
                 # Henrik, 30 Dec 2026: every physical damage dealer scores Heart at 70.
                 values[label + " 60"] = 70.0

@@ -12,20 +12,20 @@ local L = GQ.L
 GQ.Enchant = GQ.Enchant or {}
 
 local ROLE = {
-    PALADIN = { holy = "healer", protection = "tank", retribution = "melee", shockadin = "caster", levelling_1_9 = "melee" },
-    PRIEST = { holy = "healer", discipline = "healer", shadow = "caster", levelling_1_9 = "caster" },
-    DRUID = { restoration = "healer", balance = "caster", feral = "melee", bear = "tank", levelling_1_9 = "melee" },
-    SHAMAN = { restoration = "healer", elemental = "caster", enhancement = "melee", enhancement_tank = "tank", levelling_1_9 = "melee" },
-    MAGE = { arcane = "caster", fire = "caster", frost = "caster", battlemage_arcane = "caster", battlemage_fire = "caster", battlemage_frost = "caster", levelling_1_9 = "caster" },
-    WARLOCK = { affliction = "caster", demonology = "caster", destruction = "caster", levelling_1_9 = "caster" },
-    ROGUE = { assassination = "melee", combat = "melee", subtlety = "melee", levelling_1_9 = "melee" },
-    WARRIOR = { arms = "melee", fury = "melee", protection = "tank", levelling_1_9 = "melee" },
+    PALADIN = { holy = "healer", protection = "tank", retribution = "melee", shockadin = "caster" },
+    PRIEST = { holy = "healer", discipline = "healer", shadow = "caster" },
+    DRUID = { restoration = "healer", balance = "caster", feral = "melee", bear = "tank" },
+    SHAMAN = { restoration = "healer", elemental = "caster", enhancement = "melee", enhancement_tank = "tank" },
+    MAGE = { arcane = "caster", fire = "caster", frost = "caster", battlemage_arcane = "caster", battlemage_fire = "caster", battlemage_frost = "caster" },
+    WARLOCK = { affliction = "caster", demonology = "caster", destruction = "caster" },
+    ROGUE = { assassination = "melee", combat = "melee", subtlety = "melee" },
+    WARRIOR = { arms = "melee", fury = "melee", protection = "tank" },
     -- Crusader and the other strength procs are for classes that swing.
     -- A hunter's melee weapon is a stat stick. Beast Mastery and
     -- Marksmanship have no strength weight. Survival still prices weapon
     -- damage through its own melee weight, which can beat a flat agility
     -- enchant. The strength proc does not.
-    HUNTER = { beast_mastery = "ranged", marksmanship = "ranged", survival = "ranged", levelling_1_9 = "ranged" },
+    HUNTER = { beast_mastery = "ranged", marksmanship = "ranged", survival = "ranged" },
 }
 
 -- skill is the yellow threshold: an enchanter of this level can use it.

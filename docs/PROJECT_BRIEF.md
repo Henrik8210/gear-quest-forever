@@ -20,6 +20,7 @@ Existing tools are wrong for this:
 3. Clicking an option opens the GearQuest log with a short how-to (e.g. "Form a group and kill Baelog in Uldaman.").
 4. Each hunt can be taken/activated like a quest and tracked in the log.
 5. Two entry points: click slot on paperdoll (primary) or browse/activate from the GearQuest log window.
+6. Hunt Companion (v1.6.2, `GearQuest/Companion.lua`) picks up to five upgrades that stay in their slot's top 5 the longest.
 
 ## Data model
 

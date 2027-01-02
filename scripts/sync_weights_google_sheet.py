@@ -44,7 +44,6 @@ CLASS_WORKSHEETS = {
 
 # Header labels in the LIVE WEIGHTS grid (row with Stat / Key).
 SPEC_COLUMNS = {
-    "Levels 1-9": "levelling_1_9",
     "Elemental": "elemental",
     "Enhancement": "enhancement",
     "Enhancement Tank": "enhancement_tank",
@@ -107,7 +106,7 @@ def find_live_header(ws) -> tuple[int, dict[str, int]]:
             cols = {}
             for j, label in enumerate(row):
                 label = label.strip()
-                if label in SPEC_COLUMNS or label in ("Levels 1-9",):
+                if label in SPEC_COLUMNS:
                     cols[label] = j + 1
             return i + 1, cols
     raise ValueError(f"Live header (Stat, Key) not found on {ws.title}")
@@ -407,7 +406,7 @@ def drop_guide_row(ws) -> bool:
 
 
 def drop_leveling_column(ws) -> bool:
-    """Level 60 has talents. The Levels 1-9 column stays on the 1-59 tab."""
+    """Drop the unused Levels 1-9 weight column. Levels 1-9 use the spec column."""
     header_row, _ = find_live_header(ws)
     header = ws.row_values(header_row)
     for i, label in enumerate(header, start=1):
@@ -415,6 +414,81 @@ def drop_leveling_column(ws) -> bool:
             ws.delete_columns(i)
             return True
     return False
+
+
+def read_suggestion_block(ws) -> tuple[int, list[list[str]]] | tuple[None, None]:
+    """Suggestion rows sit under the live grid. Column C is Stat, and that is
+    also the Levels 1-9 weight column, so a delete has to put these rows back."""
+    header_row = suggestion_header_row(ws)
+    if not header_row:
+        return None, None
+    last = max(header_row + 40, len(ws.col_values(1)))
+    block = ws.get(f"A{header_row}:F{last}")
+    saved = []
+    for row in block:
+        row = list(row) + [""] * (6 - len(row))
+        saved.append(row[:6])
+    return header_row, saved
+
+
+def restore_suggestion_block(ws, header_row: int, block: list[list[str]]) -> None:
+    ws.update(values=block, range_name=f"A{header_row}:F{header_row + len(block) - 1}")
+
+
+def drop_leveling_from_suggestions(ws) -> bool:
+    """Keep Levels 1-9 out of the suggestion Spec dropdown."""
+    header_row = suggestion_header_row(ws)
+    if not header_row:
+        return False
+    meta = ws.spreadsheet.fetch_sheet_metadata(
+        {
+            "includeGridData": True,
+            "ranges": [f"'{ws.title}'!B{header_row + 1}:B{header_row + 1}"],
+        }
+    )
+    sheet = next(s for s in meta["sheets"] if s["properties"]["title"] == ws.title)
+    spec_values = []
+    for grid in sheet.get("data", []):
+        rows = grid.get("rowData") or []
+        if not rows:
+            continue
+        cells = rows[0].get("values") or []
+        if cells:
+            spec_dv = (cells[0].get("dataValidation") or {}).get("condition") or {}
+            spec_values = [
+                v.get("userEnteredValue")
+                for v in spec_dv.get("values") or []
+                if v.get("userEnteredValue") and v.get("userEnteredValue") != "Levels 1-9"
+            ]
+        break
+    if not spec_values:
+        return False
+    ws.spreadsheet.batch_update(
+        {
+            "requests": [
+                {
+                    "setDataValidation": {
+                        "range": {
+                            "sheetId": ws.id,
+                            "startRowIndex": header_row,
+                            "endRowIndex": header_row + 40,
+                            "startColumnIndex": 1,
+                            "endColumnIndex": 2,
+                        },
+                        "rule": {
+                            "condition": {
+                                "type": "ONE_OF_LIST",
+                                "values": [{"userEnteredValue": v} for v in spec_values],
+                            },
+                            "strict": True,
+                            "showCustomUi": True,
+                        },
+                    }
+                }
+            ]
+        }
+    )
+    return True
 
 
 def suggestion_header_row(ws) -> int | None:
@@ -651,6 +725,128 @@ def restore_60_suggestion_box(ws60, ws159) -> list[str]:
     return notes
 
 
+def suggestion_stat_options(values: list[list[str]], header_row: int) -> list[str]:
+    """Every row of the live grid, then any stat a player already wrote."""
+    options: list[str] = []
+    started = False
+    for row in values[: header_row - 1]:
+        label = row[0].strip() if row else ""
+        key = row[1].strip() if len(row) > 1 else ""
+        if label == "Stat" and key == "Key":
+            started = True
+            continue
+        if started and label and key and label not in options:
+            options.append(label)
+    for row in values[header_row:]:
+        used = row[2].strip() if len(row) > 2 else ""
+        if used and used not in options:
+            options.append(used)
+    return options
+
+
+def repair_suggestion_box(ws) -> list[str]:
+    """Deleting the Levels 1-9 column took the Stat dropdown with it, cut Why
+    out of the open box, and moved the formatting one column left. Put all of
+    that back. Cell values are never written here."""
+    values = ws.get_all_values()
+    header_row = next(
+        (i for i, row in enumerate(values, start=1) if row and row[0].strip() == "Your name"),
+        None,
+    )
+    if not header_row:
+        return []
+    header = values[header_row - 1]
+    if len(header) < 5 or header[2].strip() != "Stat" or header[4].strip() != "Why":
+        return []
+    meta = ws.spreadsheet.fetch_sheet_metadata(
+        {
+            "includeGridData": True,
+            "ranges": [f"'{ws.title}'!A{header_row - 2}:G{header_row + 40}"],
+            "fields": "sheets(properties(sheetId),merges,protectedRanges(protectedRangeId,unprotectedRanges),"
+            "data(columnMetadata(pixelSize),rowData(values(userEnteredFormat,dataValidation))))",
+        }
+    )
+    sheet = meta["sheets"][0]
+    grid = (sheet.get("data") or [{}])[0]
+    rows = grid.get("rowData") or []
+
+    def cell(r: int, c: int) -> dict:
+        cells = (rows[r].get("values") or []) if r < len(rows) else []
+        return cells[c] if c < len(cells) else {}
+
+    def fmt(r: int, c: int) -> dict:
+        return cell(r, c).get("userEnteredFormat") or {}
+
+    def area(r0: int, r1: int, c0: int, c1: int) -> dict:
+        return {"sheetId": ws.id, "startRowIndex": r0, "endRowIndex": r1,
+                "startColumnIndex": c0, "endColumnIndex": c1}
+
+    def copy_format(src: dict, dst: dict) -> dict:
+        return {"copyPaste": {"source": src, "destination": dst, "pasteType": "PASTE_FORMAT"}}
+
+    # Grid row 2 is the header, so grid row r is sheet index header_row - 3 + r.
+    top = header_row - 3
+    end_row = header_row + 40
+    for r in range(3, 43):
+        if not fmt(r, 0).get("borders"):
+            end_row = top + r
+            break
+    if end_row <= header_row:
+        return []
+
+    notes: list[str] = []
+    requests: list[dict] = []
+
+    # The box ended at D and Why sat in the dim note style.
+    if fmt(3, 3).get("borders") and not fmt(3, 4).get("borders"):
+        requests.append(copy_format(area(header_row - 1, end_row, 2, 5), area(header_row - 1, end_row, 3, 6)))
+        requests.append(copy_format(area(header_row - 1, end_row, 1, 2), area(header_row - 1, end_row, 2, 3)))
+        notes.append(f"{ws.title}: moved the suggestion formatting back under its columns")
+
+    widths = [c.get("pixelSize") for c in grid.get("columnMetadata") or []]
+    if len(widths) >= 6 and widths[3] == 360 and widths[4] == 220:
+        for col, width in ((3, 150), (4, 360), (5, 220)):
+            requests.append({"updateDimensionProperties": {
+                "range": {"sheetId": ws.id, "dimension": "COLUMNS", "startIndex": col, "endIndex": col + 1},
+                "properties": {"pixelSize": width}, "fields": "pixelSize"}})
+
+    for merge in sheet.get("merges") or []:
+        r0 = merge.get("startRowIndex", 0)
+        if top <= r0 < header_row - 1 and merge.get("startColumnIndex", 0) == 0 and merge.get("endColumnIndex") == 4:
+            r1 = merge["endRowIndex"]
+            requests.append({"unmergeCells": {"range": area(r0, r1, 0, 4)}})
+            requests.append({"mergeCells": {"range": area(r0, r1, 0, 5), "mergeType": "MERGE_ALL"}})
+
+    for prot in sheet.get("protectedRanges") or []:
+        open_ranges = prot.get("unprotectedRanges") or []
+        if any(u.get("startRowIndex") == header_row and u.get("endColumnIndex") == 4 for u in open_ranges):
+            fixed = []
+            for u in open_ranges:
+                u = dict(u, sheetId=ws.id)
+                if u.get("startRowIndex") == header_row and u.get("endColumnIndex") == 4:
+                    u["endColumnIndex"] = 5
+                fixed.append(u)
+            requests.append({"updateProtectedRange": {
+                "protectedRange": {"protectedRangeId": prot["protectedRangeId"], "unprotectedRanges": fixed},
+                "fields": "unprotectedRanges"}})
+            notes.append(f"{ws.title}: opened the Why column for suggestions")
+
+    options = suggestion_stat_options(values, header_row)
+    condition = (cell(3, 2).get("dataValidation") or {}).get("condition") or {}
+    current = [v.get("userEnteredValue") for v in condition.get("values") or []]
+    if options and current != options:
+        requests.append({"setDataValidation": {
+            "range": area(header_row, end_row, 2, 3),
+            "rule": {"condition": {"type": "ONE_OF_LIST",
+                                   "values": [{"userEnteredValue": v} for v in options]},
+                     "strict": True, "showCustomUi": True}}})
+        notes.append(f"{ws.title}: {'updated' if current else 'restored'} the Stat dropdown")
+
+    if requests:
+        ws.spreadsheet.batch_update({"requests": requests})
+    return notes
+
+
 def write_guide_row_60(ws, class_file: str, urls: dict[tuple[str, str], str]) -> bool:
     """Write the Wowhead Forever guide link under each spec on a 60 tab.
 
@@ -673,7 +869,7 @@ def write_guide_row_60(ws, class_file: str, urls: dict[tuple[str, str], str]) ->
     current = ws.row_values(guide_row)
     for label, col in cols.items():
         spec_id = SPEC_COLUMNS.get(label)
-        if not spec_id or spec_id == "levelling_1_9":
+        if not spec_id:
             continue
         url = urls.get((class_file, spec_id))
         if url:
@@ -700,10 +896,19 @@ def gspread_a1(row: int, col: int) -> str:
 
 
 def layout_class_tabs(ws, ws60, class_file: str, urls: dict[tuple[str, str], str]) -> list[str]:
-    """1-59 tabs keep Levels 1-9 and drop the guide row. 60 tabs do the reverse."""
+    """Both tabs drop the unused Levels 1-9 column. The 1-59 tab also drops the guide row."""
     notes = []
     if drop_guide_row(ws):
         notes.append(f"{ws.title}: removed the Level 60 guide row")
+    saved_row, saved_block = read_suggestion_block(ws)
+    if drop_leveling_column(ws):
+        notes.append(f"{ws.title}: removed the Levels 1-9 column")
+        if saved_row and saved_block:
+            restore_suggestion_block(ws, saved_row, saved_block)
+            notes.append(f"{ws.title}: restored the suggestion rows")
+    if drop_leveling_from_suggestions(ws):
+        notes.append(f"{ws.title}: suggestion specs exclude Levels 1-9")
+    notes.extend(repair_suggestion_box(ws))
     if ws60 is None:
         return notes
     if drop_leveling_column(ws60):
@@ -711,6 +916,7 @@ def layout_class_tabs(ws, ws60, class_file: str, urls: dict[tuple[str, str], str
     if write_guide_row_60(ws60, class_file, urls):
         notes.append(f"{ws60.title}: wrote the guide links")
     notes.extend(restore_60_suggestion_box(ws60, ws))
+    notes.extend(repair_suggestion_box(ws60))
     return notes
 
 

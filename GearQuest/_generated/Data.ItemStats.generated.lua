@@ -10402,6 +10402,7 @@ GQ.Data.itemStats = {
     [278969]={kind="Idol",ilvl=70},
     [278970]={armor=97,crit=1,damageDone=15,heal=44,int=17,sta=25,kind="Cloth",ilvl=72},
     [278971]={armor=67,crit=1.5,damageDone=25,heal=25,int=16,kind="Cloth",ilvl=70},
+    [278972]={agi=20,armor=175,hit=1.7,int=11,sta=17,str=22,kind="Leather",ilvl=72},
     [278973]={agi=29,apVs=33,armor=458,int=22,sta=20,kind="Mail",ilvl=72},
     [278974]={armor=559,damageDone=34,defense=7,heal=34,sta=15,kind="Plate",ilvl=72},
     [278975]={haste=1.5,ilvl=70},

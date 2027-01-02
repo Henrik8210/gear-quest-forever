@@ -220,6 +220,9 @@ function GQ.Data:PruneMissingForever()
 end
 
 function GQ.Data:BuildIndex()
+    -- Hunt Companion drops its stored lists when the rows were indexed again,
+    -- which is how a rebuilt custom spec arrives.
+    self._indexGeneration = (self._indexGeneration or 0) + 1
     self:PruneMissingForever()
     self.bySlot = {}
     self.byItemId = {}
@@ -2630,6 +2633,9 @@ function GQ.Data:ScheduleCompletedQuestTitles()
         -- Rows painted while the titles were loading read a quest matched by
         -- name as still open. Paint once more now that the titles are known.
         local log = GQ.Log
+        if current.resolved > 0 and GQ.Companion and GQ.Companion.NoteQuestsChanged then
+            GQ.Companion:NoteQuestsChanged()
+        end
         if current.resolved > 0 and log and log.frame and log.frame:IsShown() and log.ScheduleListRefresh then
             log:ScheduleListRefresh(true)
         end
@@ -2777,6 +2783,9 @@ function GQ.Data:NoteCompletedQuestChange(log)
     self._doneQuestIds = nil
     self._doneQuestTitles = nil
     self._doneQuestBuild = nil
+    if GQ.Companion and GQ.Companion.NoteQuestsChanged then
+        GQ.Companion:NoteQuestsChanged()
+    end
     -- The list rebuild and the completed-quest titles wait for later frames.
     -- A turn-in already shares the frame with the quest window.
     if log and log.frame and log.frame:IsShown() and not log._questRefresh then
@@ -2817,35 +2826,91 @@ function GQ.Data:VisibleCoordinateSpots(itemId)
     return mine, row
 end
 
-function GQ.Data:SpotMapId(spot)
-    if not spot then
+-- Nearest hunt pin. Every spot and the character are measured in world
+-- yards on one scale: continent, north, west. Cities and caves need no
+-- special case, because Thunder Bluff and Mulgore share Kalimdor's yards.
+-- Inside a dungeon or raid the character stands at its entrance.
+
+local function PublicNumber(value)
+    if issecretvalue and issecretvalue(value) then
         return nil
     end
-    -- The zone name is the client map. A stored id can be a Wowhead id, and
-    -- then the distance between camps cannot be measured.
-    if spot.map and GQ.Map and GQ.Map.ZoneMap then
-        local mapId = GQ.Map:ZoneMap(spot.map)
-        if mapId then
-            return mapId
-        end
+    if type(value) ~= "number" or value ~= value then
+        return nil
     end
-    return spot.mapId
+    return value
+end
+
+local function PublicName(value)
+    if issecretvalue and issecretvalue(value) then
+        return nil
+    end
+    if type(value) ~= "string" or value == "" then
+        return nil
+    end
+    return value
 end
 
 local function WorldXY(world)
     if type(world) ~= "table" then
         return nil
     end
+    local x, y
     if world.GetXY then
-        local x, y = world:GetXY()
-        if type(x) == "number" and type(y) == "number" then
-            return x, y
-        end
+        x, y = world:GetXY()
     end
-    if type(world.x) == "number" and type(world.y) == "number" then
-        return world.x, world.y
+    x, y = PublicNumber(x), PublicNumber(y)
+    if x and y then
+        return x, y
+    end
+    x, y = PublicNumber(world.x), PublicNumber(world.y)
+    if x and y then
+        return x, y
     end
     return nil
+end
+
+local function MapIndex(data)
+    local index = data._mapIndex
+    if index then
+        return index
+    end
+    index = { byName = {}, outdoor = {}, continents = {} }
+    for mapId, box in pairs(data.mapBounds or {}) do
+        index.byName[box[6]] = mapId
+        if box[7] ~= "battleground" then
+            index.outdoor[box[1]] = true
+        end
+        if box[7] == "continent" then
+            index.continents[#index.continents + 1] = mapId
+        end
+    end
+    table.sort(index.continents)
+    data._mapIndex = index
+    return index
+end
+
+-- The client map for an English zone name in the shipped bounds.
+function GQ.Data:KnownMapId(name)
+    return name and MapIndex(self).byName[name] or nil
+end
+
+function GQ.Data:SpotMapId(spot)
+    if not spot then
+        return nil
+    end
+    -- The zone name is the client map. A stored id can be a Wowhead id, and
+    -- then the distance between camps cannot be measured.
+    if spot.map then
+        local mapId = self:KnownMapId(spot.map)
+        if not mapId and GQ.Map and GQ.Map.ZoneMap then
+            mapId = GQ.Map:ZoneMap(spot.map)
+        end
+        if mapId then
+            return mapId
+        end
+    end
+    return spot.mapId
 end
 
 function GQ.Data:MapVector(x, y)
@@ -2867,81 +2932,482 @@ function GQ.Data:MapVector(x, y)
     return vec
 end
 
+local function ClientWorld(data, mapId, px, py)
+    if not (C_Map and C_Map.GetWorldPosFromMapPos) then
+        return nil
+    end
+    local vec = data:MapVector(px, py)
+    if not vec then
+        return nil
+    end
+    local ok, continent, world = pcall(C_Map.GetWorldPosFromMapPos, mapId, vec)
+    if not ok then
+        return nil
+    end
+    continent = PublicNumber(continent)
+    local north, west = WorldXY(world)
+    if continent and north and west then
+        return continent, north, west
+    end
+    return nil
+end
+
+-- Bounds of one map, measured once from the client so a patch that resizes
+-- a zone is followed. The shipped bounds stand in when the client gives no
+-- answer, or one on another continent or away from that zone.
+local function MapBox(data, mapId)
+    -- 947 is the whole world and holds two continents.
+    if not mapId or mapId == 947 then
+        return nil
+    end
+    local live = data._liveBounds
+    if not live then
+        live = {}
+        data._liveBounds = live
+    end
+    local box = live[mapId]
+    if box then
+        return box
+    end
+    local shipped = data.mapBounds and data.mapBounds[mapId]
+    local c1, n1, w1 = ClientWorld(data, mapId, 0.25, 0.25)
+    local c2, n2, w2 = ClientWorld(data, mapId, 0.75, 0.75)
+    if c1 and c1 == c2 and n1 > n2 and w1 > w2 then
+        local dn, dw = (n1 - n2) * 0.5, (w1 - w2) * 0.5
+        box = { c1, n1 + dn, w1 + dw, n2 - dn, w2 - dw, shipped and shipped[6] or "", shipped and shipped[7] or "zone" }
+        if shipped then
+            local cn, cw = (n1 + n2) / 2, (w1 + w2) / 2
+            if c1 ~= shipped[1] or cn > shipped[2] or cn < shipped[4] or cw > shipped[3] or cw < shipped[5] then
+                box = nil
+            end
+        end
+    end
+    box = box or shipped
+    if box then
+        live[mapId] = box
+    end
+    return box
+end
+
+local function BoxWorld(box, px, py)
+    return box[1], box[2] + (box[4] - box[2]) * py, box[3] + (box[5] - box[3]) * px
+end
+
+local function PlayerMapXY(mapId)
+    if not (mapId and C_Map and C_Map.GetPlayerMapPosition) then
+        return nil
+    end
+    local ok, pos = pcall(C_Map.GetPlayerMapPosition, mapId, "player")
+    if not ok then
+        return nil
+    end
+    local px, py = WorldXY(pos)
+    if not px or not py or (px == 0 and py == 0) then
+        return nil
+    end
+    return px, py
+end
+
+local function PlaceOnMap(data, mapId, px, py)
+    local box = px and py and MapBox(data, mapId)
+    if not box then
+        return nil
+    end
+    local continent, north, west = BoxWorld(box, px, py)
+    return { mapId = mapId, x = px * 100, y = py * 100, continent = continent, wx = north, wy = west }
+end
+
+local function PlayerOnMap(data, mapId)
+    local px, py = PlayerMapXY(mapId)
+    return PlaceOnMap(data, mapId, px, py)
+end
+
+local function Yards(ax, ay, bx, by)
+    local dx, dy = ax - bx, ay - by
+    return math.sqrt(dx * dx + dy * dy)
+end
+
+-- The last outdoor place, kept per character so a /reload inside a
+-- battleground or the Deeprun Tram still knows where the character was.
+local function RememberPlace(data, here)
+    data._lastPlace = here
+    local db = _G.GearQuestForeverCharDB
+    if type(db) ~= "table" then
+        return
+    end
+    local saved = db.lastPlace
+    if type(saved) ~= "table" then
+        saved = {}
+        db.lastPlace = saved
+    end
+    saved.continent, saved.wx, saved.wy, saved.mapId = here.continent, math.floor(here.wx), math.floor(here.wy), here.mapId
+end
+
+local function LastPlace(data)
+    if data._lastPlace then
+        return data._lastPlace
+    end
+    local db = _G.GearQuestForeverCharDB
+    local saved = type(db) == "table" and db.lastPlace
+    if type(saved) == "table" and PublicNumber(saved.continent) and PublicNumber(saved.wx) and PublicNumber(saved.wy) then
+        data._lastPlace = { continent = saved.continent, wx = saved.wx, wy = saved.wy, mapId = saved.mapId }
+        return data._lastPlace
+    end
+    return nil
+end
+
+local function NameKey(name)
+    name = string.lower(name)
+    return (string.gsub(name, "^the ", ""))
+end
+
+-- Doors by English name, by the client's own name, with or without "The".
+local function DoorsNamed(data, name)
+    local doorsByName = data.dungeonEntrances
+    if not name or not doorsByName then
+        return nil
+    end
+    if doorsByName[name] then
+        return doorsByName[name]
+    end
+    local byKey = data._doorKeys
+    if not byKey then
+        byKey = {}
+        for english, doors in pairs(doorsByName) do
+            byKey[NameKey(english)] = doors
+            local shown = GQ.TClient and GQ.TClient("zone", english)
+            if type(shown) == "string" and shown ~= english then
+                byKey[NameKey(shown)] = doors
+            end
+        end
+        data._doorKeys = byKey
+    end
+    return byKey[NameKey(name)]
+end
+
+local function InstanceState()
+    local name, kind, id, inside
+    if GetInstanceInfo then
+        local ok, a, b, _, _, _, _, _, h = pcall(GetInstanceInfo)
+        if ok then
+            name, kind, id = PublicName(a), PublicName(b), PublicNumber(h)
+        end
+    end
+    if IsInInstance then
+        local ok, a, b = pcall(IsInInstance)
+        if ok and not (issecretvalue and issecretvalue(a)) then
+            inside = a and true or false
+            kind = PublicName(b) or kind
+        end
+    end
+    if kind == "party" or kind == "raid" or kind == "pvp" or kind == "arena" or kind == "scenario" then
+        inside = true
+    end
+    return inside, name, id
+end
+
+local function ZoneText()
+    return (GetRealZoneText and PublicName(GetRealZoneText())) or (GetZoneText and PublicName(GetZoneText())) or nil
+end
+
+-- Inside a dungeon or raid the client has no outdoor map. The entrance is
+-- the place the nearest camp is measured from. The instance id comes first:
+-- the client says "The Barrow Deeps" and "Excavation Site: Wetlands", and a
+-- German client says neither. With several doors, the one nearest the last
+-- outdoor place is the door the character walked through.
+function GQ.Data:InstanceEntrance(noPlace)
+    local doorsByName = self.dungeonEntrances
+    if not doorsByName then
+        return nil
+    end
+    local inside, name, id = InstanceState()
+    local known = id and self.instanceEntrances and self.instanceEntrances[id]
+    local doors = known and doorsByName[known]
+    if not doors and (inside or noPlace) then
+        doors = (inside and DoorsNamed(self, name)) or DoorsNamed(self, ZoneText())
+    end
+    if not doors or #doors == 0 then
+        return nil
+    end
+    local faction = (UnitFactionGroup and UnitFactionGroup("player"))
+        or (GQ.GetEffectiveFaction and GQ:GetEffectiveFaction()) or nil
+    local last = #doors > 1 and LastPlace(self) or nil
+    local best, bestYards
+    for i = 1, #doors do
+        local door = doors[i]
+        if not door.faction or door.faction == "" or door.faction == faction then
+            local yards
+            if last and door.x and door.y then
+                local at = PlaceOnMap(self, self:SpotMapId(door), door.x / 100, door.y / 100)
+                if at and at.continent == last.continent then
+                    yards = Yards(at.wx, at.wy, last.wx, last.wy)
+                end
+            end
+            if not best or (yards and (not bestYards or yards < bestYards)) then
+                best, bestYards = door, yards
+            end
+        end
+    end
+    return best or doors[1]
+end
+
+local function DoorPlace(data, door)
+    if not (door and door.x and door.y) then
+        return nil
+    end
+    local here = PlaceOnMap(data, data:SpotMapId(door), door.x / 100, door.y / 100)
+    if here then
+        here.entrance = true
+    end
+    return here
+end
+
+-- The character's own place on the map it stands on, then on any map above
+-- that one, then on a continent, then straight from UnitPosition.
+local function LivePlace(data)
+    local mapId
+    if C_Map and C_Map.GetBestMapForUnit then
+        local ok, id = pcall(C_Map.GetBestMapForUnit, "player")
+        mapId = ok and PublicNumber(id) or nil
+    end
+    local guard = 0
+    while mapId and mapId ~= 0 and guard < 8 do
+        local here = PlayerOnMap(data, mapId)
+        if here then
+            return here
+        end
+        local info = C_Map.GetMapInfo and C_Map.GetMapInfo(mapId)
+        mapId = info and info.parentMapID
+        guard = guard + 1
+    end
+    local continents = MapIndex(data).continents
+    for i = 1, #continents do
+        local here = PlayerOnMap(data, continents[i])
+        if here then
+            return here
+        end
+    end
+    if UnitPosition then
+        local ok, north, west, _, continent = pcall(UnitPosition, "player")
+        if ok then
+            north, west, continent = PublicNumber(north), PublicNumber(west), PublicNumber(continent)
+            if north and west and continent and MapIndex(data).outdoor[continent] then
+                return { continent = continent, wx = north, wy = west }
+            end
+        end
+    end
+    return nil
+end
+
+local function ZoneNamed(data, name)
+    if not name then
+        return nil
+    end
+    local mapId = data:KnownMapId(name)
+    if mapId or not GQ.TClient then
+        return mapId
+    end
+    for english, id in pairs(MapIndex(data).byName) do
+        if GQ.TClient("zone", english) == name then
+            return id
+        end
+    end
+    return nil
+end
+
+-- No live place: the door of a dungeon with this zone name, the last known
+-- place, or the middle of the zone the client names.
+local function GuessPlace(data)
+    local here = DoorPlace(data, data:InstanceEntrance(true))
+    if here then
+        return here
+    end
+    local last = LastPlace(data)
+    local mapId = ZoneNamed(data, ZoneText())
+    local box = mapId and MapBox(data, mapId)
+    if box and box[7] == "zone" then
+        local inZone = last and last.continent == box[1]
+            and last.wx <= box[2] and last.wx >= box[4] and last.wy <= box[3] and last.wy >= box[5]
+        if not inZone then
+            return PlaceOnMap(data, mapId, 0.5, 0.5)
+        end
+    end
+    return last
+end
+
 function GQ.Data:PlayerWorld()
     local now = GetTime and GetTime() or 0
     if self._playerWorldAt and (now - self._playerWorldAt) < 0.4 then
         return self._playerWorld or nil
     end
     self._playerWorldAt = now
-    self._playerWorld = nil
-    if not (C_Map and C_Map.GetBestMapForUnit and C_Map.GetPlayerMapPosition and CreateVector2D) then
-        return nil
-    end
-    local mapId = C_Map.GetBestMapForUnit("player")
-    local pos = mapId and C_Map.GetPlayerMapPosition(mapId, "player")
-    if not mapId or not pos or not pos.GetXY then
-        return nil
-    end
-    local px, py = pos:GetXY()
-    if not px or not py or (px == 0 and py == 0) then
-        return nil
-    end
-    local here = { mapId = mapId, x = px * 100, y = py * 100 }
-    if C_Map.GetWorldPosFromMapPos then
-        local vec = self:MapVector(px, py)
-        local ok, continent, world = vec and pcall(C_Map.GetWorldPosFromMapPos, mapId, vec)
-        local wx, wy = ok and WorldXY(world) or nil
-        if ok and continent and wx and wy then
-            here.continent = continent
-            here.wx = wx
-            here.wy = wy
+    local index = MapIndex(self)
+    local inside, _, id = InstanceState()
+    local here
+    if inside or (id and self.instanceEntrances and self.instanceEntrances[id]) then
+        here = DoorPlace(self, self:InstanceEntrance())
+        -- A battleground has its own map. Spots on it come before the rest.
+        local within = LivePlace(self)
+        if not here then
+            if within and index.outdoor[within.continent] then
+                here = within
+            else
+                here = LastPlace(self)
+            end
         end
+        if within and not index.outdoor[within.continent] then
+            local base = here or {}
+            here = { mapId = base.mapId, x = base.x, y = base.y, continent = base.continent,
+                wx = base.wx, wy = base.wy, entrance = base.entrance, within = within }
+        end
+    else
+        here = LivePlace(self)
+        if here and index.outdoor[here.continent] then
+            RememberPlace(self, here)
+        elseif here then
+            local base = LastPlace(self) or {}
+            here = { mapId = base.mapId, x = base.x, y = base.y, continent = base.continent,
+                wx = base.wx, wy = base.wy, within = here }
+        else
+            here = GuessPlace(self)
+        end
+    end
+    if here and here == self._lastPlace then
+        here = { mapId = here.mapId, x = here.x, y = here.y, continent = here.continent, wx = here.wx, wy = here.wy }
     end
     self._playerWorld = here
     return here
 end
 
 function GQ.Data:SpotWorld(spot)
-    local mapId = self:SpotMapId(spot)
-    if not mapId or not spot.x or not spot.y or not (C_Map and C_Map.GetWorldPosFromMapPos and CreateVector2D) then
+    if not spot or not spot.x or not spot.y then
         return nil
     end
-    self._spotWorld = self._spotWorld or {}
-    local key = mapId .. ":" .. tostring(spot.x) .. ":" .. tostring(spot.y)
-    local cached = self._spotWorld[key]
+    local cache = self._spotWorld
+    if not cache then
+        cache = setmetatable({}, { __mode = "k" })
+        self._spotWorld = cache
+    end
+    local cached = cache[spot]
     if cached then
         return cached
     end
-    local vec = self:MapVector(spot.x / 100, spot.y / 100)
-    local ok, continent, world = vec and pcall(C_Map.GetWorldPosFromMapPos, mapId, vec)
-    local wx, wy = ok and WorldXY(world) or nil
-    if not (continent and wx and wy) then
+    local mapId = self:SpotMapId(spot)
+    local box = MapBox(self, mapId)
+    if not box then
         return nil
     end
-    local row = { continent = continent, x = wx, y = wy, mapId = mapId }
-    self._spotWorld[key] = row
-    return row
+    local continent, north, west = BoxWorld(box, spot.x / 100, spot.y / 100)
+    cached = { continent = continent, x = north, y = west, mapId = mapId }
+    cache[spot] = cached
+    return cached
 end
 
--- Squared yards when both spots share a continent. Same-map fallback uses
--- zone coordinates, which are only comparable on that one map.
+-- Yards walked to reach each dock the guide knows, over ships and zeppelins.
+-- Worked out once for each place the character is sampled at.
+local function Landings(data, player)
+    if player.landings then
+        return player.landings
+    end
+    local landings = {}
+    player.landings = landings
+    local docks = GQ.Guide and GQ.Guide.CROSSINGS
+    if not docks or not player.continent then
+        return landings
+    end
+    local faction = (UnitFactionGroup and UnitFactionGroup("player"))
+        or (GQ.GetEffectiveFaction and GQ:GetEffectiveFaction()) or nil
+    local nodes, byId = {}, {}
+    for i = 1, #docks do
+        local dock = docks[i]
+        local at = (not dock.faction or dock.faction == faction)
+            and PlaceOnMap(data, dock.mapId, dock.x / 100, dock.y / 100)
+        if at then
+            at.to = dock.to
+            at.cost = at.continent == player.continent and Yards(at.wx, at.wy, player.wx, player.wy) or math.huge
+            nodes[#nodes + 1] = at
+            byId[dock.id] = at
+        end
+    end
+    for _ = 1, #nodes do
+        local node
+        for i = 1, #nodes do
+            local n = nodes[i]
+            if not n.done and n.cost < math.huge and (not node or n.cost < node.cost) then
+                node = n
+            end
+        end
+        if not node then
+            break
+        end
+        node.done = true
+        for i = 1, #node.to do
+            local dest = byId[node.to[i]]
+            if dest and node.cost < dest.cost then
+                dest.cost = node.cost
+            end
+        end
+        for i = 1, #nodes do
+            local other = nodes[i]
+            if not other.done and other.continent == node.continent then
+                local cost = node.cost + Yards(node.wx, node.wy, other.wx, other.wy)
+                if cost < other.cost then
+                    other.cost = cost
+                end
+            end
+        end
+    end
+    for i = 1, #nodes do
+        local n = nodes[i]
+        if n.cost < math.huge and n.continent ~= player.continent then
+            local list = landings[n.continent]
+            if not list then
+                list = {}
+                landings[n.continent] = list
+            end
+            list[#list + 1] = n
+        end
+    end
+    return landings
+end
+
+-- Wider than any walk, so spots on another continent never mix in.
+local ACROSS_SEA = 1000000
+
+-- Yards from the character to a spot. Spots on the battleground the
+-- character is in come first, then the same continent, then other
+-- continents by the walk to a dock and on from the landing.
 function GQ.Data:SpotDistance(spot, player)
     if not spot or not player then
         return nil
     end
     local world = self:SpotWorld(spot)
-    if world and player.continent and world.continent == player.continent and player.wx and player.wy then
-        local dx = world.x - player.wx
-        local dy = world.y - player.wy
-        return dx * dx + dy * dy
+    if not world then
+        return nil
     end
-    local mapId = self:SpotMapId(spot)
-    if mapId and mapId == player.mapId and spot.x and spot.y and player.x and player.y then
-        local dx = spot.x - player.x
-        local dy = spot.y - player.y
-        return dx * dx + dy * dy
+    local within = player.within
+    if within and world.continent == within.continent then
+        return Yards(world.x, world.y, within.wx, within.wy) - ACROSS_SEA
     end
-    return nil
+    if not player.continent then
+        return nil
+    end
+    if world.continent == player.continent then
+        return Yards(world.x, world.y, player.wx, player.wy)
+    end
+    local list = Landings(self, player)[world.continent]
+    if not list then
+        return nil
+    end
+    local best
+    for i = 1, #list do
+        local dock = list[i]
+        local yards = dock.cost + Yards(world.x, world.y, dock.wx, dock.wy)
+        if not best or yards < best then
+            best = yards
+        end
+    end
+    return ACROSS_SEA + best
 end
 
 local function SameCoordinateSpot(a, b)
@@ -2949,64 +3415,56 @@ local function SameCoordinateSpot(a, b)
 end
 
 function GQ.Data:SortedCoordinateSpots(itemId)
-    local spots = self:VisibleCoordinateSpots(itemId)
-    if not spots then
-        return nil
-    end
-    if #spots < 2 then
-        return spots
+    local row = self.coordinates and itemId and self.coordinates[itemId]
+    if not row or not row.spots or #row.spots < 2 then
+        return (self:VisibleCoordinateSpots(itemId))
     end
     local player = self:PlayerWorld()
-    if not player then
+    local faction = GQ.GetEffectiveFaction and GQ:GetEffectiveFaction() or nil
+    local memo = self._sortedSpots
+    if not memo or memo.player ~= player or memo.faction ~= faction then
+        memo = { player = player, faction = faction }
+        self._sortedSpots = memo
+    end
+    if memo[itemId] ~= nil then
+        return memo[itemId] or nil
+    end
+    local spots = self:VisibleCoordinateSpots(itemId)
+    if not spots then
+        memo[itemId] = false
+        return nil
+    end
+    memo[itemId] = spots
+    if #spots < 2 or not player then
         return spots
     end
     local dist = {}
+    local order = {}
     for i = 1, #spots do
-        dist[spots[i]] = self:SpotDistance(spots[i], player)
+        local spot = spots[i]
+        dist[spot] = self:SpotDistance(spot, player) or math.huge
+        order[spot] = order[spot] or i
     end
     table.sort(spots, function(a, b)
-        local da = dist[a]
-        local db = dist[b]
-        if da and db and da ~= db then
+        local da, db = dist[a], dist[b]
+        if da ~= db then
             return da < db
         end
-        if da and not db then
-            return true
-        end
-        if db and not da then
-            return false
-        end
-        return false
+        return order[a] < order[b]
     end)
     -- Keep the last shown spot until another is clearly closer, so a camp of
     -- spawn points does not swap the line on every step.
     self._nearestChoice = self._nearestChoice or {}
     local prev = self._nearestChoice[itemId]
     local best = spots[1]
-    if prev and best and not SameCoordinateSpot(prev, best) then
-        local dPrev, dBest
-        for i = 1, #spots do
+    if prev and not SameCoordinateSpot(prev, best) then
+        for i = 2, #spots do
             if SameCoordinateSpot(spots[i], prev) then
-                dPrev = dist[spots[i]]
+                local held = dist[spots[i]]
+                if held < math.huge and held - dist[best] < 20 then
+                    table.insert(spots, 1, table.remove(spots, i))
+                end
                 break
-            end
-        end
-        dBest = dist[best]
-        if dPrev and dBest and (math.sqrt(dPrev) - math.sqrt(dBest)) < 20 then
-            local held
-            local rest = {}
-            for i = 1, #spots do
-                if not held and SameCoordinateSpot(spots[i], prev) then
-                    held = spots[i]
-                else
-                    rest[#rest + 1] = spots[i]
-                end
-            end
-            if held then
-                spots = { held }
-                for i = 1, #rest do
-                    spots[#spots + 1] = rest[i]
-                end
             end
         end
     end
@@ -3144,9 +3602,15 @@ function GQ.Data:SetFamilyClass(name)
     local found
     for i = 1, #self.CLASS_SET_PREFIX do
         local row = self.CLASS_SET_PREFIX[i]
-        if lower:sub(1, #row[1]) == row[1] then
-            found = row[2]
-            break
+        local len = #row[1]
+        -- The set word has to stand alone. The staff Redemption and the
+        -- wand Stormrager are not set pieces.
+        if lower:sub(1, len) == row[1] then
+            local nextChar = lower:sub(len + 1, len + 1)
+            if nextChar == " " or nextChar == "'" then
+                found = row[2]
+                break
+            end
         end
     end
     if not found then
@@ -3160,6 +3624,53 @@ function GQ.Data:SetFamilyClass(name)
     end
     cache[name] = found or false
     return found
+end
+
+-- Same test as family_class_lock in score.py. Class sets are armor of item
+-- level 50 and up. Conqueror's Pendant is a Horde caster neck, Predator's
+-- Shroud is a cloak, and the Sorcerer greens are ordinary cloth.
+GQ.Data.SET_NAME_SKIP_SLOTS = {
+    Neck = true, Finger = true, Trinket = true, Back = true, Ranged = true,
+}
+GQ.Data.SET_NAME_SKIP_TIP_LINES = {
+    ["Neck"] = true, ["Finger"] = true, ["Trinket"] = true, ["Back"] = true,
+    ["Held In Off-hand"] = true, ["Held In Off-Hand"] = true,
+    ["Off Hand"] = true, ["Ranged"] = true,
+}
+
+function GQ.Data:EntrySetFamilyClass(entry, name, tip)
+    local family = self:SetFamilyClass(name)
+    if not family then
+        return nil
+    end
+    tip = tip or ""
+    local fact = self:GetItemFact(entry.itemId)
+    local ilvl = (fact and tonumber(fact.ilvl)) or tonumber(tip:match("Item Level (%d+)"))
+    if ilvl and ilvl < 50 then
+        return nil
+    end
+    local slot = self:NormalizeSlotName(entry.slot)
+    if slot and self.SET_NAME_SKIP_SLOTS[slot] then
+        return nil
+    end
+    if tip ~= "" then
+        local lines = {}
+        for line in tip:gmatch("[^\n]+") do
+            lines[#lines + 1] = line
+            if #lines > 8 then
+                break
+            end
+        end
+        for i = 1, #lines do
+            local line = lines[i]
+            if self.SET_NAME_SKIP_TIP_LINES[line] and lines[i + 1] ~= "Shield" then
+                return nil
+            end
+        end
+    elseif slot == "SecondaryHand" then
+        return nil
+    end
+    return family
 end
 
 function GQ.Data:TipRequiredClasses(tip)
@@ -3210,8 +3721,13 @@ function GQ.Data:EntryMatchesPlayerClass(entry)
         local fact = self:GetItemFact(entry.itemId)
         named = (fact and fact.name) or entry.name
     end
-    local family = self:SetFamilyClass(named)
-    local required = family and { family } or self:TipRequiredClasses(audit and audit.tip)
+    -- The Classes: line wins. Vindicator's Belt says Classes: Paladin.
+    local tip = audit and audit.tip
+    local required = self:TipRequiredClasses(tip)
+    if not required then
+        local family = self:EntrySetFamilyClass(entry, named, tip)
+        required = family and { family } or nil
+    end
     local ok = true
     if required then
         ok = false
@@ -5688,11 +6204,11 @@ function GQ.Data:ItemCountsAsTwoHand(itemId)
     return false
 end
 
-function GQ.Data:DualWieldReady()
+function GQ.Data:DualWieldReady(atLevel)
     if not self:CanDualWield() then
         return false
     end
-    local level = GQ.GetEffectiveLevel and GQ:GetEffectiveLevel() or 1
+    local level = atLevel or GQ.GetEffectiveLevel and GQ:GetEffectiveLevel() or 1
     local classFile = GQ.GetEffectiveClass and GQ:GetEffectiveClass()
     local need = classFile and DUAL_WIELD_READY[classFile]
     if need and level < need then
@@ -5795,30 +6311,63 @@ function GQ.Data:BestOffHandPartner()
     return best
 end
 
+-- The quest whose rewards are one choice. Black Menace and Sword of Serenity
+-- both come from In the Name of the Light, so they are never a pair.
+-- Same test as quest_choice_key in score.py.
+function GQ.Data:QuestChoiceKey(entry)
+    local itemId = entry and entry.itemId
+    if not itemId then
+        return nil
+    end
+    local cache = self._questChoiceCache
+    if not cache then
+        cache = {}
+        self._questChoiceCache = cache
+    end
+    local known = cache[itemId]
+    if known ~= nil then
+        return known or nil
+    end
+    local fact = self:GetItemFact(itemId)
+    local src = fact or entry
+    local key = false
+    if src.sourceType == "quest_reward" and not self.QuestGaveAllRewards[itemId] then
+        key = self:QuestTitleKey(src.questName) or false
+    end
+    if fact then
+        cache[itemId] = key
+    end
+    return key or nil
+end
+
+-- Whether two different weapons can be worn together.
+function GQ.Data:CanPairWeapons(a, b)
+    if not a or not b then
+        return true
+    end
+    if a.itemId and a.itemId == b.itemId then
+        return false
+    end
+    local key = self:QuestChoiceKey(a)
+    return not key or key ~= self:QuestChoiceKey(b)
+end
+
 function GQ.Data:BestDualWieldPartnerFor(excludeEntry)
     -- Hunters cannot dual wield before 20. Do not name a second one-hander.
     if GQ.GetEffectiveClass and GQ:GetEffectiveClass() == "HUNTER"
         and self.DualWieldReady and not self:DualWieldReady() then
         return nil
     end
-    local excludeId = excludeEntry and excludeEntry.itemId
     local best
-    local second
     for _, entry in ipairs(self:GetCandidatesForSlot("SecondaryHand") or {}) do
-        if type(entry.pipelineScore) == "number" and self:EntryIsDamagingWeapon(entry)
+        if type(entry.pipelineScore) == "number"
+            and (not best or entry.pipelineScore > best.pipelineScore)
+            and self:EntryIsDamagingWeapon(entry)
             and not self:EntryIsTwoHand(entry)
-            and (not excludeId or entry.itemId ~= excludeId)
+            and self:CanPairWeapons(excludeEntry, entry)
         then
-            if not best or entry.pipelineScore > best.pipelineScore then
-                second = best
-                best = entry
-            elseif not second or entry.pipelineScore > second.pipelineScore then
-                second = entry
-            end
+            best = entry
         end
-    end
-    if excludeId and best and best.itemId == excludeId then
-        return second
     end
     return best
 end
@@ -5828,27 +6377,36 @@ function GQ.Data:HunterDualWieldPairScore()
     if classFile ~= "HUNTER" or not self:DualWieldReady() then
         return nil
     end
-    local first
-    local second
+    local weapons = {}
     for _, entry in ipairs(self:GetCandidatesForSlot("SecondaryHand") or {}) do
         if type(entry.pipelineScore) == "number" and self:EntryIsDamagingWeapon(entry)
             and not self:EntryIsTwoHand(entry)
         then
-            if not first or entry.pipelineScore > first.pipelineScore then
-                second = first
-                first = entry
-            elseif not second or entry.pipelineScore > second.pipelineScore then
-                second = entry
-            end
+            weapons[#weapons + 1] = entry
         end
     end
+    table.sort(weapons, function(a, b)
+        return a.pipelineScore > b.pipelineScore
+    end)
+    local first = weapons[1]
     if not first then
         return 0
     end
-    if not second then
-        return first.pipelineScore or 0
+    local best = first.pipelineScore
+    for i = 1, #weapons - 1 do
+        local a = weapons[i]
+        if a.pipelineScore + weapons[i + 1].pipelineScore <= best then
+            break
+        end
+        for j = i + 1, #weapons do
+            local b = weapons[j]
+            if self:CanPairWeapons(a, b) then
+                best = math.max(best, a.pipelineScore + b.pipelineScore)
+                break
+            end
+        end
     end
-    return (first.pipelineScore or 0) + (second.pipelineScore or 0)
+    return best
 end
 
 function GQ.Data:BestOneHandPartner()
@@ -5915,6 +6473,14 @@ function GQ.Data:BestWeaponLoadoutScore()
     return best
 end
 
+-- The off-hand piece a one-hander is worn with in place of a two-hander.
+function GQ.Data:LoadoutOffHandFor(entry)
+    if self:DualWieldReady() then
+        return self:BestDualWieldPartnerFor(entry)
+    end
+    return self:BestOffHandPartner()
+end
+
 -- Nil when this piece does not replace the other hand. The second return is
 -- true when a weapon is already worn, so an empty pair stays the old path.
 function GQ.Data:WeaponLoadoutPipelineDelta(entry)
@@ -5944,7 +6510,7 @@ function GQ.Data:WeaponLoadoutPipelineDelta(entry)
         local one = self:BestDualWieldPartnerFor(entry)
         candidate = entry.pipelineScore + ((one and one.pipelineScore) or 0)
     elseif mainIsTwo then
-        local off = self:BestOffHandPartner()
+        local off = self:LoadoutOffHandFor(entry)
         candidate = entry.pipelineScore + ((off and off.pipelineScore) or 0)
     else
         -- The other piece stays. A better one-hander is judged on the weapon
@@ -6286,6 +6852,39 @@ function GQ.Data:WornListScore(itemId, slotName)
     return self:ShownPipelineScore(itemId, slotName)
 end
 
+-- A worn weapon that left this level's list, on the scale of the merged
+-- weapon list. A one-hander there includes its partner, so the worn one
+-- does too. Nil when the item is not a weapon.
+function GQ.Data:WornUnlistedWeaponScore(itemId, slotName, score)
+    if not itemId or type(score) ~= "number" then
+        return nil
+    end
+    local hand
+    for _, entry in ipairs(self:GetEntriesByItemId(itemId) or {}) do
+        if entry.hand then
+            hand = entry.hand
+            break
+        end
+    end
+    if not hand and GetItemInfoInstant then
+        local loc = select(4, GetItemInfoInstant(itemId))
+        if loc == "INVTYPE_2HWEAPON" then
+            hand = "two"
+        elseif loc == "INVTYPE_WEAPON" then
+            hand = "one"
+        elseif loc == "INVTYPE_WEAPONMAINHAND" then
+            hand = "main"
+        elseif loc == "INVTYPE_WEAPONOFFHAND" then
+            hand = "off"
+        end
+    end
+    if not hand then
+        return nil
+    end
+    local shown = self:DisplayedWeaponScore({ itemId = itemId, slot = slotName, hand = hand, pipelineScore = score })
+    return type(shown) == "number" and shown or score
+end
+
 function GQ.Data:GearScoreContext(slotName, handKind)
     local dataSlot = slotName == "WeaponPair" and "MainHand" or slotName
     local band = self:GetActiveBandCacheKey()
@@ -6340,6 +6939,8 @@ function GQ.Data:GearScoreContext(slotName, handKind)
                 local shown = self:WornListScore(itemId, dataSlot)
                 if type(shown) == "number" then
                     score = shown
+                elseif score then
+                    score = self:WornUnlistedWeaponScore(itemId, dataSlot, score) or score
                 end
             end
             if score then
@@ -6368,6 +6969,11 @@ function GQ.Data:GearScoreContext(slotName, handKind)
                     end
                 end
                 local offScore = offIsWeapon and self:WornListScore(offId, "SecondaryHand")
+                if not offScore and self:UsesHunterWeaponPairs() and self:DualWieldReady() then
+                    local offLink = GetInventoryItemLink and GetInventoryItemLink("player", invSlot)
+                    local raw = self:WornRollScore(offId, "SecondaryHand", offLink)
+                    offScore = raw and self:WornUnlistedWeaponScore(offId, "SecondaryHand", raw)
+                end
                 if offScore then
                     wornOff = offScore
                     push(offScore)
@@ -8281,8 +8887,7 @@ function GQ.Data:BuildTopUpgradesForSlot(slotName, maxResults, ignoreWeaponFilte
     local reserves = {}
     for _, entry in ipairs(self:GetCandidatesForSlot(slotName)) do
         if not self:EntryFitsPaperDollSlot(entry, slotName, ignoreWeaponFilter) then
-            -- Main-hand-only weapons stay in the log. The Main Hand slot is the
-            -- two-hand list, and they cannot be equipped in the off hand.
+            -- This hand cannot wear the weapon, or the weapon filter hides it.
         elseif GQ.Log and GQ.Log.IsHuntRemoved and GQ.Log:IsHuntRemoved(entry) then
             removedAny = true
         elseif entry.reserve then
@@ -8681,9 +9286,8 @@ local TWO_HAND_SPECS = {
     WARRIOR = { arms = true },
 }
 
--- Hunter: Two-hand on the Main Hand slot, either-hand weapons on the Off Hand
--- slot. A main-hand weapon (tooltip "Main Hand") is one-handed but cannot go
--- in the off hand, so it stays in the log and on neither paper-doll slot.
+-- Hunter: two-handers and one-handers on the Main Hand slot, in the order the
+-- scorer ranked them. The Off Hand slot takes either-hand and off-hand weapons.
 -- Enhancement: two-handers only.
 function GQ.Data:RuleSpec()
     local spec = GQ.GetEffectiveSpec and GQ:GetEffectiveSpec()
@@ -8881,11 +9485,13 @@ function GQ.Data:EntryFitsPaperDollSlot(entry, slotName, ignoreWeaponFilter)
     end
     if self:UsesHunterWeaponPairs() then
         if slotName == "MainHand" then
-            return allow(self:EntryIsTwoHand(entry))
+            -- Survival's rank 1 is often a main-hand weapon such as Shadowfang.
+            -- Leaving it out kept auto-complete and the popup away from it.
+            return allow(self:EntryIsTwoHand(entry) or self:EntryIsMainHandOnly(entry) or self:EntryIsEitherHand(entry))
         end
         if slotName == "SecondaryHand" then
             -- The off-hand character panel bar is one-handers only.
-            return allow(self:EntryIsEitherHand(entry))
+            return allow(self:EntryIsEitherHand(entry) or self:EntryIsOffHandOnly(entry))
         end
     end
     if self:UsesRogueWeaponHands() then

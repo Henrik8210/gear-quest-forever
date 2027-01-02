@@ -31,8 +31,8 @@ The sheet is
 [GearQuest Forever - Class Stat Weights](https://docs.google.com/spreadsheets/d/1jMC89KgzHpPZHYgcjOq6ef7lENhh8OGgypG2rC2m0Ok/edit).
 Each class has two tabs. A suggestion on `Priest` is a 1–59 change. A
 suggestion on `Priest 60` is a 60 change. Do not copy a 60 number onto the
-1–59 row. The 1–59 tab keeps the Levels 1–9 column and has no guide row.
-The 60 tab has no Levels 1–9 column. Its Level 60 guide row is the only
+1–59 row. Both tabs have one column per spec, and levels 1–9 use that spec's column. The 1–59 tab has no guide row.
+The 60 tab's Level 60 guide row is the only
 place the sheet stores the Wowhead Forever links.
 `scripts/sync_weights_google_sheet.py` writes those links from
 `pipeline/guides/forever_bis.json`. A spec with no stored page says
@@ -60,10 +60,11 @@ writes the accepted rows to `pipeline/data/effect_scores.json`. `score.py`
 accepted. Damage is the extra damage a second, times that spec's weapon
 damage weight. A spell-cast proc uses spell power. A line with no stated
 chance is two procs a minute. Highborne Research Tablet (260205) is two
-procs a minute, and a physical damage dealer scores it at 18.75. Gloves of
+procs a minute and scores at most 10 for every spec at every level. Gloves of
 Holy Might (867) proc at most once a minute. At level 60 a spec whose
 effect score is above 10 scores that effect at 10. Red Whelp Gloves
-(7284) score at most 10 for every spec at every level. Mark of the
+(7284) and Bolt's Charged Eyeball (280032) score at most 10 for every
+spec at every level. Mark of the
 Dragon Lord (13143) scores 0 for Protection warrior, and at most 10
 for Protection paladin, Enhancement tank, and Bear. Mana Channeling
 Wand (18483) scores at most 30. Helm of Fire (8348) and Mindtap
@@ -96,8 +97,8 @@ rare. Do not read a unified hit line as Spell hit.
 
 Ranged hit is scored only when the item tooltip states chance to hit with
 ranged weapons. Beast Mastery, Marksmanship, and Survival score it at that
-row's Hit weight. Hunter levels 1-9 score it at 0, the same as Hit. Every
-other class leaves it at 0. A unified chance to hit line stays Hit.
+row's Hit weight. Every other class leaves it at 0. A unified chance to hit
+line stays Hit.
 
 Hit, Spell hit, and Ranged hit stay three stored keys. The split exists so
 a class that does not use Spell hit or Ranged hit does not receive Hit
@@ -1438,8 +1439,8 @@ In the Filter window, Boss drop lists only the dungeons that have a
   that are not in an instance. The box panel scrolls when a list is long. A
   cleared box stays cleared. The All box on the source list covers the sources;
   Reset covers the sources and every box under them. Quest reward
-  opens Regular quest, Dungeon quest, Quest chain, and Single quest. A dungeon
-  quest is one that sends you into an instance, the same test as No Dungeons.
+  opens Regular quest, Dungeon & Raid quest, Quest chain, and Single quest. A Dungeon & Raid
+  quest is one that sends you into a dungeon or raid, the same test as No Dungeons.
   A chain is a stored list of at least two steps. A single quest is the number 1,
   a quest that was checked and has no earlier step. A missing value, or 0, is
   neither, so it stays when only one of those two boxes is off. Unchecking Quest
@@ -1449,7 +1450,7 @@ In the Filter window, Boss drop lists only the dungeons that have a
   Each source row draws the source icon after the checkbox and before
   the name, the same art as the world-map pin. The Quest reward panel
   shows the yellow exclamation on Regular quest and the client's dungeon-quest
-  icon on Dungeon quest. Quest chain and Single quest use the quest-reward icon.
+  icon on Dungeon & Raid quest. Quest chain and Single quest use the quest-reward icon.
   The four labels are drawn with `GQ.TX` when the panel opens. Profession rows use that profession's picture
   (Alchemy, Blacksmithing, Enchanting, Engineering, Fishing, Leatherworking,
   Tailoring, and the rest of the profession icon table in `Pins.lua`).
@@ -1475,7 +1476,7 @@ In the Filter window, Boss drop lists only the dungeons that have a
   (level 60 only), then the cards as before, ending with **No crafted BoP!**.
   **Get it now!** can be on
   with either dungeon card, and with **Manageable Dungeons**, **Manageable Quests**, **Buy it**, **Focus Zone**, **Their Cities**, **No Zephras!**, and **No crafted BoP!**.
-  **No Dungeons!** and **Dungeon Enjoyer** turn each other off. A play
+  **No Dungeons!** and **Dungeon & Raid Enjoyer** turn each other off. A play
   style hides hunts across several sources. The filter still only chooses a source. Any of them widens the slot list the
   same way a filter does, so a later rank can show, and the rank box says why.
   The green arrow on the quest log, quest giver, loot, and vendors is on
@@ -1498,7 +1499,7 @@ In the Filter window, Boss drop lists only the dungeons that have a
     **Ahn'Qiraj** is its own catalog name, so The Savior of Kalimdor goes.
     Overmaster Pyron stays, because that kill is outside Blackrock Depths.
     The Restless Souls stays, because it looks for Egan outside Stratholme.
-  - **Dungeon Enjoyer** (`playDungeonEnjoyer`) is that same test, kept
+  - **Dungeon & Raid Enjoyer** (`playDungeonEnjoyer`) is that same test, kept
     instead of hidden. The list is dungeon and raid bosses, trash, and
     quests that enter an instance. World bosses, crafts, vendors, and
     outdoor hunts stay off.
@@ -1927,7 +1928,7 @@ Hunt-id probe (`pipeline/scripts/probe_forever_hunt_tooltips.py`) labels 200 vs 
 
 **12 Nov 2026 (v1.1.5).**
 
-- **Cat and bear weapon damage.** `weights.json` feral and bear `dpsWeight` are **4.9**. Balance, restoration, and levelling_1_9 stay. `embrace_bonus` still forces the Fang stun to 14 for feral. On-hit weapon procs score in cat and bear. The form gate is gone. Druid was re-scored. At 30 a Horde cat ranks Ceremonial Mallet, Viscous Hammer, Striking Staff, then Manual Crowd Pummeler.
+- **Cat and bear weapon damage.** `weights.json` feral and bear `dpsWeight` are **4.9**. Balance and restoration stay. `embrace_bonus` still forces the Fang stun to 14 for feral. On-hit weapon procs score in cat and bear. The form gate is gone. Druid was re-scored. At 30 a Horde cat ranks Ceremonial Mallet, Viscous Hammer, Striking Staff, then Manual Crowd Pummeler.
 - **Whitemane's Chapeau (7720) and Jumanza Grips (18083).** Stats are the dataEnv 16 tooltip above. Priest, mage, warlock, druid, shaman, and paladin were re-scored. Holy cloth `armorClass` keeps both off the kept eight. Do not score the chapeau's revive line.
 - **Named craft sources.** The finished piece stays `profession`. The plan page's seller or dropper is the next sentence. Do not store `zone` `The Barrens` or `npc` Pawani on a pattern Daniel Stitchsong also sells. That Horde zone removed the hunt from Alliance, and the worn piece scored 0. Brawler's Leather Hood (252504) is Leatherworking 100, both camps, no zone. A page that rewards the pattern from a quest stays profession. The next sentence is `Reward from the quest "Name".` Moonglow Vest (6709) is Alliance. The Orgrimmar blacksmith quests (7913-7917) are Horde, and those crafted ids are in `quest_faction.json`. A pattern that drops from many creatures uses `The {Profession} pattern is the drop.` A short list uses `The {Profession} pattern drops from`. Edge of Winter (17704) is found in Smokywood Pastures Special Gift. A page that has not been read stays the craft skill line. A crafted Protector's, Sentinel's, or Champion's piece shares its name with a PvP rank. `pvp_side` skips a profession source, so both factions keep that craft. A vendor or quest piece with the same name stays on its faction. Guise of Battle (287011) is `world_drop` with no npc. Idol of the Heckler (213594) stays unsourced.
 - **Medallions.** `reqRep` Honored: Warsong Outriders on 19534–19537 and 20442, Silverwing Sentinels on 19538–19541 and 20444.
@@ -2292,7 +2293,7 @@ this filter.
 Ranged DPS, damage, and speed are the Forever tooltip, not a stale stored
 number. Beast Mastery and Marksmanship melee `dpsWeight` is **0.05** (they also
 melee: Raptor Strike, Wing Clip, Mongoose Bite). Strength is **0** for Beast
-Mastery and Marksmanship, and **0.7** for Survival. Attack power is **0.4** for Beast Mastery, **0.38** for Marksmanship, **0.34** for Survival, and **0.45** at levels 1–9. Ranged attack power uses the same weight as attack power for a hunter: 0.45 at levels 1–9, 0.4 Beast Mastery, 0.38 Marksmanship, 0.34 Survival. Every other class stays at 0, and a ranged attack power line is not scored as attack power for them. Agility stays **1**. Levels 1–9 strength stays **0.3**.
+Mastery and Marksmanship, and **0.7** for Survival. Attack power is **0.4** for Beast Mastery, **0.38** for Marksmanship, and **0.34** for Survival. Ranged attack power uses the same weight as attack power for a hunter: 0.4 Beast Mastery, 0.38 Marksmanship, 0.34 Survival. Every other class stays at 0, and a ranged attack power line is not scored as attack power for them. Agility stays **1**.
 Their `dpsWeightRanged` is
 **14**. Survival melee is **10** and ranged is **6**. Defense on every hunter
 spec is **0.02**. A gun with defense and a
@@ -2428,7 +2429,7 @@ dodge ×12, parry ×15, expertise ×10, and hit ×5. Hit was halved after the
 first percent scale, because 1% hit was outranking hunter attack power and
 crit. Do not multiply these weights again.
 Armour pen and resilience stay 0. Ranged attack power uses the same weight as attack power for a hunter, and stays 0 on every other class. A ranged attack power line is not scored as attack power for those classes. Hunter attack power is
-**0.45** at levels 1–9, **0.4** Beast Mastery, **0.38** Marksmanship, and
+**0.4** Beast Mastery, **0.38** Marksmanship, and
 **0.34** Survival. Shamans do not dual wield. Melee specs score expertise.
 Casters leave expertise at 0.
 
@@ -2442,42 +2443,33 @@ the v1.3.9 numbers, and the 60 tabs started as the same numbers.
 
 | Class | Spec | Hit | Crit | Haste | Dodge | Parry | Expertise | Attack power |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
-| Paladin | Levels 1–9 | 0 | 9.1 | 5.3 | 0.72 | 0.9 | 0.6 | 0.5 |
 | Paladin | Retribution | 6.85 | 7.98 | 4.7 | 0.48 | 0.6 | 1.4 | 0.5 |
 | Paladin | Protection | 3.25 | 4.9 | 2.5 | 7.8 | 9 | 1 | 0.15 |
 | Paladin | Holy | 0.25 | 11.2 | 5 | 0.36 | 0.3 |  |  |
 | Paladin | Shockadin | 2 | 7.7 | 3 | 0.48 | 0.6 | 0.6 | 0.1 |
-| Warrior | Levels 1–9 | 0 | 7.98 | 3.7 | 2.16 | 2.7 | 0.8 | 0.5 |
 | Warrior | Arms | 6.75 | 8.4 | 4 | 0.72 | 0.9 | 4.5 | 0.5 |
 | Warrior | Fury | 7.25 | 9.1 | 4.5 | 0.72 | 0.9 | 5 | 0.55 |
 | Warrior | Protection | 9.25 | 7.5 | 1.7 | 7.8 | 9 | 3 | 0.48 |
-| Hunter | Levels 1–9 | 0 | 7 | 6.5 | 0.6 |  | 0.6 | 0.45 |
 | Hunter | Beast Mastery | 9.25 | 10.92 | 6.5 | 0.6 |  | 0.4 | 0.4 |
 | Hunter | Marksmanship | 9.25 | 11.9 | 6.5 | 0.6 |  | 0.4 | 0.38 |
 | Hunter | Survival | 9.25 | 11.2 | 6.5 | 0.6 |  | 1.2 | 0.34 |
-| Druid | Levels 1–9 | 0 | 3.5 | 0.5 | 0.6 |  | 0.4 | 0.12 |
 | Druid | Guardian (Bear) | 4.4 | 8.12 | 1 | 8.4 |  | 1.2 | 0.18 |
 | Druid | Feral (Cat) | 6.5 | 11.9 | 6 | 1.2 |  | 1.3 | 0.35 |
 | Druid | Balance | 6 | 9.8 | 6 | 0.6 |  |  |  |
 | Druid | Restoration |  | 4.9 | 4 | 0.6 |  |  |  |
-| Shaman | Levels 1–9 | 0 | 7 |  | 0.6 | 0.3 | 0.4 | 0.15 |
 | Shaman | Elemental | 6.25 | 10.5 | 6 | 0.6 | 0.3 |  |  |
 | Shaman | Enhancement | 7 | 11.9 | 5.5 | 0.6 | 0.3 | 1.4 | 0.55 |
 | Shaman | Enhancement Tank | 3.75 | 4.9 | 2 | 7.8 | 8.25 | 1.2 | 0.22 |
 | Shaman | Restoration |  | 4.9 | 4 | 0.6 | 0.3 |  |  |
-| Rogue | Levels 1–9 | 0 | 7 | 3 | 1.2 | 0.45 | 1 | 0.35 |
 | Rogue | Combat | 10 | 11.9 | 6.5 | 1.2 | 0.45 | 1.6 | 0.35 |
 | Rogue | Assassination | 9.25 | 12.6 | 8.5 | 1.2 | 0.45 | 1.9 | 0.4 |
 | Rogue | Subtlety | 9.25 | 14 | 6 | 1.2 | 0.45 | 1.6 | 0.35 |
-| Priest | Levels 1–9 | 0 | 4.2 |  | 0.6 |  |  |  |
 | Priest | Holy |  | 5.6 | 4 | 0.6 |  |  |  |
 | Priest | Discipline |  | 4.9 | 4 | 0.6 |  |  |  |
 | Priest | Shadow | 6.25 | 9.8 | 6 | 0.6 |  |  |  |
-| Warlock | Levels 1–9 | 0 | 4.2 |  | 0.6 |  |  |  |
 | Warlock | Affliction | 6.25 | 9.8 | 5 | 0.6 |  |  |  |
 | Warlock | Demonology | 6.25 | 9.1 | 5 | 0.6 |  |  |  |
 | Warlock | Destruction | 6.25 | 13.3 | 5 | 0.6 |  |  |  |
-| Mage | Levels 1–9 | 0 | 4.2 |  | 0.6 |  |  |  |
 | Mage | Frost | 6.25 | 9.1 | 5.5 | 0.6 |  |  |  |
 | Mage | Fire | 6.25 | 11.9 | 5.5 | 0.6 |  |  |  |
 | Mage | Arcane | 6.25 | 9.8 | 5.5 | 0.6 |  |  |  |
@@ -2707,7 +2699,10 @@ Full write-up: [../../docs/FOREVER-DATA-MIGRATION.md](../../docs/FOREVER-DATA-MI
 
 The log description prints one coordinate line **below** the Source line
 when a pin exists. When a hunt has more than one spot this faction can
-use, `NearestCoordinateSpot` picks the closest. The last shown spot stays
+use, `NearestCoordinateSpot` picks the closest in world yards, so a
+character in Thunder Bluff is offered the Mulgore camp.
+Inside a dungeon or raid the character is standing at that entrance.
+The last shown spot stays
 until another is at least 20 yards closer, so a camp of spawns does not
 swap the line on every step. The guide aims at that same spot. Show on map
 opens the zone. Hunt pins are on the world map only.
@@ -2777,7 +2772,7 @@ patrol at the underwater cave. Krol'dok Stronghold is Riverglades 37.5, 37.3 (ma
 cave west of the fortress gates above Sunnyglade, from the Forever dungeon
 journal. Shaper's Terrace is Un'Goro Crater 48.1, 6.1 (map 1449), the titan
 temple on the hill above Marshal's Refuge. Both names are on the Boss drop
-and Dungeon & Raid trash filters, and No Dungeons, Dungeon Enjoyer,
+and Dungeon & Raid trash filters, and No Dungeons, Dungeon & Raid Enjoyer,
 Manageable Dungeons, and Focus Zone follow that door. Krol'dok's six bosses (Slavecrusher Grox,
 Twilight Commander Zarmok, War Handler Ashka, Nar'gurk, Bossman Toof,
 Overlord Mugg) are in `bossNpcs`, and their 19 pieces are Boss drop in
@@ -2823,7 +2818,7 @@ does not clear the icon's anchors, so a filter icon keeps its own point.
 | Dungeon & Raid trash | `Interface\LFGFrame\UI-LFG-PORTRAIT` (Looking For Group eye) |
 | Profession | `Interface\QuestFrame\UI-QuestLog-BookIcon` |
 | Quest reward | `Interface\GossipFrame\AvailableQuestIcon` (regular quests) |
-| Dungeon quest | atlas `questlog-questtypeicon-dungeon`, else the dungeon crop of `Interface\QuestFrame\QuestTypeIcons`. The hunt, the parchment title, the Quest reward flyout, and the map pin use it when the quest sends you into an instance. |
+| Dungeon & Raid quest | atlas `questlog-questtypeicon-dungeon`, else the dungeon crop of `Interface\QuestFrame\QuestTypeIcons`. The hunt, the parchment title, the Quest reward flyout, and the map pin use it when the quest sends you into an instance. |
 | Rare NPC | atlas `nameplates-icon-elite-silver`, else a crop of `UI-TargetingFrame-Rare` |
 | Unsourced | `GearQuest/Art/GQ-Unsourced.png` (orange circle). The old ready-check mark is not used. |
 | Vendor | `Interface\Cursor\Buy` (the buy-cursor sack) |
@@ -3137,7 +3132,7 @@ tooltip wording. It does not treat unified hit as Spell hit.
 - **Outland reputation items are gone.** Honor Hold, Kurenai, Thrallmar, The Mag'har, and Tranquillien are off `REP_FACTION`. The 67 stored items that require one of those five reputations are removed from `items.json` and `sources.json`. Classic ids below 200000 stay, because those items can still be in Forever. `scripts/ci/check_forever_items.py` fails when one of those five reputations is stored again or appears on a hunt. Ingest skips an item that requires one of them. CI and the release job both run the check.
 - **Kirin Tor crafts stay Alliance.** Wowhead Forever lists Kirin Tor as Side: Alliance. Archmage Alvareaux reacts Alliance only and sells the Friendly recipes in the City of Dalaran. Horde can earn the standing in that dungeon and has no Kirin Tor vendor. The reputation is not in `REP_FACTION`. The seller is Alliance in `npc_faction.json`. Azure Stormsewn Epaulets (277055) is the craft of that Tailoring pattern and is Alliance in `vendor_side.json`, the same lock as the other seven Azure crafts.
 - **Restoration druid at 60 follows Ben's healing row.** Ben (aesri) posted the row on 26 Dec 2026 in #druid, from 333 top boss kills. Healing 1.0, spirit 2.6, mana per 5 2.6, intellect 1.5, crit 9.2, haste 4. He uses stamina 1.3. The shipped 60 row uses stamina 0.6. Spell power stays 0.3. The other restoration weights stay. Levels 1–59 stay on `weights.json`. After the druid rescore, Grovekeeper Handguards (280965) are restoration hands rank 4 at 60. They were rank 26. Umbrinoth's Heart (278913) is restoration neck rank 1. Do not copy this row onto the 1–59 tab.
-- **Umbrinoth and the DungeonJournal pieces are indexed.** 25 ids entered `items.json`. Umbrinoth drops are `boss_drop` in Barrow Deeps, pin at the entrance. Warplate of Burden (278452) is Dreambound Cache in Hyjal Summit. Waistguard of the Inexorable (278944), Bracers of Unending Watch (278978), and Talons of the Iron Raven (279503) are Cache of the Warden in Barrow Deeps. Quel'Shalla, the Perfect Darkness (276786) is The Darkened Glaive, both factions, required level 60, pin at the Barrow Deeps entrances. Those five corrections are locked in `hunt_revisions.json`. Felclaw Gauntlets (278655), Drape of the Black March (278917), Doomseer Breastplate (278956), Doomwarden Spaulders (278987), Left Tusk of Umbrinoth (278990), Right Tusk of Umbrinoth (280573), and Ravenlock's War Horn (286014) have no Wowhead Forever dropper yet and stay `unsourced`. Do not invent a source. The 60 lists were scored again. Levels 1–59 stayed.
+- **Umbrinoth and the DungeonJournal pieces are indexed.** 25 ids entered `items.json`. Umbrinoth drops are `boss_drop` in Barrow Deeps, pin at the entrance. Warplate of Burden (278452) is Dreambound Cache in Hyjal Summit. Waistguard of the Inexorable (278944), Bracers of Unending Watch (278978), and Talons of the Iron Raven (279503) are Cache of the Warden in Barrow Deeps. Quel'Shalla, the Perfect Darkness (276786) is The Darkened Glaive, both factions, required level 60, pin at the Barrow Deeps entrances. Those five corrections are locked in `hunt_revisions.json`. Felclaw Gauntlets (278655), Drape of the Black March (278917), Doomseer Breastplate (278956), Doomwarden Spaulders (278987), Left Tusk of Umbrinoth (278990), Right Tusk of Umbrinoth (280573), and Ravenlock's War Horn (286014) had no Wowhead Forever dropper on that day and stayed `unsourced`. The 2 Jan 2027 section below has the sources Wowhead listed later. Do not invent a source. The 60 lists were scored again. Levels 1–59 stayed.
 - **A physical spec keeps a spell-power piece.** `slot_rejects_item` and the source-alternate pass no longer drop a piece because `item_is_spell_gear` is true. The piece ranks on the stamina, armor, crit, and haste it has. Drape of the Black March is on Beast Mastery, Marksmanship, Survival, and warrior cloak lists.
 - **Caster weapons pair again after the same-name pass.** `prefer_higher_same_name` sorts by score and could put a staff back in front of the one-hand it should pair with. `pair_weapon_styles` runs again after that pass for a main hand whose style is two-hand or one-hand.
 - **Ukrainian, and the hunt names that were still English.** `ukUA` is a full locale. The language pack loads after the window tables are built, so `TranslateCaptured` runs from `ApplyLanguageSetting`. `SlotLabel` translates the English slot key. `GetSpecLabel` returns `L[opt.en]`. `GetSourceTag` translates the source label. Hunt-list rows use `CalmFont`, and ukUA and ruRU use `Fonts\FRIZQT___CYR.TTF`. Every locale's missing hunt-name count is 0. Hunter's Trophy is Трофей мисливця. A later hunt name goes into every `*.names.lua` and `*.db2.lua` in that same change.
@@ -3155,12 +3150,37 @@ tooltip wording. It does not treat unified hit as Spell hit.
 - **Three guide effects that scored 0 now have a score.** Rumination (278218) is an extra swing after a miss: 8% of swings miss, half of those misses strike again, and the 6 second cooldown caps the rate. Combat scores that line at 25.84 at 60. Right Tusk of Umbrinoth (280573) and Left Tusk of Umbrinoth (278990) score demon-only damage at one quarter of the normal rate. Protection warrior scores Right Tusk at 5.00 at 60. Adaptive Combat Assistant (272437) prices the 450 absorb as health per 5, and a tank also prices it as stamina while the shield is up. Protection warrior scores that line at 3.69 at 60.
 - **The Blackrock Slicer wound follows the weapon weight.** The chance on hit on The Blackrock Slicer (13285) is extra damage a second, times that spec's weapon damage weight. Enhancement scores it at 49.14. Survival scores it at 63.82. The 1-59 score and the 60 score are the same.
 - **Spell hit is its own weight.** Damage casters score Spell hit at that row's Hit weight. Every other spec leaves it at 0. Score it only when the tooltip states Spell hit, or chance to hit with spells.
-- **Ranged hit is its own weight.** Beast Mastery, Marksmanship, and Survival score Ranged hit at 9.25, the same as Hit. Hunter levels 1-9 score Hit and Ranged hit at 0. Every other class leaves it at 0. The same numbers are on the level 60 tabs. Score it only when the tooltip states chance to hit with ranged weapons. Trueaim Gauntlets (13255) store that 3% as Ranged hit. The hunt lists score that line as Ranged hit. The Filter window names that line Hit for a hunter.
+- **Ranged hit is its own weight.** Beast Mastery, Marksmanship, and Survival score Ranged hit at 9.25, the same as Hit. Every other class leaves it at 0. The same numbers are on the level 60 tabs. Score it only when the tooltip states chance to hit with ranged weapons. Trueaim Gauntlets (13255) store that 3% as Ranged hit. The hunt lists score that line as Ranged hit. The Filter window counts that line as Hit for Beast Mastery and Marksmanship. This shipped in v1.6.2.
 - **Survival starts with every weapon hand on.** The first Survival view left only Two-hand checked. `UsesBothWeaponStyles` now includes Survival, so Two-hand, Main Hand, and Off Hand start on. Beast Mastery and Marksmanship still start with two-hand.
 - **The item tooltip preview ignores Hide unit gear tips.** That box is a target-tooltip option. With it checked, the item preview dropped **GearQuest score on tooltips** and **Ranks for your other specs**. Those lines now follow their own boxes.
 - **A reputation change does not freeze the client.** Vilyawen selected a Theramore reputation hunt, then turned in a quest that grants reputation, and killed a mob that grants reputation. Expanding a collapsed reputation header fires `UPDATE_FACTION`. The old handler read standings again and rebuilt the parchment until the client stack overflowed. `FactionPanelBusy` ignores that echo. A later real standing change still rereads. Quest chain steps still turn green from `C_QuestLog.IsQuestFlaggedCompleted`.
 - **Argent Dawn insignia rewards and Unbalanced Idol stay out.** The Purifier (22656) and the other Epic and Superior Armaments of Battle rewards stay in `forever_absent.json` until those turn-ins are active. Unbalanced Idol (210195) is a Season of Discovery relic and stays out.
 - **Sheet ranks that moved.** Discipline has White Obsidian Wand at ranged rank 1 at 39, because the sheet scores its mana-cost chance on hit at 17.62. Protection warrior has Ironfoe at main-hand rank 1 from 55 through 60, and Quel'Serrar at rank 2 at 60. Protection paladin has Quel'Serrar at rank 16. Enhancement keeps Armor of the Fang at chest rank 1 through 22, both factions. Horde Survival keeps that chest at rank 1 at 19. Alliance Survival loses it at 19. Enhancement has Kodohide Legguards at legs rank 5 at 25, both factions.
+
+## 2 Jan 2027 (v1.6.2)
+
+The Ranged hit, combined Hit filter, Heart of Wyrmthalak, Ironfoe, Rumination, Tusk, Adaptive Combat Assistant, and Blackrock Slicer notes under 31 Dec 2026 also shipped in v1.6.2.
+
+- **Hunt Companion.** Cowboy (cowboybenalman) asked on 27 Dec 2026 in #general how long a piece stays strong. `GearQuest/Companion.lua` is the handle under Log. It shows at most five upgrades, one per slot, item, and quest. The hunt that stays in its slot's top 5 longest comes first, then the bigger upgrade. Unsourced, owned, and removed items and finished quests stay out. The views are now, until a level (default +5), quest rewards, dungeons and raids, and investment. Investment reads gold, honor, tokens, and Auctionator, including `Orders:SuffixPrice`. The filter switch starts off, and the weapon and ranged filters always apply. A worn one-hander is compared with a one-hand hunt alone. Later levels come from `GetClassSlotEntryListAtLevel`, and `ReleaseProbes` frees them. The intro shows once per account (`ui.companionIntroSeen`). `tests/addon/test_companion.py` covers this. Cowboy is on the collaborators list.
+- **One effect model.** Agouha reviewed 211 effects on 31 Dec 2026 in #bug-report. `procs.py` is deleted. `build_effect_review.py` prices damage as extra damage a second times the spec's `dpsWeight` (`dpsWeightRanged` on a ranged weapon). A spell-cast proc uses spell power, and a healer gets nothing from damage. No stated chance is 2 procs a minute, and a measured rate in `effect_review_ppm.json` wins. A hit plus a damage over time counts both, every tick counts, and a heal stays a heal. Both bands use the same estimator. `write_effect_review_sheet.py --refresh-accepted` updates accepted rows and keeps them accepted. `score.py` holds `HP_PER_STA` and `PPM_DEFAULT` for set bonuses.
+- **Effect caps.** `capped_effect` and the named limits in `build_effect_review.py`: Red Whelp Gloves (7284), Helm of Fire (8348), and Mindtap Talisman (18371) at most 10, Gloves of Holy Might (867) at most 10 at 60, Mana Channeling Wand (18483) at most 30, and Mark of the Dragon Lord (13143) 0 for Protection warrior and at most 10 for the other tanks. A score under the cap stays. Highborne Research Tablet and Bolt's Charged Eyeball are below.
+- **Weights, both bands.** Hunter Hit went from 11, 11.75, and 11 to 9.25, and Ranged hit matches it. Adirelle reported the missing ranged hit on 31 Dec 2026 in #hunter. The five items are Trueaim Gauntlets (13255), Infernal Trickster Leggings (17754), Marksman Bands (18296), Stoneshatter (18388), and Sash of the Grand Hunt (22207). Trueaim is hands rank 2 for every hunter spec at 54. Protection warrior Hit went from 25 to 9.25, and Prism of Duality (278304) is trinket rank 19 at 60. Enhancement `dpsWeight` went from 18 to 7.7, Agouha's suggestion (14 attack power per DPS, 7 times strength 1.1). A Pawn import for a hunter copies Hit to Ranged hit.
+- **No Levels 1-9 column.** `levelling_1_9` is gone from both weight files, the scorer, the emitters, the addon, and the sheet. Levels 1-9 use each spec's row. Deleting that column broke the suggestion box, and `repair_suggestion_box` in `sync_weights_google_sheet.py` restores the Stat dropdown and the open Why cell without writing values.
+- **Hunter Dual Wield.** Before 20 `route_for` adds no off hand for a hunter, and `collapse` splits hunter weapon bands at 20. `check_gear.py` fails on an earlier off-hand band or a band that crosses 20. From 20 `rank_survival_mainhand` orders Survival by the one-hander plus its best off-hand partner. The stored score stays the piece. `cap_weapon_bands` keeps Survival main-hand weapons by that pair score and reserves ten two-handers. `same_quest_choice` in `score.py` and `CanPairWeapons` in `Data.lua` never pair two reward choices of one quest. Shadowfang is rank 1 at 20. Riftbite (278665) is rank 1 and Deathbringer (17068) rank 2 at 60. `EntryFitsPaperDollSlot` accepts one-handers for a hunter, and `WornUnlistedWeaponScore` puts a worn weapon that left the list on the paired scale.
+- **Conqueror's Pendant (270126).** Prendki reported on 31 Dec 2026 in #warlock that it was not ranked. `family_class_lock` read Conqueror's as the warrior set. That fallback now skips neck, finger, trinket, back, held, off-hand, and ranged. The pendant is Horde, required level 52, from Operation: Death to Angerforge (4132). The chain is 4081, 4082, 4122, 4121, 4132, and the pin for it and Conqueror's Medallion (12059) is the WANTED poster in the Badlands 3.8, 47.5. It is rank 1 from 52 through 54 for Affliction, Demonology, every priest spec, Balance, and Shockadin.
+- **The addon hid 25 scored items.** `EntryMatchesPlayerClass` in `Data.lua` used its own set-name list. It now reads the `Classes:` line first, and `EntrySetFamilyClass` follows `family_class_lock`: item level 50 and up, and none of the skipped slots. Predator's Shroud (287044), Talons of Wrath (249441), Stormrager (16997), Redemption (22406), Vindicator's Belt (272404), Medal of Valor (270095), and the Sorcerer greens show again. `tests/addon/test_class_and_weapons.py` covers this.
+- **Score box and Remove from map.** The parchment shows `Score:` beside Rank #N. `GQ.Map:Toggle` turns Show on map into Remove from map while that hunt is guided, and removes only the pin GearQuest placed, including a TomTom pin. `tests/addon/test_map_toggle.py` covers it.
+- **Seven more Umbrinoth drops.** Henrik saw Left Tusk of Umbrinoth still Unsourced. Wowhead Forever now lists Felclaw Gauntlets (278655), Drape of the Black March (278917), Destructive Bindings (278948), Doomseer Breastplate (278956), Dreadbound Sabatons (278974), Left Tusk of Umbrinoth (278990), and Right Tusk of Umbrinoth (280573) on the Umbrinoth loot table (npc 259913). They are `boss_drop` in Barrow Deeps, carry the hidden boss note in `lore.json`, and pin both entrances, Mount Hyjal 70.0, 62.0 and Winterspring 49.8, 47.2. Hood of Fractured Halls (278972) was on that table and not stored, so it was indexed the same way. The zone page for The Barrow Deeps leaves Umbrinoth out, so read the boss page.
+- **Ravenlock's War Horn (286014)** is the reward from Ravenlock's Quest (92545), both factions, required level 60. The pin is Loren Ravenlock in Mount Hyjal 68.6, 47.6. The trinket has no stats and no effect score, so it is on no hunt list.
+- **Two Hyjal Summit pieces.** Wild God's Favor (278487) drops from Valdrus Blackthorne. Chaps of Faded Reverie (278408) is Dreambound Cache. Both pin the entrance at Mount Hyjal 85.0, 33.0.
+- **The Darkened Glaive is a raid quest.** Wowhead Forever marks 97273 Type: Raid in Barrow Deeps. `Data.InstanceQuests.generated.lua` was built on 13 Nov 2026 and missed it, so Quel'Shalla (276786) counted as a regular quest. 97273 is now in `instanceQuest` and 276786 in `instanceReward`. Henrik asked for only that, so the description and the four chain steps stay. `tests/addon/test_instance_quests.py` fails when either id is gone.
+- Every correction above is locked in `hunt_revisions.json`. Doomwarden Spaulders (278987) stays `unsourced`. Wowhead Forever lists no source, and Cache of the Warden does not hold it. All nine classes were scored again.
+- **Dungeon & Raid quest and Dungeon & Raid Enjoyer.** Henrik renamed the Dungeon quest filter and the Dungeon Enjoyer play style. The saved ids stay `dungeon`, `quest_dungeon`, and `playDungeonEnjoyer`. Both read `EntryRequiresInstance`, so one list covers them and No Dungeons!. `Data.InstanceQuests.generated.lua` has no generator, and a new quest hunt that enters a dungeon or raid is added there by hand.
+- **38 more quest rewards count.** Every regular quest reward was checked against Wowhead Forever's dungeon and raid quests, Questie's prerequisites and objectives, and ForeverDungeonJournal. Most were chains whose dungeon step was not stored: An Audience with the King, Celestial Power, Gnome Improvement, Venom to the Undercity, In Nightmares, Suppression, Saving Sharpbeak, A Thane's Gratitude, The Price of Hope, Old Fire-Eye, Forlorn Necklace, Curios of Curiosity, Findings for the Explorer's League, and The Tempest's Weapons. Others have no Type: Dungeon on Wowhead: Fire Hardened Mail and Brutal Armor (Razorfen Kraul), The Horn of Xelthos, The Eye of Bhossca, The Talisman of Kazdor, and A Lesson in Literacy. A Hero's Reward, The Wrath of Neptulon, and The Nightmare Manifests need closed raids on the way and count too. Each is locked with `instanceQuest` in `hunt_revisions.json`.
+- **Raid quests.** Bough of the World Tree and Taldramir, the Onyxia head quests, the Hyjal Summit and Barrow Deeps quests, Undying Leaves, and Loren Ravenlock's tier quests are on the list. The Onyxia head rewards, Quel'Serrar, and the tier pieces are stored as boss drops and already counted. Outdoor group quests Wowhead calls Type: Raid stay regular (The Battle of Darrowshire, Armaments of War). So do Maul or Nothing! in the outdoor arena, the outdoor Dalaran city quests, Gathering Storm at the Hyjal Summit entrance, and the two chains after the outer Uldaman caves (Forbidden Knowledge, An Ambassador of Evil).
+- **The nearest pin is measured across zones.** Henrik stood in Thunder Bluff and Worn Leather Gloves (1422) offered Elwynn Forest. Since v0.4.2 `local wx, wy = ok and WorldXY(world) or nil` in `Data.lua` kept only wx, so only camps on the same map were measured. The first repair looked for a parent zone, and in the client every city's parent is the continent. `MapBox` now measures each map once from the client and falls back to the bounds `emit_map_bounds.py` ships in `Data.MapBounds.generated.lua`. `PlayerWorld` reads the current map, the maps above it, the continents, then `UnitPosition`. Inside an instance it uses the entrance for that instance id, and with several doors the one nearest the last outdoor place. That place is saved per character and covers battlegrounds, the Deeprun Tram, and unknown instances. Spots on the same continent come first. Other continents follow by the walk over the guide's docks. The (i) list is sorted again on hover. `tests/addon/test_nearest_spot.py` runs on the real bounds and pins.
+- **Highborne Research Tablet (260205) scores its effect at most 10.** Henrik saw it rank too high. Physical damage dealers went from 18.75 to 10 and Bear from 12.25 to 10, on both bands. Specs at or under 10 stay.
+- **Bolt's Charged Eyeball (280032) scores its effect at most 10.** Henrik asked for the cap. On both bands all three rogue specs went from 22.88 to 10, Beast Mastery and Marksmanship from 21.36, Survival from 15.25, Enhancement from 11.75, and Arms from 10.68. Specs at or under 10 stay. All nine classes were scored again.
 
 ## 24 Dec 2026 (v1.5.8)
 
@@ -3171,7 +3191,7 @@ tooltip wording. It does not treat unified hit as Spell hit.
 ## 23 Dec 2026 (v1.5.7)
 
 - **Sageblade and The Persuader are obtainable.** Bagel (bagel1133) reported Sageblade (22383) on 22 Dec 2026 in #paladin. `forever_absent.json` still said the plan dropped only in closed raids. Plans: Sageblade (22389) now drops in open content. The stored hunt is a boss drop: Onyxia in Onyxia's Lair, and Tyranosaur in Shaper's Terrace. The sword binds when equipped, requires level 59, and needs Blacksmithing 300 and Master Swordsmith. Protection paladin and Shockadin have it at main-hand rank 1 at 59, both factions. At 60 Protection paladin has it at rank 2, behind Quel'Serrar, and the guide place is 1. Protection warrior has it at rank 6 at 59. Frost, Fire, Arcane, and the Battle Mage specs have it at main-hand rank 2 at 59. The Persuader (22384) was locked the same way. Its plan drops from Onyxia. Protection warrior has it at main-hand rank 1 at 58 and 59. Fury has it at rank 2 in both hands at 58 and 59. Combat and Subtlety have it at rank 4. Both ids left `forever_absent.json`. A later `apply_forever_absent.py` must not put them back. World bosses stay off the hunt.
-- **Quel'Serrar's chance on hit is scored for this sword.** The blade (18348) was already a hunt once Onyxia's Lair opened. The chance on hit was left unscored, so a protection tank ranked it below swords with printed defense. The accepted sheet row is now the score. Protection warrior has it at main-hand rank 8 at 60. Protection paladin has it at rank 18. Fury has it at rank 17. Do not put 18348 back on the banned list, and do not leave this proc unscored.
+- **Quel'Serrar's chance on hit is scored for this sword.** The blade (18348) was already a hunt once Onyxia's Lair opened. The chance on hit was left unscored, so a protection tank ranked it below swords with printed defense. The accepted sheet row is now the score. In v1.6.2 Protection warrior has it at main-hand rank 2 at 60, behind Ironfoe. Protection paladin has it at rank 16. Fury has it at rank 18. Do not put 18348 back on the banned list, and do not leave this proc unscored.
 - **The unfiltered list is the rank.** Determined Bun saw a rank that disagreed with the score. Nexim wore Emerald Gauntlets of the Bear (10277) on a Horde Protection warrior at 55: the Hands list ranked them, and the tooltip said Last ranked at level 52. Blue-Yoshi2015 saw a green arrow both ways on a random roll that was not the listed jackpot. The tooltip Rank #N is this level's rank list (`VisibleSlotRank`, `RankListRoll`). A piece the list left out says it is not ranked for your level. A roll that is not the listed roll is scored from the link, and the tooltip names the listed roll. `HuntListRank` no longer falls back to a stored `curatedRank`. The stored catalog is that unfiltered list. `check_unfiltered_ranks` in `scripts/ci/check_gear.py` fails when ranks do not close up, when the same item and roll is on one band twice, or when a higher rank has a lower score outside MainHand and SecondaryHand, except a set piece. A filter hides rows. It does not renumber them.
 - **A rank title on a drop is not a faction lock.** Nexim (nexim5764) reported Sentinel's Gloves (250552) on 22 Dec 2026 in #warrior. The gloves drop in Zul'Farrak, Blackrock Depths, and Maraudon, and both factions can loot them. `pvp_side` used to file any name that starts with a rank title as one faction's PvP gear, unless the source was Profession. A boss drop, trash drop, or world drop now skips that name test. Sentinel's Gloves are on both faction lists. Protection warrior has them at Hands rank 3 at 50, both factions. The same pass put Sentinel's Boots, Protector's Chain Shirt, Protector's Chain Leggings, Protector's Chain Helm, Marksman's Girdle, Outrider's Gloves, Warlord's Axe, the green Champion's pieces, and the Grunt's pieces on the faction that can loot them. A vendor with a rank title stays one faction. `check_pvp_drops` allows a one-faction row only when the missing faction's rank-30 score is already above that piece. Protector's Chain Leggings (250495) are Protection paladin legs rank 1 from 20 through 24, both factions, and stay on the Protection warrior list through 25.
 - **Hammer of the Fallen Thane is paladin only.** mr_butterbear reported it on 19 Dec 2026 in #missing-or-wrong-items. A Thane's Gratitude only a paladin can take. The hammer (227935) is off the priest, druid, and shaman lists. Protection and Shockadin have it at main-hand rank 1 at 54, both factions. Holy has it at rank 3 at 54.

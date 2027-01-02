@@ -6,7 +6,7 @@ GQ.Data = GQ.Data or {}
 
 -- GENERATED -- Mage, ALLIANCE, HORDE, levels 1-9.
 -- Levels 10 and above stay in the class hunt file. Each row carries its faction.
--- effect_scores 5e19475afee5b12c88a509d9b76992f4033edb95c69707be1f76bb7c45bea456
+-- effect_scores 8483984b27d65e6dfa1e1f2bac92f52ce27fda5f123c3886a08beb2f52686554
 --
 -- The race filter is the class's own playable races for that faction, not the whole
 -- faction: a Horde warrior can be Orc, Undead, Tauren or Troll but never a Blood Elf,

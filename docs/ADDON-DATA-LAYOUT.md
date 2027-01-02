@@ -195,6 +195,16 @@ and ID queries see only the active faction. While Lookup is open,
 `SetCatalogLookupClass` also allows its opposite-faction IDs to resolve, so
 Track can use the original saved IDs.
 
+### Hunt Companion and later levels
+
+`Companion.lua` reads later levels with `GetClassSlotEntryListAtLevel(slot,
+level)`. That call builds one slot's active rows for that level and leaves the
+level on screen and `_catalogSlots` alone. The rows go into `_catalogProbe`,
+which has no size limit, so `Companion:ReleaseProbes()` drops it when a build
+ends or the class, spec, or faction changes. A build spends about 8 ms a frame
+(`FRAME_MS`), 4 ms in the background. Background builds run only for a
+character that has opened the page (`companionUsed`).
+
 ### Simulator and custom specs
 
 Every Simulator transition still ends in `SyncEffectiveHuntData`. The class on
@@ -244,6 +254,11 @@ a new list, `SameCoordinateSpot` compares by content, Map's `SpotForEntry`
 copies, and Guide only compares identity to decide on a refresh. Do not
 intern or deduplicate coordinates at runtime. That was tried once and
 removed after world-drop pins looked gone.
+
+`Data.MapBounds.generated.lua` ships each map's world bounds and each
+instance's entrance, so the nearest spot can be measured across zones. It is
+written by `pipeline/scripts/emit_map_bounds.py`. Run that again after editing
+`dungeon_entrances.json`.
 
 ## Item stats for custom specs
 

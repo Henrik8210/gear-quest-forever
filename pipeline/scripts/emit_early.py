@@ -30,8 +30,6 @@ used=set()
 rows=[]
 bands=[]
 for sp, blob in gen.items():
-    if sp == "levelling_1_9":
-        continue
     for b in blob.get("bands") or []:
         if b.get("hi", 9) > 9 or b.get("lo", 1) > 9:
             continue

@@ -36,7 +36,7 @@ for (const f of fs.readdirSync(genDir)) {
 function specWeights(className, spec) {
   const block = WEIGHTS[className];
   if (!block) return null;
-  if (spec === "nil" || spec == null) return block.levelling_1_9?.weights;
+  if (spec === "nil" || spec == null) return block.default?.weights;
   return block[spec]?.weights ?? block.default?.weights;
 }
 

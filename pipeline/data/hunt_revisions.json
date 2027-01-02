@@ -15053,7 +15053,20 @@
       "kept": "Paladin only, both factions. questClasses 2. The pin stays the start of that chain in Eastern Plaguelands.",
       "lock": {
         "questClasses": 2
-      }
+      },
+      "later": [
+        {
+          "reportedBy": "Henrik",
+          "date": "2027-01-02",
+          "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+          "verifiedInGame": false,
+          "wowheadSays": "A Thane's Gratitude (84332) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+          "kept": "Counts as a Dungeon & Raid quest. A Wee Bit O' Necromancy (Stratholme) comes before it. 227935 is in instanceReward in Data.InstanceQuests.generated.lua.",
+          "lock": {
+            "instanceQuest": 84330
+          }
+        }
+      ]
     },
     "25": {
       "name": "Worn Shortsword",
@@ -15663,7 +15676,20 @@
         "questFaction": "Both",
         "pin": "Barrow Deeps entrances, Mount Hyjal 70.0, 62.0 and Winterspring 49.8, 47.2",
         "rlvl": 60
-      }
+      },
+      "later": [
+        {
+          "reportedBy": "Henrik",
+          "date": "2027-01-02",
+          "where": "Henrik's review of The Darkened Glaive hunt facts, checked on Wowhead Forever quest 97273",
+          "verifiedInGame": false,
+          "wowheadSays": "The Darkened Glaive (97273) is Type: Raid, filed in Barrow Deeps. The list of instance quests was built on 13 Nov 2026 and did not have it, so the addon treated it as a regular quest.",
+          "kept": "The Darkened Glaive counts as a raid quest. 97273 is in instanceQuest and 276786 is in instanceReward in Data.InstanceQuests.generated.lua. The description and the four chain steps stay as they are.",
+          "lock": {
+            "instanceQuest": 97273
+          }
+        }
+      ]
     },
     "210195": {
       "name": "Unbalanced Idol",
@@ -16291,6 +16317,635 @@
           }
         }
       ]
+    },
+    "278655": {
+      "name": "Felclaw Gauntlets",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, after seeing Unsourced Barrow Deeps hunts in game; checked on Wowhead Forever",
+      "verifiedInGame": false,
+      "wowheadSays": "The dataEnv 16 tooltip says Dropped by: Umbrinoth. The Umbrinoth loot table (npc 259913) lists it 2 out of 40. The item page listed no dropper when it was indexed.",
+      "kept": "Boss drop from Umbrinoth in Barrow Deeps, with the hidden boss access note. The pins are the Barrow Deeps entrances, Mount Hyjal 70.0, 62.0 and Winterspring 49.8, 47.2.",
+      "lock": {
+        "sourceType": "boss_drop",
+        "npc": "Umbrinoth",
+        "zone": "Barrow Deeps",
+        "instructions": "Drops from Umbrinoth.",
+        "pin": "Barrow Deeps entrances, Mount Hyjal 70.0, 62.0 and Winterspring 49.8, 47.2"
+      }
+    },
+    "278917": {
+      "name": "Drape of the Black March",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, after seeing Unsourced Barrow Deeps hunts in game; checked on Wowhead Forever",
+      "verifiedInGame": false,
+      "wowheadSays": "The dataEnv 16 tooltip says Dropped by: Umbrinoth. The Umbrinoth loot table (npc 259913) lists it 2 out of 40. The item page listed no dropper when it was indexed.",
+      "kept": "Boss drop from Umbrinoth in Barrow Deeps, with the hidden boss access note. The pins are the Barrow Deeps entrances, Mount Hyjal 70.0, 62.0 and Winterspring 49.8, 47.2.",
+      "lock": {
+        "sourceType": "boss_drop",
+        "npc": "Umbrinoth",
+        "zone": "Barrow Deeps",
+        "instructions": "Drops from Umbrinoth.",
+        "pin": "Barrow Deeps entrances, Mount Hyjal 70.0, 62.0 and Winterspring 49.8, 47.2"
+      }
+    },
+    "278948": {
+      "name": "Destructive Bindings",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, after seeing Unsourced Barrow Deeps hunts in game; checked on Wowhead Forever",
+      "verifiedInGame": false,
+      "wowheadSays": "The dataEnv 16 tooltip says Dropped by: Umbrinoth. The Umbrinoth loot table (npc 259913) lists it 1 out of 40. The item page listed no dropper when it was indexed.",
+      "kept": "Boss drop from Umbrinoth in Barrow Deeps, with the hidden boss access note. The pins are the Barrow Deeps entrances, Mount Hyjal 70.0, 62.0 and Winterspring 49.8, 47.2.",
+      "lock": {
+        "sourceType": "boss_drop",
+        "npc": "Umbrinoth",
+        "zone": "Barrow Deeps",
+        "instructions": "Drops from Umbrinoth.",
+        "pin": "Barrow Deeps entrances, Mount Hyjal 70.0, 62.0 and Winterspring 49.8, 47.2"
+      }
+    },
+    "278956": {
+      "name": "Doomseer Breastplate",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, after seeing Unsourced Barrow Deeps hunts in game; checked on Wowhead Forever",
+      "verifiedInGame": false,
+      "wowheadSays": "The dataEnv 16 tooltip says Dropped by: Umbrinoth. The Umbrinoth loot table (npc 259913) lists it 3 out of 40. The item page listed no dropper when it was indexed.",
+      "kept": "Boss drop from Umbrinoth in Barrow Deeps, with the hidden boss access note. The pins are the Barrow Deeps entrances, Mount Hyjal 70.0, 62.0 and Winterspring 49.8, 47.2.",
+      "lock": {
+        "sourceType": "boss_drop",
+        "npc": "Umbrinoth",
+        "zone": "Barrow Deeps",
+        "instructions": "Drops from Umbrinoth.",
+        "pin": "Barrow Deeps entrances, Mount Hyjal 70.0, 62.0 and Winterspring 49.8, 47.2"
+      }
+    },
+    "278974": {
+      "name": "Dreadbound Sabatons",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, after seeing Unsourced Barrow Deeps hunts in game; checked on Wowhead Forever",
+      "verifiedInGame": false,
+      "wowheadSays": "The dataEnv 16 tooltip says Dropped by: Umbrinoth. The Umbrinoth loot table (npc 259913) lists it 2 out of 40. The item page listed no dropper when it was indexed.",
+      "kept": "Boss drop from Umbrinoth in Barrow Deeps, with the hidden boss access note. The pins are the Barrow Deeps entrances, Mount Hyjal 70.0, 62.0 and Winterspring 49.8, 47.2.",
+      "lock": {
+        "sourceType": "boss_drop",
+        "npc": "Umbrinoth",
+        "zone": "Barrow Deeps",
+        "instructions": "Drops from Umbrinoth.",
+        "pin": "Barrow Deeps entrances, Mount Hyjal 70.0, 62.0 and Winterspring 49.8, 47.2"
+      }
+    },
+    "278990": {
+      "name": "Left Tusk of Umbrinoth",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, after seeing Unsourced Barrow Deeps hunts in game; checked on Wowhead Forever",
+      "verifiedInGame": false,
+      "wowheadSays": "The dataEnv 16 tooltip says Dropped by: Umbrinoth. The Umbrinoth loot table (npc 259913) lists it 1 out of 40. The item page listed no dropper when it was indexed.",
+      "kept": "Boss drop from Umbrinoth in Barrow Deeps, with the hidden boss access note. The pins are the Barrow Deeps entrances, Mount Hyjal 70.0, 62.0 and Winterspring 49.8, 47.2.",
+      "lock": {
+        "sourceType": "boss_drop",
+        "npc": "Umbrinoth",
+        "zone": "Barrow Deeps",
+        "instructions": "Drops from Umbrinoth.",
+        "pin": "Barrow Deeps entrances, Mount Hyjal 70.0, 62.0 and Winterspring 49.8, 47.2"
+      }
+    },
+    "280573": {
+      "name": "Right Tusk of Umbrinoth",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, after seeing Unsourced Barrow Deeps hunts in game; checked on Wowhead Forever",
+      "verifiedInGame": false,
+      "wowheadSays": "The dataEnv 16 tooltip says Dropped by: Umbrinoth. The Umbrinoth loot table (npc 259913) lists it 1 out of 40. The item page listed no dropper when it was indexed.",
+      "kept": "Boss drop from Umbrinoth in Barrow Deeps, with the hidden boss access note. The pins are the Barrow Deeps entrances, Mount Hyjal 70.0, 62.0 and Winterspring 49.8, 47.2.",
+      "lock": {
+        "sourceType": "boss_drop",
+        "npc": "Umbrinoth",
+        "zone": "Barrow Deeps",
+        "instructions": "Drops from Umbrinoth.",
+        "pin": "Barrow Deeps entrances, Mount Hyjal 70.0, 62.0 and Winterspring 49.8, 47.2"
+      }
+    },
+    "278487": {
+      "name": "Wild God's Favor",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, after seeing Unsourced Barrow Deeps hunts in game; checked on Wowhead Forever",
+      "verifiedInGame": false,
+      "wowheadSays": "The dataEnv 16 tooltip says Dropped by: Valdrus Blackthorne, 45.11%. The item page listed no dropper when it was indexed.",
+      "kept": "Boss drop from Valdrus Blackthorne in Hyjal Summit. The pin is the Hyjal Summit entrance, Mount Hyjal 85.0, 33.0.",
+      "lock": {
+        "sourceType": "boss_drop",
+        "npc": "Valdrus Blackthorne",
+        "zone": "Hyjal Summit",
+        "instructions": "Drops from Valdrus Blackthorne.",
+        "pin": "Hyjal Summit entrance, Mount Hyjal 85.0, 33.0"
+      }
+    },
+    "278408": {
+      "name": "Chaps of Faded Reverie",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, after seeing Unsourced Barrow Deeps hunts in game; checked on Wowhead Forever",
+      "verifiedInGame": false,
+      "wowheadSays": "The item page lists Dreambound Cache, 90 out of 1195. The object page lists Chaps of Faded Reverie. The object location is unknown. The Dungeon Journal files the legs on Nythus the Dreambound.",
+      "kept": "Found in Dreambound Cache in Hyjal Summit, the same as Warplate of Burden. The pin is the Hyjal Summit entrance, Mount Hyjal 85.0, 33.0.",
+      "lock": {
+        "sourceType": "object_drop",
+        "npc": "Dreambound Cache",
+        "zone": "Hyjal Summit",
+        "instructions": "Found in Dreambound Cache.",
+        "pin": "Hyjal Summit entrance, Mount Hyjal 85.0, 33.0"
+      }
+    },
+    "286014": {
+      "name": "Ravenlock's War Horn",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, after seeing Unsourced Barrow Deeps hunts in game; checked on Wowhead Forever",
+      "verifiedInGame": false,
+      "wowheadSays": "Reward from Ravenlock's Quest (92545). Side: Both. Requires level 60. Starts and ends at Loren Ravenlock in Mount Hyjal, 68.6, 47.6. The item page listed no source when it was indexed.",
+      "kept": "Quest reward from Ravenlock's Quest. Both factions. Required level 60. The pin is Loren Ravenlock in Mount Hyjal, 68.6, 47.6.",
+      "lock": {
+        "sourceType": "quest_reward",
+        "questName": "Ravenlock's Quest",
+        "instructions": "Reward from the quest \"Ravenlock's Quest\".",
+        "questFaction": "Both",
+        "pin": "Loren Ravenlock, Mount Hyjal 68.6, 47.6",
+        "rlvl": 60
+      }
+    },
+    "2933": {
+      "name": "Seal of Wrynn",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "An Audience with the King (396) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. The Stockade Riots (The Stockade) and The Unsent Letter (The Deadmines) come before it. 2933 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 391
+      }
+    },
+    "6971": {
+      "name": "Fire Hardened Coif",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "Grimand's Armor (1706) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Fire Hardened Mail needs the Vial of Phlogiston from Roogug in Razorfen Kraul. 6971 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 1701
+      }
+    },
+    "6972": {
+      "name": "Fire Hardened Hauberk",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "Furen's Armor (1782) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Fire Hardened Mail needs the Vial of Phlogiston from Roogug in Razorfen Kraul. 6972 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 1701
+      }
+    },
+    "6973": {
+      "name": "Fire Hardened Leggings",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "Mathiel's Armor (1711) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Fire Hardened Mail needs the Vial of Phlogiston from Roogug in Razorfen Kraul. 6973 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 1701
+      }
+    },
+    "6974": {
+      "name": "Fire Hardened Gauntlets",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "Klockmort's Creation (1709) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Fire Hardened Mail needs the Vial of Phlogiston from Roogug in Razorfen Kraul. 6974 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 1701
+      }
+    },
+    "7129": {
+      "name": "Brutal Gauntlets",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "Brutal Gauntlets (1843) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Brutal Armor needs the Vial of Phlogiston from Roogug in Razorfen Kraul. 7129 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 1838
+      }
+    },
+    "7130": {
+      "name": "Brutal Helm",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "Brutal Helm (1845) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Brutal Armor needs the Vial of Phlogiston from Roogug in Razorfen Kraul. 7130 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 1838
+      }
+    },
+    "7132": {
+      "name": "Brutal Legguards",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "Brutal Legguards (1847) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Brutal Armor needs the Vial of Phlogiston from Roogug in Razorfen Kraul. 7132 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 1838
+      }
+    },
+    "7133": {
+      "name": "Brutal Hauberk",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "Brutal Hauberk (1848) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Brutal Armor needs the Vial of Phlogiston from Roogug in Razorfen Kraul. 7133 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 1838
+      }
+    },
+    "7515": {
+      "name": "Celestial Orb",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "Celestial Power (1958) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Power in Uldaman comes before it. 7515 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 1956
+      }
+    },
+    "9517": {
+      "name": "Celestial Stave",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "Celestial Power (1958) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Power in Uldaman comes before it. 9517 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 1956
+      }
+    },
+    "9538": {
+      "name": "Talvash's Gold Ring",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "Gnome Improvement (2948) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Grime-Encrusted Ring starts in Gnomeregan. 9538 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 2945
+      }
+    },
+    "9649": {
+      "name": "Royal Highmark Vestments",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "Venom to the Undercity (2938) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. The Spider God (Zul'Farrak) comes before it. 9649 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 2936
+      }
+    },
+    "9650": {
+      "name": "Honorguard Chestpiece",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "Venom to the Undercity (2938) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. The Spider God (Zul'Farrak) comes before it. 9650 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 2936
+      }
+    },
+    "10657": {
+      "name": "Talbar Mantle",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "In Nightmares (3369) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. The Glowing Shard starts in Wailing Caverns. 10657 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 6981
+      }
+    },
+    "10658": {
+      "name": "Quagmire Galoshes",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "In Nightmares (3369) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. The Glowing Shard starts in Wailing Caverns. 10658 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 6981
+      }
+    },
+    "10686": {
+      "name": "Aegis of Battle",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "Venom to the Undercity (2938) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. The Spider God (Zul'Farrak) comes before it. 10686 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 2936
+      }
+    },
+    "18398": {
+      "name": "Tidal Loop",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "A Hero's Reward (7486) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Eye of the Emberseer (Blackrock Spire) and The Molten Core come before it. 18398 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 6822
+      }
+    },
+    "18399": {
+      "name": "Ocean's Breeze",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "A Hero's Reward (7486) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Eye of the Emberseer (Blackrock Spire) and The Molten Core come before it. 18399 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 6822
+      }
+    },
+    "18602": {
+      "name": "Tome of Sacrifice",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "Suppression (7583) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. The Prison's Bindings (Dire Maul) comes before it. 18602 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 7581
+      }
+    },
+    "21526": {
+      "name": "Band of Icy Depths",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "The Wrath of Neptulon (8729) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Only One May Rise (Blackwing Lair) comes before it. 21526 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 8288
+      }
+    },
+    "21527": {
+      "name": "Darkwater Robes",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "The Wrath of Neptulon (8729) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Only One May Rise (Blackwing Lair) comes before it. 21527 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 8288
+      }
+    },
+    "21531": {
+      "name": "Drake Tooth Necklace",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "The Nightmare Manifests (8736) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Only One May Rise (Blackwing Lair) comes before it. 21531 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 8288
+      }
+    },
+    "21532": {
+      "name": "Drudge Boots",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "The Nightmare Manifests (8736) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Only One May Rise (Blackwing Lair) comes before it. 21532 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 8288
+      }
+    },
+    "219343": {
+      "name": "Filcher's Cowl",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "Biding Our Time (80455) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. The Talisman of Kazdor (Zul'Farrak) comes before it. 219343 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 80411
+      }
+    },
+    "221344": {
+      "name": "Personal Spellbook",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "A Lesson in Literacy (82084) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Farraki Papyrus drops in Zul'Farrak. 221344 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 82084
+      }
+    },
+    "221518": {
+      "name": "Whisper",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "The Price of Hope (82135) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Materials of Significance (Maraudon) comes before it. 221518 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 81790
+      }
+    },
+    "267369": {
+      "name": "Wolfsbane",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "Old Fire-Eye (95140) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. A Moon-Kissed Blade (The Deadmines, Shadowfang Keep) comes before it. 267369 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 95036
+      }
+    },
+    "270112": {
+      "name": "Gryphon Rider's Crop",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "Saving Sharpbeak (2994) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Nekrum's Medallion (Zul'Farrak) comes before it. 270112 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 2991
+      }
+    },
+    "272184": {
+      "name": "Amulet of Vengeance",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "Forlorn Necklace (93609) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Rot and Regret (Maraudon) and Agamaggan's Blood (Razorfen Downs) come before it. 272184 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 93404
+      }
+    },
+    "272185": {
+      "name": "Amulet of Forgiveness",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "Forlorn Necklace (93609) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Rot and Regret (Maraudon) and Agamaggan's Blood (Razorfen Downs) come before it. 272185 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 93404
+      }
+    },
+    "277210": {
+      "name": "Pyrewood Signet Ring",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "The Horn of Xelthos (78307) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. The Horn of Xelthos is inside Shadowfang Keep. 277210 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 78261
+      }
+    },
+    "277246": {
+      "name": "Ruby-Adorned Blade",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "The Eye of Bhossca (78699) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. The Eye of Bhossca is inside Scarlet Monastery. 277246 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 78676
+      }
+    },
+    "279850": {
+      "name": "Curio-Adorned Necklace",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "Curios of Curiosity (94998) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Twilight Mementos (Krol'dok Stronghold) comes before it. 279850 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 94983
+      }
+    },
+    "279880": {
+      "name": "Ancient Voodoo Pouch",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "Findings for the Explorer's League (95799) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Take Two With Water (The Drowned City) comes before it. 279880 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 95787
+      }
+    },
+    "279881": {
+      "name": "Intrepid Explorer's Chainmail",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "Findings for the Explorer's League (95799) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Take Two With Water (The Drowned City) comes before it. 279881 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 95787
+      }
+    },
+    "280604": {
+      "name": "Rage of the Storm",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "The Tempest's Weapons (79442) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Elemental Aid (Razorfen Kraul) comes before it. 280604 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 79360
+      }
+    },
+    "280605": {
+      "name": "Tidebringer's Claw",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "The Tempest's Weapons (79442) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Elemental Aid (Razorfen Kraul) comes before it. 280605 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 79360
+      }
+    },
+    "280607": {
+      "name": "Lightning's Grasp",
+      "reportedBy": "Henrik",
+      "date": "2027-01-02",
+      "where": "chat, when Dungeon quest became Dungeon & Raid quest; checked on Wowhead Forever and Questie",
+      "verifiedInGame": false,
+      "wowheadSays": "The Tempest's Weapons (79442) has no Type: Dungeon, or the step inside an instance is not on the stored chain, so the addon treated it as a regular quest.",
+      "kept": "Counts as a Dungeon & Raid quest. Elemental Aid (Razorfen Kraul) comes before it. 280607 is in instanceReward in Data.InstanceQuests.generated.lua.",
+      "lock": {
+        "instanceQuest": 79360
+      }
     }
   }
 }

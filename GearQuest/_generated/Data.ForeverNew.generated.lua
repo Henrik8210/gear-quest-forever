@@ -2600,6 +2600,7 @@ GQ.Data.foreverNew = {
     [278969] = true,
     [278970] = true,
     [278971] = true,
+    [278972] = true,
     [278973] = true,
     [278974] = true,
     [278975] = true,

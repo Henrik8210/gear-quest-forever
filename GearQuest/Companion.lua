@@ -10,8 +10,26 @@ local LEFT_W = 248
 local MODE_H = 32
 local MODE_GAP = 4
 local ROW_H = 58
-local ROW_GAP = 6
-local LEVELS_PER_FRAME = 3
+local ROW_GAP = 4
+local RIGHT_W = 464
+local TEXT_LEFT = 52
+-- Room for the toggle label, left of the spec picker on the same row.
+local TOGGLE_ROOM = 470
+local SWITCH_W = 36
+local SWITCH_H = 18
+local SWITCH_KNOB = 12
+local SWITCH_INSET = 3
+local SWITCH_GAP = 8
+-- Only the switch turns grey. The label sits on the background art and stays gold.
+local SWITCH_COLORS = {
+    off = { edge = { 0.50, 0.50, 0.50 }, fill = { 0.30, 0.30, 0.30 }, knob = { 0.78, 0.78, 0.78 } },
+    on = { edge = { 0.88, 0.62, 0.36 }, fill = { 0.64, 0.37, 0.16 }, knob = { 1, 0.92, 0.78 } },
+}
+local MIN_TEXT_SCALE = 0.8
+local DEFAULT_AHEAD = 5
+local WORN_WAIT = 8
+local HONOR_CURRENCY = 1792
+local UNDERMINE_REAL = 3469
 local FRAME_MS = 8
 local INTRO_DELAY = 5
 local INTRO_FADE = 0.6
@@ -95,6 +113,13 @@ local function SourceOf(entry)
     return src
 end
 
+-- Companion never lists a hunt whose source is still Unsourced.
+-- An empty source is labeled Unsourced the same way as the hunt list.
+local function IsUnsourced(entry)
+    local src = SourceOf(entry)
+    return src == "unsourced" or src == ""
+end
+
 local function FactReq(entry)
     local fact = entry and entry.itemId and GQ.Data and GQ.Data.GetItemFact and GQ.Data:GetItemFact(entry.itemId)
     local req = fact and fact.reqLevel
@@ -174,26 +199,72 @@ local function EntryKey(entry)
     return entry and tostring(entry.itemId)
 end
 
-local function WornUpgradeDelta(entry, slotName)
-    if GQ.IsPreviewEnabled and GQ:IsPreviewEnabled() then
-        return entry and entry.pipelineScore or 0
-    end
-    if not entry or not GQ.Data or not GQ.Data.GearScoreUpgradeDelta then
-        return nil
-    end
-    local delta = GQ.Data:GearScoreUpgradeDelta(entry, slotName)
-    if type(delta) ~= "number" then
-        return nil
-    end
-    return delta
+local function Simulating()
+    return GQ.IsPreviewEnabled and GQ:IsPreviewEnabled() and true or false
 end
 
-local function BeatsWorn(entry, slotName)
-    local delta = WornUpgradeDelta(entry, slotName)
-    if delta == nil then
-        return true, 0
+local function UI()
+    GearQuestForeverDB = GearQuestForeverDB or {}
+    GearQuestForeverDB.ui = GearQuestForeverDB.ui or {}
+    return GearQuestForeverDB.ui
+end
+
+local function CharDB()
+    GearQuestForeverCharDB = GearQuestForeverCharDB or {}
+    return GearQuestForeverCharDB
+end
+
+local function After(delay, fn)
+    if C_Timer and C_Timer.After then
+        C_Timer.After(delay, fn)
+        return true
     end
-    return delta > 0, delta
+    return false
+end
+
+local function PageOpen()
+    local frame = GQ.Log and GQ.Log.frame
+    return (frame and frame:IsShown() and Companion.page and Companion.page:IsShown()) and true or false
+end
+
+local function IsWeapon(entry)
+    return (GQ.Data and GQ.Data.EntryIsDamagingWeapon and GQ.Data:EntryIsDamagingWeapon(entry)) and true or false
+end
+
+local function Quiet(fn, ...)
+    local equip = GQ.Equip
+    if equip and equip.WithoutItemPrime then
+        return equip:WithoutItemPrime(fn, ...)
+    end
+    return fn(...)
+end
+
+-- Saved filter tables as one string, so a changed box is a new list.
+local function Serialize(value, depth)
+    if type(value) ~= "table" then
+        return tostring(value)
+    end
+    if (depth or 0) > 3 then
+        return "{}"
+    end
+    local parts = {}
+    for k, v in pairs(value) do
+        parts[#parts + 1] = tostring(k) .. "=" .. Serialize(v, (depth or 0) + 1)
+    end
+    table.sort(parts)
+    return "{" .. table.concat(parts, ",") .. "}"
+end
+
+local function AnyValue(map, wanted, skip)
+    if type(map) ~= "table" then
+        return false
+    end
+    for k, v in pairs(map) do
+        if k ~= skip and (v and true or false) == wanted then
+            return true
+        end
+    end
+    return false
 end
 
 -- The green number on the row. A missing arrow falls back to the raw gap.
@@ -202,74 +273,6 @@ local function UpgradeSize(row)
         return row.arrow
     end
     return (row and row.delta) or 0
-end
-
--- A two-hander and a one-hand pair share one scale. The score is the weapon
--- set this hunt would leave you wearing, not the piece's place on one hand.
-local function WeaponLoadoutView(entry)
-    local data = GQ.Data
-    if not data or not entry or not data.WeaponLoadoutPipelineDelta or not data.WornWeaponHands then
-        return nil
-    end
-    local delta, worn = data:WeaponLoadoutPipelineDelta(entry)
-    if not worn or type(delta) ~= "number" then
-        return nil
-    end
-    local mainScore, offScore, mainIsTwo = data:WornWeaponHands()
-    if type(mainScore) ~= "number" then
-        return nil
-    end
-    local wornLoadout = mainIsTwo and mainScore or (mainScore + (offScore or 0))
-    local candidate = wornLoadout + delta
-    local best = data.BestWeaponLoadoutScore and data:BestWeaponLoadoutScore() or 0
-    local top = best
-    if wornLoadout > top then
-        top = wornLoadout
-    end
-    if candidate > top then
-        top = candidate
-    end
-    local index = data:GearScoreIndex(candidate, 0, top)
-    return index
-end
-
-local function WeaponItemKey(row)
-    local entry = row and row.entry
-    if not entry or not entry.itemId then
-        return nil
-    end
-    local slot = row.slot
-    if slot ~= "MainHand" and slot ~= "SecondaryHand" then
-        return nil
-    end
-    return tostring(entry.itemId) .. "\0" .. tostring(entry.suffix or "")
-end
-
--- One quest, one drop, or one unique weapon is one row, even when that
--- one-hander can sit in either hand.
-local function CollapseSameWeapon(rows)
-    local bestAt = {}
-    local out = {}
-    for i = 1, #rows do
-        local row = rows[i]
-        local key = WeaponItemKey(row)
-        if not key then
-            out[#out + 1] = row
-        else
-            local at = bestAt[key]
-            if not at then
-                bestAt[key] = #out + 1
-                out[#out + 1] = row
-            else
-                local prev = out[at]
-                if (row.span or 0) > (prev.span or 0)
-                    or ((row.span or 0) == (prev.span or 0) and UpgradeSize(row) > UpgradeSize(prev)) then
-                    out[at] = row
-                end
-            end
-        end
-    end
-    return out
 end
 
 local function HuntOpen(entry, slotName)
@@ -294,13 +297,20 @@ local function HuntOpen(entry, slotName)
     return true
 end
 
+-- "Right now" and "until a level" read the same candidates.
+local function GroupOf(mode)
+    if mode == "until" then
+        return "now"
+    end
+    return mode
+end
+
 function Companion:Mode()
-    GearQuestForeverDB = GearQuestForeverDB or {}
-    GearQuestForeverDB.ui = GearQuestForeverDB.ui or {}
-    local mode = GearQuestForeverDB.ui.companionMode or "now"
+    local ui = UI()
+    local mode = ui.companionMode or "now"
     if mode == "cheap" then
         mode = "invest"
-        GearQuestForeverDB.ui.companionMode = mode
+        ui.companionMode = mode
     end
     for i = 1, #self.MODES do
         if self.MODES[i].id == mode then
@@ -311,26 +321,97 @@ function Companion:Mode()
 end
 
 function Companion:SetMode(mode)
-    GearQuestForeverDB = GearQuestForeverDB or {}
-    GearQuestForeverDB.ui = GearQuestForeverDB.ui or {}
-    GearQuestForeverDB.ui.companionMode = mode or "now"
+    UI().companionMode = mode or "now"
+    self._failedKey = nil
+    self:ResetInputs()
     self:Refresh()
 end
 
-function Companion:TargetLevel()
-    GearQuestForeverCharDB = GearQuestForeverCharDB or {}
-    local level = tonumber(GearQuestForeverCharDB.companionTarget)
-    local now = EffectiveLevel()
-    if not level then
-        return math.min(60, now)
+-- Off until the player turns it on. Saved on the account, like the source filter.
+function Companion:FiltersEnabled()
+    return UI().companionFilters and true or false
+end
+
+function Companion:SetFiltersEnabled(on)
+    UI().companionFilters = on and true or nil
+    self._failedKey = nil
+    self:Refresh()
+end
+
+-- Simulation keeps its own target for the session, so the character's
+-- saved target is still there when simulation is turned off.
+local function TargetStore()
+    if Simulating() then
+        Companion._simTarget = Companion._simTarget or {}
+        return Companion._simTarget
     end
-    if level < now then
-        level = now
+    return CharDB()
+end
+
+function Companion:TargetLevel()
+    local level = tonumber(TargetStore().companionTarget)
+    local now = EffectiveLevel()
+    if not level or level < now then
+        -- Five levels ahead, or as far as the longest hunt lasts.
+        level = now + DEFAULT_AHEAD
+        local most = self:MaxLast()
+        if most and most < level then
+            level = math.max(now, most)
+        end
     end
     if level > 60 then
         level = 60
     end
     return math.floor(level)
+end
+
+function Companion:SetTargetLevel(level)
+    local db = TargetStore()
+    local n = tonumber(level)
+    if not n then
+        db.companionTarget = nil
+        return
+    end
+    n = math.max(EffectiveLevel(), math.min(60, math.floor(n)))
+    db.companionTarget = n
+end
+
+function Companion:InputBoxes()
+    local page = self.page
+    if not page or not page.untilBox then
+        return {}
+    end
+    return { page.untilBox, page.goldBox, page.silverBox, page.copperBox }
+end
+
+-- Put the applied numbers back. Escape and leaving the view drop a draft.
+function Companion:ResetInputs()
+    local page = self.page
+    if not page or not page.untilBox then
+        return
+    end
+    self._draft = nil
+    for _, box in ipairs(self:InputBoxes()) do
+        box:ClearFocus()
+    end
+    self:PaintInputs()
+end
+
+function Companion:PaintInputs()
+    local page = self.page
+    if not page or not page.untilBox or self._draft then
+        return
+    end
+    for _, box in ipairs(self:InputBoxes()) do
+        if box:HasFocus() then
+            return
+        end
+    end
+    local gold, silver, copper = self:CapParts()
+    page.untilBox:SetText(tostring(self:TargetLevel()))
+    page.goldBox:SetText(tostring(gold))
+    page.silverBox:SetText(tostring(silver))
+    page.copperBox:SetText(tostring(copper))
 end
 
 function Companion:ApplyInputs()
@@ -341,44 +422,21 @@ function Companion:ApplyInputs()
     local mode = self:Mode()
     if mode == "until" and page.untilBox then
         self:SetTargetLevel(page.untilBox:GetText())
-        page.untilBox:ClearFocus()
     elseif mode == "invest" and page.goldBox then
-        self:SetCopperCap(page.goldBox:GetText(), page.silverBox and page.silverBox:GetText(), page.copperBox and page.copperBox:GetText())
-        page.goldBox:ClearFocus()
-        if page.silverBox then
-            page.silverBox:ClearFocus()
-        end
-        if page.copperBox then
-            page.copperBox:ClearFocus()
-        end
+        self:SetCopperCap(page.goldBox:GetText(), page.silverBox:GetText(), page.copperBox:GetText())
     end
-    self._pickKey = nil
+    self._failedKey = nil
+    self:ResetInputs()
     self:Refresh()
 end
 
-function Companion:SetTargetLevel(level)
-    GearQuestForeverCharDB = GearQuestForeverCharDB or {}
-    local n = tonumber(level)
-    if not n then
-        GearQuestForeverCharDB.companionTarget = nil
-        return
-    end
-    if n < 1 then
-        n = 1
-    end
-    if n > 60 then
-        n = 60
-    end
-    GearQuestForeverCharDB.companionTarget = math.floor(n)
-end
-
 function Companion:CopperCap()
-    GearQuestForeverCharDB = GearQuestForeverCharDB or {}
-    local copper = tonumber(GearQuestForeverCharDB.companionCopper)
+    local db = CharDB()
+    local copper = tonumber(db.companionCopper)
     if copper and copper >= 0 then
         return math.floor(copper)
     end
-    local gold = tonumber(GearQuestForeverCharDB.companionGold)
+    local gold = tonumber(db.companionGold)
     if gold and gold > 0 then
         return math.floor(gold) * 10000
     end
@@ -386,12 +444,12 @@ function Companion:CopperCap()
 end
 
 function Companion:SetCopperCap(gold, silver, copper)
-    GearQuestForeverCharDB = GearQuestForeverCharDB or {}
+    local db = CharDB()
     local g = math.max(0, math.floor(tonumber(gold) or 0))
     local s = math.max(0, math.floor(tonumber(silver) or 0))
     local c = math.max(0, math.floor(tonumber(copper) or 0))
-    GearQuestForeverCharDB.companionCopper = (g * 10000) + (s * 100) + c
-    GearQuestForeverCharDB.companionGold = g
+    db.companionCopper = (g * 10000) + (s * 100) + c
+    db.companionGold = g
 end
 
 function Companion:CapParts()
@@ -406,19 +464,35 @@ function Companion:AuctionReady()
         and GQ.Orders.UnitPrice
 end
 
-function Companion:ItemPrice(itemId)
+-- The price of this roll. With no price for the roll, the second answer
+-- says the number is the cheapest roll of that item.
+function Companion:ItemPrice(itemId, suffix)
     if not self:AuctionReady() then
         return nil
     end
-    return GQ.Orders:UnitPrice(itemId)
+    local orders = GQ.Orders
+    if type(suffix) == "string" and suffix ~= "" then
+        local price = orders.SuffixPrice and orders:SuffixPrice(itemId, suffix)
+        if price then
+            return price, false
+        end
+        return orders:UnitPrice(itemId), true
+    end
+    return orders:UnitPrice(itemId), false
+end
+
+local function CostRow(entry)
+    local data = GQ.Data
+    local row = data and data.vendorCost and entry and entry.itemId and data.vendorCost[entry.itemId]
+    return type(row) == "table" and row or nil
 end
 
 function Companion:VendorCopper(entry)
-    local data = GQ.Data
-    local row = data and data.vendorCost and entry and entry.itemId and data.vendorCost[entry.itemId]
-    if type(row) ~= "table" then
+    local row = CostRow(entry)
+    if not row then
         return nil
     end
+    local data = GQ.Data
     local copper = tonumber(row.copper)
     if type(row.sellers) == "table" and data.NearestCoordinateSpot then
         local spot = data:NearestCoordinateSpot(entry.itemId)
@@ -433,7 +507,21 @@ function Companion:VendorCopper(entry)
     return nil
 end
 
+local function CurrencyCount(id)
+    if C_CurrencyInfo and C_CurrencyInfo.GetCurrencyInfo then
+        local ok, info = pcall(C_CurrencyInfo.GetCurrencyInfo, id)
+        if ok and type(info) == "table" and type(info.quantity) == "number" then
+            return info.quantity
+        end
+    end
+    return nil
+end
+
 local function PlayerHonor()
+    local have = CurrencyCount(HONOR_CURRENCY)
+    if have then
+        return have
+    end
     if type(GetHonorCurrency) == "function" then
         local ok, amount = pcall(GetHonorCurrency)
         if ok and type(amount) == "number" then
@@ -443,161 +531,479 @@ local function PlayerHonor()
     return nil
 end
 
+local function ItemCount(itemId, bank)
+    local getCount = (C_Item and C_Item.GetItemCount) or GetItemCount
+    if not itemId or not getCount then
+        return nil
+    end
+    local ok, count = pcall(getCount, itemId, bank)
+    return ok and tonumber(count) or nil
+end
+
 local function TokenCount(tokenId)
     tokenId = tonumber(tokenId)
     if not tokenId then
         return nil
     end
-    if C_CurrencyInfo and C_CurrencyInfo.GetCurrencyInfo then
-        local ok, info = pcall(C_CurrencyInfo.GetCurrencyInfo, tokenId)
-        if ok and type(info) == "table" and type(info.quantity) == "number" and info.quantity > 0 then
-            return info.quantity
-        end
+    if tokenId == UNDERMINE_REAL then
+        return CurrencyCount(tokenId)
     end
-    if GetItemCount then
-        local ok, count = pcall(GetItemCount, tokenId)
-        if ok and type(count) == "number" then
-            return count
-        end
-    end
-    return nil
+    return ItemCount(tokenId)
 end
 
-function Companion:VendorBuyableNow(entry, mode)
-    if SourceOf(entry) ~= "vendor" then
-        return false
-    end
-    local log = GQ.Log
+local function PlayerMoney()
+    return GetMoney and GetMoney() or 0
+end
+
+-- Reputation, the profession skill to wear it, and the PvP rank.
+function Companion:WearBlocked(entry)
+    local log, data = GQ.Log, GQ.Data
     if log and log.EntryBlockedToday and log:EntryBlockedToday(entry) then
-        return false
+        return true
     end
-    local data = GQ.Data
+    if log and log.ProfessionWearSkill and log.PlayerProfessionRanks then
+        local memo = self._wearMemo or {}
+        self._wearMemo = memo
+        local wear = memo[entry.itemId]
+        if wear == nil then
+            local prof, need = log:ProfessionWearSkill(entry)
+            wear = (prof and need) and { prof, need } or false
+            memo[entry.itemId] = wear
+        end
+        if wear then
+            local prof = log.EnglishProfession and log:EnglishProfession(wear[1]) or wear[1]
+            if ((log:PlayerProfessionRanks() or {})[prof] or 0) < wear[2] then
+                return true
+            end
+        end
+    end
     local fact = data and data.GetItemFact and entry.itemId and data:GetItemFact(entry.itemId)
     local pvpRank = fact and fact.pvpRank
-    if (type(pvpRank) ~= "string" or pvpRank == "") and data and data.PvpRankLabel then
-        pvpRank = data:PvpRankLabel(entry.name or (fact and fact.name))
+    if (type(pvpRank) ~= "string" or pvpRank == "") and data and data.PvpRankLabel and SourceOf(entry) == "vendor" then
+        local name = entry.name or (fact and fact.name)
+        if not (data.RarePvpSetBoughtWithHonor and data:RarePvpSetBoughtWithHonor(name)) then
+            pvpRank = data:PvpRankLabel(name)
+        end
     end
     if type(pvpRank) == "string" and pvpRank ~= "" and log and log.PlayerPvpRank then
         local need = tonumber(pvpRank:match("%(Rank (%d+)%)$"))
         local have = log:PlayerPvpRank()
         if need and type(have) == "number" and have < need then
+            return true
+        end
+    end
+    return false
+end
+
+-- A vendor hunt needs a stored price this character can pay. A balance the
+-- client does not report counts as not enough.
+function Companion:VendorBuyableNow(entry)
+    if SourceOf(entry) ~= "vendor" then
+        return false
+    end
+    local cost = CostRow(entry)
+    if not cost then
+        return false
+    end
+    local priced = false
+    local copper = self:VendorCopper(entry)
+    if copper then
+        priced = true
+        if PlayerMoney() < copper then
             return false
         end
     end
-    local cost = data and data.vendorCost and entry.itemId and data.vendorCost[entry.itemId]
-    if type(cost) == "table" then
-        local honor = tonumber(cost.honor)
-        if honor and honor > 0 then
-            local have = PlayerHonor()
-            if type(have) == "number" and have < honor then
-                return false
-            end
+    local honor = tonumber(cost.honor)
+    if honor and honor > 0 then
+        priced = true
+        local have = PlayerHonor()
+        if not have or have < honor then
+            return false
         end
-        if type(cost.tokens) == "table" then
-            for i = 1, #cost.tokens do
-                local token = cost.tokens[i]
-                local need = token and tonumber(token[1])
-                local tokenId = token and tonumber(token[3])
-                if need and need > 0 and tokenId then
-                    local have = TokenCount(tokenId)
-                    if type(have) == "number" and have < need then
-                        return false
-                    end
+    end
+    if type(cost.tokens) == "table" then
+        for i = 1, #cost.tokens do
+            local token = cost.tokens[i]
+            local need = token and tonumber(token[1])
+            if need and need > 0 then
+                priced = true
+                local have = TokenCount(token[3])
+                if not have or have < need then
+                    return false
                 end
             end
         end
     end
-    local copper = self:VendorCopper(entry)
-    if mode == "invest" and copper and GetMoney and GetMoney() < copper then
+    if not priced or self:WearBlocked(entry) then
+        return false
+    end
+    -- A Premier epic is a seal used on the blue piece.
+    local seal = GQ.Data.sealUpgrade and GQ.Data.sealUpgrade[entry.itemId]
+    if type(seal) == "table" and seal[1] and (ItemCount(seal[1], true) or 0) < 1 then
+        local worn = false
+        if IsEquippedItem then
+            local ok, on = pcall(IsEquippedItem, seal[1])
+            worn = ok and on and true or false
+        end
+        if not worn then
+            return false
+        end
+    end
+    return true
+end
+
+-- Returns the coin price (0 for honor and tokens), "vendor" or "ah", and
+-- whether that auction price is for any roll.
+function Companion:InvestOffer(entry)
+    local cap = self:CopperCap()
+    local function affordable(price)
+        return price and price <= PlayerMoney() and (cap <= 0 or price <= cap)
+    end
+    local vendorPrice
+    if self:VendorBuyableNow(entry) then
+        vendorPrice = self:VendorCopper(entry) or 0
+        -- A typed coin cap is a shopping budget, so honor and token gear wait
+        -- for a cap of 0.
+        if cap > 0 and (vendorPrice > cap or vendorPrice == 0) then
+            vendorPrice = nil
+        end
+    end
+    local ahPrice, anyRoll
+    if self:AuctionReady() and IsBindOnEquip(entry.itemId) then
+        ahPrice, anyRoll = self:ItemPrice(entry.itemId, entry.suffix)
+        if ahPrice and (not affordable(ahPrice) or self:WearBlocked(entry)) then
+            ahPrice = nil
+        end
+    end
+    if vendorPrice and ahPrice and ahPrice < vendorPrice then
+        return ahPrice, "ah", anyRoll
+    end
+    if vendorPrice then
+        return vendorPrice, "vendor", false
+    end
+    if ahPrice then
+        return ahPrice, "ah", anyRoll
+    end
+    return nil
+end
+
+function Companion:PriceText(pick)
+    local parts = {}
+    if pick.price and pick.price > 0 then
+        parts[1] = CoinText(pick.price)
+    end
+    local cost = pick.buyKind == "vendor" and CostRow(pick.entry)
+    if cost then
+        local function add(count, texture)
+            parts[#parts + 1] = tostring(math.floor(count)) .. "|T" .. texture .. ":0:0:2:0|t"
+        end
+        local honor = tonumber(cost.honor)
+        if honor and honor > 0 then
+            local horde = GQ.GetEffectiveFaction and GQ:GetEffectiveFaction() == "Horde"
+            add(honor, horde and "Interface\\PVPFrame\\PVP-Currency-Horde" or "Interface\\PVPFrame\\PVP-Currency-Alliance")
+        end
+        for i = 1, type(cost.tokens) == "table" and #cost.tokens or 0 do
+            local token = cost.tokens[i]
+            local count = token and tonumber(token[1])
+            if count and count > 0 and type(token[2]) == "string" then
+                add(count, "Interface\\Icons\\" .. token[2])
+            end
+        end
+    end
+    return table.concat(parts, " ")
+end
+
+-- The quest is done and nothing else hands this reward out.
+function Companion:QuestGone(entry)
+    local data = GQ.Data
+    if SourceOf(entry) ~= "quest_reward" or Simulating() or not data.QuestRewardClosed then
+        return false
+    end
+    if not data:QuestRewardClosed(entry) then
+        return false
+    end
+    if data.RebuyVendors and data:RebuyVendors(entry) then
+        return false
+    end
+    local bind = GQ.Equip and GQ.Equip.GetItemBindType and GQ.Equip:GetItemBindType(entry.itemId)
+    if bind == nil then
+        return not IsBindOnEquip(entry.itemId)
+    end
+    return not (data.QuestRewardStillOffered and data:QuestRewardStillOffered(entry))
+end
+
+-- One list offers one choice from a quest.
+function Companion:QuestChoiceKey(entry)
+    local data = GQ.Data
+    if SourceOf(entry) ~= "quest_reward" or type(entry.questName) ~= "string" or entry.questName == "" then
+        return nil
+    end
+    if data.QuestGaveAllRewards and data.QuestGaveAllRewards[entry.itemId] then
+        return nil
+    end
+    if data.RebuyVendors and data:RebuyVendors(entry) then
+        return nil
+    end
+    local title = data.QuestTitleKey and data:QuestTitleKey(entry.questName) or entry.questName
+    return title and ("t" .. title) or nil
+end
+
+function Companion:IsDungeonHunt(entry)
+    local src = SourceOf(entry)
+    if src == "vendor" then
+        return false
+    end
+    local log = GQ.Log
+    if log and log.EntryRequiresInstance then
+        return log:EntryRequiresInstance(entry) and true or false
+    end
+    return src == "boss_drop" or src == "raid_trash"
+end
+
+function Companion:DungeonOf(entry)
+    local data, log = GQ.Data, GQ.Log
+    if SourceOf(entry) == "quest_reward" then
+        local placed = data.instanceRewardDungeon and data.instanceRewardDungeon[entry.itemId]
+        if placed then
+            return placed
+        end
+        local known = log and log.DungeonFilterSet and log:DungeonFilterSet()
+        if known and entry.zone and known[entry.zone] then
+            return entry.zone
+        end
+        return nil
+    end
+    local dungeon = log and log.BossDungeonKey and log:BossDungeonKey(entry)
+    if dungeon and dungeon ~= "" and dungeon ~= "Other" then
+        return dungeon
+    end
+    return nil
+end
+
+-- Which Log filters narrow the list right now. Nil while the box is off.
+function Companion:FilterState()
+    local log = GQ.Log
+    if not log or not self:FiltersEnabled() then
+        return nil
+    end
+    local state = { parts = {} }
+    local function note(name, value)
+        state.parts[#state.parts + 1] = name .. Serialize(value)
+    end
+    local sources = { "GetHiddenSources", "GetHiddenProfessions", "GetHiddenDungeons",
+        "GetHiddenTrashDungeons", "GetHiddenVendors", "GetHiddenQuests" }
+    for i = 1, #sources do
+        local getter = log[sources[i]]
+        local map = getter and getter(log)
+        if AnyValue(map, true, "unsourced") then
+            state.source = true
+            note(sources[i], map)
+        end
+    end
+    if log.PlayStyleActive and log:PlayStyleActive() then
+        state.play = true
+        state.buy = log.BuyItEnabled and log:BuyItEnabled() or false
+        state.guide = log.OnlyGuideGearEnabled and log:OnlyGuideGearEnabled() or false
+        state.watch = (log.PlayStyleWatchesProfessions and log:PlayStyleWatchesProfessions()) and true or false
+        note("play", log.GetActiveListCacheContextKey and log:GetActiveListCacheContextKey() or "")
+        if state.watch then
+            note("rep", log.PlayerFactionStandings and log:PlayerFactionStandings() or "")
+            note("prof", log.PlayerProfessionRanks and log:PlayerProfessionRanks() or "")
+        end
+        note("guide", state.guide)
+    end
+    if log.ArmorFilterRecord and (not log.ArmorTypesOffered or log:ArmorTypesOffered()) then
+        local rec = log:ArmorFilterRecord()
+        if AnyValue(rec, false) then
+            state.armor = true
+            note("armor", rec)
+        end
+    end
+    local statOff = log.StatFilterAnyOff and log:StatFilterAnyOff()
+    local caps = log.StatCapAny and log:StatCapAny() and log.StatCapSignature and log:StatCapSignature() or ""
+    if statOff or caps ~= "" then
+        state.stat = true
+        note("stat", statOff and log:StatFilterRecord() or "")
+        note("caps", caps)
+    end
+    if log.HideLowerRanksEnabled and log:HideLowerRanksEnabled() then
+        state.lower = true
+        note("lower", true)
+    end
+    state.narrowed = (state.source or state.play or state.armor or state.stat) and true or false
+    state.key = "F" .. table.concat(state.parts, ";")
+    return state
+end
+
+function Companion:PassesFilters(entry, slotName, level, state)
+    if not state or not state.narrowed then
+        return true
+    end
+    local log = GQ.Log
+    if state.source and not log:EntrySourceAllowed(entry) then
+        return false
+    end
+    if state.play then
+        if not log:EntryMatchesPlayStyle(entry, level) then
+            return false
+        end
+        -- Buy it keeps a piece the client has not loaded. The stored tooltip knows.
+        local src = SourceOf(entry)
+        if state.buy and src ~= "vendor" and src ~= "auction_house" and AuditTip(entry.itemId) ~= "" and not IsBindOnEquip(entry.itemId) then
+            return false
+        end
+    end
+    if state.armor and not log:ArmorPassesFilter(entry, slotName) then
+        return false
+    end
+    if state.stat and not log:StatPassesFilter(entry) then
         return false
     end
     return true
 end
 
-function Companion:InvestOffer(entry, mode)
-    local vendorOk = self:VendorBuyableNow(entry, mode)
-    local vendorPrice = vendorOk and self:VendorCopper(entry) or nil
-    local ahPrice
-    if IsBindOnEquip(entry.itemId) then
-        ahPrice = self:ItemPrice(entry.itemId)
-    end
-    if mode == "invest" then
-        local cap = self:CopperCap()
-        if cap > 0 then
-            if vendorPrice and vendorPrice > cap then
-                vendorPrice = nil
-                vendorOk = false
-            end
-            if ahPrice and ahPrice > cap then
-                ahPrice = nil
-            end
-            if not vendorOk and not ahPrice then
-                return nil
-            end
-            if vendorOk and not vendorPrice and not ahPrice then
-                return nil
-            end
-        elseif not vendorOk and not ahPrice then
-            return nil
-        end
-    elseif not vendorOk and not ahPrice then
-        return nil
-    end
-    if vendorPrice and ahPrice then
-        if ahPrice < vendorPrice then
-            return ahPrice, "ah"
-        end
-        return vendorPrice, "vendor"
-    end
-    if vendorOk then
-        return vendorPrice, "vendor"
-    end
-    if ahPrice then
-        return ahPrice, "ah"
-    end
-    return nil
+-- The Weapons and Ranged filters always apply. They are how a spec fights.
+function Companion:WeaponFilterKey()
+    local log = GQ.Log
+    return log and log.WeaponFilterRecord and Serialize(log:WeaponFilterRecord()) or ""
 end
 
-function Companion:RankContextKey()
-    local spec = GQ.GetEffectiveSpec and GQ:GetEffectiveSpec() or ""
-    local hand = GQ.Log and GQ.Log.WeaponHeaderKind and GQ.Log:WeaponHeaderKind() or ""
+-- Whether a hand is on. A hand with no weapon at this level is read from
+-- the saved box or the spec's default, for the later levels.
+function Companion:WeaponStyleOn(style)
+    local log, data = GQ.Log, GQ.Data
+    if not log or not log.WeaponStyleEnabled then
+        return true
+    end
+    local available = log.WeaponStylesAvailable and log:WeaponStylesAvailable() or { style }
+    for i = 1, #available do
+        if available[i] == style then
+            return log:WeaponStyleEnabled(style) and true or false
+        end
+    end
+    if data.UsesTwoHandOnlyWeapons and data:UsesTwoHandOnlyWeapons() then
+        return style == "two"
+    end
+    if style == "two" and data.UsesOneHandAndShield and data:UsesOneHandAndShield() then
+        return false
+    end
+    if style == "off" and not (data.CanDualWield and data:CanDualWield()) then
+        return false
+    end
+    local rec = log.WeaponFilterRecord and log:WeaponFilterRecord() or {}
+    if rec.styles and rec.styles[style] ~= nil then
+        return rec.styles[style] and true or false
+    end
+    if rec.styles and rec.styles.one ~= nil and rec.styles.main == nil and rec.styles.off == nil and style ~= "two" then
+        return rec.styles.one and true or false
+    end
+    if data.UsesBothWeaponStyles and data:UsesBothWeaponStyles() then
+        return true
+    end
+    local want = rec.style
+    if want ~= "two" and want ~= "one" then
+        want = data.DefaultWeaponStyle and data:DefaultWeaponStyle() or "two"
+    end
+    return (want == "two") == (style == "two")
+end
+
+function Companion:WeaponFitsHand(entry, slotName, ctx)
+    local data, log = GQ.Data, GQ.Log
+    local style
+    if slotName == "SecondaryHand" then
+        style = "off"
+    elseif data:EntryIsTwoHand(entry) then
+        style = "two"
+    else
+        style = "main"
+    end
+    if not ctx.styles[style] or not data:WeaponCanEquipHand(entry, style) then
+        return false
+    end
+    return not log.WeaponTypeAllowed or log:WeaponTypeAllowed(entry, style) and true or false
+end
+
+local function DualWields(level)
+    local data = GQ.Data
+    if data.DualWieldReady then
+        return data:DualWieldReady(level) and true or false
+    end
+    return data.CanDualWield and data:CanDualWield() and true or false
+end
+
+-- True when this slot is filled from the merged weapon list.
+local function WeaponSlot(slotName)
+    if slotName == "MainHand" then
+        return true
+    end
+    return slotName == "SecondaryHand" and GQ.Data.CanDualWield and GQ.Data:CanDualWield() and true or false
+end
+
+function Companion:IdentityKey()
+    local data = GQ.Data or {}
     return table.concat({
+        tostring(EffectiveLevel()),
         tostring(GQ.GetEffectiveClass and GQ:GetEffectiveClass() or ""),
         tostring(GQ.GetEffectiveFaction and GQ:GetEffectiveFaction() or ""),
-        tostring(spec),
-        tostring(hand),
+        tostring(GQ.GetEffectiveSpec and GQ:GetEffectiveSpec() or ""),
+        Simulating() and "sim" or "play",
+        tostring(data._entryGeneration or 0),
+        tostring(data._indexGeneration or 0),
     }, ":")
+end
+
+-- Everything the top 5 of a later level depends on.
+function Companion:RankContextKey(state)
+    if state == nil then
+        state = self:FilterState()
+    end
+    local guide = GQ.Log and GQ.Log.OnlyGuideGearEnabled and GQ.Log:OnlyGuideGearEnabled()
+    return table.concat({ self:IdentityKey(), self:WeaponFilterKey(), state and state.key or "", guide and "g" or "" }, "#")
+end
+
+-- Drop every stored answer from another spec, class, faction, or filter.
+function Companion:RankContext()
+    local state = self:FilterState()
+    local key = self:RankContextKey(state or false)
+    if self._rankCtx and self._rankCtx.key == key then
+        return self._rankCtx
+    end
+    local ctx = { key = key, filters = state or nil, styles = {}, top5 = {}, lists = {}, weapons = {} }
+    -- The Log only drops its cached weapon style when the Log page repaints.
+    -- A spec switch on this page would otherwise keep the old spec's style.
+    if GQ.Log and GQ.Log.ClearWeaponFilterCache then
+        GQ.Log:ClearWeaponFilterCache()
+    end
+    for _, style in ipairs({ "two", "main", "off" }) do
+        ctx.styles[style] = self:WeaponStyleOn(style)
+    end
+    self._rankCtx = ctx
+    self._pickCache = {}
+    self:ReleaseProbes()
+    return ctx
+end
+
+function Companion:ReleaseProbes()
+    if self._rankCtx then
+        self._rankCtx.weapons = {}
+    end
+    if GQ.Data then
+        GQ.Data._catalogProbe = nil
+    end
 end
 
 -- One level's rows for this slot, spec, and faction. Longevity asks for each
 -- later level on its own. The full band list materializes every stored row
 -- for the slot, and that first walk is the hitch on the first companion list.
 function Companion:SlotPoolAtLevel(slotName, level)
-    local key = self:RankContextKey()
-    if self._slotPoolKey ~= key then
-        self._slotPoolKey = key
-        self._slotPool = {}
-        self._top5Cache = {}
-    end
-    local cacheKey = tostring(slotName) .. ":" .. tostring(level)
-    local cached = self._slotPool[cacheKey]
-    if cached then
-        return cached
-    end
-    local data = GQ.Data
-    local equip = GQ.Equip
-    local log = GQ.Log
+    local data, equip = GQ.Data, GQ.Equip
     local pool = {}
-    local seen = {}
     if not data or not (data.GetClassSlotEntryListAtLevel or data.GetClassSlotEntryList) then
-        self._slotPool[cacheKey] = pool
         return pool
     end
-    local handKind
-    if log and log.RankListCacheKey then
-        _, handKind = log:RankListCacheKey(slotName)
-    end
-    local function collect()
+    local grace = (equip and equip.LEVEL_GRACE) or 0
+    local classFile, faction = GQ:GetEffectiveClass(), GQ:GetEffectiveFaction()
+    Quiet(function()
         for _, slotKey in ipairs(data:GetCandidateSlotKeys(slotName) or { slotName }) do
             local list
             if data.GetClassSlotEntryListAtLevel then
@@ -607,125 +1013,425 @@ function Companion:SlotPoolAtLevel(slotName, level)
             end
             for _, entry in ipairs(list or {}) do
                 if entry and entry.id
+                    and level >= (entry.minLevel or 1) and level <= ((entry.maxLevel or level) + grace)
                     and data:ShouldShowEntry(entry)
-                    and (not entry.classes or entry.classes[GQ:GetEffectiveClass()])
-                    and (not entry.factions or entry.factions[GQ:GetEffectiveFaction()])
+                    and (not entry.classes or entry.classes[classFile])
+                    and (not entry.factions or entry.factions[faction])
                     and (not equip or not equip.EntryMatchesSpec or equip:EntryMatchesSpec(entry))
-                    and (not equip or not equip.EntryArmorIsWearable or equip:EntryArmorIsWearable(entry, slotName))
+                    and (not equip or not equip.EntryArmorIsWearable or equip:EntryArmorIsWearable(entry, slotName, level))
                     and not (data.DropsTwoHandWeapon and data:DropsTwoHandWeapon(entry))
                     and not (data.DropsNonDagger and data:DropsNonDagger(entry))
-                    and (not handKind or not log or not log.EntryInWeaponHand or log:EntryInWeaponHand(entry, slotName, handKind)) then
-                    local seenKey = (EntryKey(entry) or "") .. "\0"
-                        .. tostring(entry.minLevel or 0) .. "\0"
-                        .. tostring(entry.maxLevel or 0)
-                    if seenKey ~= "\0\0" and not seen[seenKey] then
-                        seen[seenKey] = true
+                    and not IsUnsourced(entry) then
+                    local req = FactReq(entry)
+                    if not (req > 1 and req > level) then
                         pool[#pool + 1] = entry
                     end
                 end
             end
         end
+    end)
+    local activeMin, activeMax = data:SelectActiveBand(pool, level)
+    local ranked = {}
+    for i = 1, #pool do
+        local entry = pool[i]
+        local keep = false
+        if entry.foreverDelta then
+            keep = level <= (entry.maxLevel or level)
+        elseif activeMin and (entry.minLevel or 1) == activeMin then
+            keep = (not activeMax) or (entry.maxLevel or activeMax) == activeMax
+        end
+        if keep then
+            ranked[#ranked + 1] = entry
+        end
     end
-    if equip and equip.WithoutItemPrime then
-        equip:WithoutItemPrime(collect)
-    else
-        collect()
+    return ranked
+end
+
+local function UniqueByName(list)
+    local out, seen = {}, {}
+    local data = GQ.Data
+    for i = 1, #list do
+        local entry = list[i]
+        local name = data.GetEntryDisplayName and data:GetEntryDisplayName(entry) or tostring(entry.itemId)
+        if name == "" or not seen[name] then
+            seen[name] = true
+            out[#out + 1] = entry
+        end
     end
-    self._slotPool[cacheKey] = pool
-    return pool
+    return out
+end
+
+-- The merged weapon list at a later level, in the order the Log uses.
+function Companion:WeaponsAtLevel(level, ctx)
+    if ctx.weapons[level] then
+        return ctx.weapons[level]
+    end
+    local data = GQ.Data
+    local pool, held = {}, {}
+    for _, entry in ipairs(self:SlotPoolAtLevel("MainHand", level)) do
+        if IsWeapon(entry) and not entry.healOnly then
+            pool[#pool + 1] = entry
+        end
+    end
+    for _, entry in ipairs(self:SlotPoolAtLevel("SecondaryHand", level)) do
+        if not entry.healOnly then
+            if IsWeapon(entry) then
+                pool[#pool + 1] = entry
+                if not data:EntryIsTwoHand(entry) then
+                    held[#held + 1] = entry
+                end
+            else
+                held[#held + 1] = entry
+            end
+        end
+    end
+    pool = data:DeduplicateEntriesByItem(pool) or pool
+    local hunter = GQ:GetEffectiveClass() == "HUNTER" and DualWields(level)
+    local caster = data.PairsWeaponWithOffHand and data:PairsWeaponWithOffHand()
+    local scores = {}
+    for i = 1, #pool do
+        local entry = pool[i]
+        local score = entry.pipelineScore or 0
+        if (hunter or caster) and not data:EntryIsTwoHand(entry) and (hunter or not data:EntryIsOffHandOnly(entry)) then
+            local best = 0
+            for j = 1, #held do
+                local other = held[j]
+                if other.itemId ~= entry.itemId and IsWeapon(other) == (hunter and true or false)
+                    and (other.pipelineScore or 0) > best
+                    and not (hunter and data.CanPairWeapons and not data:CanPairWeapons(entry, other)) then
+                    best = other.pipelineScore
+                end
+            end
+            score = score + best
+        end
+        scores[entry] = score
+    end
+    table.sort(pool, function(a, b)
+        if scores[a] ~= scores[b] then
+            return scores[a] > scores[b]
+        end
+        if (a.curatedRank or 99) ~= (b.curatedRank or 99) then
+            return (a.curatedRank or 99) < (b.curatedRank or 99)
+        end
+        return (a.itemId or 0) < (b.itemId or 0)
+    end)
+    local list = UniqueByName(pool)
+    ctx.weapons[level] = list
+    return list
+end
+
+-- This level's list, in the order and with the numbers the Log shows.
+function Companion:CurrentList(slotName, ctx)
+    local log = GQ.Log
+    local guideOn = log.OnlyGuideGearEnabled and log:OnlyGuideGearEnabled()
+    local useGuide = ctx.filters and ctx.filters.guide
+    if WeaponSlot(slotName) then
+        if ctx.lists.weapons then
+            return ctx.lists.weapons
+        end
+        local list
+        if log.UnfilteredWeaponList and (useGuide or not guideOn) then
+            list = log:UnfilteredWeaponList() or {}
+        else
+            list = UniqueByName(log:GetSlotRankList("MainHand", "both", true) or {})
+        end
+        ctx.lists.weapons = list
+        return list
+    end
+    return log:GetSlotRankList(slotName, nil, not useGuide) or {}
+end
+
+-- Whether a row of that list competes for this slot.
+function Companion:InSlot(entry, slotName, level, ctx)
+    if WeaponSlot(slotName) then
+        if slotName == "SecondaryHand" and not DualWields(level) then
+            return false
+        end
+        if not self:WeaponFitsHand(entry, slotName, ctx) then
+            return false
+        end
+    elseif slotName == "SecondaryHand" then
+        if IsWeapon(entry) then
+            return false
+        end
+    elseif slotName == "Ranged" and GQ.Log.RangedPassesFilter and not GQ.Log:RangedPassesFilter(entry, slotName) then
+        return false
+    end
+    return self:PassesFilters(entry, slotName, level, ctx.filters)
 end
 
 function Companion:PassesMode(entry, mode, level)
+    if IsUnsourced(entry) then
+        return false
+    end
     local src = SourceOf(entry)
     if mode == "quest" then
-        if src ~= "quest_reward" then
-            return false
-        end
-        return FactReq(entry) <= level
+        return src == "quest_reward" and FactReq(entry) <= level
     end
     if mode == "dungeon" then
-        if src ~= "boss_drop" and src ~= "raid_trash" then
-            return false
-        end
-        return FactReq(entry) <= level
-    end
-    if mode == "invest" then
-        return self:InvestOffer(entry, mode) ~= nil
+        return FactReq(entry) <= level and self:IsDungeonHunt(entry)
     end
     return true
 end
 
-function Companion:CollectSlot(mode, level, slotName)
-    local log = GQ.Log
-    if not log or not log.GetSlotRankList or not slotName then
-        return {}
+-- What can change without a new level, spec, or gear set. False means out.
+function Companion:Availability(entry, slotName, mode, ctx)
+    local home = WeaponSlot(slotName) and (SlotName(entry) or slotName) or slotName
+    if not HuntOpen(entry, home) then
+        return false
     end
-    local handKind
-    if log.RankListCacheKey then
-        _, handKind = log:RankListCacheKey(slotName)
+    if mode == "invest" then
+        local price, kind, anyRoll = self:InvestOffer(entry)
+        if not price then
+            return false
+        end
+        return kind .. ":" .. price .. (anyRoll and ":any" or ""), price, kind, anyRoll
     end
-    local list = log:GetSlotRankList(slotName, handKind, true) or {}
-    local rows = {}
-    local invest = mode == "invest"
-    local limit = invest and #list or math.min(TOP5, #list)
-    for i = 1, limit do
-        local entry = list[i]
-        local beats, delta = BeatsWorn(entry, slotName)
-        if entry and HuntOpen(entry, slotName) and beats and self:PassesMode(entry, mode, level) then
-            local price, buyKind
-            if invest then
-                price, buyKind = self:InvestOffer(entry, mode)
+    if self:QuestGone(entry) then
+        return false
+    end
+    return true
+end
+
+-- The same weapon, read as worn in this hand.
+local function InHand(entry, slotName)
+    if SlotName(entry) == slotName then
+        return entry
+    end
+    if GQ.Data.CopyEntry then
+        local copy = GQ.Data:CopyEntry(entry)
+        copy.slot = slotName
+        return copy
+    end
+    return setmetatable({ slot = slotName }, { __index = entry })
+end
+
+local function ShownScore(entry)
+    if IsWeapon(entry) and GQ.Data.DisplayedWeaponScore then
+        local shown = GQ.Data:DisplayedWeaponScore(entry)
+        if type(shown) == "number" then
+            return shown
+        end
+    end
+    return entry.pipelineScore or 0
+end
+
+local function ItemLoaded(itemId)
+    local equip = GQ.Equip
+    if not equip or not equip.IsItemDataCached then
+        return true
+    end
+    return equip:IsItemDataCached(itemId) and true or false
+end
+
+-- Worn pieces in this slot that have no score and are still loading.
+function Companion:UnloadedWorn(slotName)
+    local data = GQ.Data
+    if Simulating() or not data.GetInventorySlots or not data.EquippedItemId then
+        return nil
+    end
+    local missing
+    local slots = data:GetInventorySlots(slotName) or {}
+    if #slots > 1 then
+        for _, inv in ipairs(slots) do
+            -- One empty ring or trinket slot is an upgrade whatever the other holds.
+            if not data:EquippedItemId(inv) then
+                return nil
             end
-            local index, arrow
-            if GQ.Data and GQ.Data.GearScoreContext then
-                local ctx = GQ.Data:GearScoreContext(slotName, handKind)
-                if ctx then
-                    if GQ.Data.GearScoreIndex then
-                        local indexScore = entry.pipelineScore
-                        if GQ.Data.EntryIsDamagingWeapon and GQ.Data:EntryIsDamagingWeapon(entry) then
-                            local shown = GQ.Data:DisplayedWeaponScore(entry)
-                            if type(shown) == "number" then
-                                indexScore = shown
+        end
+    end
+    if WeaponSlot(slotName) then
+        slots = { 16, 17 }
+    end
+    for _, inv in ipairs(slots) do
+        local itemId = data:EquippedItemId(inv)
+        if itemId and not ItemLoaded(itemId) then
+            local home = inv == 16 and "MainHand" or inv == 17 and "SecondaryHand" or slotName
+            local link = GetInventoryItemLink and GetInventoryItemLink("player", inv)
+            local score = data.WornRollScore and data:WornRollScore(itemId, home, link)
+            if type(score) ~= "number" then
+                missing = missing or {}
+                missing[#missing + 1] = itemId
+            end
+        end
+    end
+    return missing
+end
+
+-- The scale and the worn baseline for one hand of the merged weapon list.
+local function HandContext(ctx, slotName)
+    local data = GQ.Data
+    local inv = slotName == "SecondaryHand" and 17 or 16
+    local wornId = data:EquippedItemId(inv)
+    local hand = {}
+    for k, v in pairs(ctx) do
+        hand[k] = v
+    end
+    local baseline = ctx.handBaseline and ctx.handBaseline[slotName]
+    hand.unscoredWorn = {}
+    hand.unscoredStat, hand.candStat = nil, nil
+    if slotName == "SecondaryHand" then
+        hand.baselineScore = nil
+        local link = wornId and GetInventoryItemLink and GetInventoryItemLink("player", inv)
+        if wornId then
+            local score = data.WornRollScore and data:WornRollScore(wornId, slotName, link)
+            if type(score) == "number" then
+                hand.baselineScore = score
+                if baseline == nil then
+                    -- The scale counts a hunter one-hander with its partner.
+                    local shown = data.WornUnlistedWeaponScore and data:WornUnlistedWeaponScore(wornId, slotName, score)
+                    baseline = data:GearScoreIndex(shown or score, ctx.minScore, ctx.maxScore)
+                end
+            elseif link then
+                hand.unscoredWorn[1] = { link = link, slot = slotName }
+            end
+        end
+    else
+        hand.unscoredWorn = ctx.unscoredWorn or {}
+    end
+    hand.empty = not wornId
+    hand.baseline = baseline
+    hand.handBaseline = { [slotName] = baseline }
+    return hand
+end
+
+function Companion:CollectSlot(mode, level, slotName, checks)
+    local log, data = GQ.Log, GQ.Data
+    local rows = {}
+    if not log or not log.GetSlotRankList or not slotName then
+        return rows
+    end
+    local ctx = self:RankContext()
+    local weapon = WeaponSlot(slotName)
+    if weapon and slotName == "SecondaryHand" and not (ctx.styles.off and DualWields(level)) then
+        return rows
+    end
+    -- A feral druid's two-hander fills both hands. The empty off hand is
+    -- not a free slot for a held item.
+    if slotName == "SecondaryHand" and not weapon and not Simulating()
+        and data.TwoHandCompetesWithPair and data.ItemCountsAsTwoHand
+        and not data:TwoHandCompetesWithPair() and data:ItemCountsAsTwoHand(data:EquippedItemId(16)) then
+        return rows
+    end
+    local missing = self:UnloadedWorn(slotName)
+    if missing then
+        -- Without the worn piece every hunt here would look like an upgrade.
+        return rows, missing
+    end
+    local list = self:CurrentList(slotName, ctx)
+    if #list == 0 then
+        return rows
+    end
+    local sim = Simulating()
+    local invest = mode == "invest"
+    local scoreCtx, low, high
+    if sim then
+        -- The Simulator has no worn gear, so the scale is the list alone.
+        local scored = weapon and (log:GetSlotRankList("MainHand", "both", true) or list)
+            or (log:GetSlotRankList(slotName, nil, true) or list)
+        for i = 1, #scored do
+            local s = ShownScore(scored[i])
+            low = (not low or s < low) and s or low
+            high = (not high or s > high) and s or high
+        end
+    elseif data.GearScoreContext then
+        scoreCtx = data:GearScoreContext(weapon and "MainHand" or slotName, weapon and "both" or nil)
+        if scoreCtx and weapon and scoreCtx.handBaseline then
+            scoreCtx = HandContext(scoreCtx, slotName)
+        end
+        if scoreCtx then
+            low, high = scoreCtx.minScore, scoreCtx.maxScore
+        end
+    end
+    local filters = ctx.filters
+    local trueList = weapon and log.WeaponTrueRank and log.UnfilteredWeaponList and list == log:UnfilteredWeaponList()
+    for i = 1, #list do
+        local entry = list[i]
+        if entry and not IsUnsourced(entry) and self:PassesMode(entry, mode, level) and self:InSlot(entry, slotName, level, ctx) then
+            local lower = filters and filters.lower and log:EntryRankWorseThanWorn(entry, slotName)
+            if not lower then
+                local view = weapon and InHand(entry, slotName) or entry
+                local delta
+                if sim then
+                    delta = ShownScore(entry)
+                elseif data.GearScoreUpgradeDelta then
+                    if weapon and slotName == "SecondaryHand" and scoreCtx then
+                        local loadout, worn
+                        if data.WeaponLoadoutPipelineDelta then
+                            loadout, worn = data:WeaponLoadoutPipelineDelta(view)
+                        end
+                        if scoreCtx.equippedIds and scoreCtx.equippedIds[entry.itemId] and (not entry.suffix or entry.suffix == "") then
+                            delta = 0
+                        elseif worn and type(loadout) == "number" then
+                            delta = loadout
+                        elseif scoreCtx.baselineScore then
+                            delta = (entry.pipelineScore or 0) - scoreCtx.baselineScore
+                        else
+                            local estimate = not scoreCtx.empty and data.EstimateUnscoredBaseline
+                                and data:EstimateUnscoredBaseline(view, scoreCtx, slotName)
+                            delta = (entry.pipelineScore or 0) - (estimate or 0)
+                        end
+                    elseif weapon then
+                        -- Weapon against weapon, as the Log compares them. The
+                        -- merged scale counts the worn one-hander with its partner.
+                        local wornOff = data.EquippedItemId and data:EquippedItemId(17)
+                        if wornOff and wornOff == entry.itemId and (not entry.suffix or entry.suffix == "") then
+                            delta = 0
+                        else
+                            delta = data:GearScoreUpgradeDelta(view, "MainHand")
+                        end
+                    else
+                        delta = data:GearScoreUpgradeDelta(entry, slotName)
+                    end
+                end
+                if type(delta) ~= "number" or delta > 0 then
+                    local open, price, buyKind, anyRoll = self:Availability(entry, slotName, mode, ctx)
+                    if checks then
+                        checks[#checks + 1] = { entry = entry, slot = slotName, open = open }
+                    end
+                    if open then
+                        local index = low and data.GearScoreIndex and data:GearScoreIndex(ShownScore(entry), low, high) or nil
+                        local arrow
+                        if scoreCtx and data.GearScoreArrowDelta then
+                            arrow = data:GearScoreArrowDelta(view, scoreCtx)
+                            if (not arrow or arrow <= 0) and scoreCtx.empty and index then
+                                -- An empty slot has no worn baseline. The upgrade is the
+                                -- piece's own GearQuest score, the same as the tooltip.
+                                arrow = index
                             end
                         end
-                        index = GQ.Data:GearScoreIndex(indexScore, ctx.minScore, ctx.maxScore)
-                    end
-                    if GQ.Data.GearScoreArrowDelta then
-                        arrow = GQ.Data:GearScoreArrowDelta(entry, ctx)
-                    end
-                    local loadoutIndex = WeaponLoadoutView(entry)
-                    if loadoutIndex then
-                        index = loadoutIndex
-                    elseif (not arrow or arrow <= 0) and ctx.empty and index then
-                        -- An empty slot has no worn baseline. The upgrade is the
-                        -- piece's own GearQuest score, the same as the tooltip.
-                        arrow = index
+                        local rank = i
+                        if trueList then
+                            rank = log:WeaponTrueRank(entry) or i
+                        end
+                        rows[#rows + 1] = {
+                            entry = entry,
+                            slot = slotName,
+                            rank = rank,
+                            score = entry.pipelineScore or 0,
+                            delta = sim and (index or 0) or (delta or 0),
+                            index = index,
+                            arrow = arrow,
+                            partner = log.OffHandPairNote and log:OffHandPairNote(view, sim) or nil,
+                            price = price,
+                            buyKind = buyKind,
+                            anyRoll = anyRoll or nil,
+                            filtered = filters and filters.narrowed or nil,
+                            quest = not invest and self:QuestChoiceKey(entry) or nil,
+                        }
+                        if not invest and #rows >= TOP5 then
+                            break
+                        end
                     end
                 end
             end
-            local partner
-            if GQ.Log and GQ.Log.OffHandPairNote then
-                partner = GQ.Log:OffHandPairNote(entry)
-            end
-            rows[#rows + 1] = {
-                entry = entry,
-                slot = slotName,
-                rank = i,
-                score = entry.pipelineScore or 0,
-                delta = delta or 0,
-                index = index,
-                arrow = arrow,
-                partner = partner,
-                price = price,
-                buyKind = buyKind,
-            }
         end
     end
     return rows
 end
 
 function Companion:EquipKey()
-    if not GQ.Data or not GQ.Data.GearScoreEquipKey then
+    if Simulating() or not GQ.Data or not GQ.Data.GearScoreEquipKey then
         return ""
     end
     local slots = GQ.Data.WarmSlotNames and GQ.Data:WarmSlotNames() or GQ.Data.BASE_SLOTS or {}
@@ -736,206 +1442,257 @@ function Companion:EquipKey()
     return table.concat(parts, "|")
 end
 
-function Companion:ContextKey()
-    local spec = GQ.GetEffectiveSpec and GQ:GetEffectiveSpec() or ""
-    return table.concat({
-        tostring(EffectiveLevel()),
-        tostring(GQ.GetEffectiveClass and GQ:GetEffectiveClass() or ""),
-        tostring(GQ.GetEffectiveFaction and GQ:GetEffectiveFaction() or ""),
-        tostring(spec),
-        tostring(GQ.Log and GQ.Log.WeaponHeaderKind and GQ.Log:WeaponHeaderKind() or ""),
-        self:Mode(),
-        tostring(self:TargetLevel()),
-        tostring(self:CopperCap()),
-        self:AuctionReady() and "scan" or "noscan",
-        self:Mode() == "invest" and tostring(GetMoney and GetMoney() or 0) or "",
-        Companion:EquipKey(),
-    }, ":")
+-- The longest a current hunt stays in the top 5. Target level does not
+-- change that number, so a new target can keep the last answer on screen.
+function Companion:LongevityKey()
+    return self:RankContextKey() .. "#" .. self:EquipKey()
 end
 
-function Companion:Top5KeysAtLevel(slotName, level)
+function Companion:RememberMaxLast(bySlot)
+    local maxLast
+    for _, rows in pairs(bySlot or {}) do
+        for i = 1, #rows do
+            local last = rows[i] and rows[i].last
+            if type(last) == "number" and (rows[i].span or 0) > 0 and (not maxLast or last > maxLast) then
+                maxLast = last
+            end
+        end
+    end
+    self._maxLast = maxLast
+    self._maxLastKey = self:LongevityKey()
+end
+
+function Companion:MaxLast()
+    if self._maxLast and self._maxLastKey == self:LongevityKey() then
+        return self._maxLast
+    end
+    return nil
+end
+
+function Companion:PaintUntilMax()
+    local page = self.page
+    if not page or not page.untilMax then
+        return
+    end
+    local most = self:MaxLast()
+    page.untilMax:SetText(most and string.format(L["Max %d"], most) or "")
+end
+
+function Companion:ContextKeyFor(mode)
+    local group = GroupOf(mode or self:Mode())
+    local extra = ""
+    if group == "invest" then
+        extra = tostring(self:CopperCap()) .. (self:AuctionReady() and "scan" or "noscan")
+    end
+    return group .. "#" .. extra .. "#" .. self:LongevityKey()
+end
+
+function Companion:ContextKey()
+    return self:ContextKeyFor(self:Mode())
+end
+
+-- Bags, obtained and removed hunts, finished quests, money, and prices.
+function Companion:ChangeStamp(group)
+    local log = GQ.Log
+    local stamp = tostring(log and log.CompanionListStamp and log:CompanionListStamp() or 0) .. ":" .. (self._changeStamp or 0)
+    if group == "invest" then
+        stamp = stamp .. ":" .. PlayerMoney() .. ":" .. (PlayerHonor() or 0) .. ":" .. (CurrencyCount(UNDERMINE_REAL) or 0)
+            .. ":" .. (self._priceStamp or 0) .. ":" .. tostring(self:AuctionReady() and GQ.Orders:FullScanTime() or 0)
+    end
+    return stamp
+end
+
+-- A stored list stays while every candidate it looked at answers the same.
+function Companion:StoredList(mode)
+    local group = GroupOf(mode)
+    local stored = self._pickCache and self._pickCache[group]
+    if not stored then
+        return nil
+    end
+    if stored.key ~= self:ContextKeyFor(mode) then
+        self._pickCache[group] = nil
+        return nil
+    end
+    if stored.pending then
+        for _, itemId in ipairs(stored.pending) do
+            if ItemLoaded(itemId) then
+                self._pickCache[group] = nil
+                GQ.Data._gearScoreCache = nil
+                return nil
+            end
+        end
+    end
+    local stamp = self:ChangeStamp(group)
+    if stored.stamp ~= stamp then
+        local ctx = self:RankContext()
+        local same = Quiet(function()
+            for i = 1, #stored.checks do
+                local check = stored.checks[i]
+                if self:Availability(check.entry, check.slot, group, ctx) ~= check.open then
+                    return false
+                end
+            end
+            return true
+        end)
+        if not same then
+            self._pickCache[group] = nil
+            return nil
+        end
+        stored.stamp = stamp
+    end
+    return stored
+end
+
+function Companion:CachedPicks(mode)
+    local stored = self:StoredList(mode)
+    if not stored then
+        return nil
+    end
+    local target = mode == "until" and self:TargetLevel() or 0
+    if stored.picksMode ~= mode or stored.picksTarget ~= target then
+        stored.picks = self:FinishPicks(mode, stored.level, stored.bySlot)
+        stored.picksMode, stored.picksTarget = mode, target
+    end
+    return stored.picks
+end
+
+-- One list per view. A new one replaces the old.
+function Companion:StorePicks(mode, stored)
+    self._pickCache = self._pickCache or {}
+    self._pickCache[GroupOf(mode)] = stored
+end
+
+function Companion:Top5KeysAtLevel(slotName, level, ctx)
+    ctx = ctx or self:RankContext()
     local cacheKey = tostring(slotName) .. ":" .. tostring(level)
-    self._top5Cache = self._top5Cache or {}
-    local cached = self._top5Cache[cacheKey]
+    local cached = ctx.top5[cacheKey]
     if cached then
         return cached
     end
     local data = GQ.Data
-    local grace = (GQ.Equip and GQ.Equip.LEVEL_GRACE) or 0
-    local bandPool = {}
-    for _, entry in ipairs(self:SlotPoolAtLevel(slotName, level)) do
-        local minLevel = entry.minLevel or 1
-        local maxLevel = entry.maxLevel or level
-        if level >= minLevel and level <= (maxLevel + grace) then
-            local req = FactReq(entry)
-            if not (req > 1 and req > level) then
-                bandPool[#bandPool + 1] = entry
+    local ranked
+    if level == EffectiveLevel() then
+        ranked = self:CurrentList(slotName, ctx)
+    elseif WeaponSlot(slotName) then
+        ranked = self:WeaponsAtLevel(level, ctx)
+    else
+        ranked = self:SlotPoolAtLevel(slotName, level)
+        ranked = data:DeduplicateEntriesByItem(ranked) or ranked
+        table.sort(ranked, function(a, b)
+            local rankA = a.curatedRank or 99
+            local rankB = b.curatedRank or 99
+            if rankA ~= rankB then
+                return rankA < rankB
+            end
+            local scoreA, scoreB = a.pipelineScore or 0, b.pipelineScore or 0
+            if scoreA ~= scoreB then
+                return scoreA > scoreB
+            end
+            return (a.itemId or 0) < (b.itemId or 0)
+        end)
+    end
+    local keys, n = {}, 0
+    Quiet(function()
+        for i = 1, #ranked do
+            local entry = ranked[i]
+            if self:InSlot(entry, slotName, level, ctx) and not IsUnsourced(entry) then
+                local key = EntryKey(entry)
+                if key then
+                    keys[key] = true
+                    n = n + 1
+                    if n >= TOP5 then
+                        break
+                    end
+                end
             end
         end
-    end
-    local activeMin, activeMax = data:SelectActiveBand(bandPool, level)
-    local ranked = {}
-    for i = 1, #bandPool do
-        local entry = bandPool[i]
-        local keep = false
-        if entry.foreverDelta then
-            keep = level >= (entry.minLevel or 1) and level <= (entry.maxLevel or level)
-        elseif activeMin and (entry.minLevel or 1) == activeMin then
-            keep = (not activeMax) or (entry.maxLevel or activeMax) == activeMax
-        end
-        if keep then
-            ranked[#ranked + 1] = entry
-        end
-    end
-    ranked = data:DeduplicateEntriesByItem(ranked) or ranked
-    local log = GQ.Log
-    local scores = log and log.WeaponCompareScoreMap and log:WeaponCompareScoreMap(ranked) or nil
-    table.sort(ranked, function(a, b)
-        local rankA = a.curatedRank or 99
-        local rankB = b.curatedRank or 99
-        if rankA ~= rankB then
-            return rankA < rankB
-        end
-        local scoreA = (scores and scores[a]) or a.pipelineScore or 0
-        local scoreB = (scores and scores[b]) or b.pipelineScore or 0
-        if scoreA ~= scoreB then
-            return scoreA > scoreB
-        end
-        return (a.itemId or 0) < (b.itemId or 0)
     end)
-    local keys = {}
-    for i = 1, math.min(TOP5, #ranked) do
-        local key = EntryKey(ranked[i])
-        if key then
-            keys[key] = true
-        end
-    end
-    self._top5Cache[cacheKey] = keys
+    ctx.top5[cacheKey] = keys
     return keys
 end
 
-function Companion:LastTop5FromCache(entry, fromLevel, keysByLevel)
-    local key = EntryKey(entry)
-    local last = fromLevel - 1
-    for level = fromLevel, 60 do
-        local keys = keysByLevel[level]
-        if keys and key and keys[key] then
-            last = level
-        else
-            break
+-- Walks later levels until every row has left the top 5. Returns the next
+-- level to read, or nil when the slot is done.
+function Companion:FillSlotLongevitySlice(slotName, rows, level, probe, ctx, spent)
+    ctx = ctx or self:RankContext()
+    probe = probe or level
+    if probe == level then
+        for i = 1, #rows do
+            rows[i].last, rows[i].span, rows[i].alive = level - 1, 0, true
         end
     end
-    return last
+    while probe <= 60 do
+        local keys = self:Top5KeysAtLevel(slotName, probe, ctx)
+        local alive = false
+        for i = 1, #rows do
+            local row = rows[i]
+            if row.alive then
+                local key = EntryKey(row.entry)
+                if key and keys[key] then
+                    row.last = probe
+                    row.span = probe - level + 1
+                    alive = true
+                else
+                    row.alive = nil
+                end
+            end
+        end
+        if not alive then
+            return nil
+        end
+        probe = probe + 1
+        if spent and probe <= 60 and spent() then
+            return probe
+        end
+    end
+    return nil
 end
 
 function Companion:FinishPicks(mode, level, bySlot)
-    local target = 60
-    if mode == "until" then
-        target = self:TargetLevel()
-    end
-    if mode == "invest" then
-        local seen = {}
-        local unique = {}
-        local flat = {}
-        for _, rows in pairs(bySlot) do
-            for i = 1, #rows do
-                flat[#flat + 1] = rows[i]
-            end
-        end
-        table.sort(flat, function(a, b)
-            if (a.span or 0) ~= (b.span or 0) then
-                return (a.span or 0) > (b.span or 0)
-            end
-            if UpgradeSize(a) ~= UpgradeSize(b) then
-                return UpgradeSize(a) > UpgradeSize(b)
-            end
-            if a.score ~= b.score then
-                return a.score > b.score
-            end
-            return (a.entry.itemId or 0) < (b.entry.itemId or 0)
-        end)
-        flat = CollapseSameWeapon(flat)
-        for i = 1, #flat do
-            local row = flat[i]
-            if not seen[row.slot] then
-                seen[row.slot] = true
-                unique[#unique + 1] = row
-                if #unique >= TOP_N then
-                    break
-                end
-            end
-        end
-        return unique
-    end
-    local chosen = {}
+    local target = mode == "until" and self:TargetLevel() or nil
+    local flat = {}
     for _, rows in pairs(bySlot) do
-        local best
         for i = 1, #rows do
             local row = rows[i]
-            if mode ~= "until" or (row.last or 0) >= target then
-                if not best or (row.span or 0) > (best.span or 0)
-                    or ((row.span or 0) == (best.span or 0) and UpgradeSize(row) > UpgradeSize(best)) then
-                    best = row
-                end
+            if not target or ((row.span or 0) > 0 and (row.last or 0) >= target) then
+                flat[#flat + 1] = row
             end
         end
-        if best then
-            chosen[#chosen + 1] = best
-        end
     end
-    chosen = CollapseSameWeapon(chosen)
-    table.sort(chosen, function(a, b)
+    table.sort(flat, function(a, b)
         if (a.span or 0) ~= (b.span or 0) then
             return (a.span or 0) > (b.span or 0)
         end
         if UpgradeSize(a) ~= UpgradeSize(b) then
             return UpgradeSize(a) > UpgradeSize(b)
         end
-        return (a.entry.itemId or 0) < (b.entry.itemId or 0)
+        if (a.score or 0) ~= (b.score or 0) then
+            return (a.score or 0) > (b.score or 0)
+        end
+        if (a.entry.itemId or 0) ~= (b.entry.itemId or 0) then
+            return (a.entry.itemId or 0) < (b.entry.itemId or 0)
+        end
+        -- The same weapon in both hands goes to the main hand.
+        return (a.slot or "") < (b.slot or "")
     end)
-    while #chosen > TOP_N do
-        chosen[#chosen] = nil
+    -- One row per slot, per item, and per quest. A hand that lost its first
+    -- choice to the other hand takes its next one.
+    local chosen, taken = {}, {}
+    for i = 1, #flat do
+        local row = flat[i]
+        local slotKey, itemKey = "s" .. tostring(row.slot), "i" .. tostring(row.entry.itemId)
+        if not taken[slotKey] and not taken[itemKey] and not (row.quest and taken[row.quest]) then
+            taken[slotKey], taken[itemKey] = true, true
+            if row.quest then
+                taken[row.quest] = true
+            end
+            chosen[#chosen + 1] = row
+            if #chosen >= TOP_N then
+                break
+            end
+        end
     end
     return chosen
-end
-
-function Companion:FillSlotLongevity(slotName, rows, level)
-    if not rows or #rows == 0 then
-        return
-    end
-    local keysByLevel = {}
-    for probe = level, 60 do
-        keysByLevel[probe] = self:Top5KeysAtLevel(slotName, probe)
-    end
-    for i = 1, #rows do
-        local row = rows[i]
-        row.last = self:LastTop5FromCache(row.entry, level, keysByLevel)
-        row.span = math.max(0, row.last - level + 1)
-    end
-end
-
-function Companion:FillSlotLongevitySlice(slotName, rows, fromLevel, startLevel, stopLevel)
-    if not rows or #rows == 0 then
-        return stopLevel
-    end
-    local keysByLevel = self._longevityKeys
-    if not keysByLevel then
-        keysByLevel = {}
-        self._longevityKeys = keysByLevel
-    end
-    local last = math.min(60, stopLevel)
-    for probe = startLevel, last do
-        keysByLevel[probe] = self:Top5KeysAtLevel(slotName, probe)
-    end
-    if last >= 60 then
-        for i = 1, #rows do
-            local row = rows[i]
-            row.last = self:LastTop5FromCache(row.entry, fromLevel, keysByLevel)
-            row.span = math.max(0, row.last - fromLevel + 1)
-        end
-        self._longevityKeys = nil
-    end
-    return last
 end
 
 function Companion:EnsureWorking()
@@ -1034,11 +1791,19 @@ function Companion:ShowLooking()
     end
 end
 
+local function QuestTitle(entry)
+    if GQ.Data and GQ.Data.RewardQuestTitle then
+        return GQ.Data:RewardQuestTitle(entry)
+    end
+    return entry.questName
+end
+
 function Companion:RowExtra(pick, mode)
     local entry = pick and pick.entry
     if not entry then
         return nil
     end
+    local log = GQ.Log
     if mode == "quest" then
         if GQ.Data and GQ.Data.RewardQuestTitle then
             return GQ.Data:RewardQuestTitle(entry)
@@ -1047,22 +1812,241 @@ function Companion:RowExtra(pick, mode)
     end
     if mode == "invest" then
         if pick.buyKind == "ah" then
-            return L["Auction House"]
+            return pick.anyRoll and L["Auction House (any roll)"] or L["Auction House"]
         end
-        if pick.buyKind == "vendor" and GQ.Log and GQ.Log.SourceMarkLabel then
-            return GQ.Log:SourceMarkLabel(entry)
+        if pick.buyKind == "vendor" and log and log.SourceMarkLabel then
+            return log:SourceMarkLabel(entry)
         end
         return nil
     end
-    if mode == "now" or mode == "until" then
-        if GQ.Log and GQ.Log.SourceMarkLabel then
-            return GQ.Log:SourceMarkLabel(entry)
+    local src = SourceOf(entry)
+    if mode == "dungeon" then
+        local dungeon = self:DungeonOf(entry)
+        local shown = dungeon and (GQ.TX and GQ.TX(dungeon) or dungeon)
+        if src == "quest_reward" then
+            local title = QuestTitle(entry)
+            if shown and title then
+                return string.format(L["%s in %s"], title, shown)
+            end
+            if shown then
+                return string.format(L["%s in %s"], L["Dungeon & Raid quest"], shown)
+            end
+            return title and (L["Dungeon & Raid quest"] .. ": " .. title) or L["Dungeon & Raid quest"]
         end
-        if GQ.GetSourceLabel then
-            return GQ:GetSourceLabel(SourceOf(entry))
+        if shown and GQ.GetSourceLabel then
+            return string.format(L["%s in %s"], GQ:GetSourceLabel(src), shown)
         end
     end
+    if log and log.SourceMarkLabel then
+        return log:SourceMarkLabel(entry)
+    end
+    if GQ.GetSourceLabel then
+        return GQ:GetSourceLabel(src)
+    end
     return nil
+end
+
+local function TextWidth(fs)
+    local width = fs.GetUnboundedStringWidth and fs:GetUnboundedStringWidth() or fs:GetStringWidth()
+    return type(width) == "number" and width or 0
+end
+
+-- One line of text in `room` pixels. A long line shrinks a little first.
+-- Returns true when the end is still cut off.
+local function FitLine(fs, text, room)
+    local scalable = fs.SetTextScale and true or false
+    if scalable then
+        fs:SetTextScale(1)
+    end
+    fs:SetWidth(0)
+    fs:SetText(text or "")
+    local width = TextWidth(fs)
+    local cut = false
+    if width > room and room > 0 then
+        local scale = 1
+        if scalable then
+            scale = math.max(MIN_TEXT_SCALE, room / width)
+            fs:SetTextScale(scale)
+        end
+        cut = width * scale > room + 0.5
+    end
+    fs:SetWidth(math.max(1, room))
+    return cut
+end
+
+local function RowLine(row, justify)
+    local fs = row:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    fs:SetJustifyH(justify or "LEFT")
+    fs:SetWordWrap(false)
+    if fs.SetMaxLines then
+        fs:SetMaxLines(1)
+    end
+    return fs
+end
+
+local function InputBox(name, parent, width, letters)
+    local box = CreateFrame("EditBox", name, parent, "InputBoxTemplate")
+    box:SetSize(width, 22)
+    box:SetAutoFocus(false)
+    box:SetNumeric(true)
+    box:SetMaxLetters(letters)
+    box:SetScript("OnEnterPressed", function()
+        Companion:ApplyInputs()
+    end)
+    box:SetScript("OnEscapePressed", function()
+        Companion:ResetInputs()
+    end)
+    box:SetScript("OnTextChanged", function(_, typed)
+        if typed then
+            Companion._draft = true
+        end
+    end)
+    box:SetScript("OnTabPressed", function(selfBox)
+        Companion:NextInput(selfBox, IsShiftKeyDown and IsShiftKeyDown())
+    end)
+    return box
+end
+
+function Companion:NextInput(box, back)
+    local page = self.page
+    local ring = { page.goldBox, page.silverBox, page.copperBox }
+    for i = 1, #ring do
+        if ring[i] == box then
+            local nextBox = ring[((i - 1 + (back and -1 or 1)) % #ring) + 1]
+            nextBox:SetFocus()
+            nextBox:HighlightText()
+            return nextBox
+        end
+    end
+    return box
+end
+
+local function CoinIcon(parent, box, file)
+    local icon = parent:CreateTexture(nil, "OVERLAY")
+    icon:SetSize(14, 14)
+    icon:SetPoint("LEFT", box, "RIGHT", 2, 0)
+    icon:SetTexture("Interface\\MoneyFrame\\" .. file)
+    return icon
+end
+
+local function InputLabel(parent, title, mode)
+    local label = CreateFrame("Button", nil, parent)
+    label:SetHeight(18)
+    label:SetPoint("TOPLEFT", parent, "TOPLEFT", 0, 0)
+    label:SetPoint("RIGHT", parent, "RIGHT", 0, 0)
+    local text = label:CreateFontString(nil, "OVERLAY", "GameFontNormal")
+    text:SetPoint("LEFT", label, "LEFT", 0, 0)
+    text:SetText(title())
+    text:SetTextColor(GOLD[1], GOLD[2], GOLD[3])
+    label.text = text
+    label:SetScript("OnEnter", function(selfBtn)
+        GameTooltip:SetOwner(selfBtn, "ANCHOR_RIGHT")
+        GameTooltip:SetText(title(), 1, 0.82, 0)
+        GQ.AddTooltipLine(GameTooltip, ModeHint(mode), 1, 1, 1)
+        GameTooltip:Show()
+    end)
+    label:SetScript("OnLeave", function()
+        GameTooltip:Hide()
+    end)
+    return label
+end
+
+function Companion:OpenHunt(entry)
+    local log = GQ.Log
+    if entry and log and log.SelectHunt then
+        -- The Log keeps this hunt open even when one of its filters hides it.
+        log._keepHiddenSelection = entry.id
+        log:SelectHunt(entry.id, true, entry)
+    end
+end
+
+-- GQ-Toggle.png is 256 pixels square and holds white shapes at four pixels
+-- per unit: the edge at the top, the fill from 80, and the knob from 160.
+local function SwitchPiece(owner, layer, width, height, top)
+    local tex = owner:CreateTexture(nil, layer)
+    tex:SetSize(width, height)
+    tex:SetTexture("Interface\\AddOns\\" .. ADDON_NAME .. "\\Art\\GQ-Toggle.png")
+    tex:SetTexCoord(0, width * 4 / 256, top / 256, (top + height * 4) / 256)
+    tex:SetPoint("LEFT", owner, "LEFT", 0, 0)
+    return tex
+end
+
+local function TintSwitch(tex, color, lift)
+    tex:SetVertexColor(math.min(1, color[1] + lift), math.min(1, color[2] + lift), math.min(1, color[3] + lift), 1)
+end
+
+-- The switch above the list, on the same row as the spec picker.
+-- The button covers the switch and its label.
+function Companion:EnsureFilterToggle(page)
+    local toggle = CreateFrame("Button", "GearQuestCompanionFilters", page)
+    toggle:SetSize(SWITCH_W, 30)
+    toggle:SetPoint("BOTTOMLEFT", page.section, "TOPLEFT", 8, 4)
+    toggle.edge = SwitchPiece(toggle, "BACKGROUND", SWITCH_W, SWITCH_H, 0)
+    toggle.fill = SwitchPiece(toggle, "BORDER", SWITCH_W, SWITCH_H, 80)
+    toggle.knob = SwitchPiece(toggle, "ARTWORK", SWITCH_KNOB, SWITCH_KNOB, 160)
+    local label = RowLine(toggle)
+    label:SetPoint("LEFT", toggle, "LEFT", SWITCH_W + SWITCH_GAP, 0)
+    label:SetTextColor(GOLD[1], GOLD[2], GOLD[3])
+    label:SetShadowColor(0, 0, 0, 1)
+    label:SetShadowOffset(1, -1)
+    toggle.label = label
+    toggle:SetScript("OnClick", function()
+        Companion:SetFiltersEnabled(not Companion:FiltersEnabled())
+    end)
+    toggle:SetScript("OnEnter", function(selfBtn)
+        selfBtn.hover = true
+        Companion:PaintFilterToggle()
+        GameTooltip:SetOwner(selfBtn, "ANCHOR_RIGHT")
+        GameTooltip:SetText(L["Apply your filters to the companion view"], 1, 0.82, 0)
+        GQ.AddTooltipLine(GameTooltip, L["Uses the filters, play styles, and armor types you chose in the Log. How long a hunt lasts is then measured among the hunts your filters allow."], 1, 1, 1)
+        GQ.AddTooltipLine(GameTooltip, L["Your weapon and ranged filters always apply here."], GREY[1], GREY[2], GREY[3])
+        GameTooltip:Show()
+    end)
+    toggle:SetScript("OnLeave", function(selfBtn)
+        selfBtn.hover = nil
+        Companion:PaintFilterToggle()
+        GameTooltip:Hide()
+    end)
+    toggle:SetScript("OnHide", function(selfBtn)
+        selfBtn.hover = nil
+    end)
+    page.filterToggle = toggle
+    self:PaintFilterToggle()
+end
+
+-- Grey with the knob on the left when off, warm brown with it on the right when on.
+function Companion:PaintFilterToggle()
+    local toggle = self.page and self.page.filterToggle
+    if not toggle then
+        return
+    end
+    local on = self:FiltersEnabled()
+    local colors = on and SWITCH_COLORS.on or SWITCH_COLORS.off
+    local lift = toggle.hover and 0.08 or 0
+    toggle.on = on
+    TintSwitch(toggle.edge, colors.edge, lift)
+    TintSwitch(toggle.fill, colors.fill, lift)
+    TintSwitch(toggle.knob, colors.knob, lift)
+    toggle.knob:ClearAllPoints()
+    toggle.knob:SetPoint("LEFT", toggle, "LEFT", on and (SWITCH_W - SWITCH_INSET - SWITCH_KNOB) or SWITCH_INSET, 0)
+    FitLine(toggle.label, L["Apply your filters to the companion view"], TOGGLE_ROOM)
+    local width = math.min(TOGGLE_ROOM, math.ceil(TextWidth(toggle.label)) + 2)
+    toggle:SetWidth(SWITCH_W + SWITCH_GAP + width)
+end
+
+-- The footer controls sit above the window border.
+function Companion:RaiseDevBanner(frame)
+    local page = self.page
+    if not frame or not page or not page.devBanner then
+        return
+    end
+    local level = (frame:GetFrameLevel() or 1) + 40
+    local border = frame.gqOuterBorder
+    if border and border.GetFrameLevel then
+        level = math.max(level, (border:GetFrameLevel() or 1) + 3)
+    end
+    page.devBanner:SetFrameLevel(level)
+    page.devInfo:SetFrameLevel(level + 2)
 end
 
 function Companion:Ensure(frame)
@@ -1081,10 +2065,10 @@ function Companion:Ensure(frame)
     section:SetPoint("BOTTOMRIGHT", page, "BOTTOMRIGHT", 0, 0)
     page.section = section
 
-    -- Same row as the spec picker: just above the companion section, on the left.
+    -- In the footer under the list, on the same row as Exit.
     local banner = CreateFrame("Frame", nil, page)
-    banner:SetHeight(30)
-    banner:SetPoint("BOTTOMLEFT", section, "TOPLEFT", 8, 4)
+    banner:SetHeight(22)
+    banner:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 22, 14)
     banner:SetWidth(LEFT_W)
     page.devBanner = banner
 
@@ -1103,7 +2087,7 @@ function Companion:Ensure(frame)
     devInfo.icon:SetAllPoints()
     devInfo.icon:SetTexture("Interface\\FriendsFrame\\InformationIcon")
     devInfo:SetScript("OnEnter", function(selfBtn)
-        GameTooltip:SetOwner(selfBtn, "ANCHOR_RIGHT")
+        GameTooltip:SetOwner(selfBtn, "ANCHOR_TOP")
         GameTooltip:SetText(L["Under development"], 1, 0.82, 0)
         GQ.AddTooltipLine(GameTooltip, L["Hunt Companion is under development. Expect bugs for now, and please share feedback on Discord."], 1, 1, 1)
         GameTooltip:Show()
@@ -1112,6 +2096,7 @@ function Companion:Ensure(frame)
         GameTooltip:Hide()
     end)
     page.devInfo = devInfo
+    self:RaiseDevBanner(frame)
 
     local shade = section:CreateTexture(nil, "BACKGROUND")
     shade:SetAllPoints()
@@ -1182,153 +2167,51 @@ function Companion:Ensure(frame)
         page.modeButtons[i] = btn
     end
 
+
     local inputHost = CreateFrame("Frame", nil, left)
     inputHost:SetPoint("TOPLEFT", left, "TOPLEFT", 0, -(#self.MODES * (MODE_H + MODE_GAP) + 8))
     inputHost:SetPoint("RIGHT", left, "RIGHT", 0, 0)
     inputHost:SetHeight(96)
     page.inputHost = inputHost
 
-    local untilLabel = CreateFrame("Button", nil, inputHost)
-    untilLabel:SetHeight(18)
-    untilLabel:SetPoint("TOPLEFT", inputHost, "TOPLEFT", 0, 0)
-    untilLabel:SetPoint("RIGHT", inputHost, "RIGHT", 0, 0)
-    local untilLabelText = untilLabel:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    untilLabelText:SetPoint("LEFT", untilLabel, "LEFT", 0, 0)
-    untilLabelText:SetText(L["Target level"])
-    untilLabelText:SetTextColor(GOLD[1], GOLD[2], GOLD[3])
-    untilLabel.text = untilLabelText
-    untilLabel:SetScript("OnEnter", function(selfBtn)
-        GameTooltip:SetOwner(selfBtn, "ANCHOR_RIGHT")
-        GameTooltip:SetText(L["Target level"], 1, 0.82, 0)
-        GQ.AddTooltipLine(GameTooltip, ModeHint("until"), 1, 1, 1)
-        GameTooltip:Show()
-    end)
-    untilLabel:SetScript("OnLeave", function()
-        GameTooltip:Hide()
-    end)
+    local untilLabel = InputLabel(inputHost, function() return L["Target level"] end, "until")
     page.untilLabel = untilLabel
-
-    local untilBox = CreateFrame("EditBox", "GearQuestCompanionTarget", inputHost, "InputBoxTemplate")
-    untilBox:SetSize(48, 22)
+    local untilBox = InputBox("GearQuestCompanionTarget", inputHost, 48, 2)
     untilBox:SetPoint("TOPLEFT", untilLabel, "BOTTOMLEFT", 6, -6)
-    untilBox:SetAutoFocus(false)
-    untilBox:SetNumeric(true)
-    untilBox:SetMaxLetters(2)
-    untilBox:SetScript("OnEnterPressed", function(box)
-        box:ClearFocus()
-        Companion:ApplyInputs()
-    end)
-    untilBox:SetScript("OnEscapePressed", function(box)
-        box:ClearFocus()
-    end)
     page.untilBox = untilBox
 
     local untilMax = inputHost:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     untilMax:SetPoint("LEFT", untilBox, "RIGHT", 8, 0)
-    untilMax:SetText("60")
+    untilMax:SetText("")
     untilMax:SetTextColor(GREY[1], GREY[2], GREY[3])
     page.untilMax = untilMax
 
-    local goldLabel = CreateFrame("Button", nil, inputHost)
-    goldLabel:SetHeight(18)
-    goldLabel:SetPoint("TOPLEFT", inputHost, "TOPLEFT", 0, 0)
-    goldLabel:SetPoint("RIGHT", inputHost, "RIGHT", 0, 0)
-    local goldLabelText = goldLabel:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    goldLabelText:SetPoint("LEFT", goldLabel, "LEFT", 0, 0)
-    goldLabelText:SetText(L["Cost"])
-    goldLabelText:SetTextColor(GOLD[1], GOLD[2], GOLD[3])
-    goldLabel.text = goldLabelText
-    goldLabel:SetScript("OnEnter", function(selfBtn)
-        GameTooltip:SetOwner(selfBtn, "ANCHOR_RIGHT")
-        GameTooltip:SetText(L["Cost"], 1, 0.82, 0)
-        GQ.AddTooltipLine(GameTooltip, ModeHint("invest"), 1, 1, 1)
-        GameTooltip:Show()
-    end)
-    goldLabel:SetScript("OnLeave", function()
-        GameTooltip:Hide()
-    end)
+    local goldLabel = InputLabel(inputHost, function() return L["Cost"] end, "invest")
     page.goldLabel = goldLabel
-
-    local goldBox = CreateFrame("EditBox", "GearQuestCompanionGold", inputHost, "InputBoxTemplate")
-    goldBox:SetSize(52, 22)
+    local goldBox = InputBox("GearQuestCompanionGold", inputHost, 52, 6)
     goldBox:SetPoint("TOPLEFT", goldLabel, "BOTTOMLEFT", 6, -6)
-    goldBox:SetAutoFocus(false)
-    goldBox:SetNumeric(true)
-    goldBox:SetMaxLetters(6)
-    goldBox:SetScript("OnEnterPressed", function(box)
-        box:ClearFocus()
-        Companion:ApplyInputs()
-    end)
-    goldBox:SetScript("OnEscapePressed", function(box)
-        box:ClearFocus()
-    end)
     page.goldBox = goldBox
-
-    local goldIcon = inputHost:CreateTexture(nil, "OVERLAY")
-    goldIcon:SetSize(14, 14)
-    goldIcon:SetPoint("LEFT", goldBox, "RIGHT", 2, 0)
-    goldIcon:SetTexture("Interface\\MoneyFrame\\UI-GoldIcon")
-    page.goldIcon = goldIcon
-
-    local silverBox = CreateFrame("EditBox", "GearQuestCompanionSilver", inputHost, "InputBoxTemplate")
-    silverBox:SetSize(36, 22)
-    silverBox:SetPoint("LEFT", goldIcon, "RIGHT", 8, 0)
-    silverBox:SetAutoFocus(false)
-    silverBox:SetNumeric(true)
-    silverBox:SetMaxLetters(4)
-    silverBox:SetScript("OnEnterPressed", function(box)
-        box:ClearFocus()
-        Companion:ApplyInputs()
-    end)
-    silverBox:SetScript("OnEscapePressed", function(box)
-        box:ClearFocus()
-    end)
+    page.goldIcon = CoinIcon(inputHost, goldBox, "UI-GoldIcon")
+    local silverBox = InputBox("GearQuestCompanionSilver", inputHost, 36, 4)
+    silverBox:SetPoint("LEFT", page.goldIcon, "RIGHT", 8, 0)
     page.silverBox = silverBox
-
-    local silverIcon = inputHost:CreateTexture(nil, "OVERLAY")
-    silverIcon:SetSize(14, 14)
-    silverIcon:SetPoint("LEFT", silverBox, "RIGHT", 2, 0)
-    silverIcon:SetTexture("Interface\\MoneyFrame\\UI-SilverIcon")
-    page.silverIcon = silverIcon
-
-    local copperBox = CreateFrame("EditBox", "GearQuestCompanionCopper", inputHost, "InputBoxTemplate")
-    copperBox:SetSize(36, 22)
-    copperBox:SetPoint("LEFT", silverIcon, "RIGHT", 8, 0)
-    copperBox:SetAutoFocus(false)
-    copperBox:SetNumeric(true)
-    copperBox:SetMaxLetters(4)
-    copperBox:SetScript("OnEnterPressed", function(box)
-        box:ClearFocus()
-        Companion:ApplyInputs()
-    end)
-    copperBox:SetScript("OnEscapePressed", function(box)
-        box:ClearFocus()
-    end)
+    page.silverIcon = CoinIcon(inputHost, silverBox, "UI-SilverIcon")
+    local copperBox = InputBox("GearQuestCompanionCopper", inputHost, 36, 4)
+    copperBox:SetPoint("LEFT", page.silverIcon, "RIGHT", 8, 0)
     page.copperBox = copperBox
-
-    local copperIcon = inputHost:CreateTexture(nil, "OVERLAY")
-    copperIcon:SetSize(14, 14)
-    copperIcon:SetPoint("LEFT", copperBox, "RIGHT", 2, 0)
-    copperIcon:SetTexture("Interface\\MoneyFrame\\UI-CopperIcon")
-    page.copperIcon = copperIcon
+    page.copperIcon = CoinIcon(inputHost, copperBox, "UI-CopperIcon")
 
     local applyBtn = CreateFrame("Button", "GearQuestCompanionApply", inputHost, "UIPanelButtonTemplate")
     applyBtn:SetSize(80, 22)
     applyBtn:SetPoint("TOPLEFT", goldBox, "BOTTOMLEFT", -6, -8)
     applyBtn:SetText(L["Apply"])
+    if GQ.FitButton then
+        GQ:FitButton(applyBtn, 80, LEFT_W)
+    end
     applyBtn:SetScript("OnClick", function()
         Companion:ApplyInputs()
     end)
     page.applyBtn = applyBtn
-
-    local hint = left:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-    hint:SetPoint("BOTTOMLEFT", left, "BOTTOMLEFT", 0, 0)
-    hint:SetPoint("RIGHT", left, "RIGHT", 0, 0)
-    hint:SetJustifyH("LEFT")
-    hint:SetWordWrap(true)
-    hint:SetTextColor(0.85, 0.8, 0.65)
-    hint:Hide()
-    page.hint = hint
 
     local right = CreateFrame("Frame", nil, section)
     right:SetPoint("TOPLEFT", left, "TOPRIGHT", 12, 0)
@@ -1350,47 +2233,27 @@ function Companion:Ensure(frame)
 
         local icon = row:CreateTexture(nil, "ARTWORK")
         icon:SetSize(36, 36)
-        icon:SetPoint("LEFT", row, "LEFT", 8, 6)
+        icon:SetPoint("LEFT", row, "LEFT", 8, 0)
         row.icon = icon
 
-        local name = row:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-        name:SetPoint("TOPLEFT", icon, "TOPRIGHT", 8, -2)
-        name:SetPoint("RIGHT", row, "RIGHT", -8, 0)
-        name:SetJustifyH("LEFT")
-        row.name = name
-
-        local meta = row:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-        meta:SetPoint("TOPLEFT", name, "BOTTOMLEFT", 0, -2)
-        meta:SetPoint("RIGHT", row, "RIGHT", -8, 0)
-        meta:SetJustifyH("LEFT")
-        meta:SetWordWrap(false)
-        if meta.SetMaxLines then
-            meta:SetMaxLines(1)
-        end
-        meta:SetTextColor(0.85, 0.8, 0.65)
-        row.meta = meta
-
-        local upgrade = row:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-        upgrade:SetPoint("BOTTOMRIGHT", row, "BOTTOMRIGHT", -8, 6)
-        upgrade:SetJustifyH("RIGHT")
-        row.upgrade = upgrade
-
-        local lasts = row:CreateFontString(nil, "OVERLAY", "GameFontNormal")
-        lasts:SetPoint("BOTTOMLEFT", row, "BOTTOMLEFT", 52, 6)
-        lasts:SetPoint("RIGHT", upgrade, "LEFT", -8, 0)
-        lasts:SetJustifyH("LEFT")
-        lasts:SetWordWrap(false)
-        if lasts.SetMaxLines then
-            lasts:SetMaxLines(1)
-        end
-        lasts:SetTextColor(0.45, 0.85, 0.45)
-        row.lasts = lasts
+        -- Three single lines: the name and its rank, where it comes from,
+        -- and how long it lasts beside the upgrade.
+        row.rank = RowLine(row, "RIGHT")
+        row.rank:SetPoint("TOPRIGHT", row, "TOPRIGHT", -8, -5)
+        row.rank:SetTextColor(0.85, 0.8, 0.65)
+        row.name = RowLine(row)
+        row.name:SetPoint("TOPLEFT", row, "TOPLEFT", TEXT_LEFT, -5)
+        row.meta = RowLine(row)
+        row.meta:SetPoint("LEFT", row, "LEFT", TEXT_LEFT, 0)
+        row.meta:SetTextColor(0.85, 0.8, 0.65)
+        row.upgrade = RowLine(row, "RIGHT")
+        row.upgrade:SetPoint("BOTTOMRIGHT", row, "BOTTOMRIGHT", -8, 5)
+        row.lasts = RowLine(row)
+        row.lasts:SetPoint("BOTTOMLEFT", row, "BOTTOMLEFT", TEXT_LEFT, 5)
+        row.lasts:SetTextColor(0.45, 0.85, 0.45)
 
         row:SetScript("OnClick", function(selfRow)
-            local entry = selfRow.entry
-            if entry and GQ.Log and GQ.Log.SelectHunt then
-                GQ.Log:SelectHunt(entry.id, true, entry)
-            end
+            Companion:OpenHunt(selfRow.entry)
         end)
         row:SetScript("OnEnter", function(selfRow)
             local entry = selfRow.entry
@@ -1406,6 +2269,13 @@ function Companion:Ensure(frame)
                 end
                 GameTooltip:Show()
             end
+            -- Text the row had to cut off is written out here.
+            if selfRow.cutLines and #selfRow.cutLines > 0 then
+                for n = 1, #selfRow.cutLines do
+                    GQ.AddTooltipLine(GameTooltip, selfRow.cutLines[n], 1, 0.82, 0)
+                end
+                GameTooltip:Show()
+            end
         end)
         row:SetScript("OnLeave", function()
             GameTooltip:Hide()
@@ -1413,6 +2283,7 @@ function Companion:Ensure(frame)
         row:Hide()
         page.rows[i] = row
     end
+    self:LayoutRows()
 
     local empty = right:CreateFontString(nil, "OVERLAY", "GameFontNormal")
     empty:SetPoint("TOPLEFT", right, "TOPLEFT", 4, -8)
@@ -1423,7 +2294,16 @@ function Companion:Ensure(frame)
     empty:Hide()
     page.empty = empty
 
+    self:EnsureFilterToggle(page)
     return page
+end
+
+local function SetShown(widget, on)
+    if on then
+        widget:Show()
+    else
+        widget:Hide()
+    end
 end
 
 function Companion:PaintModes()
@@ -1433,7 +2313,9 @@ function Companion:PaintModes()
     end
     if page.devTitle then
         page.devTitle:SetText(L["Under development"])
+        self:RaiseDevBanner(GQ.Log and GQ.Log.frame)
     end
+    self:PaintFilterToggle()
     local mode = self:Mode()
     for i = 1, #page.modeButtons do
         local btn = page.modeButtons[i]
@@ -1448,59 +2330,70 @@ function Companion:PaintModes()
     end
     local showUntil = mode == "until"
     local showGold = mode == "invest"
+    for _, widget in ipairs({ page.untilLabel, page.untilBox, page.untilMax }) do
+        SetShown(widget, showUntil)
+    end
+    for _, widget in ipairs({ page.goldLabel, page.goldBox, page.goldIcon, page.silverBox, page.silverIcon, page.copperBox, page.copperIcon }) do
+        SetShown(widget, showGold)
+    end
     if showUntil then
-        page.untilLabel:Show()
-        page.untilBox:Show()
-        page.untilMax:Show()
-        if not page.untilBox:HasFocus() then
-            page.untilBox:SetText(tostring(self:TargetLevel()))
-        end
+        self:PaintUntilMax()
+    end
+    self:PaintInputs()
+    SetShown(page.applyBtn, showUntil or showGold)
+    if showUntil or showGold then
         page.applyBtn:ClearAllPoints()
-        page.applyBtn:SetPoint("TOPLEFT", page.untilBox, "BOTTOMLEFT", -6, -8)
-        page.applyBtn:Show()
-    else
-        page.untilLabel:Hide()
-        page.untilBox:Hide()
-        page.untilMax:Hide()
-        page.untilBox:ClearFocus()
-    end
-    if showGold then
-        local gold, silver, copper = self:CapParts()
-        page.goldLabel:Show()
-        page.goldBox:Show()
-        page.goldIcon:Show()
-        page.silverBox:Show()
-        page.silverIcon:Show()
-        page.copperBox:Show()
-        page.copperIcon:Show()
-        if not page.goldBox:HasFocus() then
-            page.goldBox:SetText(tostring(gold))
+        page.applyBtn:SetPoint("TOPLEFT", showUntil and page.untilBox or page.goldBox, "BOTTOMLEFT", -6, -8)
+        page.applyBtn:SetText(L["Apply"])
+        if GQ.FitButton then
+            GQ:FitButton(page.applyBtn, 80, LEFT_W)
         end
-        if not page.silverBox:HasFocus() then
-            page.silverBox:SetText(tostring(silver))
-        end
-        if not page.copperBox:HasFocus() then
-            page.copperBox:SetText(tostring(copper))
-        end
-        page.applyBtn:ClearAllPoints()
-        page.applyBtn:SetPoint("TOPLEFT", page.goldBox, "BOTTOMLEFT", -6, -8)
-        page.applyBtn:Show()
-    else
-        page.goldLabel:Hide()
-        page.goldBox:Hide()
-        page.goldIcon:Hide()
-        page.silverBox:Hide()
-        page.silverIcon:Hide()
-        page.copperBox:Hide()
-        page.copperIcon:Hide()
-        page.goldBox:ClearFocus()
-        page.silverBox:ClearFocus()
-        page.copperBox:ClearFocus()
     end
-    if not showUntil and not showGold then
-        page.applyBtn:Hide()
+end
+
+-- Five rows stay inside the list panel. A fixed 58 left the fifth box
+-- hanging below the shade.
+function Companion:LayoutRows()
+    local page = self.page
+    local right = page and page.right
+    if not right or not page.rows then
+        return
     end
-    page.hint:Hide()
+    local height = right:GetHeight() or 0
+    if height < 1 then
+        return
+    end
+    local gap = ROW_GAP
+    local rowH = math.floor((height - gap * (TOP_N - 1)) / TOP_N)
+    if rowH > ROW_H then
+        rowH = ROW_H
+    end
+    if rowH < 48 then
+        rowH = 48
+    end
+    for i = 1, TOP_N do
+        local row = page.rows[i]
+        if row then
+            row:SetHeight(rowH)
+            row:ClearAllPoints()
+            row:SetPoint("TOPLEFT", right, "TOPLEFT", 0, -((i - 1) * (rowH + gap)))
+            row:SetPoint("RIGHT", right, "RIGHT", 0, 0)
+        end
+    end
+end
+
+function Companion:LastsText(pick)
+    if (pick.span or 0) <= 0 then
+        return pick.filtered and L["Not in your filtered top 5."] or L["Not in the top 5 of this slot."]
+    end
+    if pick.last and pick.last >= 60 then
+        return pick.filtered and L["In your filtered top 5 through 60."] or L["Stays in the top 5 through level 60."]
+    end
+    local last = pick.last or EffectiveLevel()
+    if pick.filtered then
+        return string.format(L["In your filtered top 5 until %d."], last)
+    end
+    return string.format(L["Stays in the top 5 until level %d."], last)
 end
 
 function Companion:PaintRows(picks, reason)
@@ -1508,69 +2401,160 @@ function Companion:PaintRows(picks, reason)
     if not page then
         return
     end
+    self:LayoutRows()
     for i = 1, TOP_N do
         page.rows[i]:Hide()
         page.rows[i].entry = nil
     end
-    if reason == "scan" then
-        page.empty:SetText(L["Scan the auction house with Auctionator to see investment hunts."])
-        page.empty:Show()
-        return
-    end
     if not picks or #picks == 0 then
-        if reason == "until" then
-            page.empty:SetText(L["No hunt stays in the top 5 of its slot until that level. Lower the target level."])
+        local text
+        if reason == "error" then
+            text = L["This list could not be built. Click a view on the left to try again."]
+        elseif reason == "until" then
+            text = L["No hunt stays in the top 5 of its slot until that level. Lower the target level."]
         elseif reason == "invest" and self:CopperCap() > 0 then
-            page.empty:SetText(L["No hunt you can buy is at or under that cost. Raise the gold, silver, or copper."])
+            text = L["No hunt you can buy is at or under that cost. Raise the gold, silver, or copper."]
         else
-            page.empty:SetText(L["No hunts for this view right now."])
+            text = L["No hunts for this view right now."]
         end
+        if reason ~= "error" then
+            local state = self:FilterState()
+            if state and (state.narrowed or state.lower) then
+                text = text .. "\n\n" .. L["Your Log filters are applied. Turn off the switch above to see every hunt."]
+            end
+        end
+        page.empty:SetText(text)
         page.empty:Show()
         return
     end
     page.empty:Hide()
-    for i = 1, #picks do
+    local width = page.right:GetWidth() or 0
+    if width < 200 then
+        width = RIGHT_W
+    end
+    local room = width - TEXT_LEFT - 8
+    local mode = self:Mode()
+    for i = 1, math.min(#picks, TOP_N) do
         local pick = picks[i]
         local entry = pick.entry
         local row = page.rows[i]
         row.entry = entry
+        row.cutLines = {}
         row.icon:SetTexture(ItemIcon(entry.itemId))
         local name = (GQ.Data.ShownEntryName and GQ.Data:ShownEntryName(entry))
             or (GQ.Data.GetEntryDisplayName and GQ.Data:GetEntryDisplayName(entry))
             or entry.name
             or ""
-        row.name:SetText(name)
         row.name:SetTextColor(QualityColor(entry.itemId))
         local slot = GQ.Data.SlotLabel and GQ.Data:SlotLabel(pick.slot) or pick.slot
-        local meta = string.format(L["Rank #%d"], pick.rank) .. "  ·  " .. tostring(slot)
-        if pick.price then
-            meta = meta .. "  ·  " .. CoinText(pick.price)
+        local rank = string.format(L["Rank #%d"], pick.rank) .. " · " .. tostring(slot)
+        row.rank:SetText(rank)
+        FitLine(row.name, name, room - TextWidth(row.rank) - 8)
+
+        local parts = {}
+        local price = self:PriceText(pick)
+        if price ~= "" then
+            parts[#parts + 1] = price
+        end
+        local extra = self:RowExtra(pick, mode)
+        if type(extra) == "string" and extra ~= "" then
+            parts[#parts + 1] = "|cffffd100" .. extra .. "|r"
         end
         if type(pick.partner) == "string" and pick.partner ~= "" then
-            meta = meta .. "  ·  " .. pick.partner
+            parts[#parts + 1] = pick.partner
         end
-        -- Source, quest, and Auction House sit on this line so the longevity
-        -- line can keep the upgrade size beside it.
-        local extra = self:RowExtra(pick, self:Mode())
-        if type(extra) == "string" and extra ~= "" then
-            meta = meta .. "  ·  |cffffd100" .. extra .. "|r"
+        local meta = table.concat(parts, " · ")
+        if FitLine(row.meta, meta, room) then
+            row.cutLines[#row.cutLines + 1] = meta
         end
-        row.meta:SetText(meta)
-        local lasts
-        if EffectiveLevel() >= 60 then
-            lasts = string.format(L["GearQuest score: %d"], pick.index or 0)
-        elseif pick.last and pick.last >= 60 then
-            lasts = L["Stays in the top 5 through level 60."]
-        else
-            lasts = string.format(L["Stays in the top 5 until level %d."], pick.last or EffectiveLevel())
-        end
-        row.lasts:SetText(lasts)
+
         local upgrade = ""
         if type(pick.arrow) == "number" and pick.arrow > 0 and GQ.Data and GQ.Data.GearScoreDeltaText then
             upgrade = GQ.Data:GearScoreDeltaText(pick.arrow, 0)
         end
         row.upgrade:SetText(upgrade)
+        local lasts
+        if EffectiveLevel() >= 60 then
+            lasts = string.format(L["GearQuest score: %d"], pick.index or 0)
+            row.lasts:SetTextColor(0.45, 0.85, 0.45)
+        else
+            lasts = self:LastsText(pick)
+            if (pick.span or 0) > 0 then
+                row.lasts:SetTextColor(0.45, 0.85, 0.45)
+            else
+                row.lasts:SetTextColor(GREY[1], GREY[2], GREY[3])
+            end
+        end
+        local taken = upgrade ~= "" and (TextWidth(row.upgrade) + 4) or 0
+        if FitLine(row.lasts, lasts, room - taken) then
+            row.cutLines[#row.cutLines + 1] = lasts
+        end
         row:Show()
+    end
+end
+
+-- A custom spec whose rows are still being scored.
+function Companion:CustomSpecPending(start)
+    local custom = GQ.Custom
+    if not custom or not custom.Get then
+        return false
+    end
+    local classFile = GQ.GetEffectiveClass and GQ:GetEffectiveClass()
+    local spec = GQ.GetEffectiveSpec and GQ:GetEffectiveSpec()
+    if not classFile or not spec or not custom:Get(classFile, spec) then
+        return false
+    end
+    if custom._job then
+        return true
+    end
+    if custom._built and custom._built[spec] then
+        return false
+    end
+    if start and custom.EnsureBuilt then
+        custom:EnsureBuilt(classFile, spec)
+        return custom._job and true or false
+    end
+    return false
+end
+
+function Companion:ReleaseCustomCover()
+    if GQ.Custom and GQ.Custom.NoteListPainted then
+        GQ.Custom:NoteListPainted()
+    end
+end
+
+function Companion:CancelBuild()
+    self._buildGen = (self._buildGen or 0) + 1
+    self._buildingKey = nil
+    self._buildingGroup = nil
+    self._buildingBackground = nil
+    self:ReleaseProbes()
+end
+
+function Companion:ShowPicks(mode, picks)
+    self._shownKey = self:ContextKeyFor(mode)
+    self._shownMode = mode
+    self._picks = picks
+    self:HideWorking()
+    self:PaintModes()
+    self:PaintRows(picks, #picks == 0 and mode or nil)
+    self:ReleaseCustomCover()
+end
+
+function Companion:ShowFailure(key)
+    self._failedKey = key
+    self._shownKey = nil
+    self:HideWorking()
+    if PageOpen() then
+        self:PaintRows(nil, "error")
+        self:ReleaseCustomCover()
+    end
+end
+
+local function Report(err)
+    local handler = geterrorhandler and geterrorhandler()
+    if handler then
+        pcall(handler, err)
     end
 end
 
@@ -1586,150 +2570,339 @@ function Companion:Refresh()
     if not frame:IsShown() or not self.page or not self.page:IsShown() then
         return
     end
+    CharDB().companionUsed = true
+    self:WatchChanges()
     self:PaintModes()
+    self:LayoutRows()
     local mode = self:Mode()
     local key = self:ContextKey()
-    if self._pickKey == key and self._picks then
-        self:HideWorking()
-        local emptyReason
-        if #self._picks == 0 then
-            emptyReason = mode
+    if self:CustomSpecPending(false) then
+        if self._buildingKey ~= key then
+            self:BuildList(mode, key, false)
         end
-        self:PaintRows(self._picks, emptyReason)
+        self._buildingBackground = nil
+        self:ShowLooking()
         return
     end
+    local ok, cached = pcall(self.CachedPicks, self, mode)
+    if not ok then
+        self._pickCache = {}
+        Report(cached)
+        cached = nil
+    end
+    if cached then
+        if self._buildingKey and self._buildingGroup ~= GroupOf(mode) then
+            self:CancelBuild()
+        end
+        self:ShowPicks(mode, cached)
+        return
+    end
+    if self._failedKey == key then
+        self:ShowFailure(key)
+        return
+    end
+    -- The same view after a bag, quest, or price change keeps its rows
+    -- until the new ones are ready.
+    local quiet = self._shownKey == key and self._shownMode == mode
+    if not quiet then
+        self._shownKey = nil
+        self:ShowLooking()
+    end
+    self:ReleaseCustomCover()
     -- Opening the tab and the log refresh both ask for the list. Keep the
     -- build that is already running for this same view.
     if self._buildingKey == key then
-        self:ShowLooking()
+        self._buildingBackground = nil
         return
     end
     -- First open in a session used to load the class catalog and the rank
     -- lists on the click frame, so the spinner never painted. Show it, then
     -- build one slot or one later level on each later frame. Cheap slots
     -- share a frame until the frame budget is spent.
-    self:ShowLooking()
-    self._buildGen = (self._buildGen or 0) + 1
+    self:BuildList(mode, key, false)
+end
+
+function Companion:NoteChanged()
+    self._changeStamp = (self._changeStamp or 0) + 1
+    self:SchedulePreload()
+end
+
+function Companion:NoteQuestsChanged()
+    self:NoteChanged()
+end
+
+function Companion:NoteObtainabilityChanged()
+    if GQ.Log then
+        GQ.Log._playerProf = nil
+    end
+    self:NoteChanged()
+end
+
+function Companion:NotePricesChanged()
+    self._priceStamp = (self._priceStamp or 0) + 1
+    self:SchedulePreload()
+end
+
+function Companion:WatchChanges()
+    if GQ.Orders and GQ.Orders.WatchAuctionator then
+        GQ.Orders:WatchAuctionator()
+    end
+    if self._watch then
+        return
+    end
+    local watch = CreateFrame("Frame")
+    self._watch = watch
+    for _, event in ipairs({ "CURRENCY_DISPLAY_UPDATE", "HONOR_XP_UPDATE", "PLAYER_PVP_RANK_CHANGED" }) do
+        if GQ.RegisterEvent then
+            GQ.RegisterEvent(watch, event)
+        end
+    end
+    watch:SetScript("OnEvent", function()
+        Companion:NoteChanged()
+    end)
+end
+
+-- Login, a level, and a spec change build the selected companion list in the
+-- background for a character who has opened the page. Other characters pay
+-- nothing for it.
+function Companion:SchedulePreload()
+    if not (GearQuestForeverCharDB and GearQuestForeverCharDB.companionUsed) and not PageOpen() then
+        return
+    end
+    if self._preloadScheduled then
+        return
+    end
+    self._preloadScheduled = true
+    local function start()
+        Companion._preloadScheduled = nil
+        Companion:Preload()
+    end
+    if not After(0.4, start) then
+        start()
+    end
+end
+
+function Companion:Preload()
+    if PageOpen() then
+        self:Refresh()
+        return
+    end
+    if not (GearQuestForeverCharDB and GearQuestForeverCharDB.companionUsed) then
+        return
+    end
+    self:WatchChanges()
+    local mode = self:Mode()
+    local key = self:ContextKeyFor(mode)
+    if self._buildingKey == key or self._failedKey == key then
+        return
+    end
+    local ok, cached = pcall(self.CachedPicks, self, mode)
+    if not ok then
+        self._pickCache = {}
+        cached = nil
+    end
+    if cached then
+        if self._buildingKey then
+            self:CancelBuild()
+        end
+        return
+    end
+    self:BuildList(mode, key, true)
+end
+
+-- Look again for worn pieces the client had not loaded.
+function Companion:RetryPending(stored)
+    self._pendingTries = (self._pendingTries or 0) + 1
+    if self._pendingTries > 6 then
+        return
+    end
+    for _, itemId in ipairs(stored.pending) do
+        if GQ.Equip and GQ.Equip.RequestItemInfo then
+            GQ.Equip:RequestItemInfo(itemId, true)
+        end
+    end
+    After(3, function()
+        if Companion._pickCache and Companion._pickCache[stored.group] == stored then
+            Companion:SchedulePreload()
+            for _, itemId in ipairs(stored.pending) do
+                if ItemLoaded(itemId) then
+                    return
+                end
+            end
+            Companion:RetryPending(stored)
+        end
+    end)
+end
+
+function Companion:BuildList(mode, key, background)
+    self:CancelBuild()
     self._buildingKey = key
+    local group = GroupOf(mode)
+    self._buildingGroup = group
+    self._buildingBackground = background and true or nil
     local gen = self._buildGen
     local level = EffectiveLevel()
-    local data = GQ.Data
-    local slots = data and data.WarmSlotNames and data:WarmSlotNames() or (data and data.BASE_SLOTS) or {}
-    local bySlot = {}
-    local index = 0
+    local data, log = GQ.Data, GQ.Log
+    local slots = {}
+    local bySlot, checks, pending = {}, {}, {}
+    local index, waited = 0, 0
     local phase = "ready"
-    local longevitySlot
-    local longevityFrom = level
+    local ctx, identity, stamp, probe
     local step
-    local function later()
-        if C_Timer and C_Timer.After then
-            C_Timer.After(0, step)
-        else
+
+    local function later(delay)
+        if not After(delay or 0, function()
+            if Companion._buildingBackground then
+                After(0, step)
+            else
+                step()
+            end
+        end) then
             step()
         end
     end
-    local function finishBuild()
-        Companion._buildingKey = nil
-        local picks = Companion:FinishPicks(mode, level, bySlot)
-        Companion._pickKey = key
-        Companion._picks = picks
-        local emptyReason
-        if #picks == 0 then
-            emptyReason = mode
+
+    local function restart()
+        Companion:CancelBuild()
+        Companion._restarts = (Companion._restarts or 0) + 1
+        if Companion._restarts > 5 then
+            Companion._restarts = nil
+            Companion:ShowFailure(Companion:ContextKeyFor(group))
+            return
         end
-        Companion:HideWorking()
-        Companion:PaintRows(picks, emptyReason)
+        if PageOpen() then
+            Companion:Refresh()
+        else
+            Companion:SchedulePreload()
+        end
     end
-    step = function()
-        if Companion._buildGen ~= gen then
+
+    local function finishBuild()
+        if Companion:ContextKeyFor(group) ~= key then
+            restart()
             return
         end
-        local logFrame = GQ.Log and GQ.Log.frame
-        if not logFrame or not logFrame:IsShown() or not Companion.page or not Companion.page:IsShown() then
-            Companion._buildingKey = nil
-            Companion:HideWorking()
-            return
+        Companion._restarts = nil
+        Companion._buildingKey = nil
+        Companion._buildingGroup = nil
+        Companion._buildingBackground = nil
+        Companion:ReleaseProbes()
+        local stored = { key = key, group = group, stamp = stamp, level = level, bySlot = bySlot, checks = checks }
+        if #pending > 0 then
+            stored.pending = pending
+        else
+            Companion._pendingTries = nil
         end
+        Companion:StorePicks(group, stored)
+        if group == "now" then
+            Companion:RememberMaxLast(bySlot)
+        end
+        if stored.pending then
+            Companion:RetryPending(stored)
+        end
+        if PageOpen() then
+            Companion:Refresh()
+        end
+    end
+
+    local function work()
         local started = debugprofilestop and debugprofilestop() or 0
+        local budget = Companion._buildingBackground and 4 or FRAME_MS
         local function spent()
             if not debugprofilestop then
                 return true
             end
-            return (debugprofilestop() - started) >= FRAME_MS
+            return (debugprofilestop() - started) >= budget
+        end
+        if identity and (identity ~= Companion:IdentityKey() or Companion._rankCtx ~= ctx or Companion:CustomSpecPending(false)) then
+            restart()
+            return
         end
         while true do
             if phase == "ready" then
                 phase = "class"
                 later()
                 return
-            end
-            if phase == "class" then
+            elseif phase == "class" then
                 local classFile = GQ.GetEffectiveClass and GQ:GetEffectiveClass()
                 if data and data.EnsureClassLoaded and classFile then
                     data:EnsureClassLoaded(classFile)
                 end
-                phase = "ranks"
-                index = 0
+                if group ~= "invest" and not Simulating() and data.CompletedQuestMarks then
+                    data:CompletedQuestMarks()
+                    if log.EnsureCoordinateWatch then
+                        log:EnsureCoordinateWatch()
+                    end
+                end
+                phase = "custom"
                 later()
                 return
-            end
-            if phase == "ranks" then
-                index = index + 1
-                local slotName = slots[index]
-                if slotName then
-                    if log and log.GetSlotRankList then
-                        local handKind
-                        if log.RankListCacheKey then
-                            _, handKind = log:RankListCacheKey(slotName)
-                        end
-                        log:GetSlotRankList(slotName, handKind, true)
+            elseif phase == "custom" then
+                if Companion:CustomSpecPending(true) then
+                    if not After(0.25, step) then
+                        Companion:CancelBuild()
+                        Companion:HideWorking()
                     end
-                    if spent() then
-                        later()
-                        return
-                    end
-                else
-                    index = 0
-                    phase = "rows"
+                    return
                 end
+                -- Loading the class or the custom spec changes the key.
+                key = Companion:ContextKeyFor(group)
+                Companion._buildingKey = key
+                level = EffectiveLevel()
+                identity = Companion:IdentityKey()
+                ctx = Companion:RankContext()
+                slots = data.WarmSlotNames and data:WarmSlotNames() or data.BASE_SLOTS or {}
+                if PageOpen() and GroupOf(Companion:Mode()) == group then
+                    Companion:ReleaseCustomCover()
+                end
+                phase = "worn"
+            elseif phase == "worn" then
+                local missing = false
+                for i = 1, #slots do
+                    for _, itemId in ipairs(Companion:UnloadedWorn(slots[i]) or {}) do
+                        missing = true
+                        if waited == 0 and GQ.Equip.RequestItemInfo then
+                            GQ.Equip:RequestItemInfo(itemId, true)
+                        end
+                    end
+                end
+                if missing and waited < WORN_WAIT and Companion._wornGaveUp ~= key and After(0.25, step) then
+                    waited = waited + 1
+                    return
+                end
+                if waited > 0 then
+                    data._gearScoreCache = nil
+                end
+                Companion._wornGaveUp = missing and key or nil
+                stamp = Companion:ChangeStamp(group)
+                phase = "rows"
+                index = 0
             elseif phase == "rows" then
                 index = index + 1
                 local slotName = slots[index]
                 if slotName then
-                    bySlot[slotName] = Companion:CollectSlot(mode, level, slotName)
-                    if spent() then
-                        later()
-                        return
+                    local rows, missing = Companion:CollectSlot(group, level, slotName, checks)
+                    bySlot[slotName] = rows
+                    for _, itemId in ipairs(missing or {}) do
+                        pending[#pending + 1] = itemId
                     end
                 else
-                    index = 0
+                    index = 1
+                    probe = level
                     phase = "longevity"
-                    longevityFrom = level
                 end
             elseif phase == "longevity" then
-                if not longevitySlot then
-                    index = index + 1
-                    longevitySlot = slots[index]
-                    longevityFrom = level
-                    Companion._longevityKeys = nil
-                    if not longevitySlot then
-                        phase = "finish"
-                    end
-                end
-                if phase == "longevity" and longevitySlot then
-                    local rows = bySlot[longevitySlot]
-                    if not rows or #rows == 0 then
-                        longevitySlot = nil
+                local slotName = slots[index]
+                if not slotName then
+                    phase = "finish"
+                else
+                    local rows = bySlot[slotName]
+                    local nextLevel = rows and #rows > 0 and Companion:FillSlotLongevitySlice(slotName, rows, level, probe, ctx, spent)
+                    if nextLevel then
+                        probe = nextLevel
                     else
-                        local stop = math.min(60, longevityFrom + LEVELS_PER_FRAME - 1)
-                        Companion:FillSlotLongevitySlice(longevitySlot, rows, level, longevityFrom, stop)
-                        if stop >= 60 then
-                            longevitySlot = nil
-                        else
-                            longevityFrom = stop + 1
-                        end
-                        later()
-                        return
+                        index = index + 1
+                        probe = level
                     end
                 end
             else
@@ -1742,6 +2915,19 @@ function Companion:Refresh()
             end
         end
     end
+
+    step = function()
+        if Companion._buildGen ~= gen then
+            return
+        end
+        local ok, err = pcall(work)
+        if not ok then
+            Companion:CancelBuild()
+            Companion._rankCtx = nil
+            Companion:ShowFailure(key)
+            Report(err)
+        end
+    end
     later()
 end
 
@@ -1751,24 +2937,22 @@ function Companion:ApplyPage(frame, pageName)
         return
     end
     if pageName == "companion" then
+        if not self.page:IsShown() then
+            self._failedKey = nil
+        end
+        -- The player found the page, so the note has done its job.
+        if self._introTip and self._introTip:IsShown() then
+            self:HideIntro()
+        end
         self.page:Show()
         self:Refresh()
     else
-        if self.page.untilBox then
-            self.page.untilBox:ClearFocus()
-        end
-        if self.page.goldBox then
-            self.page.goldBox:ClearFocus()
-        end
-        if self.page.silverBox then
-            self.page.silverBox:ClearFocus()
-        end
-        if self.page.copperBox then
-            self.page.copperBox:ClearFocus()
-        end
+        self:ResetInputs()
         self.page:Hide()
-        self._buildGen = (self._buildGen or 0) + 1
-        self._buildingKey = nil
+        self._shownKey = nil
+        if self._buildingKey then
+            self._buildingBackground = true
+        end
         self:HideWorking()
     end
 end
@@ -1779,18 +2963,13 @@ local function IntroUI()
     return GearQuestForeverDB.ui
 end
 
+-- The note appears once per account. It is saved the moment it shows, so
+-- closing the log, a /reload, or another character does not bring it back.
 function Companion:IntroSeen()
-    -- Reload shows the note again while the placement and the text are tested.
-    -- The X still closes it until the next reload. companionIntroSeen stays
-    -- written so the later one-time close can use it.
-    if self._introClosedThisLoad then
-        return true
-    end
-    return false
+    return IntroUI().companionIntroSeen and true or false
 end
 
 function Companion:MarkIntroSeen()
-    self._introClosedThisLoad = true
     IntroUI().companionIntroSeen = true
 end
 
@@ -1954,6 +3133,7 @@ function Companion:ShowIntro(frame)
         return
     end
     local tip = self._introTip or self:EnsureIntro()
+    self:MarkIntroSeen()
     tip:SetAlpha(0)
     tip:Show()
     self:PlaceIntro(frame)
@@ -1966,14 +3146,14 @@ function Companion:ShowIntro(frame)
 end
 
 function Companion:OnLogShown(frame)
-    if not frame or self:IntroSeen() then
+    if not frame then
         return
     end
     if self._introTip and self._introTip:IsShown() then
         self:PlaceIntro(frame)
         return
     end
-    if self._introWaiting then
+    if self:IntroSeen() or self._introWaiting then
         return
     end
     self._introWaiting = true
@@ -1995,10 +3175,21 @@ function Companion:OnLogShown(frame)
         if not log or not log.frame or not log.frame:IsShown() then
             return
         end
+        -- The one showing waits until the tutorial is closed.
+        local guide = GQ.PortraitGuide
+        if guide and (guide._waiting or (guide.bubble and guide.bubble:IsShown())) then
+            Companion:OnLogShown(log.frame)
+            return
+        end
         Companion:ShowIntro(log.frame)
     end)
 end
 
 function Companion:OnLogHidden()
     self:HideIntro()
+    self._failedKey = nil
+    self:ResetInputs()
+    if self._buildingKey then
+        self._buildingBackground = true
+    end
 end

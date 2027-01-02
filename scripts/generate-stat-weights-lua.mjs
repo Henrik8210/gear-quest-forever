@@ -28,16 +28,6 @@ const DEFAULT_SPEC = {
 /** Rogue weights JSON is not in repo yet; embed from pipeline notes / Wowhead melee prio. */
 const EMBEDDED_CLASS_WEIGHTS = {
   ROGUE: {
-    levelling_1_9: {
-      agi: 1.0,
-      str: 0.05,
-      int: 0.05,
-      sta: 0.35,
-      spi: 0.02,
-      ap: 0.12,
-      rap: 0,
-      feralAp: 0,
-    },
     combat: {
       agi: 1.0,
       str: 0.05,
@@ -178,9 +168,8 @@ for (const classFile of Object.keys(classes).sort()) {
   out += `GQ.StatWeights.${classFile} = {\n`;
   const specs = classes[classFile];
   const order = [
-    "levelling_1_9",
     "default",
-    ...Object.keys(specs).filter((k) => k !== "levelling_1_9" && k !== "default").sort(),
+    ...Object.keys(specs).filter((k) => k !== "default").sort(),
   ];
   const seen = new Set();
   for (const specId of order) {
@@ -198,9 +187,8 @@ for (const classFile of Object.keys(armorClasses).sort()) {
   if (Object.keys(specs).length === 0) continue;
   out += `GQ.StatWeightsArmorClass.${classFile} = {\n`;
   const order = [
-    "levelling_1_9",
     "default",
-    ...Object.keys(specs).filter((k) => k !== "levelling_1_9" && k !== "default").sort(),
+    ...Object.keys(specs).filter((k) => k !== "default").sort(),
   ];
   const seen = new Set();
   for (const specId of order) {

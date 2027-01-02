@@ -176,6 +176,18 @@ class EffectReadings(unittest.TestCase):
         self.assertAlmostEqual(resto, 10.00, places=2)
         self.assertAlmostEqual(holy_pal, 1.94, places=2)
 
+    def test_highborne_research_tablet_scores_at_most_10(self):
+        line = (
+            "Equip: Chance on hit to deal 69 to 81 Arcane damage. "
+            "Deals 2 times as much damage to Naga and Satyrs."
+        )
+        for band in (59, 60):
+            for cls, spec in (("ROGUE", "combat"), ("HUNTER", "beast_mastery"), ("DRUID", "bear"), ("WARRIOR", "fury")):
+                pts, _why = score(260205, line, cls, spec, band)
+                self.assertAlmostEqual(pts, 10.0, places=2)
+            tank, _why = score(260205, line, "WARRIOR", "protection", band)
+            self.assertAlmostEqual(tank, 4.38, places=2)
+
     def test_heart_of_wyrmthalak_is_four_procs_and_not_for_casters(self):
         line = (
             "Equip: Melee and Ranged attacks have a chance to deal 112 to 168 "
@@ -325,6 +337,15 @@ class EffectReadings(unittest.TestCase):
     def test_bolt_half_hits_the_target(self):
         pts, _why = score(280032, ITEMS["280032"]["procs"][0], "HUNTER", "beast_mastery")
         self.assertGreater(pts, 1.0)
+
+    def test_bolts_charged_eyeball_scores_at_most_10(self):
+        line = ITEMS["280032"]["procs"][0]
+        for band in (59, 60):
+            for cls, spec in (("ROGUE", "combat"), ("HUNTER", "beast_mastery"), ("WARRIOR", "arms")):
+                pts, _why = score(280032, line, cls, spec, band)
+                self.assertAlmostEqual(pts, 10.0, places=2)
+            fury, _why = score(280032, line, "WARRIOR", "fury", band)
+            self.assertAlmostEqual(fury, 5.2, places=2)
 
     def test_block_damage_waits_for_a_block_rate(self):
         pts, why = score(7726, "Equip: Deals 13 to 15 Holy damage every time you block.", "PALADIN", "protection")

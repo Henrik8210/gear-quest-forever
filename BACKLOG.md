@@ -4,7 +4,7 @@ Ideas that are worth doing later. This file is the list to pull up when choosing
 
 ## Deathbringer, Ironfoe, and Amalgamation Splitter
 
-Henrik, 1 Jan 2027. Survival Deathbringer (17068) is main-hand rank 2 at 60, behind Riftbite, because Survival ranks the one-hand pair against a two-hander. The guide page is still 1. Protection warrior Ironfoe (11684) prices the extra attacks at 40 on both bands and is main-hand rank 1 from 55 through 60. Protection paladin Amalgamation Splitter (280207) stays rank 29 against guide page 1, and Sageblade leads that slot on spell power. Henrik said to keep the Amalgamation case as it is. Do not retune class weights for this.
+Henrik, 1 Jan 2027. Survival Deathbringer (17068) is main-hand rank 2 at 60, behind Riftbite, because Survival ranks the one-hand pair against a two-hander. The guide page is still 1. Protection warrior Ironfoe (11684) prices the extra attacks at 40 on both bands and is main-hand rank 1 from 55 through 60. Protection paladin Amalgamation Splitter (280207) stays rank 29 against guide page 1, and Sageblade leads that slot on spell power. Henrik said to keep the Amalgamation case as it is. Do not retune class weights for this. Resolved in v1.6.2 on 2 Jan 2027. Deathbringer and Ironfoe shipped as described, and Amalgamation Splitter stays rank 29.
 
 ## Baganator and Dialogue UI upgrade arrows
 
@@ -32,7 +32,7 @@ He said the display is the easier part. The hard part is choosing a piece at a g
 
 He suggested asking other players how they choose items, then using those answers to model the choice. Henrik asked him to sketch it, then said the project goes on the backlog. Related later notes already on this list: When a rank changes, Upcoming hunts without changing the simulated level, Max gold on a hunt, and Shopping cart.
 
-Hunt Companion is the first page from that note. The handle sits under the Log. The page shows five hunts for the current spec, and each hunt says how long it stays in the top 5 of its slot, up to 60. The Gantt chart, a per-slot path that follows gold or dungeon preference, and starting a long quest chain before the reward level are still later.
+Hunt Companion shipped in v1.6.2 on 2 Jan 2027 as the first page from that note, and Cowboy is on the collaborators list. The handle sits under the Log. The page shows five hunts for the current spec, and each hunt says how long it stays in the top 5 of its slot, up to 60. Separate views cover a target level, quest rewards, dungeons and raids, and gear the player can afford. The Gantt chart, a per-slot path that follows gold or dungeon preference, and starting a long quest chain before the reward level are still later.
 
 ## Stored ids below 200000 outside the score pool
 
@@ -60,7 +60,7 @@ Henrik, 26 Dec 2026. Restoration druid was ranking Grovekeeper Mitts, the feral 
 
 ## When a rank changes
 
-cowboybenalman, 28 Nov 2026, #feature-ideas. On a hunt, show the next level where that piece's rank changes, and list the later changes on the hover. Bow of Searing Arrows is rank 1 at 37, rank 2 at 43, and only worth replacing at 48. Today the player simulates one level at a time. Later.
+cowboybenalman, 28 Nov 2026, #feature-ideas. On a hunt, show the next level where that piece's rank changes, and list the later changes on the hover. Bow of Searing Arrows is rank 1 at 37, rank 2 at 43, and only worth replacing at 48. Partly covered in v1.6.2: Hunt Companion says how long each of its five hunts stays in the top 5. The next rank change on any hunt, and the list on hover, are still later.
 
 ## Upcoming hunts without changing the simulated level
 
@@ -68,7 +68,7 @@ mediocredota, 29 Nov 2026, #general. See the upgrades that become worth hunting 
 
 ## Max gold on a hunt
 
-scarfdeath, 28 Nov 2026, #feature-ideas. A filter for the most gold the player will spend, so a 50g to 300g piece stays off the list when they cannot afford a mount. karsinogens asked for the same price filter on 1 Dec 2026 in #feature-ideas. Later.
+scarfdeath, 28 Nov 2026, #feature-ideas. A filter for the most gold the player will spend, so a 50g to 300g piece stays off the list when they cannot afford a mount. karsinogens asked for the same price filter on 1 Dec 2026 in #feature-ideas. Partly covered in v1.6.2: Hunt Companion's Best investment hunts has a cost limit. A price filter on the Log is still later.
 
 ## Shopping cart
 
@@ -108,7 +108,7 @@ Pifto (pifto), 16 Dec 2026, #feature-ideas thread "Filter item pairings to respe
 
 ## Extra-attack procs
 
-Thrayne thinks Thrash Blade is the best Protection warrior weapon until 60. Its only bonus is a chance on hit for an extra attack, and the scorer leaves extra-attack procs unscored, so it ranks on DPS alone. Scoring it needs a proc rate and a weight that fits beside the weapon DPS weight. Later.
+Thrayne thinks Thrash Blade is the best Protection warrior weapon until 60. Its only bonus is a chance on hit for an extra attack, and the scorer leaves extra-attack procs unscored, so it ranks on DPS alone. Scoring it needs a proc rate and a weight that fits beside the weapon DPS weight. Since v1.6.1 extra attacks are scored from the effects sheet. In v1.6.2 Thrash Blade (17705) scores 2.77 for Protection warrior, because that spec's weapon damage weight is low, and Ironfoe has a fixed 40. Thrash Blade as the best tank weapon is still later.
 
 ## Resolved in v1.5.7
 
@@ -125,7 +125,7 @@ These shipped. The detail is in `CHANGELOG.md` and `pipeline/docs/FOREVER-SCORIN
 
 ## Survival hunter starts on Two-hand
 
-chump (okchump), 19 Dec 2026, #hunter. Survival hunters dual wield, and the Weapons filter starts on Two-hand for every hunter spec. The missing off-hand weapons are fixed in v1.5.6. The starting check is not changed. Ask the hunter channel first. Later.
+chump (okchump), 19 Dec 2026, #hunter. Survival hunters dual wield, and the Weapons filter starts on Two-hand for every hunter spec. The missing off-hand weapons are fixed in v1.5.6. Applied in v1.6.1: Survival starts with Two-hand, Main Hand, and Off Hand on. Since v1.6.2 Survival ranks a one-hand pair against a two-hander from 20.
 
 ## Play style for tier sets
 

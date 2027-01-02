@@ -1191,11 +1191,14 @@ function GQ.Log:ShowHuntRowMenu(entry)
         add(L["Copy name"], function()
             GQ.Log:CopyHuntName(entry)
         end)
-        add(L["Show on map"], function()
-            if hasSpot and GQ.Map and GQ.Map.Show then
+        local onMap = GQ.Map and GQ.Map.IsShowing and GQ.Map:IsShowing(entry) and true or false
+        add(onMap and L["Remove from map"] or L["Show on map"], function()
+            if onMap then
+                GQ.Map:Remove()
+            elseif hasSpot and GQ.Map and GQ.Map.Show then
                 GQ.Map:Show(entry)
             end
-        end, not hasSpot)
+        end, not hasSpot and not onMap)
     end, "MENU")
     -- The same mouse-up that opened the row would close the menu.
     C_Timer.After(0, function()
@@ -2991,13 +2994,13 @@ GQ.Log.VENDOR_KINDS = GQ.LocaleTable({
     { id = "gold", label = L["Ordinary"] },
 })
 
--- Quest reward flyout. A dungeon quest is one whose steps enter an instance.
+-- Quest reward flyout. A Dungeon & Raid quest is one whose steps enter an instance.
 -- The same test as No Dungeons. A quest that stays outdoors is regular.
 -- Chain and single are a second cut of the same list. A stored series of
 -- one quest is single. Two or more steps, or a written chain, is a chain.
 GQ.Log.QUEST_KINDS = GQ.LocaleTable({
     { id = "regular", label = L["Regular quest"] },
-    { id = "dungeon", label = L["Dungeon quest"] },
+    { id = "dungeon", label = L["Dungeon & Raid quest"] },
     { id = "chain", label = L["Quest chain"] },
     { id = "single", label = L["Single quest"] },
 })
@@ -3266,7 +3269,7 @@ function GQ.Log:SourceSubfilterLabel(entry)
     elseif kind == "quest_reward" then
         return L["Regular quest"]
     elseif kind == "quest_dungeon" then
-        return L["Dungeon quest"]
+        return L["Dungeon & Raid quest"]
     elseif kind == "vendor" then
         local rep, honor = self:VendorFlags(entry)
         if rep and honor then
@@ -3942,8 +3945,8 @@ function GQ.Log:TextNamesInstance(text)
     return false
 end
 
--- A stored step sends you into an instance when Wowhead Forever marks that
--- quest as a dungeon quest, or as a raid quest filed in a raid. The direct
+-- A stored step sends you into an instance when it is in instanceQuest: a
+-- dungeon quest, a raid quest, or another step inside one. The direct
 -- reward list is the gear those quests hand out, including a chain that was
 -- not stored. Steps after the reward quest are ignored.
 function GQ.Log:ChainEntersInstance(entry)
@@ -4100,16 +4103,17 @@ function GQ.Log:AppendDungeonEntryLine(lines, entry)
     ))
 end
 
-function GQ.Log:ItemLevelTooSoon(entry)
+-- atLevel is a later level Hunt Companion is reading.
+function GQ.Log:ItemLevelTooSoon(entry, atLevel)
     local floor = self:QuestRewardRecommendedLevel(entry)
     if not floor then
         return false
     end
-    local level = GQ.GetEffectiveLevel and GQ:GetEffectiveLevel() or 1
+    local level = atLevel or GQ.GetEffectiveLevel and GQ:GetEffectiveLevel() or 1
     return level < floor
 end
 
-function GQ.Log:QuestRewardTooHard(entry)
+function GQ.Log:QuestRewardTooHard(entry, atLevel)
     if not entry then
         return false
     end
@@ -4117,10 +4121,10 @@ function GQ.Log:QuestRewardTooHard(entry)
     if src ~= "quest_reward" then
         return false
     end
-    return self:ItemLevelTooSoon(entry)
+    return self:ItemLevelTooSoon(entry, atLevel)
 end
 
-function GQ.Log:DungeonDropTooSoon(entry)
+function GQ.Log:DungeonDropTooSoon(entry, atLevel)
     if not entry then
         return false
     end
@@ -4128,7 +4132,7 @@ function GQ.Log:DungeonDropTooSoon(entry)
     if src ~= "boss_drop" and src ~= "raid_trash" then
         return false
     end
-    return self:ItemLevelTooSoon(entry)
+    return self:ItemLevelTooSoon(entry, atLevel)
 end
 
 function GQ.Log:EntryCanBeBought(entry)
@@ -4785,6 +4789,9 @@ function GQ.Log:NoteObtainabilityChanged()
     if self:FactionPanelBusy() then
         return
     end
+    if GQ.Companion and GQ.Companion.NoteObtainabilityChanged then
+        GQ.Companion:NoteObtainabilityChanged()
+    end
     if not self:PlayStyleWatchesProfessions() then
         self._repSnapshot = nil
         self._profSnapshot = nil
@@ -4982,7 +4989,7 @@ function GQ.Log:EntryIsForeignBoPCraft(entry)
     return (self:PlayerProfessionRanks()[prof] or 0) < self:CraftSkillNeeded(entry)
 end
 
-function GQ.Log:EntryMatchesPlayStyle(entry)
+function GQ.Log:EntryMatchesPlayStyle(entry, atLevel)
     if self:NoDungeonsEnabled() and self:EntryRequiresInstance(entry) then
         return false
     end
@@ -4992,10 +4999,10 @@ function GQ.Log:EntryMatchesPlayStyle(entry)
     if self:GetItTodayEnabled() and self:EntryBlockedToday(entry) then
         return false
     end
-    if self:ManageableDungeonsEnabled() and self:DungeonDropTooSoon(entry) then
+    if self:ManageableDungeonsEnabled() and self:DungeonDropTooSoon(entry, atLevel) then
         return false
     end
-    if self:ManageableQuestsEnabled() and self:QuestRewardTooHard(entry) then
+    if self:ManageableQuestsEnabled() and self:QuestRewardTooHard(entry, atLevel) then
         return false
     end
     if self:BuyItEnabled() and not self:EntryCanBeBought(entry) then
@@ -5194,6 +5201,7 @@ function GQ.Log:CopyFilterDraft()
 end
 
 function GQ.Log:CommitSourceFilter()
+    self._keepHiddenSelection = nil
     self:UpdateSourceFilterButton()
     self:InvalidateSourceFilterCache()
     self:ScheduleListRefresh()
@@ -5345,6 +5353,10 @@ function GQ.Log:RefreshApplyFilterButtons()
 end
 
 function GQ.Log:InvalidateActiveListCaches()
+    self._companionListStamp = (self._companionListStamp or 0) + 1
+    if GQ.Companion and GQ.Companion.SchedulePreload then
+        GQ.Companion:SchedulePreload()
+    end
     self._activeListCachesReady = false
     self._activeListCacheContext = nil
     self._completedBySlot = nil
@@ -5549,6 +5561,16 @@ end
 
 function GQ.Log:MarkOwnedItemsDirty()
     self._ownedItemsDirty = true
+    self._companionListStamp = (self._companionListStamp or 0) + 1
+    if GQ.Companion and GQ.Companion.SchedulePreload then
+        GQ.Companion:SchedulePreload()
+    end
+end
+
+-- Companion lists hide owned, obtained, completed, and removed hunts.
+-- A bag change or a hunt status change bumps this, so a cached list rebuilds.
+function GQ.Log:CompanionListStamp()
+    return self._companionListStamp or 0
 end
 
 function GQ.Log:EntryOwnedOrObtainedFast(entry)
@@ -6772,6 +6794,7 @@ function GQ.Log:ToggleStat(key)
         rec[key] = true
     end
     rec[key] = not rec[key]
+    self._keepHiddenSelection = nil
     self._statTypesKey = nil
     self._reopenStatMenu = true
     self:Refresh()
@@ -6789,6 +6812,7 @@ function GQ.Log:ToggleArmorType(kind)
         rec[kind] = true
     end
     rec[kind] = not rec[kind]
+    self._keepHiddenSelection = nil
     self._armorTypesKey = nil
     self._reopenArmorMenu = true
     self:Refresh()
@@ -9010,7 +9034,7 @@ function GQ.Log:EnsureTrackerEvents()
                 and GQ.Companion and GQ.Companion.Mode then
                 local mode = GQ.Companion:Mode()
                 if mode == "invest" then
-                    GQ.Companion._pickKey = nil
+                    -- The stored list checks whether the new balance changes it.
                     if log.ScheduleListRefresh then
                         log:ScheduleListRefresh()
                     end
@@ -10148,6 +10172,121 @@ function GQ.Log:EnsureContextStatus(frame)
     self:UpdateContextStatus()
 end
 
+function GQ.Log:MapButtonEntry()
+    if self:GetPageTab() == "lookup" then
+        return self.lookupEntry
+    end
+    local entry = self.selectedEntry
+    if not entry and self.selectedHuntId and GQ.Data and GQ.Data.GetEntryById then
+        entry = GQ.Data:GetEntryById(self.selectedHuntId)
+    end
+    return entry
+end
+
+function GQ.Log.ButtonTextWidth(btn)
+    local fs = btn and btn.GetFontString and btn:GetFontString()
+    if not fs then
+        return 0
+    end
+    return (fs.GetUnboundedStringWidth and fs:GetUnboundedStringWidth()) or fs:GetStringWidth() or 0
+end
+
+-- "Remove from map" is wider than "Show on map". The three buttons share
+-- one row inside the parchment, so a long label borrows their spare room.
+function GQ.Log:FitMapButtonRow(onMap)
+    local frame = self.frame
+    local track, mapBtn, remove = frame.trackBtn, frame.mapBtn, frame.removeBtn
+    local row = { track, mapBtn }
+    if remove and remove:IsShown() then
+        row[3] = remove
+    end
+    for _, btn in ipairs({ track, mapBtn, remove }) do
+        btn.gqBaseWidth = btn.gqBaseWidth or btn:GetWidth()
+        btn:SetWidth(btn.gqBaseWidth)
+        local fs = btn.GetFontString and btn:GetFontString()
+        if btn.gqTextScaled and fs and fs.SetTextScale then
+            fs:SetTextScale(1)
+            btn.gqTextScaled = nil
+        end
+    end
+    if not onMap then
+        return
+    end
+    local room = (frame.detailBg and frame.detailBg:GetWidth()) or 0
+    if room < 100 then
+        room = RIGHT_COLUMN_WIDTH
+    end
+    room = room - 16 - 4 * (#row - 1)
+    local text, width, total = {}, {}, 0
+    for i, btn in ipairs(row) do
+        text[i] = self.ButtonTextWidth(btn)
+        width[i] = btn.gqBaseWidth
+        if btn == mapBtn then
+            width[i] = math.max(width[i], math.ceil(text[i] + 28))
+        end
+        total = total + width[i]
+    end
+    if total > room then
+        local need, spare = 0, 0
+        for i = 1, #row do
+            local least = math.min(width[i], math.ceil(text[i] + 20))
+            spare = spare + width[i] - least
+            need = need + least
+        end
+        if need <= room then
+            local keep = spare > 0 and (room - need) / spare or 0
+            for i = 1, #row do
+                local least = math.min(width[i], math.ceil(text[i] + 20))
+                width[i] = math.floor(least + (width[i] - least) * keep)
+            end
+        else
+            local scale = math.max(0.7, (room - 20 * #row) / math.max(1, need - 20 * #row))
+            for i, btn in ipairs(row) do
+                width[i] = math.floor(text[i] * scale + 20)
+                local fs = btn:GetFontString()
+                if fs and fs.SetTextScale then
+                    fs:SetTextScale(scale)
+                    btn.gqTextScaled = true
+                end
+            end
+        end
+    end
+    for i, btn in ipairs(row) do
+        btn:SetWidth(width[i])
+    end
+end
+
+function GQ.Log:ShowMapButtonTooltip(btn)
+    GameTooltip:SetOwner(btn, "ANCHOR_TOP")
+    if btn.onMap then
+        GameTooltip:SetText(L["Remove this pin from the world map and turn off the guide."], 1, 1, 1, 1, true)
+    elseif btn.missingCoords then
+        GameTooltip:SetText(L["We are missing exact coordinates for this item."], 1, 1, 1, 1, true)
+    else
+        GameTooltip:SetText(L["See where you can find this on the world map, and let the guide show directions."], 1, 1, 1, 1, true)
+    end
+    GameTooltip:Show()
+end
+
+-- Also runs when the guide is closed or moved from the tracker or the map.
+function GQ.Log:UpdateMapButton()
+    local btn = self.frame and self.frame.mapBtn
+    if not btn or not self.frame.trackBtn then
+        return
+    end
+    local entry = self:MapButtonEntry()
+    local onMap = entry and GQ.Map and GQ.Map.IsShowing and GQ.Map:IsShowing(entry) and true or false
+    local changed = (btn.onMap or false) ~= onMap
+    btn.onMap = onMap
+    btn:SetText(onMap and L["Remove from map"] or L["Show on map"])
+    btn:SetEnabled((onMap or btn.hasSpot) and true or false)
+    self:FitMapButtonRow(onMap)
+    if changed and GameTooltip and GameTooltip.GetOwner and GameTooltip:GetOwner() == btn
+        and GameTooltip:IsShown() then
+        self:ShowMapButtonTooltip(btn)
+    end
+end
+
 function GQ.Log:UpdateFooterButtons()
     if not self.frame then
         return
@@ -10207,12 +10346,9 @@ function GQ.Log:UpdateFooterButtons()
             mapBtn:Hide()
         else
             mapBtn:Show()
-            local entry = onLookup and lookupEntry or self.selectedEntry
-            if not entry and selectedId and GQ.Data and GQ.Data.GetEntryById then
-                entry = GQ.Data:GetEntryById(selectedId)
-            end
+            local entry = self:MapButtonEntry()
             local hasSpot = entry and GQ.Map and GQ.Map.HasSpot and GQ.Map:HasSpot(entry)
-            mapBtn:SetEnabled(hasSpot and true or false)
+            mapBtn.hasSpot = hasSpot and true or false
             mapBtn.missingCoords = entry and not hasSpot and true or false
         end
     end
@@ -10226,6 +10362,9 @@ function GQ.Log:UpdateFooterButtons()
         else
             self.frame.removeBtn:Hide()
         end
+    end
+    if mapBtn and not onRemovedTab then
+        self:UpdateMapButton()
     end
     if self.frame.restoreBtn then
         if onRemovedTab and selectedId then
@@ -11707,7 +11846,7 @@ function GQ.Log:EnsurePlayStyle(frame)
         L["No Dungeons!"],
         art .. "GQ-Play-NoDungeon.png",
         intro, -190, -32,
-        L["Hides hunts that send you into a dungeon or raid: boss drops, trash, and quests that enter an instance at any step. World bosses stay. Crafts you can buy stay. Turns off Dungeon Enjoyer."],
+        L["Hides hunts that send you into a dungeon or raid: boss drops, trash, and quests that enter an instance at any step. World bosses stay. Crafts you can buy stay. Turns off Dungeon & Raid Enjoyer."],
         function()
             local log = _G.GearQuest and _G.GearQuest.Log
             if log then
@@ -11716,7 +11855,7 @@ function GQ.Log:EnsurePlayStyle(frame)
         end
     )
     panel.dungeonEnjoyerCard = makeCard(
-        L["Dungeon Enjoyer"],
+        L["Dungeon & Raid Enjoyer"],
         art .. "GQ-Play-Dungeon.png",
         intro, 0, -32,
         L["Shows only hunts from a dungeon or raid: boss drops, trash, and quests that enter an instance at any step. World bosses, crafts, vendors, and outdoor hunts stay hidden. Turns off No Dungeons!"],
@@ -17057,7 +17196,7 @@ function GQ.Log:EnsureSettingsPage(frame)
     creditsBody:SetPoint("TOPLEFT", creditsTitle, "BOTTOMLEFT", 0, -6)
     creditsBody:SetPoint("RIGHT", detail, "RIGHT", -16, 0)
     creditsBody:SetJustifyH("LEFT")
-    creditsBody:SetText("Eao\nMainWon\nStikmyre\nClick\nVaniron\nThrayne\nAlteredigor\nDeadlybrew\nTheWawan\nBart2137\nmoosetraxftw\nkaeldrin\nCookiesShorts\nGoadah\nShengjie\nDreamer\nSuibee\nBen")
+    creditsBody:SetText("Eao\nMainWon\nStikmyre\nClick\nVaniron\nThrayne\nAlteredigor\nDeadlybrew\nTheWawan\nBart2137\nmoosetraxftw\nkaeldrin\nCookiesShorts\nGoadah\nShengjie\nDreamer\nSuibee\nBen\nCowboy")
     creditsBody:SetTextColor(DETAIL_TEXT_COLOR[1], DETAIL_TEXT_COLOR[2], DETAIL_TEXT_COLOR[3])
     creditsBody:Hide()
     frame.settingsCreditsBody = creditsBody
@@ -18737,12 +18876,10 @@ function GQ.Log:WireControls(frame)
             if not log or not GQ.Map or not GQ.Map.Show then
                 return
             end
-            local entry = log:GetPageTab() == "lookup" and log.lookupEntry or log.selectedEntry
-            if not entry and log:GetPageTab() ~= "lookup" and log.selectedHuntId and GQ.Data and GQ.Data.GetEntryById then
-                entry = GQ.Data:GetEntryById(log.selectedHuntId)
-            end
+            local entry = log:MapButtonEntry()
             if entry then
-                GQ.Map:Show(entry)
+                GQ.Map:Toggle(entry)
+                log:UpdateMapButton()
             end
         end)
     end
@@ -19181,13 +19318,7 @@ function GQ.Log:Init()
         frame.mapBtn:SetMotionScriptsWhileDisabled(true)
     end
     frame.mapBtn:SetScript("OnEnter", function(self)
-        GameTooltip:SetOwner(self, "ANCHOR_TOP")
-        if self.missingCoords then
-            GameTooltip:SetText(L["We are missing exact coordinates for this item."], 1, 1, 1, 1, true)
-        else
-            GameTooltip:SetText(L["See where you can find this on the world map, and let the guide show directions."], 1, 1, 1, 1, true)
-        end
-        GameTooltip:Show()
+        GQ.Log:ShowMapButtonTooltip(self)
     end)
     frame.mapBtn:SetScript("OnLeave", function()
         GameTooltip:Hide()
@@ -22231,6 +22362,15 @@ function GQ.Log:ShowCoordinateTooltip(button)
     if not spots or #spots == 0 then
         return
     end
+    -- Nearest first from where the character stands now.
+    if button.itemId and GQ.Data and GQ.Data.SortedCoordinateSpots then
+        GQ.Data._playerWorldAt = nil
+        local fresh = GQ.Data:SortedCoordinateSpots(button.itemId)
+        if fresh and #fresh > 0 then
+            spots = fresh
+            button.spots = fresh
+        end
+    end
     GameTooltip:SetOwner(button, "ANCHOR_RIGHT")
     GameTooltip:ClearLines()
     GameTooltip:SetText(L["Coordinates"], 1, 0.82, 0, 1, true)
@@ -22694,6 +22834,7 @@ function GQ.Log:LayoutDetailCoords(entry, completedLine)
                 host = frame.detailCoords
             end
             info.spots = spots
+            info.itemId = entry.itemId
             info:ClearAllPoints()
             info:SetPoint("LEFT", host, "RIGHT", 4, 0)
             if frame.detailChild and frame.detailChild.GetFrameLevel and info.SetFrameLevel then
@@ -22749,6 +22890,11 @@ function GQ.Log:RefreshNearestCoordinates()
     -- map again every second was what climbed memory with the guide off.
     if GQ.Data then
         GQ.Data._playerWorldAt = nil
+        -- Remember the outdoor place even with nothing tracked. It picks the
+        -- door inside a dungeon and stands in inside a battleground.
+        if GQ.Data.PlayerWorld then
+            GQ.Data:PlayerWorld()
+        end
     end
     local frame = self.frame
     local entry = self:DetailEntry()
@@ -23340,6 +23486,9 @@ function GQ.Log:SelectHunt(id, scrollToSelection, entryOverride)
         self:ApplyPageTab()
     end
 
+    if self._keepHiddenSelection ~= id then
+        self._keepHiddenSelection = nil
+    end
     self.selectedHuntId = id
     self.selectedEntry = entry
     self.scrollListToSelected = scrollToSelection == true
@@ -23538,19 +23687,21 @@ function GQ.Log:WeaponCompareScoreMap(pool)
     return scores
 end
 
-function GQ.Log:OffHandPairNote(entry)
+function GQ.Log:OffHandPairNote(entry, ignoreWorn)
     if not entry or not self.WeaponCompareScore then
         return nil
     end
     -- While a two-hander is worn, the arrow on a one-hand piece includes the
     -- other hand it would be worn with. Name that piece.
-    if GQ.Data and GQ.Data.ItemCountsAsTwoHand and GQ.Data.EntryIsTwoHand
+    if not ignoreWorn and GQ.Data and GQ.Data.ItemCountsAsTwoHand and GQ.Data.EntryIsTwoHand
         and not GQ.Data:EntryIsTwoHand(entry)
         and GQ.Data:ItemCountsAsTwoHand(GQ.Data:EquippedItemId(16)) then
         local slot = GQ.Data:NormalizeSlotName(entry.slot)
         if slot == "MainHand" or slot == "SecondaryHand" then
             local partner
-            if slot == "SecondaryHand" and GQ.Data.BestOneHandPartner then
+            if GQ.Data.LoadoutOffHandFor and GQ.Data:DualWieldReady() and GQ.Data:EntryIsDamagingWeapon(entry) then
+                partner = GQ.Data:LoadoutOffHandFor(entry)
+            elseif slot == "SecondaryHand" and GQ.Data.BestOneHandPartner then
                 partner = GQ.Data:BestOneHandPartner()
             elseif GQ.Data.BestOffHandPartner then
                 partner = GQ.Data:BestOffHandPartner()
@@ -24611,6 +24762,11 @@ function GQ.Log:Refresh()
             GQ.Companion:Refresh()
         end
         self:UpdateContextStatus()
+        -- Companion shows its own spinner from here. The custom spec cover
+        -- used to stay over the window until the Log page painted.
+        if GQ.Custom and GQ.Custom.NoteListPainted then
+            GQ.Custom:NoteListPainted()
+        end
         return
     end
     local tab = self:GetListTab()
@@ -24888,6 +25044,10 @@ function GQ.Log:Refresh()
             clearSelection = true
         elseif tab == "active" and (status == "completed" or self:IsHuntRemoved(entry)) then
             clearSelection = true
+        elseif tab == "active" and self._keepHiddenSelection and self._keepHiddenSelection == self.selectedHuntId then
+            -- Opened from Hunt Companion, which ignores these filters unless
+            -- asked. Changing a filter clears this and closes the parchment.
+            clearSelection = false
         elseif tab == "active" and not self:EntrySourceAllowed(entry) then
             clearSelection = true
         elseif tab == "active" and not self:EntryMatchesPlayStyle(entry) then

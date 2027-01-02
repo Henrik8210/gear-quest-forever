@@ -2,63 +2,124 @@
 
 Forked from [GearQuest](https://github.com/Henrik8210/gear-quest) `v0.1.1-beta.3-bcc` for **World of Warcraft: Forever**.
 
-## v1.6.1
+## v1.6.2
 
-The log header reads **GearQuest Forever v1.6.1**. `/reload` after the update.
+The log header reads **GearQuest Forever v1.6.2**. `/reload` after the update.
 
-A Use, chance on hit, or when-struck line is now scored from the accepted **On use & hit effect items** sheet. Spell hit is its own weight on damage casters. Survival starts with every weapon hand on. Selecting a reputation hunt, turning in a quest that grants reputation, or killing a mob that grants reputation no longer freezes the client. All nine classes were scored again from that sheet.
+**Hunt Companion** is a new page that picks up to five upgrades worth your time, the ones that stay among the best for their slot the longest. Item effects are scored again with one model for every level, Ranged hit is its own weight for hunters, and Survival ranks a pair of one-handers against a two-hander. Conqueror's Pendant and 24 other items that were hidden by mistake are back, more Barrow Deeps and Hyjal Summit loot has its source, and the map now finds the nearest spot across zones. All nine classes were scored again.
 
-### Effects are scored from the sheet
+### Hunt Companion
 
-**Who:** Every class, both factions, every level. A hunt, the item tooltip score, and a custom spec read the same number.
+**Who:** Every class, both factions, every level. Cowboy asked for a way to see how long a piece stays strong before spending gold or time on it. This page grew out of that idea, and Cowboy is now listed under **Collaborators from the community** in Settings.
 
-**What you see now:** Hover a spec and the hunt list ranks a piece with a Use, a chance on hit, or a when-struck line from the accepted sheet row for that spec and band. An item the sheet does not list scores 0 for that effect. The older proc estimate is not added on top.
+**What you see now:** The **Hunt Companion** handle sits just under Log. The first time you open GearQuest after this update, a short note points at it once per account. The page shows at most five upgrades for your class, spec, and level, one per slot. Pick a view on the left:
 
-The sheet is [GearQuest Forever - Class Stat Weights](https://docs.google.com/spreadsheets/d/1jMC89KgzHpPZHYgcjOq6ef7lENhh8OGgypG2rC2m0Ok/edit), tab **On use & hit effect items**. A row marked Yes under Accepted is the score. You can review those rows and suggest a change on the sheet.
+- **Best hunts right now** shows the hunts that stay in the top 5 of their slot the longest.
+- **Best hunts until a level** keeps only hunts that stay in the top 5 through the level you type. It starts five levels ahead, and **Max** beside the box is the furthest level any of your hunts reaches.
+- **Best quest reward hunts** shows quest rewards you can pick up now and names the quest.
+- **Best dungeon and raid hunts** covers boss drops, trash, rares, caches, and quests that take you inside, and names the dungeon or raid.
+- **Best investment hunts** shows gear you can buy and wear now with your gold, honor, and tokens. Type a cost to keep only hunts at or under that price. With Auctionator, bind-on-equip gear also uses the auction house price, including the price of that random roll when Auctionator has one.
 
-Because those effects now have a sheet score, some ranks moved:
+Each row shows the item, its rank and slot, where it comes from, and a line such as **Stays in the top 5 until level 34.** with your upgrade in green. When two hunts last equally long, the bigger upgrade comes first. At level 60 the rows follow the upgrade size and show the GearQuest score. Click a row to open that hunt in the Log.
 
-- Discipline has White Obsidian Wand at ranged rank 1 at 39. The wand's chance on hit reduces the mana cost of your next spell. Holy and Shadow already had it at rank 1. Mage and warlock still have it at rank 1 at 39. At 60, Holy priest has White Obsidian Wand at rank 5, and Wand of Pale Light is rank 1.
-- Protection warrior has Quel'Serrar at main-hand rank 8 at 60. Protection paladin has it at rank 18. Fury has it at rank 17. The sword is still a hunt. Onyxia's Lair is open.
-- Alliance Enhancement keeps Armor of the Fang as chest rank 1 through 27. Horde Enhancement still loses it at 26. Alliance Survival keeps that chest at rank 1 at 19. From 20 it is off both Survival lists.
-- Alliance Enhancement has Kodohide Legguards at legs rank 7 at 25 and 27. Horde stays at rank 6. Both factions stay at rank 8 at 28.
-- Combat has Eskhandar's Left Claw at off-hand rank 4 at 60. It still drops from Bandalar, Summit Guardian in Hyjal Summit.
+Items you own or removed, rewards from quests you finished, and Unsourced items stay off the page. A list holds one reward from each quest.
 
-Pendulum of Doom keeps its effect score from 1 to 59. At 60 that effect scores 0, so a level 60 list no longer ranks the pendulum on the wound.
+**Apply your filters to the companion view** is the switch above the list. It starts off. Turn it on to use your Log filters, play styles, and armor types. Your weapon and ranged filters always apply.
 
-The Blackrock Slicer wound is 6.38 for every class that can wear it. Survival at 60 has Blackmaw Chopper above the slicer.
+Hunt Companion is marked **Under development**. Please share what works and what does not on [Discord](https://discord.gg/Rx36kzD4YZ).
 
-### Spell hit is its own weight
+### Item effects are scored with one model
 
-**Who:** Shockadin, balance druid, elemental shaman, shadow priest, every warlock spec, every mage spec including the Battle Mage specs, and the priest, warlock, and mage levels 1–9 rows. Healers, tanks, paladins other than Shockadin, warriors, rogues, hunters, feral, restoration, and enhancement stay at 0.
+**Who:** Every class, both factions, every level. Agouha reviewed more than 200 effects and pointed out where the old numbers disagreed.
 
-**What you see now:** Hover the spec and Spell hit is on the weight list. Shockadin is 2. Balance is 6. Elemental, Shadow, the three warlock specs, Frost, Fire, Arcane, and the three Battle Mage specs are 6.25. The priest, warlock, and mage levels 1–9 rows are 2.
+**What you see now:** A damage proc is worth the extra damage it adds each second, times your spec's weapon damage weight. A proc from casting spells uses spell power. A proc with no stated chance and no measured rate is counted as two procs a minute. A hit plus a damage over time counts both parts, and a heal counts as healing. Levels 1–59 and level 60 use the same rules. The numbers are on the **On use & hit effect items** tab of [GearQuest Forever - Class Stat Weights](https://docs.google.com/spreadsheets/d/1jMC89KgzHpPZHYgcjOq6ef7lENhh8OGgypG2rC2m0Ok/edit).
 
-A piece scores Spell hit only when the tooltip says Spell hit, or chance to hit with spells. Most items print `Improves your chance to hit by N%`. That line is still Hit, including on a caster piece.
+- Ironfoe is main-hand rank 1 for Protection warrior from 55 through 60. Quel'Serrar is rank 2 at 60, and rank 16 for Protection paladin.
+- Heart of Wyrmthalak stays strong for physical damage dealers. Protection paladin scores its fire as spell damage.
+- Rumination now counts its extra swing after a miss. The Left and Right Tusk of Umbrinoth count their demon-only damage at a quarter. Adaptive Combat Assistant counts its absorb shield.
+- Highborne Research Tablet, Bolt's Charged Eyeball, Red Whelp Gloves, Helm of Fire, and Mindtap Talisman score at most 10 for their effect. Gloves of Holy Might have that limit at 60. Mana Channeling Wand scores at most 30 and is still rank 1 for Holy priest at 60. Mark of the Dragon Lord is limited for tanks.
+- The Blackrock Slicer wound is worth 49.14 for Enhancement and 63.82 for Survival. Fiery War Axe is rank 1 for Enhancement at 40.
+- Enhancement keeps Armor of the Fang at chest rank 1 through 22 for both factions. Survival keeps it at 18, and Horde Survival also at 19.
 
-### Survival starts with every weapon hand on
+### Ranged hit and new weights
 
-**Who:** Survival hunter, both factions. Beast Mastery and Marksmanship still start with two-hand.
+**Who:** Every hunter spec, Protection warrior, and Enhancement shaman, at every level. Adirelle reported that the hit cap missed ranged-only hit. Agouha suggested the Enhancement weapon weight.
 
-**What you see now:** The first Survival view has Two-hand, Main Hand, and Off Hand all checked. A saved Survival filter you already changed stays as you left it.
+**What you see now:** An item that says chance to hit with ranged weapons now gives **Ranged hit**. Only hunters score it. Trueaim Gauntlets (3%), Infernal Trickster Leggings, Marksman Bands, Stoneshatter, and Sash of the Grand Hunt have that line. Trueaim Gauntlets are hands rank 2 for every hunter spec at 54.
 
-### The item preview still shows the score
+- Beast Mastery, Marksmanship, and Survival score Hit and Ranged hit at 9.25. Hit was 11, 11.75, and 11.
+- Protection warrior Hit is 9.25, down from 25. Vigilance Charm leads the trinkets at 60, and Prism of Duality is rank 19.
+- Enhancement weapon damage is 7.7, down from 18, so the stats on a weapon matter more.
+- Importing a Pawn scale for a hunter also uses its Hit weight for Ranged hit.
 
-**Who:** Anyone who turned on Hide unit gear tips.
+The Filter window has one **Hit** row. For Beast Mastery and Marksmanship it adds ranged-only hit, so 5% hit and 3% ranged hit read 8%. Caster and healer specs add spell-only hit the same way. Survival, paladins, and melee specs use ordinary hit.
 
-**What you see now:** That box still hides the target preview. The Tooltips window item preview still shows the GearQuest score and the ranks for your other specs when those boxes are on.
+The unused Levels 1–9 columns are gone from the weight sheet. Those levels use each spec's own column.
 
-### A reputation hunt no longer freezes the client
+### Survival ranks weapon pairs
 
-**Who:** Every class. Vilyawen selected Clever Expeditionary's Spellblade, a Theramore Revered hunt, and the client lagged. She then saw the same lag when she turned in a quest that grants reputation, and when she killed a mob that grants reputation.
+**Who:** Survival hunter from level 20, both factions.
 
-**What you see now:** Opening a collapsed reputation header, including Other, no longer stacks the standing read until the client stops. A later real standing change still updates the parchment. A finished quest step on a hunt still turns green. Faction standings still update.
+**What you see now:** From Dual Wield at 20, a one-hander is ranked together with the best off-hand weapon you can wear with it, so a strong pair can beat a two-hander. Shadowfang is rank 1 at 20. At 60 Riftbite is rank 1 and Deathbringer is rank 2. Two reward choices from the same quest, such as Black Menace and Sword of Serenity, are never paired. The list keeps up to ten two-handers, so the Two-hand filter still has choices.
 
-### Two hunts left the lists
+Before 20, no hunter rank counts a second weapon. One-hand weapons such as Shadowfang now count for the obtain popup and appear on the character panel's main-hand list when your weapon filter allows them.
 
-**Who:** Alliance hunters who saw The Purifier, and druids who saw Unbalanced Idol.
+### Conqueror's Pendant and other hidden items
 
-**What you see now:** The Purifier, Amulet of the Dawn, Medallion of the Dawn, Bracers of Hope, Bracers of Subterfuge, Talisman of Ascendance, Band of Resolution, Band of Piety, Verimonde's Last Resort, Sanctified Leather Helm, and Leggings of the Plague Hunter stay off the lists until the Argent Dawn insignia turn-ins are active. Unbalanced Idol is a Season of Discovery relic and stays off the druid lists.
+**Who:** Casters, healers, and tanks on both factions, and Horde players from level 52. Prendki reported that Conqueror's Pendant was not ranked.
+
+**What you see now:** Items whose names looked like a class set were hidden. GearQuest now follows the Classes line on the tooltip first, and a set name only matters for armor of item level 50 and up.
+
+- **Conqueror's Pendant** is a Horde neck from level 52. It is rank 1 from 52 through 54 for Affliction, Demonology, every priest spec, Balance, and Shockadin, and rank 1 at 52 for Destruction. Frost and Fire mage, Elemental, Holy paladin, and Restoration druid have it at rank 2. The chain is both KILL ON SIGHT quests, Grark Lorkrub, Precarious Predicament, and Operation: Death to Angerforge. The pin is the WANTED poster in the Badlands.
+- **Conqueror's Medallion**, the other choice from that quest, is now open to other classes. It is rank 4 for Retribution at 52.
+- **Predator's Shroud** is cloak rank 1 for Protection warrior at 55 and 56.
+- **Talons of Wrath** is rank 1 for Balance druid from 40 through 59.
+- **Stormrager** is wand rank 1 for every mage and warlock spec at 56.
+- **Redemption**, the staff from Stratholme, is rank 2 for Restoration shaman and rank 3 for Restoration druid, Holy priest, and Discipline at 56.
+- **Vindicator's Belt** is rank 5 for Retribution at 60.
+- Medal of Valor and the green Sorcerer pieces are back as well.
+
+### More Barrow Deeps and Hyjal Summit loot
+
+**Who:** Level 60, both factions.
+
+**What you see now:** These pieces were Unsourced, or missing, and now show where they drop.
+
+Umbrinoth in Barrow Deeps:
+
+- Felclaw Gauntlets, rank 1 for Enhancement Tank.
+- Drape of the Black March, rank 1 for Destruction.
+- Destructive Bindings, rank 1 for Feral, Assassination, and Enhancement.
+- Doomseer Breastplate, rank 2 for Holy paladin.
+- Dreadbound Sabatons, rank 1 for Protection paladin and Shockadin.
+- Right Tusk of Umbrinoth, rank 2 for Beast Mastery and Marksmanship, and Left Tusk of Umbrinoth.
+- Hood of Fractured Halls is new and is rank 2 for Feral.
+
+In Hyjal Summit, Wild God's Favor drops from Valdrus Blackthorne and is rank 5 for Fury. Chaps of Faded Reverie come from the Dreambound Cache and are rank 1 for Restoration shaman.
+
+### Dungeon & Raid quests
+
+**Who:** Every class, both factions.
+
+**What you see now:** The Dungeon quest filter is now **Dungeon & Raid quest**, and the play style is **Dungeon & Raid Enjoyer**. Your saved choices stay. Quel'Shalla, the Perfect Darkness from The Darkened Glaive now counts as a raid quest. 38 more quest rewards count because a step of their chain goes into a dungeon or raid, including Seal of Wrynn, Brutal Hauberk, Wolfsbane, and Rage of the Storm. No Dungeons! hides the same quests.
+
+### The nearest spot, and Remove from map
+
+**Who:** Every class, both factions.
+
+**What you see now:** When a hunt has several spots, GearQuest picks the nearest one across zones. In Thunder Bluff you get the Mulgore camp. This also works in caves, and inside a dungeon or raid it measures from the entrance. The (i) list of spots is sorted nearest first.
+
+After **Show on map**, the button reads **Remove from map**. Click it to remove the pin and the guide arrow.
+
+### The score on the hunt page
+
+**Who:** Every class.
+
+**What you see now:** A **Score:** box beside **Rank #N** above the item name shows the hunt score for that piece. For hunters and casters, a worn one-hander that has dropped off your list is now counted together with its partner, so the upgrade shown is realistic.
+
+### v1.6.1
+
+Use, chance on hit, and when-struck effects are scored from the effects sheet. Spell hit is its own weight. Survival starts with every weapon hand on. A reputation change no longer freezes the client.
 
 ### v1.6.0
 

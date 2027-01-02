@@ -30,7 +30,7 @@ def nm(i): return items.get(str(i),{}).get("name",f"?{i}")
 
 mine=collections.defaultdict(dict)
 for sp,d in gen.items():
-    if sp=="levelling_1_9": continue
+    if sp.startswith("_"): continue
     for b in d["bands"]:
         if b["hi"]>=70 and b["lo"]<=70 and b["faction"] in ("Alliance","Any"):
             mine[sp][b["slot"]]=[p["id"] for p in b["picks"][:3]]

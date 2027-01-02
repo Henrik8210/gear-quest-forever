@@ -9,7 +9,7 @@ CLS=os.environ.get("GQ_CLASS","PALADIN"); LC=CLS.lower()
 # DataAdapter reads GQ.Data.itemFacts for it. Keep that name so a corrected paladin
 # file is a drop-in replacement; every later class uses <class>ItemFacts.
 FACTS = "itemFacts" if CLS=="PALADIN" else LC+"ItemFacts"
-SHORT={"levelling_1_9":"Levels 1\u20139","retribution":"Retribution","protection":"Protection",
+SHORT={"retribution":"Retribution","protection":"Protection",
        "holy":"Holy","arms":"Arms","fury":"Fury"}
 gen=json.load(open(os.path.join(OUT, os.environ.get("GQ_OUT","paladin.json")), encoding="utf-8")); items=json.load(open(G+"items.json", encoding="utf-8"))
 _ABSENT = json.load(open(G+"forever_absent.json", encoding="utf-8"))
@@ -401,13 +401,12 @@ rows=[]
 # Identity map over whatever specs this class actually has. It used to be a
 # hardcoded paladin dict, so for Warrior both "arms" and "fury" looked up as None
 # and emitted spec=nil -- which collapsed two specs into 2,400 duplicate rows.
-SPEC={k:k for k in gen if k!="levelling_1_9"}
+SPEC={k:k for k in gen}
 for sp,blob in gen.items():
     spec=SPEC.get(sp)
     for b in blob["bands"]:
         # Alliance 1-9 is Henrik's hand-made data, Horde 1-9 ships as its own file.
         # This file is levels 10-60. Per-spec 1-9 ships in the Early/Horde 1-9 file.
-        if sp=="levelling_1_9": continue
         if b.get("hi", 60) <= 9: continue
         pool=[p for p in b["picks"] if not p.get("alt") and not season1_epic_pick(p) and pvp_pick_side(p) in (None, b.get("faction"))]
         # A Forever BiS band is the whole list, in Wowhead's order. The hunt
@@ -568,8 +567,9 @@ for eid,body in re.findall(r"\{\s*\n\s*id = \"(.*?)\",(.*?)\n    \},",raw,re.S):
     if not(lo and rk and slot and iid) or lo>9: continue
     for lv in range(lo,min(9,hi or lo)+1): his[slot][lv].append((rk,iid))
 mine=collections.defaultdict(dict)
-for b in gen["levelling_1_9"]["bands"]:
-    if b["faction"]!="Alliance": continue
+early=gen.get("retribution") or next(iter(gen.values()))
+for b in early["bands"]:
+    if b["faction"]!="Alliance" or b.get("hi", 9) > 9: continue
     for lv in range(b["lo"],b["hi"]+1): mine[b["slot"]][lv]=[p["id"] for p in b["picks"][:3]]
 comp=[]
 names={}

@@ -25,6 +25,12 @@ local function FindMapId(zoneName)
     if zoneCache[zoneName] ~= nil then
         return zoneCache[zoneName] or nil
     end
+    -- The shipped map list knows the id in every client language.
+    local known = GQ.Data and GQ.Data.KnownMapId and GQ.Data:KnownMapId(zoneName)
+    if known then
+        zoneCache[zoneName] = known
+        return known
+    end
     local found = false
     local bestScore = -1
     -- Data names zones in English. A non-English client names its maps in
@@ -88,6 +94,9 @@ function GQ.Map:DisplaySpot(entry)
 end
 
 function GQ.Map:HasSpot(entry)
+    if entry and entry.itemId and GQ.Data and GQ.Data.VisibleCoordinateSpots then
+        return GQ.Data:VisibleCoordinateSpots(entry.itemId) ~= nil
+    end
     return self:DisplaySpot(entry) ~= nil
 end
 
@@ -135,8 +144,13 @@ end
 
 local function SetPin(mapId, x, y, label)
     x, y = x / 100, y / 100
+    local guide = GQ.Guide and GQ.Guide.RememberPin and GQ.Guide
     if TomTom and TomTom.AddWaypoint then
-        TomTom:AddWaypoint(mapId, x, y, { title = "GearQuest: " .. label })
+        local title = "GearQuest: " .. label
+        local uid = TomTom:AddWaypoint(mapId, x, y, { title = title })
+        if guide then
+            guide:RememberTomTomPin(uid, mapId, x, y, title)
+        end
         return true
     end
     if C_Map.SetUserWaypoint and UiMapPoint and C_Map.CanSetUserWaypointOnMap and C_Map.CanSetUserWaypointOnMap(mapId) then
@@ -144,9 +158,32 @@ local function SetPin(mapId, x, y, label)
         if C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint then
             C_SuperTrack.SetSuperTrackedUserWaypoint(true)
         end
+        if guide then
+            guide:RememberPin(mapId, x, y)
+        end
         return true
     end
     return false
+end
+
+-- True while this hunt's pin and guide are up.
+function GQ.Map:IsShowing(entry)
+    return GQ.Guide and GQ.Guide.IsGuiding and GQ.Guide:IsGuiding(entry) and true or false
+end
+
+-- Removes the pin Show placed, and the guide arrow with it.
+function GQ.Map:Remove()
+    if GQ.Guide and GQ.Guide.Dismiss then
+        GQ.Guide:Dismiss()
+    end
+end
+
+function GQ.Map:Toggle(entry)
+    if self:IsShowing(entry) then
+        self:Remove()
+    else
+        self:Show(entry)
+    end
 end
 
 function GQ.Map:Show(entry)

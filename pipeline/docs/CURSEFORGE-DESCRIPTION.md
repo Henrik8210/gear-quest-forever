@@ -34,7 +34,7 @@ On the AddOn List, **GearQuest Forever** uses that same loot sack. Each class ro
 
 *Screenshot 1 — the log, one slot open.*
 
-Each row is a piece for that slot, two lines tall, with a larger icon and a gap before the next hunt. The grey number is its rank. It matches the (i) list, including #4 and later once you already have an earlier piece. The first line is the item name. The second line says **New at this level**, or **Since level N** when that hunt was already on the list. **(Set piece)**, **(Guide)**, and **(Tracked)** stay on that second line. A small source icon sits at the right of each hunt, drawn a little soft. It is the same picture as the filter and the map pin. Hovering it names the source. Boss drop is the skull, Dungeon & Raid trash is the red raid mark, a regular quest is the yellow exclamation, a dungeon quest is the client's dungeon-quest icon, also in front of the parchment title, a vendor is the sack, a world drop is the sunset, a profession is the book, a rare is the silver dragon, a container is the chest, and Unsourced is an orange circle.
+Each row is a piece for that slot, two lines tall, with a larger icon and a gap before the next hunt. The grey number is its rank. It matches the (i) list, including #4 and later once you already have an earlier piece. The first line is the item name. The second line says **New at this level**, or **Since level N** when that hunt was already on the list. **(Set piece)**, **(Guide)**, and **(Tracked)** stay on that second line. A small source icon sits at the right of each hunt, drawn a little soft. It is the same picture as the filter and the map pin. Hovering it names the source. Boss drop is the skull, Dungeon & Raid trash is the red raid mark, a regular quest is the yellow exclamation, a Dungeon & Raid quest is the client's dungeon-quest icon, also in front of the parchment title, a vendor is the sack, a world drop is the sunset, a profession is the book, a rare is the silver dragon, a container is the chest, and Unsourced is an orange circle.
 
 **Recommended** sits after the item name. It marks up to three rank #1 upgrades, the ones that beat what you are wearing by the most. **- Rank #1 BiS acquired** means you already have the best piece in that slot.
 
@@ -43,6 +43,22 @@ A piece you already have leaves the list on that character only. Another charact
 **Hunts per gear slot** is the bar at the lower left of the log. **Armor types** sits to its right, and the bar takes the rest of the hunt list's width. Mage, warlock, and priest wear cloth only, so those classes, including while you simulate one, keep the full bar and no button. An (i) sits at the left of the bar. Hovering it names **Hunts per gear slot** and says the list updates when you let go. The number sits on the right, and the slider fills the space between. It runs from 3 to 10. 3 is the default. The number shows while you drag, and the list updates when you let go. The choice is saved on the account, including while you are simulating. That number is how many hunts a slot still shows after the filter, the play style, and the armor boxes. Rank numbers stay the real ones. The character panel, the obtain toast, and **Recommended** stay on rank 1, 2, and 3. A green arrow is on a hunt that beats what you are wearing, including a later rank the slider put on the list. Hovering a hunt fades the gold out toward the right of the row.
 
 **Armor types** opens Cloth, Leather, Mail, and Plate, and only a type already on the hunt list. Unchecking one hides those pieces on Head, Shoulder, Chest, Wrist, Hands, Waist, Legs, and Feet. Rings, trinkets, back, weapons, shields, and ranged stay. The box stays in the menu so you can turn that type back on. The button reads **Armor types*** while a type is off. An armor slot with nothing left is not listed. The choice is remembered for that class and spec. Switching the simulated class updates the button immediately. The paper doll and the score bar do not follow this filter.
+
+---
+
+### Hunt Companion
+
+*Screenshot — Hunt Companion with five rows and the views on the left.*
+
+**Hunt Companion** is the handle under Log. It picks up to five upgrades you can get now, one per slot, and puts the ones that stay in the top 5 of their slot the longest first. Each row shows the rank, the source, how long the piece lasts, and your upgrade in green. At 60 it shows the GearQuest score. Click a row to open the hunt.
+
+- **Best hunts right now**
+- **Best hunts until a level**, for gear that lasts through the level you type
+- **Best quest reward hunts**
+- **Best dungeon and raid hunts**
+- **Best investment hunts**, for gear you can afford with your gold, honor, and tokens, with an optional cost limit and Auctionator prices
+
+**Apply your filters to the companion view** brings in your Log filters. It starts off. Hunt Companion is under development, and feedback is welcome on Discord.
 
 ---
 
@@ -62,7 +78,7 @@ With a gamepad, the bubble takes the pad. A selects **Yes!**, the arrows, the vo
 
 *Screenshot — the Lookup tab, with a search result open.*
 
-**Orders** is the handle under Log. On a crafted hunt, **Add order** sits beside the Rank box, and Alt-click does the same. The page lists those orders for the account, grouped by who asked. Clicking one opens that hunt on the log. **Lookup** is the next handle. It searches the database for the class you are viewing. Use the Simulator to switch class. A chain reward lists the steps through the item. A quest with no earlier step says there are no prequests. **Thunderbrew's Boot Flask** is Sweet Amber in Westfall and requires 40.
+**Orders** is the handle under Hunt Companion. On a crafted hunt, **Add order** sits beside the Rank box, and Alt-click does the same. The page lists those orders for the account, grouped by who asked. Clicking one opens that hunt on the log. **Lookup** is the next handle. It searches the database for the class you are viewing. Use the Simulator to switch class. A chain reward lists the steps through the item. A quest with no earlier step says there are no prequests. **Thunderbrew's Boot Flask** is Sweet Amber in Westfall and requires 40.
 
 Quest text uses your character's name. **Wildhunter Cloak** reads as the quest, not the code from the page.
 
@@ -72,7 +88,7 @@ Quest text uses your character's name. **Wildhunter Cloak** reads as the quest, 
 
 *Screenshot 2 — the parchment for one hunt.*
 
-Open a hunt for the source, the quest level, the craft, and the materials. **Track** pins it. **Show on map** opens the spot. **Remove** takes that hunt off the list until you restore it.
+Open a hunt for the source, the quest level, the craft, and the materials. **Rank #N** and **Score:** sit above the item name. **Track** pins it. **Show on map** opens the spot, and **Remove from map** takes the pin and the arrow away again. **Remove** takes that hunt off the list until you restore it.
 
 A vendor hunt names the person at the pin you are closest to. **Dirty Leather Bracers** in Mulgore is **Varia Hardhide**, not the Undercity cloth merchant. Walk to another town that sells it and the name follows. The tracker uses the same name.
 
@@ -90,7 +106,7 @@ If Auctionator is enabled, the hunt hover adds its price lines under the item to
 
 *Screenshot 3 — the world map pin, and the guide arrow.*
 
-The pin is a real place: the quest that starts the chain, a dungeon entrance, a vendor, a named creature, or a camp. GearQuest does not invent one.
+The pin is a real place: the quest that starts the chain, a dungeon entrance, a vendor, a named creature, or a camp. GearQuest does not invent one. When there are several, you get the nearest, measured across zones. In Thunder Bluff that is Mulgore. Inside a dungeon or raid the distance starts at the entrance.
 
 Track a hunt and an arrow can point the way. On another continent it points at the boat or zeppelin first. A client in another language still finds that dock. The words on the arrow stay **Ship**, **Zeppelin**, and **Skycutter**.
 
@@ -104,7 +120,7 @@ Playstyles are the bottom row of the **Filter** window: six cards at a time betw
 
 **No Dungeons** hides dungeon and raid hunts, including a quest that steps inside one. A world drop stays.
 
-**Dungeon Enjoyer** keeps only those dungeon and raid hunts.
+**Dungeon & Raid Enjoyer** keeps only those dungeon and raid hunts.
 
 **Get it now** waits until you have the reputation, or can make a bind-on-pickup craft.
 
@@ -130,9 +146,9 @@ The two dungeon cards turn each other off. The others can be on with either.
 
 **Filter** is the one button on the hunt list header. Its window has three sections: **Basic filters**, **Stat filters**, and **Playstyles**. Nothing changes until you press **Apply filters**. **Exit**, the X, or Escape throws the changes away, and **Reset** puts everything back to the default. The button reads **Filter*** while anything in it narrows your list.
 
-**Basic filters.** Hide a source, a profession, or one dungeon. The sources are on the left. A source with an arrow has its own boxes and a count of how many are on. Click it and it turns gold, and its boxes open on the right. Hover any row and click **Only** to keep just that one. Each list has one **All** box at the top. Boss drop and Dungeon & Raid trash are separate lists, each with a **Dungeons** heading and a **Raids** heading. Quest reward opens Regular quest and Dungeon quest. A dungeon quest is one that sends you into an instance. Unchecking Quest reward hides both. A regular quest keeps the yellow exclamation. A dungeon quest uses the same icon the quest log uses for a dungeon quest, on the hunt, in front of the parchment title, in that list, and on the map. The rank number does not change because a filter is on. Hall of Thanes, The Stockade, Ragefire Chasm, and Ruins of Lordaeron are on both faction lists. **Their Cities** hides the other faction's city dungeons. Alliance hides Ragefire Chasm and Ruins of Lordaeron. Horde hides Hall of Thanes and The Stockade.
+**Basic filters.** Hide a source, a profession, or one dungeon. The sources are on the left. A source with an arrow has its own boxes and a count of how many are on. Click it and it turns gold, and its boxes open on the right. Hover any row and click **Only** to keep just that one. Each list has one **All** box at the top. Boss drop and Dungeon & Raid trash are separate lists, each with a **Dungeons** heading and a **Raids** heading. Quest reward opens Regular quest and Dungeon & Raid quest. A Dungeon & Raid quest is one that sends you into a dungeon or raid. Unchecking Quest reward hides both. A regular quest keeps the yellow exclamation. A Dungeon & Raid quest uses the same icon the quest log uses for a dungeon quest, on the hunt, in front of the parchment title, in that list, and on the map. The rank number does not change because a filter is on. Hall of Thanes, The Stockade, Ragefire Chasm, and Ruins of Lordaeron are on both faction lists. **Their Cities** hides the other faction's city dungeons. Alliance hides Ragefire Chasm and Ruins of Lordaeron. Horde hides Hall of Thanes and The Stockade.
 
-**Stat filters.** Uncheck a stat to hide the hunts that have it. The box after a stat is a cap. Type 8 after Hit, and once you reach 8% hit, hunts with hit hide on their own. Drop below it, by swapping gear or losing a buff, and they come back. The number is the one on your **Character Stats** panel: gear, set bonuses, your active talents, and buffs. A stat turns gold when it has a cap and orange once you reach it. Caps are saved per character and spec.
+**Stat filters.** Uncheck a stat to hide the hunts that have it. The box after a stat is a cap. Type 8 after Hit, and once you reach 8% hit, hunts with hit hide on their own. Drop below it, by swapping gear or losing a buff, and they come back. The number is the one on your **Character Stats** panel: gear, set bonuses, your active talents, and buffs. Hit is one row. Beast Mastery and Marksmanship include ranged-only hit, and caster and healer specs include spell-only hit. A stat turns gold when it has a cap and orange once you reach it. Caps are saved per character and spec.
 
 ---
 
@@ -171,6 +187,8 @@ While the simulator is on, the tooltip tells you to turn it off before it will s
 *Screenshot 8 — the spec weight tooltip.*
 
 Hover the spec name. Those are the weights for this spec at the level on screen. From 1 through 59 that is the class tab. At 60 it is the class 60 tab. The sheet number for that level is the score. A piece that is also on a Wowhead Forever Best in Slot page is marked (Guide). The page does not replace the list. Only Guide Gear, which starts off, shows just that page, numbered for your faction. The other faction's page piece does not hold a rank. With the card off, (Guide #N) stays the place on the Wowhead page. A spec with no page stays on the scored list. Those are Feral, Bear, Battle Mage, Shockadin, and Enhancement Tank. Levels 1–59 always stay on the scorer. The tooltip index is still 0 to 100 for the slot, from the score, and the header bar is the average of what you have equipped. An empty slot counts as 0. Filtering weapons does not move the bar. Season 1 sells the blue Premier sets: Premier Plate, Beasthide, Chainmail, Dreadweave, Lunarhide, and Dreamhide. The epic rank sets are not hunts until a later season sells them, including Premier High Warlord and Premier Grand Marshal.
+
+A Use, chance on hit, or when-struck effect is scored from the **On use & hit effect items** tab of the same sheet. A damage proc is the extra damage a second times your spec's weapon damage weight. Hit, Spell hit, and Ranged hit are separate weights, and only hunters score Ranged hit.
 
 A random-enchant green is ranked on its best possible roll. The tooltip says how rare that roll is. A slim chance does not hide the hunt.
 
@@ -213,7 +231,7 @@ A ding builds the new list one slot at a time, with a spare frame between slots,
 Update to **v0.5.3-beta** or newer and `/reload`. The window title shows the version. That version stopped the bag hover from loading every other piece in the slot. If it still happens, comment the item name and the version in the title.
 
 **Why does Main Hand show a two-hander?**
-Weapons is one header. The arrow before the (i) is the filter. Two-hand and one-hand can both be on, and under each are the weapon types in this level band. Enhancement is two-hand only. Holy, Shockadin, Elemental, and Restoration start with both on, so a staff or another two-hander sits beside the one-hander. The shield stays its own slot. Hunters can dual wield. Shamans cannot. Rogues hunt one-hand axes, swords, maces, fists, and daggers on every spec. Assassination and Subtlety are not dagger lists. Main Hand and Off Hand each list the types in this level band. A one-hand weapon stays while either hand still allows that type. Combat still scores the axe highly. Rank numbers stay the real ones when a type is hidden.
+Weapons is one header. The arrow before the (i) is the filter. Two-hand and one-hand can both be on, and under each are the weapon types in this level band. Enhancement is two-hand only. Holy, Shockadin, Elemental, and Restoration start with both on, so a staff or another two-hander sits beside the one-hander. The shield stays its own slot. Hunters can dual wield from 20, and Survival ranks a one-hander with its off-hand partner against a two-hander. Shamans cannot. Rogues hunt one-hand axes, swords, maces, fists, and daggers on every spec. Assassination and Subtlety are not dagger lists. Main Hand and Off Hand each list the types in this level band. A one-hand weapon stays while either hand still allows that type. Combat still scores the axe highly. Rank numbers stay the real ones when a type is hidden.
 
 *Screenshot 11 — a hunter's weapon headers, if you have the room.*
 
@@ -254,7 +272,7 @@ The hunt is the best suffix that green can roll. Shimmering Gloves of Arcane Wra
 **Filter**, then the Playstyles row at the bottom. Screenshot 4. **Focus Zone** keeps hunts in the zone you are standing in.
 
 **I am hit capped and it still shows hit gear.**
-**Filter**, then **Stat filters**. Type your cap in the box after Hit. Once your Character Stats panel reaches it, hunts with hit hide. They come back if you drop under it. **Show on map** is still per hunt.
+**Filter**, then **Stat filters**. Type your cap in the box after Hit. Once your Character Stats panel reaches it, hunts with hit hide. They come back if you drop under it. For Beast Mastery and Marksmanship that number includes ranged-only hit, and for casters and healers it includes spell-only hit. **Show on map** is still per hunt.
 
 **How do I look at another level or another class?**
 Simulator. Screenshot 9. The item tooltip will not score your gear until you turn simulation off.
@@ -289,7 +307,7 @@ The folder must be `Interface/AddOns/GearQuestForever`. This is not the TBC Anni
 That was fixed. If it still happens, comment the version in the window title and what you clicked. While the log is open in gamepad UI and GearQuest is the window you are using, the pad drives it. A gold arrow, a smaller chevron inside a larger one, sits beside the focused control and eases toward it. A blue highlight marks the control, and clicking a hunt moves that arrow onto the row. The window gets a soft gold glow that follows the portrait ring. LB sits above the side handles and RB below them. A bar under the window reads A Select, Y Filters, Navigate, and B Close, and an open menu gets A Select, Navigate, and B Close under it. Those marks hide while another window has the pad. Opening a Blizzard window gives that window the pad. A click anywhere on GearQuest takes the pad back. Closing Play Style, the source filter, or the weapon menu clears the highlight, so the blue square does not stay on the hunt list. On the hunt list the arrows and the left stick move through the hunts and skip the filters. Down moves to the next hunt and stops at the last one. Up from the top hunt reaches Active, Completed, and Removed. Left and right move among those tabs. Down from a tab returns to the first hunt. On Settings and the other pages, up and down walk the next control in that column and stop at the ends. Left and right move only when a control is there. One press does one thing. A direction does not also confirm or close. Y moves the arrow onto the filter controls and does not change the list. A second Y returns to the hunts. A on a filter control opens it. The bottom face button confirms, and moving onto a checkbox does not change it. A on a hunt moves the arrow to Track, then the d-pad moves among Track, Show on map, and Remove. The right stick scrolls the text. While the paper doll is open and the log is not using the pad, clicking the right stick opens the upgrade list for the focused slot, or the slot you last hovered. The same click closes that list. The left bumper goes to the previous page, up the side tabs, and the right bumper goes to the next, down the side tabs. From Log the left bumper wraps to Settings. The level box and the search box open the on-screen keyboard, and B leaves that box. The right face button closes a menu, then the filters, then the log. Mouse mode does not turn that on. The map still has no GearQuest pin frames while the gamepad UI is on.
 
 **Who is on The GearQuest Community?**
-Settings → The GearQuest Community lists Eao, MainWon, Stikmyre, Click, Vaniron, Thrayne, Alteredigor, Deadlybrew, TheWawan, Bart2137, moosetraxftw, kaeldrin, CookiesShorts, Goadah, Shengjie, and Dreamer. **Donations** is the button under that page. Copy puts https://buymeacoffee.com/weber8210 on the clipboard.
+Settings → The GearQuest Community lists Eao, MainWon, Stikmyre, Click, Vaniron, Thrayne, Alteredigor, Deadlybrew, TheWawan, Bart2137, moosetraxftw, kaeldrin, CookiesShorts, Goadah, Shengjie, Dreamer, Suibee, Ben, and Cowboy. **Donations** is the button under that page. Copy puts https://buymeacoffee.com/weber8210 on the clipboard.
 
 **A crafted hunt says the source is not listed.**
 v1.1.4 hid a seller that had only been a guess. v1.1.5 puts the source back when Wowhead Forever names it. A trainer or a camp seller is a vendor, a named boss is a boss drop, and a named creature is a world drop. **Brawler's Leather Hood** is bought from Pawani or Daniel Stitchsong. **Veteran's Chain Helm** drops in The Stockade. **Veteran's Silvered Chain Helm** is the camp recipe. A page that still names nobody stays Unsourced. **Guise of Battle** is a world drop.

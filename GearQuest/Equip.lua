@@ -490,7 +490,9 @@ function GQ.Equip:EntryArmorSubclass(entry)
     return nil
 end
 
-function GQ.Equip:EntryArmorIsWearable(entry, slotName)
+-- level asks about a later level. Hunt Companion reads the plate and mail
+-- a class gets at 40 while the character is still below it.
+function GQ.Equip:EntryArmorIsWearable(entry, slotName, level)
     slotName = slotName or (entry and entry.slot)
     if not self:SlotUsesArmorSubclass(slotName) then
         return true
@@ -499,7 +501,7 @@ function GQ.Equip:EntryArmorIsWearable(entry, slotName)
     if not subclass then
         return true
     end
-    return self:ClassCanWearArmorSubclass(subclass)
+    return self:ClassCanWearArmorSubclass(subclass, nil, level)
 end
 
 function GQ.Equip:CanPlayerEquip(itemId, slotName)

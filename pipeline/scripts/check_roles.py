@@ -27,7 +27,7 @@ for table in (W, W60):
     for cls,specs in table.items():
         if cls.startswith("_"): continue
         for spec,cfg in specs.items():
-            if spec.startswith("_") or spec=="levelling_1_9": continue
+            if spec.startswith("_"): continue
             if not isinstance(cfg, dict) or "weights" not in cfg: continue
             w=cfg["weights"]
             for k in DEAD:

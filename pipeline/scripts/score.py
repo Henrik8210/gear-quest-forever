@@ -1983,17 +1983,40 @@ def hunter_main_one_hand(it, level, dw):
         return True
     return is_either_hand(it)
 
+# A Better Ingredient hands out all three rewards. Same ids as
+# GQ.Data.QuestGaveAllRewards in Data.lua.
+QUEST_GAVE_ALL_REWARDS = {22272, 22274, 22458}
+_QUEST_CHOICE = {}
+
+def quest_choice_key(iid):
+    """The quest whose rewards are one choice. None for any other source."""
+    if iid in _QUEST_CHOICE:
+        return _QUEST_CHOICE[iid]
+    src = srcs.get(str(iid)) or {}
+    key = None
+    if src.get("sourceType") == "quest_reward" and iid not in QUEST_GAVE_ALL_REWARDS:
+        title = re.sub(r"[\"'`]", "", (src.get("questName") or "").lower())
+        key = " ".join(title.split()) or None
+    _QUEST_CHOICE[iid] = key
+    return key
+
+def same_quest_choice(a, b):
+    """Black Menace and Sword of Serenity are one pick from one quest."""
+    key = quest_choice_key(a)
+    return key is not None and key == quest_choice_key(b)
+
 def hunter_offhand_partner_score(it, off_rows):
     """Best other off-hand weapon for a hunter one-hander.
 
     The partner is a One-Hand or Off Hand weapon with a different id.
-    A Main Hand weapon is not an off-hand partner.
+    A Main Hand weapon is not an off-hand partner, and neither is another
+    reward choice from the same quest.
     """
     best = None
     iid = it.get("id")
     for row in off_rows or []:
         other = row[1]
-        if other.get("id") == iid:
+        if other.get("id") == iid or same_quest_choice(iid, other.get("id")):
             continue
         if not (is_either_hand(other) or is_offhand_only(other)):
             continue
@@ -2465,7 +2488,7 @@ def _pick_pair_score(pick, off_picks):
     best = None
     iid = pick.get("id")
     for other in off_picks or []:
-        if other.get("id") == iid:
+        if other.get("id") == iid or same_quest_choice(iid, other.get("id")):
             continue
         if other.get("hand") not in ("one", "off"):
             continue
@@ -2702,10 +2725,10 @@ if __name__=="__main__":
         # Phase 3 lists for 70 in Data.lua. Generated picks there would only
         # compete with better data. Measured: 0/44 exact, 0.55/3 overlap.
         # Forever / Classic: stop at 60 (was 69 for TBC Anniversary).
-        # Score 1-9 per real spec (not only levelling_1_9) so enhancement/arms/etc.
-        # get their own early BiS. Collapse 1-9 and 10-60 separately so a stable
-        # top-3 cannot fuse into a band that crosses the talent breakpoint.
-        level_ranges = [range(1,10)] if spec=="levelling_1_9" else [range(1,10), range(10,61)]
+        # Score 1-9 per spec so enhancement/arms/etc. get their own early BiS.
+        # Collapse 1-9 and 10-60 separately so a stable top-3 cannot fuse into
+        # a band that crosses the talent breakpoint.
+        level_ranges = [range(1,10), range(10,61)]
         out[spec]=None
         for lv in level_ranges:
             per,cfg,notable,full60,source_alts=run(cls,spec,lv)
@@ -2794,7 +2817,7 @@ if __name__=="__main__":
                         out[_spec]["bands"][-1]["routeTwoHand"]=rt[1]
                         out[_spec]["bands"][-1]["routeOneHand"]=rt[2]
             for faction,sl,lo,hi,key,rows in bands:
-                if early_band or spec=="levelling_1_9" or not (lo<=60<=hi):
+                if early_band or not (lo<=60<=hi):
                     emit(faction,sl,lo,hi,rows); continue
                 r60=full60.get((faction,sl)) or []
                 guided=forever_guide_rows(cls, spec, sl, r60)

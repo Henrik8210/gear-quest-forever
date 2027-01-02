@@ -24,8 +24,9 @@ gen=json.load(open("paladin.json"))
 items=json.load(open("items.json"))
 # my level 1-9 picks, Alliance
 mine=collections.defaultdict(dict)   # slot -> level -> [ids]
-for b in gen["levelling_1_9"]["bands"]:
-    if b["faction"]!="Alliance": continue
+early=gen.get("retribution") or next(iter(gen.values()))
+for b in early["bands"]:
+    if b["faction"]!="Alliance" or b.get("hi", 9) > 9: continue
     for lv in range(b["lo"],b["hi"]+1):
         mine[b["slot"]][lv]=[p["id"] for p in b["picks"][:3]]
 

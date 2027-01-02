@@ -354,9 +354,8 @@ function Orders:WatchAuctionator()
         if log and log.selectedEntry and log.ApplyEntryDetail and log.frame and log.frame:IsShown() then
             log:ApplyEntryDetail(log.selectedEntry)
         end
-        if GQ.Companion and GQ.Companion.page and GQ.Companion.page:IsShown() then
-            GQ.Companion._pickKey = nil
-            GQ.Companion:Refresh()
+        if GQ.Companion and GQ.Companion.NotePricesChanged then
+            GQ.Companion:NotePricesChanged()
         end
     end)
 end
@@ -370,6 +369,42 @@ function Orders:UnitPrice(itemId)
         return price
     end
     return nil
+end
+
+-- Auctionator's Forever database keeps one price per random suffix under
+-- "gr:<item>:<index>". SuffixLabels is English at that index, and a few
+-- names (of Intellect) have two indexes. Nil when that roll has no price.
+function Orders:SuffixPrice(itemId, suffix)
+    if not itemId or type(suffix) ~= "string" or suffix == "" or not self:AuctionatorReady() then
+        return nil
+    end
+    local db = Auctionator.Database
+    local util = Auctionator.Utilities
+    local labels = type(util) == "table" and util.SuffixLabels
+    if type(db) ~= "table" or type(db.GetPrice) ~= "function" or type(labels) ~= "table" then
+        return nil
+    end
+    local byName = self._suffixIndexes
+    if not byName then
+        byName = {}
+        for index, label in pairs(labels) do
+            if type(label) == "string" then
+                local name = label:lower()
+                byName[name] = byName[name] or {}
+                table.insert(byName[name], index)
+            end
+        end
+        self._suffixIndexes = byName
+    end
+    local indexes = byName[(suffix:gsub("^%s+", "")):lower()]
+    local best
+    for i = 1, indexes and #indexes or 0 do
+        local ok, price = pcall(db.GetPrice, db, "gr:" .. tostring(itemId) .. ":" .. tostring(indexes[i]))
+        if ok and type(price) == "number" and price > 0 and (not best or price < best) then
+            best = price
+        end
+    end
+    return best
 end
 
 -- Mats for the craft, plus the recipe when the piece binds on pickup and

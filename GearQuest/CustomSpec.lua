@@ -390,10 +390,10 @@ local FROZEN_MELEE = {
     battlemage_arcane = 0.15,
 }
 local MIT_RELEVANCE = {
-    protection = 1, retribution = 0.35, holy = 0.35, shockadin = 0.35, levelling_1_9 = 0.40,
+    protection = 1, retribution = 0.35, holy = 0.35, shockadin = 0.35,
 }
 local THREAT_RELEVANCE = {
-    protection = 1, retribution = 0.10, holy = 0.05, shockadin = 0.10, levelling_1_9 = 0.15,
+    protection = 1, retribution = 0.10, holy = 0.05, shockadin = 0.10,
 }
 local STAT_WORDS = {
     { "strength", "str" },
@@ -1858,7 +1858,7 @@ function GQ.Custom:ToggleBaseMenu()
     local shown = 0
     for i = 1, #options do
         local opt = options[i]
-        if opt.id ~= "levelling_1_9" and not opt.comingLater then
+        if not opt.comingLater then
             shown = shown + 1
             local row = menu.rows[shown]
             if not row then
@@ -2102,7 +2102,14 @@ function GQ.Custom:ApplyPawnValues(name, values)
         if amount then
             wrote = wrote + 1
         end
-        imported[PAWN_STATS[i][1]] = amount or 0
+        local key = PAWN_STATS[i][1]
+        -- Pawn has no ranged hit stat. A hunter scale prices it as Hit,
+        -- the same way the shipped hunter specs do.
+        if key == "hitRanged" and not amount and panel.classFile == "HUNTER" then
+            imported[key] = imported.hit or 0
+        else
+            imported[key] = amount or 0
+        end
     end
     for i = 1, #PAWN_OPTIONAL do
         local amount = PawnValue(values, PAWN_OPTIONAL[i])

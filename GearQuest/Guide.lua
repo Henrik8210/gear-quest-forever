@@ -52,6 +52,7 @@ guideLogout:SetScript("OnEvent", function(_, event)
     end
     if type(GearQuestForeverCharDB) == "table" then
         GearQuestForeverCharDB.guideEntryId = nil
+        GearQuestForeverCharDB.guidePin = nil
     end
 end)
 if hooksecurefunc and type(CancelLogout) == "function" then
@@ -314,6 +315,9 @@ local CROSSINGS = {
     { id = "skywatcher", zone = "Mulgore", mapId = 1412, place = "Skywatcher Plateau", x = 34.3, y = 25.8, faction = "Horde", kind = "Zeppelin", to = { "valanaarWest" } },
 }
 
+-- The nearest-pin order in Data.lua crosses the sea on these same docks.
+GQ.Guide.CROSSINGS = CROSSINGS
+
 local function DockLabel(dock)
     if dock and dock.place and dock.place ~= "" then
         return string.format(L["%s in %s"], L[dock.kind], GQ.TN("zone", dock.place))
@@ -504,12 +508,108 @@ function GQ.Guide:RefreshChecks()
     if GQ.Tracker and GQ.Tracker.UpdateGuideChecks then
         GQ.Tracker:UpdateGuideChecks()
     end
+    if GQ.Log and GQ.Log.UpdateMapButton then
+        GQ.Log:UpdateMapButton()
+    end
+end
+
+-- One item has a row per level band and spec, and Lookup can open another
+-- row of the same item. They all share the item's pin.
+function GQ.Guide:IsGuiding(entry)
+    local id = CharSettings().guideEntryId
+    if not id or not entry then
+        return false
+    end
+    if entry.id == id then
+        return true
+    end
+    if not entry.itemId then
+        return false
+    end
+    local guided = GQ.Data and GQ.Data.GetEntryById and GQ.Data:GetEntryById(id)
+    local itemId = guided and guided.itemId
+    if not itemId and type(id) == "string" then
+        itemId = tonumber(id:match("^gen:[^:]+:(%d+):"))
+    end
+    return itemId ~= nil and itemId == entry.itemId
+end
+
+-- The waypoint on the map now, as map id, x, y. The last value is false
+-- when this client cannot say.
+local function CurrentWaypoint()
+    if not (C_Map and C_Map.GetUserWaypoint) then
+        return nil, nil, nil, false
+    end
+    local ok, point = pcall(C_Map.GetUserWaypoint)
+    if not ok then
+        return nil, nil, nil, false
+    end
+    if type(point) ~= "table" then
+        return nil, nil, nil, true
+    end
+    local x, y = VectorXY(point.position)
+    if not point.uiMapID or not x then
+        return nil, nil, nil, false
+    end
+    return point.uiMapID, x, y, true
+end
+
+local function SameSpot(pin, mapId, x, y)
+    return type(pin) == "table" and pin.x ~= nil and pin.y ~= nil and mapId == pin.mapId
+        and math.abs(x - pin.x) < 0.002 and math.abs(y - pin.y) < 0.002
+end
+
+-- Saved with the guide, so the pin can still be removed after /reload.
+function GQ.Guide:RememberPin(mapId, x, y)
+    local pin = { mapId = mapId, x = x, y = y }
+    local nowMap, nowX, nowY = CurrentWaypoint()
+    if nowMap and not SameSpot(pin, nowMap, nowX, nowY) then
+        pin.seen = { mapId = nowMap, x = nowX, y = nowY }
+    end
+    self.ownsWaypoint = true
+    CharSettings().guidePin = pin
+end
+
+local function PinStillOurs(pin)
+    local mapId, x, y, known = CurrentWaypoint()
+    if not known or type(pin) ~= "table" or not pin.x or not pin.y then
+        return true
+    end
+    return SameSpot(pin, mapId, x, y) or SameSpot(pin.seen, mapId, x, y)
+end
+
+function GQ.Guide:RememberTomTomPin(uid, mapId, x, y, title)
+    self._tomTomPin = uid
+    CharSettings().guidePin = { tomtom = true, mapId = mapId, x = x, y = y, title = title }
+end
+
+local function ClearTomTomPin(guide, pin)
+    local uid = guide._tomTomPin
+    guide._tomTomPin = nil
+    if not (TomTom and TomTom.RemoveWaypoint) then
+        return
+    end
+    if not uid and type(TomTom.waypoints) == "table" and type(TomTom.waypoints[pin.mapId]) == "table" then
+        for _, other in pairs(TomTom.waypoints[pin.mapId]) do
+            if type(other) == "table" and other.title == pin.title
+                and type(other[2]) == "number" and type(other[3]) == "number"
+                and math.abs(other[2] - pin.x) < 0.002 and math.abs(other[3] - pin.y) < 0.002 then
+                uid = other
+                break
+            end
+        end
+    end
+    if uid then
+        pcall(TomTom.RemoveWaypoint, TomTom, uid)
+    end
 end
 
 function GQ.Guide:ShowEntry(entry)
     if not entry or not entry.id then
         return
     end
+    -- The pin of the hunt guided before this one goes with it.
+    self:ClearForeverPin()
     CharSettings().guideEntryId = entry.id
     self._waypointKey = nil
     self:Apply()
@@ -551,16 +651,27 @@ function GQ.Guide:PlaceForeverPin(entry)
     if C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint then
         pcall(C_SuperTrack.SetSuperTrackedUserWaypoint, true)
     end
-    self.ownsWaypoint = true
+    self:RememberPin(spot.mapId, spot.x / 100, spot.y / 100)
     self._waypointKey = string.format("%s|%.1f|%.1f", spot.map or "", spot.x or 0, spot.y or 0)
 end
 
+-- A pin the player placed somewhere else since then stays.
 function GQ.Guide:ClearForeverPin()
-    if not self.ownsWaypoint then
+    local db = CharSettings()
+    local pin = db.guidePin
+    if not self.ownsWaypoint and not pin then
         return
     end
     self.ownsWaypoint = false
     self._waypointKey = nil
+    db.guidePin = nil
+    if type(pin) == "table" and pin.tomtom then
+        ClearTomTomPin(self, pin)
+        return
+    end
+    if not PinStillOurs(pin) then
+        return
+    end
     if C_Map and C_Map.ClearUserWaypoint then
         pcall(C_Map.ClearUserWaypoint)
     end
@@ -653,7 +764,7 @@ local function UpdateGuide(frame)
     if refresh then
         sample = { spot = spot, text = spot and spot.map or "No pin", kind = "none" }
         local spotMap = spot and GQ.Data and GQ.Data.SpotMapId and GQ.Data:SpotMapId(spot)
-        local px, py = spotMap and PositionOn(spotMap)
+        local px, py = PositionOn(spotMap)
         if spot and px and py and spot.x and spot.y then
         local sx, sy = spot.x / 100, spot.y / 100
         local pc, pwx, pwy = WorldOn(spotMap, px, py)

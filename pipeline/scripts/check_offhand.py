@@ -36,7 +36,7 @@ for f in sys.argv[1:] or ["paladin.json","warrior.json","hunter.json","druid.jso
                     msg="weapon in the off hand without Dual Wield"
                 elif inv==14 and cls not in SHIELD:
                     msg="shield for a class with no shield proficiency"
-                elif inv==23 and dw is not None and lo>=dw and spec!="levelling_1_9":
+                elif inv==23 and dw is not None and lo>=dw:
                     msg="held-in-off-hand while Dual Wield is available"
                 elif inv in (17,21):
                     msg="two-hand / main-hand-only in the off hand"

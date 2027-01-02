@@ -13,7 +13,7 @@ if GQ.LoadLocalePack then
     GQ:LoadLocalePack()
 end
 
-GQ.VERSION = "1.6.1"
+GQ.VERSION = "1.6.2"
 GQ.ADDON_NAME = ADDON_NAME
 
 -- Levels 1-59 score from GQ.ScoringWeights. Level 60 scores from
@@ -335,7 +335,7 @@ local SOURCE_LABELS = GQ.LocaleTable({
     boss_drop = L["Boss drop"],
     raid_trash = L["Dungeon & Raid trash"],
     quest_reward = L["Quest reward"],
-    quest_dungeon = L["Dungeon quest"],
+    quest_dungeon = L["Dungeon & Raid quest"],
     vendor = L["Vendor"],
     profession = L["Profession"],
     auction_house = L["Auction House"],
@@ -602,6 +602,9 @@ function GQ:PLAYER_LOGIN()
             self.PlayerScore:Init()
         end)
     end
+    if self.Companion and self.Companion.SchedulePreload then
+        self.Companion:SchedulePreload()
+    end
 end
 
 function GQ:SyncLevelOverride()
@@ -781,9 +784,15 @@ function GQ:RefreshUI(opts)
             else
                 runHeavy()
             end
+            if self.Companion and self.Companion.SchedulePreload then
+                self.Companion:SchedulePreload()
+            end
         end)
     else
         runHeavy()
+        if self.Companion and self.Companion.SchedulePreload then
+            self.Companion:SchedulePreload()
+        end
     end
 end
 

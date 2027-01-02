@@ -26,8 +26,8 @@ local SIDE_IDS = {
 
 local PLAY_STYLES = {
     { key = "playNoDungeons", enabled = "NoDungeonsEnabled", set = "SetNoDungeons", title = "No Dungeons!", art = "GQ-Play-NoDungeon.png",
-        tip = "Hides hunts that send you into a dungeon or raid: boss drops, trash, and quests that enter an instance at any step. World bosses stay. Crafts you can buy stay. Turns off Dungeon Enjoyer." },
-    { key = "playDungeonEnjoyer", enabled = "DungeonEnjoyerEnabled", set = "SetDungeonEnjoyer", title = "Dungeon Enjoyer", art = "GQ-Play-Dungeon.png",
+        tip = "Hides hunts that send you into a dungeon or raid: boss drops, trash, and quests that enter an instance at any step. World bosses stay. Crafts you can buy stay. Turns off Dungeon & Raid Enjoyer." },
+    { key = "playDungeonEnjoyer", enabled = "DungeonEnjoyerEnabled", set = "SetDungeonEnjoyer", title = "Dungeon & Raid Enjoyer", art = "GQ-Play-Dungeon.png",
         tip = "Shows only hunts from a dungeon or raid: boss drops, trash, and quests that enter an instance at any step. World bosses, crafts, vendors, and outdoor hunts stay hidden. Turns off No Dungeons!" },
     { key = "playGetItToday", enabled = "GetItTodayEnabled", set = "SetGetItToday", title = "Get it now!", art = "GQ-Play-GetItNow.png",
         tip = "Hides a hunt you cannot get yet. A vendor piece waits until you reach the standing stored on that item. A bind-on-pickup craft waits until you have that profession and the skill on the hunt. A bind-on-equip craft stays, unless the item itself requires the profession to wear. When you reach the standing or the skill, the hunt shows up on its own." },

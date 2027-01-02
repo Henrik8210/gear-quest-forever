@@ -15,6 +15,13 @@ When Forever shows a new or retuned item, follow
 and `data/sources.json`, append the id to `data/classic_item_ids.json`, re-score,
 copy Lua into `GearQuest/_generated/`.
 
+Use, chance on hit, and when-struck effects come only from the accepted sheet
+rows. `build_effect_review.py` estimates them, `write_effect_review_sheet.py`
+writes the sheet (`--refresh-accepted` also updates accepted rows), and
+`pull_effect_scores.py` writes `data/effect_scores.json`. After a rescore, run
+`emit_item_stats.py` and `export_bot_json.py`. `emit_map_bounds.py` writes the
+map bounds and instance entrances the addon uses to find the nearest pin.
+
 **Requires Python 3** (3.12 is installed on the authoring PC as of Sep 2026).
 
 Paths: `scripts/gq_paths.py` (repo-relative). Scoring is capped at **level 60** and

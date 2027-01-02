@@ -143,13 +143,11 @@ class ForeverStats(unittest.TestCase):
         self.assertEqual(weights["HUNTER"]["beast_mastery"]["weights"]["hitRanged"], 9.25)
         self.assertEqual(weights["HUNTER"]["marksmanship"]["weights"]["hitRanged"], 9.25)
         self.assertEqual(weights["HUNTER"]["survival"]["weights"]["hitRanged"], 9.25)
-        self.assertEqual(weights["HUNTER"]["levelling_1_9"]["weights"]["hitRanged"], 0)
         self.assertEqual(weights["WARRIOR"]["arms"]["weights"]["hitRanged"], 0)
         weights60 = score.W60
         self.assertEqual(weights60["HUNTER"]["beast_mastery"]["weights"]["hitRanged"], 9.25)
         self.assertEqual(weights60["HUNTER"]["marksmanship"]["weights"]["hitRanged"], 9.25)
         self.assertEqual(weights60["HUNTER"]["survival"]["weights"]["hitRanged"], 9.25)
-        self.assertEqual(weights60["HUNTER"]["levelling_1_9"]["weights"]["hitRanged"], 0)
         self.assertEqual(weights60["PALADIN"]["retribution"]["weights"]["hitRanged"], 0)
         for table in (weights, weights60):
             for cls, specs in table.items():
@@ -159,7 +157,7 @@ class ForeverStats(unittest.TestCase):
                     if not isinstance(row, dict) or "weights" not in row:
                         continue
                     value = row["weights"]["hitRanged"]
-                    if cls == "HUNTER" and spec != "levelling_1_9":
+                    if cls == "HUNTER":
                         self.assertGreater(value, 0, msg=f"{cls} {spec}")
                     else:
                         self.assertEqual(value, 0, msg=f"{cls} {spec}")
@@ -170,11 +168,12 @@ class ForeverStats(unittest.TestCase):
         self.assertEqual(weights["SHAMAN"]["elemental"]["weights"]["spellHit"], 6.25)
         self.assertEqual(weights["SHAMAN"]["enhancement"]["weights"]["spellHit"], 0)
         self.assertEqual(weights["PALADIN"]["holy"]["weights"]["spellHit"], 0)
-        self.assertEqual(weights["MAGE"]["levelling_1_9"]["weights"]["spellHit"], 0)
-        self.assertEqual(weights["PRIEST"]["levelling_1_9"]["weights"]["spellHit"], 0)
+        self.assertNotIn("levelling_1_9", weights["MAGE"])
+        self.assertNotIn("levelling_1_9", weights["PRIEST"])
         weights60 = score.W60
         self.assertEqual(weights60["SHAMAN"]["elemental"]["weights"]["spellHit"], 6.25)
         self.assertEqual(weights60["SHAMAN"]["enhancement"]["weights"]["spellHit"], 0)
+        self.assertNotIn("levelling_1_9", weights60["SHAMAN"])
 
 
 class JackpotRoll(unittest.TestCase):
@@ -297,6 +296,18 @@ class HunterHands(unittest.TestCase):
         self.assertEqual(ranked[0][0], 565.7)
         self.assertFalse(score.hunter_pairs_one_hand(19))
         self.assertTrue(score.hunter_pairs_one_hand(20))
+
+    def test_survival_pair_skips_another_choice_from_the_same_quest(self):
+        def weapon(iid, name):
+            return {"id": iid, "name": name, "quality": 3, "inv": 13, "slot": "OneHand", "kind": "Dagger", "cls": 2}
+        menace = (322.37, weapon(6831, "Black Menace"))
+        serenity = (300.98, weapon(6829, "Sword of Serenity"))
+        ziggler = (273.58, weapon(8006, "The Ziggler"))
+        off = [menace, serenity, ziggler]
+        self.assertEqual(score.hunter_offhand_partner_score(menace[1], off), 273.58)
+        self.assertEqual(score.hunter_offhand_partner_score(ziggler[1], off), 322.37)
+        picks = [{"id": r[1]["id"], "score": r[0], "hand": "one"} for r in off]
+        self.assertAlmostEqual(score._pick_pair_score(picks[1], picks), 300.98 + 273.58)
 
     def test_a_hunter_weapon_band_does_not_cross_dual_wield(self):
         axe = {"id": 17068, "name": "Deathbringer", "quality": 4, "inv": 13,
